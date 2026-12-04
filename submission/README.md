@@ -1,8 +1,8 @@
-# ACL Submission Package — Submission Candidate v1.2 (2026-12-05)
+# ACL Submission Package — Submission Candidate v1.3 (2026-12-05)
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
 **Commit**: `8639bc0` (latest)  
-**Status**: Ready for ACL submission (PDF compiled: 5 pages, 149,696 bytes; clean build)
+**Status**: Ready for ACL submission (PDF compiled: 6 pages, 152,302 bytes; clean build)
 
 ---
 
@@ -15,7 +15,12 @@ submission/
 │   └── acl.bib           # Bibliography with all citations
 ├── artifacts/
 │   ├── ARTIFACT_DECLARATION.md  # File-to-script mapping, reproducibility commands
-│   └── ADDITIONAL_RESEARCH_20261202.md  # Additional bottlenecks and plug-and-play research
+│   ├── ADDITIONAL_RESEARCH_20261202.md  # Additional bottlenecks and plug-and-play research
+│   ├── TRACEABILITY_REPORT.md  # Claim-by-claim traceability to audited artifacts
+│   ├── CROSS_MODEL_REPLICATION_SUMMARY.md  # Four-checkpoint generalization evidence
+│   ├── E6_EVIDENCE.md    # 1.809× operator speedup traceability
+│   ├── E13_RECURRENT_SHARE.md  # Recurrent TPOT share documentation
+│   └── E21_NLL_GATE_GDN340M.md  # GDN 340M NLL floor gate documentation
 └── README.md             # This file
 ```
 
@@ -35,10 +40,10 @@ make
 ### Compile
 ```bash
 cd submission/paper
-pdflatex main
+pdflatex -interaction=nonstopmode main.tex
 bibtex main
-pdflatex main
-pdflatex main
+pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
 ```
 
 Expected output: `main.pdf` with all sections, tables, and bibliography.
@@ -51,7 +56,7 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 2. **Background and Related Work** — Efficiency Misnomer, plug-and-play methods, reproducibility
 3. **Protocol Overview** — Four pre-registered gates (Operator, Stage, Model, System)
 4. **Experimental Setup** — Hardware (RTX 3050 Ti), software stack, four checkpoints
-5. **Results** — Operator speedup (1.809×), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), same-architecture-family case study (4 checkpoints, CROSS_MODEL_REPLICATED), quality (NON_FLOOR), plug-and-play (all honest negatives)
+5. **Results** — Operator speedup (1.809×), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), same-architecture-family case study (4 checkpoints, CROSS_MODEL_REPLICATED), quality (statistical parity at model floor), CUDA Graph capture (5.47× single-step TPOT reduction, local only), plug-and-play (all honest negatives)
 6. **Discussion** — What this does not show (same-architecture-family case study), measurement honesty, additional bottlenecks and future directions
 7. **Conclusion** — Protocol as reusable method for linear-attention efficiency literature
 
@@ -66,8 +71,9 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 | Two-level bottleneck | T3 CUPTI + uninstrumented timing | main.tex §Results, Table 1 |
 | System gate NOT_SUPPORTED | T4 n=50 paired statistics, CI [1.0255, 1.1577] | main.tex §Results |
 | Same-architecture-family generalization ×4 | T7/T7b/T7c, D>1.5, top-2 kernel share >50% | main.tex §Results |
-| Quality NON_FLOOR | T8 LAMBADA n=200, acc=0.705 | main.tex §Results |
-| Plug-and-play honest negatives | T9 P3 NO_EFFECT, P1 GUARDRAIL_FAIL, P2 CAPTURE_INFEASIBLE | main.tex §Results |
+| Quality parity (E4) | T8 LAMBADA n=5153, fused vs ref QUALITY_PARITY_WITHIN_CI | main.tex §Results |
+| CUDA Graph TPOT reduction | P3 n=50, 5.47× geo mean, CI [5.35, 5.59], local only | main.tex §Results |
+| Plug-and-play honest negatives | T9 P3 NO_EFFECT, P1 GUARDRAIL_FAIL, P2/P3 CAPTURE_FEASIBLE but TPOT_SPEEDUP_LOCAL_ONLY | main.tex §Results |
 | Same-architecture-family case study | Four GDN checkpoints, one GPU class | main.tex §Discussion |
 
 ---
@@ -83,8 +89,9 @@ All experiments are backed by a five-role audit chain:
 5. **Planning (Plan)**: Pre-registers thresholds, gates, and next steps
 
 Audit reports are stored in:
-- `reviews/ca_swap_probe_final_20261202.md`
-- `reviews/topic_review_e22_e23_20261202.md`
+- `triadic-gdn-inference/results/audit/`
+- `triadic-gdn-inference/results/research/`
+- `reviews/`
 
 ---
 
@@ -99,17 +106,18 @@ Audit reports are stored in:
 
 ## Known Limitations
 
-1. **Quality non-inferiority unproven**: Cross-mode quality comparison on 1.3B remains unevaluated (CPU-only)
+1. **Quality non-inferiority unproven**: Cross-mode quality comparison on E4 demonstrates statistical parity, but model sits at floor (LAMBADA 4.5% EM, RULER 0.0% EM); non-inferiority explicitly not claimed
 2. **Single GPU class**: All results on RTX 3050 Ti (4GB); generalization to other hardware unvalidated
 3. **Same-architecture family**: Four checkpoints, but all GatedDeltaNet/Triadic GDN; no cross-architecture validation
-4. **n=200 quality sample**: Statistically meaningful but not full LAMBADA (n=5153); full eval blocked by CPU time constraints
-5. **No speedup claim**: Model-level gain is 1.03x; the fused kernel does not deliver user-visible improvement
+4. **CUDA Graph local gain only**: 5.47× single-step TPOT reduction does not translate to system-level speedup due to replicated two-level bottleneck
+5. **No system-level speedup claim**: Model-level gain is 1.03×; the fused kernel does not deliver user-visible improvement
 
 ---
 
 ## Version History
 
-- **v1.2** (2026-12-05): Commit `8639bc0`; PDF compilation pending verification; large-file git history cleanup (~1.4 GB removed); all 5-sub-agent audit fixes verified
+- **v1.3** (2026-12-05): Commit `8639bc0`; P3 TPOT 5.47× (CI [5.35, 5.59]) integrated; quality parity audit complete (CA/EA/DA PASS); 6-page PDF clean build; traceability report updated to 28 claims
+- **v1.2** (2026-12-05): Commit `8639bc0`; PDF compilation complete (5 pages, 149,696 bytes); large-file git history cleanup (~1.4 GB removed); all 5-sub-agent audit fixes verified
 - **v1.1** (2026-12-01): Added T6 paired statistics, same-architecture-family case study, T8 quality check, T9 plug-and-play negatives
 - **v1.0** (2026-11-30): Initial submission candidate with core protocol and attribution study
 

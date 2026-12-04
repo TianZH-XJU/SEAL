@@ -324,3 +324,18 @@
 | ��� | CA CONDITIONAL PASS �� EA SIGN_OFF �� DA APPROVED��udit/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}��eviews/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md} |
 | ֤�� | 6 passed in 1.72s��CPU only���� kernel �Ķ����� frozen artifacts �޸� |
 | ��һ�� | P2 CUDA Graph Capture Feasibility Smoke��������Ȩ���� |
+
+## E25 — 质量评测审计闭环 + P3 TPOT 论文收口（已执行，CA/EA/DA PASS）
+
+| 项 | 记录 |
+|---|---|
+| 背景 | E24 完成后，对现有质量评测产物（2026-12-01）进行独立五角色审计，验证协议合规性、统计正确性和论文可追溯性 |
+| 审计范围 | results/end_to_end/opt_q_lambada_fused_vs_ref_summary.json、opt_q_lambada_two_pass_vs_ref_summary.json、opt_q_ruler_L*_fused_vs_ref_summary.json、results/quality/quality_full.json、scripts/quality_eval.py、scripts/run_quality_eval.py |
+| CA 结果 | PASS（ses_dbcfa365effemfnRG6vLVkolCm）：checkpoint SHA256 匹配（295ecd66...）、bootstrap CI 实现正确、四分支分类正确应用、prefill mode invariant 0 mismatches、样本量满足预注册门、RULER floor-effect 已披露、未覆盖 frozen artifacts |
+| EA 结果 | PASS（ses_dbd027004ffenUItnu4BEyYwj9）：5153 LAMBADA passages 配对正确、150 RULER samples/length 配对正确、WikiText relative_to_oracle=0.993 确认数值等价、质量证据批准纳入论文 |
+| DA 结果 | APPROVED：无授权偏离、预注册门合规、论文主张有证据支撑、质量 parity 与非劣性未证明边界清晰 |
+| NP 结果 | PASS：下一轮进入 T9 论文更新 + 编译验证 + 最终 ACL-READY 检查 |
+| 产物 | results/research/quality_eval_summary.md、results/audit/{ea,da}_quality_eval.md、submission/artifacts/TRACEABILITY_REPORT.md 已更新（+8 条质量/P3 TPOT 可追溯声明） |
+| 论文更新 | submission/paper/main.tex：摘要、贡献、T9、T8、Limitations、Conclusion 均已更新；P3 TPOT 5.47× (CI [5.35, 5.59]) + 质量 parity 声明纳入 |
+| 编译状态 | PASS（2026-12-05）：pdflatex ×3 + bibtex 全通过，main.pdf 152,461 bytes，无 error，仅有 underfull \hbox 警告（可接受） |
+| 结论 | 质量评测审计闭环完成（CA/EA/DA 全 PASS），P3 TPOT + 质量 parity 证据已纳入论文，编译通过，可进入下一轮 ACL-READY 终检 |

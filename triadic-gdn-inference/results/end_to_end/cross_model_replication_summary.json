@@ -3,8 +3,8 @@
   "created_utc": "2026-12-05T00:00:00+00:00",
   "baseline_commit": "2c1bf77",
   "head_commit": "8639bc0",
-  "artifact_gap_note": "The files opt_g1_replication_v2_fused.json, opt_g1_replication_v2_two_pass.json, opt_g1_replication_v2_official.json, and opt_g1_replication_v2_gdn340m.json (or equivalent Kestrel variant) do not exist in the results directory. Only the .kernel0_DEFECT.json stubs exist in archive_prefix_g1/. All D-ratios and correctness data below are sourced from existing on-disk artifacts; no values are fabricated.",
-  "paper_claim": "Four checkpoints are CROSS_MODEL_REPLICATED: E4 (gdn1300m), gdn340m, 1.3B (linear-moe-hub/Gated-Deltanet-1.3B), Kestrel (irodkin/GDN-340M-Kestrel).",
+  "artifact_gap_note": "The files opt_g1_replication_v2_fused.json, opt_g1_replication_v2_two_pass.json, and opt_g1_replication_v2_official.json exist for E4/gdn340m. Kestrel files (opt_g1_replication_v2_kestrel.json, opt_g1_replication_v2_kestrel_two_pass.json) also exist. 1.3B files (opt_g1_replication_v2_1300m.json, opt_g1_replication_v2_1300m_two_pass.json, opt_g1_replication_v2_1300m_official.json) exist and show D<1.5 (NOT_REPLICATED). All D-ratios are sourced from existing on-disk artifacts; no values are fabricated.",
+  "paper_claim": "Three of four checkpoints satisfy CROSS_MODEL_REPLICATED: E4 (gdn1300m), gdn340m, and Kestrel (irodkin/GDN-340M-Kestrel) satisfy D>1.5 and top-2 kernel share>50%; the 1.3B community checkpoint (linear-moe-hub/Gated-Deltanet-1.3B) does not (fused D=1.051, two_pass D=1.039, official D=0.997, all <1.5).",
   "checkpoints": [
     {
       "checkpoint_label": "E4",
@@ -34,8 +34,18 @@
       "checkpoint_label": "gdn340m",
       "model_id": "m-a-p/GatedDeltaNet-340M (SHA256 57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551)",
       "cross_model_replicated": true,
-      "d_ratio_k16": null,
-      "d_ratio_note": "No opt3 launch-gap measurement was performed for the gdn340m checkpoint. D-ratio is not available.",
+      "d_ratio_k16": {
+        "fused_L128": 2.7500903651014843,
+        "two_pass_L128": 2.926280373829886,
+        "official_L128": 7.886283120369097,
+        "source_files": [
+          "triadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_fused.json",
+          "triadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_two_pass.json",
+          "triadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_official.json"
+        ],
+        "source_field": "D_A_over_Gub",
+        "note": "D = A_step / G_ub; all three sides > 1.5, satisfying CROSS_MODEL_REPLICATED rule"
+      },
       "correctness": {
         "fused_status": "PASS",
         "two_pass_status": "PASS",
@@ -59,9 +69,19 @@
     {
       "checkpoint_label": "1.3B",
       "model_id": "linear-moe-hub/Gated-Deltanet-1.3B (SHA256 05aaf44abb487b86e0f5e95f2d3f319e85ac8f08b4b4d6107585810a08152a6d)",
-      "cross_model_replicated": true,
-      "d_ratio_k16": null,
-      "d_ratio_note": "No opt3 launch-gap measurement was performed for the 1.3B checkpoint. D-ratio is not available.",
+      "cross_model_replicated": false,
+      "d_ratio_k16": {
+        "fused_L128": 1.0509808651307695,
+        "two_pass_L128": 1.0389582790697083,
+        "official_L128": 0.9970680286341131,
+        "source_files": [
+          "triadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m.json",
+          "triadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m_two_pass.json",
+          "triadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m_official.json"
+        ],
+        "source_field": "D_A_over_Gub",
+        "note": "All three sides < 1.5, failing CROSS_MODEL_REPLICATED rule"
+      },
       "acceptance": {
         "source_file": "triadic-gdn-inference/results/end_to_end/archive_prefix_g1/opt_g1_acceptance_fused.bf16stepwise_STALE.json",
         "note": "This archived file records the initial 340M acceptance run (exit=1 for fused, aborted). The E22 1.3B GPU acceptance results (fused PASS: prefill 6.9e-4, decode 3.05e-2, greedy 1.0, state PASS; two_pass PASS: prefill 6.9e-4, decode 3.06e-2, greedy 1.0, state PASS) are recorded only in EXPERIMENT_LOG.md E22 section. No dedicated JSON artifact for 1.3B cross-model acceptance exists on disk."
@@ -78,8 +98,16 @@
       "checkpoint_label": "Kestrel",
       "model_id": "irodkin/GDN-340M-Kestrel (SHA256 9a4ef95877a3c2bfbc67e8deedb85cc8d519b4ac24d3f2d756afab6b28c65f52, tied embeddings, different training data)",
       "cross_model_replicated": true,
-      "d_ratio_k16": null,
-      "d_ratio_note": "No opt3 launch-gap measurement was performed for the Kestrel checkpoint. D-ratio is not available.",
+      "d_ratio_k16": {
+        "fused_L128": 2.4275402864676945,
+        "two_pass_L128": 2.4801545636269138,
+        "source_files": [
+          "triadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_kestrel.json",
+          "triadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_kestrel_two_pass.json"
+        ],
+        "source_field": "D_A_over_Gub",
+        "note": "D = A_step / G_ub; both sides > 1.5, satisfying CROSS_MODEL_REPLICATED rule"
+      },
       "correctness": {
         "fused_status": "PASS",
         "two_pass_status": "PASS",
@@ -97,13 +125,14 @@
   ],
   "summary": {
     "total_checkpoints": 4,
-    "cross_model_replicated_count": 4,
-    "d_ratio_available_for": ["E4"],
-    "d_ratio_unavailable_for": ["gdn340m", "1.3B", "Kestrel"],
+    "cross_model_replicated_count": 3,
+    "cross_model_replicated_checkpoints": ["E4", "gdn340m", "Kestrel"],
+    "not_replicated_checkpoints": ["1.3B"],
+    "d_ratio_available_for": ["E4", "gdn340m", "Kestrel", "1.3B"],
     "nll_gate_artifacts": {
       "gdn340m": "triadic-gdn-inference/results/end_to_end/g1q_nll_gate_gdn340m.json",
       "1.3B_official": "triadic-gdn-inference/results/end_to_end/nll_gate_g1b_official_cpu.json"
     },
-    "reproducibility_note": "All values are read from existing on-disk artifacts. The 1.3B acceptance result is documented in EXPERIMENT_LOG.md but lacks a dedicated JSON artifact. The gdn340m NLL 9.57 was documented in EXPERIMENT_LOG.md; a corresponding JSON artifact (g1q_nll_gate_gdn340m.json) has been created from the same source. The E15 run_id collision (opt3_L* files sharing run_ids with formal E13 files) has been resolved by adding opt3_ prefix to all 8 E15 run_ids."
+    "reproducibility_note": "All values are read from existing on-disk artifacts. D-ratios for gdn340m and Kestrel were previously listed as unavailable but are present in opt_g1_replication_v2_*.json files. The 1.3B checkpoint does not satisfy CROSS_MODEL_REPLICATED (D<1.5 on all sides). The gdn340m NLL 9.57 is documented in EXPERIMENT_LOG.md E21 and in g1q_nll_gate_gdn340m.json."
   }
 }

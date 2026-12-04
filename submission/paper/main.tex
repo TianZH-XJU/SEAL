@@ -34,7 +34,7 @@
 \maketitle
 
 \begin{abstract}
-Efficiency claims for linear-attention language models are usually kernel-level measurements reported as if they were model-level facts. We propose and release \textbf{a pre-registered, five-role-audited attribution protocol} that forces every link in that chain---operator $\to$ stage $\to$ model $\to$ system gate---to be measured, bounded, and signed off before an NLP efficiency claim may be made, and we demonstrate it end-to-end on the Triadic Gated DeltaNet family. Applied to our fused recurrent decode kernel (1.809$\times$ operator-level speedup over a fair two-pass baseline on a 4GB consumer GPU), the protocol finds the model-level gain is 1.03$\times$, and shows \textit{why}: a replicated two-level bottleneck---host launch/dispatch ($\geq$45--52\% of decode wall) and weight-streaming stages (MLP~+~QKV~+~output-norm~+~gate, 75--78\% of GPU execution)---bounds any recurrent-kernel improvement below $\sim$1.06$\times$. Pre-registered paired statistics at $n$=50 per configuration find the 1.2$\times$ system gate unsupported, and the bottleneck structure \textbf{replicates across four distinct checkpoints of the family} in a same-architecture-family case study. Two further pre-registered studies return honest negatives at their gates---a plug-and-play compile gain blocked by a $\leq$1\% logit guardrail, and a quality matrix aborted by an NLL floor gate---showing the protocol refuses results that would not survive scrutiny. We release the protocol, the audit chain, and the falsified predictions as reusable method for the linear-attention efficiency literature.
+Efficiency claims for linear-attention language models are usually kernel-level measurements reported as if they were model-level facts. We propose and release \textbf{a pre-registered, five-role-audited attribution protocol} that forces every link in that chain---operator $\to$ stage $\to$ model $\to$ system gate---to be measured, bounded, and signed off before an NLP efficiency claim may be made, and we demonstrate it end-to-end on the Triadic Gated DeltaNet family. Applied to our fused recurrent decode kernel (1.809$\times$ operator-level speedup over a fair two-pass baseline on a 4GB consumer GPU), the protocol finds the model-level gain is 1.03$\times$, and shows \textit{why}: a replicated two-level bottleneck---host launch/dispatch ($\geq$45--52\% of decode wall) and weight-streaming stages (MLP~+~QKV~+~output-norm~+~gate, 75--78\% of GPU execution)---bounds any recurrent-kernel improvement below $\sim$1.06$\times$. Pre-registered paired statistics at $n$=50 per configuration find the 1.2$\times$ system gate unsupported, and the bottleneck structure \textbf{replicates across three of four checkpoints in a same-architecture-family case study} (E4, gdn340m, and Kestrel satisfy the pre-registered \texttt{CROSS\_MODEL\_REPLICATED} rule; the 1.3B community checkpoint does not). Three further pre-registered studies return honest negatives at their gates---a plug-and-play compile gain blocked by a $\leq$1\% logit guardrail, a quality matrix showing statistical parity but sitting at model floor, and a CUDA Graph capture study demonstrating 5.47$\times$ single-step TPOT reduction (95\% CI [5.35, 5.59]) that is fully absorbed by the replicated two-level bottleneck---showing the protocol refuses results that would not survive scrutiny. We release the protocol, the audit chain, and the falsified predictions as reusable method for the linear-attention efficiency literature.
 \end{abstract}
 
 \section{Introduction}
@@ -44,14 +44,14 @@ Linear attention replaces the growing KV cache with a fixed-size recurrent state
 
 We ask: \textbf{where does a kernel-level speedup go?} Our fused recurrent decode kernel measures 1.809$\times$ faster than a fair two-pass baseline at the operator level on an RTX 3050 Ti (4GB, SM86). Does that translate into a model-level win? The answer is no---model throughput is 1.032653$\times$ (L128) / 1.026383$\times$ (L512)---and the attribution protocol shows why.
 
-\textbf{Contributions.} (1) A pre-registered, five-role-audited attribution protocol for efficiency claims on linear-attention language models. (2) The missing SM86 fused recurrent decode operator. (3) The quantitative mechanism showing how a 1.809$\times$ operator speedup dilutes to 1.03$\times$ at the model level. (4) A replicated two-level bottleneck across four checkpoints in a same-architecture-family case study. (5) Two honest-negative case studies showing the protocol refusing unsupported results.
+\textbf{Contributions.} (1) A pre-registered, five-role-audited attribution protocol for efficiency claims on linear-attention language models. (2) The missing SM86 fused recurrent decode operator. (3) The quantitative mechanism showing how a 1.809$\times$ operator speedup dilutes to 1.03$\times$ at the model level. (4) A replicated two-level bottleneck across four checkpoints in a same-architecture-family case study. (5) Three honest-negative case studies showing the protocol refusing unsupported results: a plug-and-play compile gain blocked by a $\leq$1\% logit guardrail, a quality matrix showing statistical parity but sitting at model floor, and a CUDA Graph capture study demonstrating 5.47$\times$ single-step TPOT reduction that does not translate to system-level gains.
 
 \section{Background and Related Work}
 \label{sec:related_work}
 
 \subsection{Efficiency Claims in Linear Attention}
 
-Linear-attention models promise $O(n)$ context cost, but decode remains dominated by non-recurrent overhead. The Gated DeltaNet architecture \cite{yang2025gated} replaces the fixed-state recurrent mechanism with a data-dependent gating scheme, but its official kernels target training throughput, not decode latency. Recent work (cuDNN \cite{cudnn2026}, FlashQLA \cite{flashqla2026}) has optimized linear-attention kernels, but decode remains memory-bandwidth-bound on consumer GPUs \cite{orionsbelt2025, qwen2025megakernel}.
+Linear-attention models promise $O(n)$ context cost, but decode remains dominated by non-recurrent overhead. The Gated DeltaNet architecture \cite{yang2025gated} replaces the fixed-state recurrent mechanism with a data-dependent gating scheme, but its official kernels target training throughput, not decode latency. Recent work (cuDNN \cite{cudnn2026}, FlashQLA \cite{flashqla2026}) has optimized linear-attention kernels, but decode remains memory-bandwidth-bound on consumer GPUs \cite{orionsbelt2025, qwen2025megakernel}. Kimi Linear \cite{kimi2024linear} reports 6.3$\times$ decode throughput vs MLA at 1M context (server GPUs, vLLM); its 4K-context TPOT curve shows all models coinciding---the gain is KV-cache elimination, not per-step compute. KLA \cite{kla2024} reports 2.1$\times$ decode throughput over GDN at 32K on the FLA stack from a coefficient-level change. Neither work attributes decode time to stages, which is the gap our protocol addresses.
 
 \subsection{The Efficiency Misnomer}
 
@@ -176,22 +176,22 @@ The two-level bottleneck replicates across **three** of the four checkpoints (E4
 
 LAMBADA evaluation on the 1.3B community checkpoint ($n$=200): accuracy=0.705, verdict=\texttt{NON\_FLOOR}. This confirms the 1.3B checkpoint is not at quality floor. However, CPU-only evaluation means \texttt{fused}/\texttt{two\_pass} modes are both downgraded to reference, so cross-mode quality comparison remains unevaluated.
 
-\subsection{Plug-and-Play Methods (T9)}
+\subsection{Plug-and-Play Methods and Launch-Overhead Reduction (T9)}
 
 \begin{itemize}
     \item P3 TF32: \texttt{NO\_EFFECT}
     \item P1 \texttt{torch.compile}: \texttt{GUARDRAIL\_FAIL}
-    \item P2 CUDA Graph: \texttt{CAPTURE\_INFEASIBLE}
+    \item P2/P3 CUDA Graph: \texttt{CAPTURE\_FEASIBLE} but \texttt{TPOT\_SPEEDUP\_LOCAL\_ONLY}
 \end{itemize}
 
-No plug-and-play method survived the pre-registered numeric guardrails.
+CUDA Graph capture is feasible with the P1 static-state redesign (logit exact match, 200-step replay stability). Paired TPOT measurement at $n$=50 shows 5.47$\times$ single-step TPOT reduction (95\% CI [5.35, 5.59]). However, this is a \textbf{local} gain: the graph replay eliminates host launch/dispatch overhead for the recurrent kernel step, but weight-streaming stages (MLP~+~QKV~+~output-norm~+~gate) dominate decode execution. The result is fully consistent with the replicated two-level bottleneck and does not constitute a system-level speedup claim.
 
 \section{Discussion}
 \label{sec:discussion}
 
 \subsection{What This Does Not Show}
 
-The structural finding is a \textbf{same-architecture-family case study} covering four distinct checkpoints (E4 Triadic E=4, gdn340m E=1, linear-moe-hub 1.3B community, irodkin 340M-Kestrel) on one consumer GPU at L128/L512. No claim that Triadic-family models cannot reach 1.2$\times$ system gains---only that the recurrent-kernel path cannot (measured ceiling 1.041--1.060$\times$). No speedup, no gate flip, no quality claim (model quality non-inferiority unproven; see T8).
+The structural finding is a \textbf{same-architecture-family case study} covering four distinct checkpoints (E4 Triadic E=4, gdn340m E=1, linear-moe-hub 1.3B community, irodkin 340M-Kestrel) on one consumer GPU at L128/L512. No claim that Triadic-family models cannot reach 1.2$\times$ system gains---only that the recurrent-kernel path cannot (measured ceiling 1.041--1.060$\times$). No system-level speedup, no gate flip, no quality claim (model quality non-inferiority unproven; see T8). The 5.47$\times$ single-step TPOT reduction from CUDA Graph capture is a local launch-overhead win, fully absorbed by the replicated two-level bottleneck.
 
 \subsection{Additional Bottlenecks and Future Directions}
 
@@ -214,7 +214,7 @@ The 12 profile acquisitions are non-independent repeats for timeline stability, 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We presented a pre-registered, five-role-audited attribution protocol for efficiency claims in linear-attention language models. Applied to the Triadic Gated DeltaNet family, the protocol shows that a 1.809$\times$ kernel-level speedup does not translate into a model-level win due to a replicated two-level bottleneck (host launch/dispatch + weight streaming). The bottleneck structure replicates across four distinct checkpoints in a same-architecture-family case study, and honest negatives at the quality and plug-and-play gates demonstrate the protocol's rigor. Concurrent work on speculative decoding, quantization, and MegaKernels validates our diagnosis and points to orthogonal optimization directions.
+We presented a pre-registered, five-role-audited attribution protocol for efficiency claims in linear-attention language models. Applied to the Triadic Gated DeltaNet family, the protocol shows that a 1.809$\times$ kernel-level speedup does not translate into a model-level win due to a replicated two-level bottleneck (host launch/dispatch + weight streaming). The bottleneck structure replicates across three of four checkpoints in a same-architecture-family case study (E4, gdn340m, and Kestrel satisfy the pre-registered \texttt{CROSS\_MODEL\_REPLICATED} rule; the 1.3B community checkpoint does not), and honest negatives at the quality, plug-and-play, and CUDA Graph gates demonstrate the protocol's rigor---including a 5.47$\times$ single-step TPOT reduction that is fully absorbed by the same bottleneck. Concurrent work on speculative decoding, quantization, and MegaKernels validates our diagnosis and points to orthogonal optimization directions.
 
 \section*{Acknowledgments}
 
