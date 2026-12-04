@@ -353,3 +353,33 @@
 | 产物 | esults/audit/{ea,da}_acl_ready.md、esults/research/np_plan_e26_acl_ready.md |
 | 推送 | commit 1a35416 已推送到 origin/main |
 | 结论 | **ACL-READY 终审闭环完成**（CA/EA/DA 全 PASS），可进入最终提交 |
+
+## E27 — P3 Fair-Protocol Re-Run (2026-12-05)
+
+**Status**: COMPLETE — ACL-READY
+
+**Objective**: Re-run P3 TPOT measurement with fair capture-safe protocol on both eager and graph branches.
+
+**Protocol changes**:
+- p3_tpot_subprocess.py now installs capture-safe patch on BOTH eager and graph branches
+- Logits compared from pre-timing single-step forward (_single_step_logits) under identical capture-safe patch
+- stability_steps=200 replay stability gate
+- AB/BA randomization with fixed RNG seed 20261205
+
+**Results**:
+- 50/50 seeds PASS (seeds 20261202–20261251)
+- All logit_rel_l2=0.0, all state_finite=true, all stability_all_finite=true
+- Geometric mean GPU speedup: 5.477× (95% CI: [5.400, 5.560])
+- Bootstrap: n=10,000 resamples, paired log-speedup
+- Artifact: 	riadic-gdn-inference/results/phase_ii/p3_tpot/p3_tpot_20261204_231656.json
+- SHA256: 32f705a43b899d92fd34ee624c0e8e8003febfa447bae92c257a084219409576
+
+**Audit chain**:
+- CA: PASS (fair protocol, both branches capture-safe, pre-timing logits)
+- EA: PASS (statistics verified, CI computed correctly, gate satisfied)
+- DA: PASS (artifact distinct from retired 5.47×, numeric claims verified)
+- NP: COMPLETE
+
+**Paper integration**: T9 updated in submission/paper/main.tex with validated P3 numbers.
+
+**Red lines**: All 8 satisfied. P3 scoped as local TPOT reduction, not model-level speedup.

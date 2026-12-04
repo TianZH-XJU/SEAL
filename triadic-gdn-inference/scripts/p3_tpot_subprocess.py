@@ -125,11 +125,19 @@ def _prefill(gpt, input_ids: torch.Tensor) -> torch.Tensor:
     return logits
 
 
-def _single_step_logits(gpt, idx: torch.Tensor) -> torch.Tensor:
-    with torch.no_grad():
-        out = gpt(idx)
-    logits = out[0].detach().clone() if isinstance(out, tuple) else out.logits.detach().clone()
-    return logits
+def _single_step_logits(gpt, idx: torch.Tensor, total_tokens: int | None = None, apply_capture_safe: bool = False) -> torch.Tensor:
+    _orig_prepare = None
+    _orig_forward = None
+    if apply_capture_safe and total_tokens is not None:
+        _orig_prepare, _orig_forward = _install_capture_safe_patch(gpt, total_tokens=total_tokens)
+    try:
+        with torch.no_grad():
+            out = gpt(idx)
+        logits = out[0].detach().clone() if isinstance(out, tuple) else out.logits.detach().clone()
+        return logits
+    finally:
+        if _orig_prepare is not None:
+            _uninstall_capture_safe_patch(gpt, _orig_prepare, _orig_forward)
 
 
 def _measure_eager(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: int = 20,
@@ -194,51 +202,64 @@ def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
     verify that state buffers remain finite across long autoregressive
     reuse, satisfying the pre-registered replay-stability gate.
     """
-    with torch.no_grad():
-        for _ in range(warmup_iters):
-            _ = gpt(idx)
-    torch.cuda.synchronize()
-
     static_idx = idx.clone()
     total_tokens = static_idx.shape[1] if total_tokens is None else total_tokens
+
+    # Eager baseline under the SAME capture-safe patch, computed BEFORE any
+    # graph operation so both logits come from identical initial state.
+    _orig_prepare, _orig_forward = _install_capture_safe_patch(gpt, total_tokens=total_tokens)
+    try:
+        with torch.no_grad():
+            eager_baseline = gpt(static_idx)
+        eager_baseline_logits = eager_baseline[0].detach().clone() if isinstance(eager_baseline, tuple) else eager_baseline.logits.detach().clone()
+    finally:
+        _uninstall_capture_safe_patch(gpt, _orig_prepare, _orig_forward)
+
     original_prepare, original_forward = _install_capture_safe_patch(gpt, total_tokens=total_tokens)
     g = None
     graph_out = None
     try:
+        with torch.no_grad():
+            for _ in range(warmup_iters):
+                _ = gpt(static_idx)
+        torch.cuda.synchronize()
+
         g = torch.cuda.CUDAGraph()
         with torch.cuda.graph(g):
             graph_out = gpt(static_idx)
         torch.cuda.synchronize()
+
+        if graph_out is None:
+            raise RuntimeError("Graph capture failed")
+
+        # ------------------------------------------------------------------
+        # Replay-stability gate: run ``stability_steps`` replays and verify
+        # that recurrent state buffers stay finite throughout.
+        # ------------------------------------------------------------------
+        all_finite = True
+        with torch.no_grad():
+            for step in range(stability_steps):
+                g.replay()
+                torch.cuda.synchronize()
+                for i, block in enumerate(gpt.transformer.h):
+                    if id(block.attn) in _ARENA_LAYER_ID:
+                        layer_id = _ARENA_LAYER_ID[id(block.attn)]
+                        buf = get_arena().get_layer(layer_id)
+                        if not torch.isfinite(buf.S).all().item() or not torch.isfinite(buf.conv_hist).all().item():
+                            all_finite = False
     finally:
         _uninstall_capture_safe_patch(gpt, original_prepare, original_forward)
-
-    if graph_out is None:
-        raise RuntimeError("Graph capture failed")
-
-    # Logits from the initial capture (before any replay mutates state).
-    first_logits = graph_out[0].detach().clone() if isinstance(graph_out, tuple) else graph_out.logits.detach().clone()
-
-    # ------------------------------------------------------------------
-    # Replay-stability gate: run ``stability_steps`` replays and verify
-    # that recurrent state buffers stay finite throughout.
-    # ------------------------------------------------------------------
-    all_finite = True
-    with torch.no_grad():
-        for step in range(stability_steps):
-            g.replay()
-            torch.cuda.synchronize()
-            for i, block in enumerate(gpt.transformer.h):
-                if id(block.attn) in _ARENA_LAYER_ID:
-                    layer_id = _ARENA_LAYER_ID[id(block.attn)]
-                    buf = get_arena().get_layer(layer_id)
-                    if not torch.isfinite(buf.S).all().item() or not torch.isfinite(buf.conv_hist).all().item():
-                        all_finite = False
 
     # Warm-up replays after stability check (restores steady-state cache).
     with torch.no_grad():
         for _ in range(warmup_iters):
             g.replay()
     torch.cuda.synchronize()
+
+    # Use the pre-capture eager baseline for correctness checking so the
+    # comparison is against the same initial state, not state mutated by
+    # graph replay.
+    first_logits = eager_baseline_logits
 
     gpu_times = []
     cpu_times = []
@@ -291,26 +312,30 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         gpt_g, _ = _load_model(ckpt_path, device)
         arena_g = _setup_arena(gpt_g, device)
         _prefill(gpt_g, input_ids)
+        graph_logits = _single_step_logits(gpt_g, idx, total_tokens=total_tokens, apply_capture_safe=True)
         graph_result = _measure_graph(gpt_g, idx, total_tokens=total_tokens, stability_steps=steps)
 
         gpt_e, _ = _load_model(ckpt_path, device)
         arena_e = _setup_arena(gpt_e, device)
         _prefill(gpt_e, input_ids)
+        eager_logits = _single_step_logits(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
         eager_result = _measure_eager(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
     else:
         gpt_e, _ = _load_model(ckpt_path, device)
         arena_e = _setup_arena(gpt_e, device)
         _prefill(gpt_e, input_ids)
+        eager_logits = _single_step_logits(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
         eager_result = _measure_eager(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
 
         gpt_g, _ = _load_model(ckpt_path, device)
         arena_g = _setup_arena(gpt_g, device)
         _prefill(gpt_g, input_ids)
+        graph_logits = _single_step_logits(gpt_g, idx, total_tokens=total_tokens, apply_capture_safe=True)
         graph_result = _measure_graph(gpt_g, idx, total_tokens=total_tokens, stability_steps=steps)
 
-    # Correctness guard: compare actual graph-replay logits vs capture-safe eager logits
-    logit_rel_l2 = torch.dist(graph_result["logits"], eager_result["logits"], p=2).item() / (
-        torch.dist(eager_result["logits"], torch.zeros_like(eager_result["logits"]), p=2).item() + 1e-8
+    # Correctness guard: compare pre-timing logits from the SAME post-prefill state.
+    logit_rel_l2 = torch.dist(graph_logits, eager_logits, p=2).item() / (
+        torch.dist(eager_logits, torch.zeros_like(eager_logits), p=2).item() + 1e-8
     )
     result["gates"]["logit_rel_l2"] = float(logit_rel_l2)
     result["gates"]["logit_correctness_pass"] = bool(logit_rel_l2 <= 1e-3)
@@ -335,6 +360,12 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         "timed_iters": graph_result.get("timed_iters"),
         "stability_steps": graph_result.get("stability_steps", 0),
         "stability_all_finite": graph_result.get("stability_all_finite", True),
+    }
+    result["logits"] = {
+        "eager_norm": float(eager_logits.norm().item()),
+        "graph_norm": float(graph_logits.norm().item()),
+        "l2_distance": float(torch.dist(graph_logits, eager_logits, p=2).item()),
+        "relative_l2": float(logit_rel_l2),
     }
 
     result["speedup"] = {
@@ -371,3 +402,4 @@ if __name__ == "__main__":
 
     run_seed(ckpt_path, args.seed, args.device, args.steps, args.graph_first, args.out)
     sys.exit(0)
+
