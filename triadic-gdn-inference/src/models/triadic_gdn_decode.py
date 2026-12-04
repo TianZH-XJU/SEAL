@@ -31,6 +31,10 @@ CONV_SIZE = 4
 _STATE: dict = {}
 _MODE = {"value": "fused"}
 
+# P1 Static-State Arena support
+_ARENA = None  # StaticStateArena | None
+_ARENA_LAYER_ID: dict[int, int] = {}  # id(self) -> layer_id in arena
+
 # T3 Gate A canonical stage labels. Read-only profiler markers only: they never
 # change state write order, tensor values, conv history or kernel math.
 STAGE_LABELS = (
@@ -81,6 +85,34 @@ def get_state_snapshot() -> dict:
             for mid, rec in _STATE.items()}
 
 
+# P1 Static-State Arena API
+
+def set_arena(arena) -> None:  # StaticStateArena | None
+    """Set the global static-state arena for decode bridge.
+    
+    When set, prefill/decode use fixed-address buffers with in-place updates.
+    When None, fall back to dict-based state (current behavior).
+    """
+    global _ARENA, _ARENA_LAYER_ID
+    _ARENA = arena
+    _ARENA_LAYER_ID.clear()
+
+
+def get_arena():  # StaticStateArena | None
+    """Get the current static-state arena, or None if not set."""
+    return _ARENA
+
+
+def register_layer_in_arena(self, layer_id: int) -> None:
+    """Register a TriadicGDN module with the global arena.
+    
+    Call this after creating the arena and before any prefill/decode.
+    """
+    if _ARENA is None:
+        return
+    _ARENA_LAYER_ID[id(self)] = layer_id
+
+
 def _gate_parts(self, x, B, T):
     H, D, E = self.n_head, 128, self.E
     decay_in, beta_in, gate_in = self.gate_proj(x).split(self.gate_sizes, dim=-1)
@@ -116,14 +148,20 @@ def prefill_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
         scale=D ** -0.5, output_final_state=True, cu_seqlens=cu_seqlens)
     # Persistent state must be FP32: BF16 state would accumulate rounding error
     # across decode steps and break the exact-recurrence equivalence.
-    _STATE[id(self)] = {"S": S.detach().float(), "conv_hist": proj[:, -(CONV_SIZE - 1):, :].detach().clone()}
+    if _ARENA is not None and id(self) in _ARENA_LAYER_ID:
+        layer_id = _ARENA_LAYER_ID[id(self)]
+        buf = _ARENA.get_layer(layer_id)
+        buf.S[:] = S.detach().float()
+        buf.conv_hist[:] = proj[:, -(CONV_SIZE - 1):, :].detach().clone()
+    else:
+        _STATE[id(self)] = {"S": S.detach().float(), "conv_hist": proj[:, -(CONV_SIZE - 1):, :].detach().clone()}
     o = self.o_norm(o, self.gate_out(gate_in).view(B, T, H, D))
     return self.o_proj(o.reshape(B, T, H * D))
 
 
 def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
     st = _STATE.get(id(self))
-    if st is None:
+    if st is None and (_ARENA is None or id(self) not in _ARENA_LAYER_ID):
         raise RuntimeError("decode before prefill: no recurrent state")
     B, T, _ = x.shape
     if T != 1:
@@ -132,18 +170,37 @@ def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
     with _mark("qkv_projection"):
         proj = self.qkv_proj(x)
     with _mark("short_convolution"):
-        hist = torch.cat([st["conv_hist"], proj], dim=1)          # [B,4,C]
-        w = self.qkv_conv1d.weight.T.to(proj.dtype)                 # [4,C]
-        conv = (hist * w[None, :, :]).sum(dim=1)
-        act = self.qkv_conv1d.act_channels
-        conv[:, :act] = F.silu(conv[:, :act])
-        q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
-        q, k, v = (t.reshape(B, 1, H, D) for t in (q, k, v))
-        if self.E > 1:
-            k2, q2 = (torch.nn.functional.normalize(F.softplus(t).reshape(B, 1, H, self.E).float(), dim=-1)
-                      for t in second)
+        if _ARENA is not None and id(self) in _ARENA_LAYER_ID:
+            layer_id = _ARENA_LAYER_ID[id(self)]
+            buf = _ARENA.get_layer(layer_id)
+            conv_hist = buf.conv_hist
+            S = buf.S
+            # In-place update: reuse conv_hist buffer
+            hist = torch.cat([conv_hist, proj], dim=1)
+            w = self.qkv_conv1d.weight.T.to(proj.dtype)
+            conv = (hist * w[None, :, :]).sum(dim=1)
+            act = self.qkv_conv1d.act_channels
+            conv[:, :act] = F.silu(conv[:, :act])
+            q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
+            q, k, v = (t.reshape(B, 1, H, D) for t in (q, k, v))
+            if self.E > 1:
+                k2, q2 = (torch.nn.functional.normalize(F.softplus(t).reshape(B, 1, H, self.E).float(), dim=-1)
+                          for t in second)
+            else:
+                k2 = q2 = torch.ones(B, 1, H, 1, device=x.device, dtype=torch.float32)
         else:
-            k2 = q2 = torch.ones(B, 1, H, 1, device=x.device, dtype=torch.float32)
+            hist = torch.cat([st["conv_hist"], proj], dim=1)
+            w = self.qkv_conv1d.weight.T.to(proj.dtype)
+            conv = (hist * w[None, :, :]).sum(dim=1)
+            act = self.qkv_conv1d.act_channels
+            conv[:, :act] = F.silu(conv[:, :act])
+            q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
+            q, k, v = (t.reshape(B, 1, H, D) for t in (q, k, v))
+            if self.E > 1:
+                k2, q2 = (torch.nn.functional.normalize(F.softplus(t).reshape(B, 1, H, self.E).float(), dim=-1)
+                          for t in second)
+            else:
+                k2 = q2 = torch.ones(B, 1, H, 1, device=x.device, dtype=torch.float32)
     with _mark("gate_projection"):
         log_alpha, beta, gate_in = _gate_parts(self, x, B, 1)
     with _mark("recurrent_kernel"):
@@ -152,7 +209,10 @@ def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
         vn = v.to(torch.bfloat16)[:, 0]
         k2e, q2e = k2[:, 0], q2[:, 0]
         ge, be = log_alpha[:, 0], beta[:, 0]
-        S = st["S"]
+        if _ARENA is not None and id(self) in _ARENA_LAYER_ID:
+            S = _ARENA.get_layer(_ARENA_LAYER_ID[id(self)]).S
+        else:
+            S = st["S"]
 
         mode = get_mode()
         if mode == "fused":
@@ -167,8 +227,12 @@ def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
                 k2, q2, log_alpha, beta,
                 scale=D ** -0.5, initial_state=S, output_final_state=True)
             o = o[:, 0].to(torch.bfloat16)
-        st["S"] = S.detach()
-        st["conv_hist"] = hist[:, 1:, :].detach().clone()
+        if _ARENA is not None and id(self) in _ARENA_LAYER_ID:
+            _ARENA.get_layer(_ARENA_LAYER_ID[id(self)]).S[:] = S.detach()
+            _ARENA.get_layer(_ARENA_LAYER_ID[id(self)]).conv_hist[:] = hist[:, 1:, :].detach().clone()
+        else:
+            st["S"] = S.detach()
+            st["conv_hist"] = hist[:, 1:, :].detach().clone()
     with _mark("output_norm_projection"):
         o = o.unsqueeze(1)
         o = self.o_norm(o, self.gate_out(gate_in).view(B, 1, H, D))
@@ -177,7 +241,7 @@ def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
 
 def dispatch_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
     """Route prefill (T>1) through FLA chunkwise and decode (T=1) through the selected kernel."""
-    if x.shape[1] == 1 and id(self) in _STATE:
+    if x.shape[1] == 1 and (id(self) in _STATE or (_ARENA is not None and id(self) in _ARENA_LAYER_ID)):
         return decode_forward(self, x, cu_seqlens, pos_ids, block_mask)
     return prefill_forward(self, x, cu_seqlens, pos_ids, block_mask)
 
