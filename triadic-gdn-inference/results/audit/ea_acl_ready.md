@@ -2,7 +2,7 @@
 
 **Date**: 2026-12-05  
 **Auditor**: EA (Experiment Results Auditor)  
-**Status**: IN PROGRESS — awaiting CA re-audit after B1/B2 fixes (ses_dbcea02fcffeui6RKYlhciudJ8)
+**Status**: IN PROGRESS — awaiting final CA re-audit (ses_dbce3e801ffeY6IkilTqVWW229)
 
 ---
 
