@@ -54,11 +54,12 @@
 
 ## 3. EA Verdict
 
-**PASS** — CA final re-audit passed (`ses_dbce3e801ffeY6IkilTqVWW229`). All blocking conditions resolved:
+**PASS** — CA final audit passed (`ses_dbcddacffffeS2kIX3aN2J3hzC`). All blocking conditions resolved:
 - PAPER_DRAFT.md abstract/conclusion: "three of four" ✅
 - main.tex abstract/T7 intro/conclusion: "three of four" ✅
 - LaTeX compilation: clean (pdflatex ×3 + bibtex, 0 errors) ✅
 - No duplicate \bibliographystyle ✅
 - No \footnotetext inside \caption ✅
+- cross_model_replication_summary.json confirms 3 of 4 checkpoints CROSS_MODEL_REPLICATED ✅
 
-ACL submission readiness approved.
+Quality evidence and paper claims are approved for ACL submission.

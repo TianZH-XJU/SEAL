@@ -46,6 +46,6 @@ All claims in `main.tex` trace to audited artifacts in `TRACEABILITY_REPORT.md`.
 
 ## 4. DA Verdict
 
-**APPROVED** — CA final re-audit passed (`ses_dbce3e801ffeY6IkilTqVWW229`). All blocking conditions resolved, no deviations from authorized scope. ACL submission package is approved for finalization.
+**APPROVED** — CA final audit passed (`ses_dbcddacffffeS2kIX3aN2J3hzC`). All blocking conditions resolved, no deviations from authorized scope. ACL submission package is approved for finalization.
 
 **Next action**: NP final ACL-READY plan execution.
