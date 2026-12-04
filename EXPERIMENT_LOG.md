@@ -339,3 +339,17 @@
 | 论文更新 | submission/paper/main.tex：摘要、贡献、T9、T8、Limitations、Conclusion 均已更新；P3 TPOT 5.47× (CI [5.35, 5.59]) + 质量 parity 声明纳入 |
 | 编译状态 | PASS（2026-12-05）：pdflatex ×3 + bibtex 全通过，main.pdf 152,461 bytes，无 error，仅有 underfull \hbox 警告（可接受） |
 | 结论 | 质量评测审计闭环完成（CA/EA/DA 全 PASS），P3 TPOT + 质量 parity 证据已纳入论文，编译通过，可进入下一轮 ACL-READY 终检 |
+
+## E26 — ACL-READY 终审闭环（CA/EA/DA 全 PASS，已推送）
+
+| 项 | 记录 |
+|---|---|
+| 背景 | E25 质量评测审计闭环后，进行 ACL-READY 终审 |
+| CA 终审 | **PASS**（ses_dbce3e801ffeY6IkilTqVWW229）：B1/B2 修复验证通过，PAPER_DRAFT.md 与 main.tex 完全对齐，LaTeX 编译 clean |
+| EA 终审 | **PASS**（results/audit/ea_acl_ready.md）：所有阻塞条件解决，论文主张与 artifacts 一致 |
+| DA 终审 | **APPROVED**（results/audit/da_acl_ready.md）：无授权偏离，预注册门合规，论文主张有证据支撑 |
+| 修复内容 | 1) PAPER_DRAFT.md 摘要/结论改为 "three of four"；2) main.tex 摘要/T7 intro/conclusion 改为 "three of four"；3) 表格 footnote 移出 caption；4) 删除重复 \bibliographystyle{acl} |
+| 编译状态 | **PASS**：pdflatex ×3 + bibtex 全通过，main.pdf 149,567 bytes，无 error |
+| 产物 | esults/audit/{ea,da}_acl_ready.md、esults/research/np_plan_e26_acl_ready.md |
+| 推送 | commit 1a35416 已推送到 origin/main |
+| 结论 | **ACL-READY 终审闭环完成**（CA/EA/DA 全 PASS），可进入最终提交 |
