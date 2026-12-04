@@ -1,8 +1,8 @@
 # ACL Submission Package — Submission Candidate v1.3 (2026-12-05)
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
-**Commit**: `8639bc0` (latest)  
-**Status**: Ready for ACL submission (PDF compiled: 6 pages, 152,302 bytes; clean build)
+**Commit**: `d25a35b` (latest)  
+**Status**: ACL-READY finalization in progress (CA/EA/DA all PASS; paper compiles cleanly)
 
 ---
 
@@ -17,7 +17,7 @@ submission/
 │   ├── ARTIFACT_DECLARATION.md  # File-to-script mapping, reproducibility commands
 │   ├── ADDITIONAL_RESEARCH_20261202.md  # Additional bottlenecks and plug-and-play research
 │   ├── TRACEABILITY_REPORT.md  # Claim-by-claim traceability to audited artifacts
-│   ├── CROSS_MODEL_REPLICATION_SUMMARY.md  # Four-checkpoint generalization evidence
+│   ├── CROSS_MODEL_REPLICATION_SUMMARY.md  # Three-of-Four checkpoint generalization evidence
 │   ├── E6_EVIDENCE.md    # 1.809× operator speedup traceability
 │   ├── E13_RECURRENT_SHARE.md  # Recurrent TPOT share documentation
 │   └── E21_NLL_GATE_GDN340M.md  # GDN 340M NLL floor gate documentation
@@ -55,8 +55,8 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 1. **Introduction** — Problem statement: kernel-level wins ≠ model-level wins
 2. **Background and Related Work** — Efficiency Misnomer, plug-and-play methods, reproducibility
 3. **Protocol Overview** — Four pre-registered gates (Operator, Stage, Model, System)
-4. **Experimental Setup** — Hardware (RTX 3050 Ti), software stack, four checkpoints
-5. **Results** — Operator speedup (1.809×), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), same-architecture-family case study (4 checkpoints, CROSS_MODEL_REPLICATED), quality (statistical parity at model floor), CUDA Graph capture (5.47× single-step TPOT reduction, local only), plug-and-play (all honest negatives)
+4. **Experimental Setup** — Hardware (RTX 3050 Ti), software stack, three of four checkpoints
+5. **Results** — Operator speedup (1.809×), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), same-architecture-family case study (3 of 4 checkpoints, CROSS_MODEL_REPLICATED), quality (statistical parity at model floor), CUDA Graph capture (5.47× single-step TPOT reduction, local only), plug-and-play (all honest negatives)
 6. **Discussion** — What this does not show (same-architecture-family case study), measurement honesty, additional bottlenecks and future directions
 7. **Conclusion** — Protocol as reusable method for linear-attention efficiency literature
 
@@ -70,11 +70,11 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 | Model speedup 1.03× | E7/E8 census, L128/L512 | main.tex §Results |
 | Two-level bottleneck | T3 CUPTI + uninstrumented timing | main.tex §Results, Table 1 |
 | System gate NOT_SUPPORTED | T4 n=50 paired statistics, CI [1.0255, 1.1577] | main.tex §Results |
-| Same-architecture-family generalization ×4 | T7/T7b/T7c, D>1.5, top-2 kernel share >50% | main.tex §Results |
+| Same-architecture-family generalization ×3 of 4 | T7/T7b/T7c, D>1.5, top-2 kernel share >50% | main.tex §Results |
 | Quality parity (E4) | T8 LAMBADA n=5153, fused vs ref QUALITY_PARITY_WITHIN_CI | main.tex §Results |
 | CUDA Graph TPOT reduction | P3 n=50, 5.47× geo mean, CI [5.35, 5.59], local only | main.tex §Results |
 | Plug-and-play honest negatives | T9 P3 NO_EFFECT, P1 GUARDRAIL_FAIL, P2/P3 CAPTURE_FEASIBLE but TPOT_SPEEDUP_LOCAL_ONLY | main.tex §Results |
-| Same-architecture-family case study | Four GDN checkpoints, one GPU class | main.tex §Discussion |
+| Same-architecture-family case study | Three of four GDN checkpoints, one GPU class | main.tex §Discussion |
 
 ---
 
@@ -108,7 +108,7 @@ Audit reports are stored in:
 
 1. **Quality non-inferiority unproven**: Cross-mode quality comparison on E4 demonstrates statistical parity, but model sits at floor (LAMBADA 4.5% EM, RULER 0.0% EM); non-inferiority explicitly not claimed
 2. **Single GPU class**: All results on RTX 3050 Ti (4GB); generalization to other hardware unvalidated
-3. **Same-architecture family**: Four checkpoints, but all GatedDeltaNet/Triadic GDN; no cross-architecture validation
+3. **Same-architecture family**: Three of four checkpoints, but all GatedDeltaNet/Triadic GDN; no cross-architecture validation
 4. **CUDA Graph local gain only**: 5.47× single-step TPOT reduction does not translate to system-level speedup due to replicated two-level bottleneck
 5. **No system-level speedup claim**: Model-level gain is 1.03×; the fused kernel does not deliver user-visible improvement
 

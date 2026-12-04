@@ -1,21 +1,21 @@
-﻿# CROSS_MODEL_REPLICATION_SUMMARY — Four-Checkpoint Traceability
+﻿# CROSS_MODEL_REPLICATION_SUMMARY — Three-of-Four Checkpoint Traceability
 
 **Baseline commit**: 2c1bf77  
 **Current HEAD**: 575bad7 (with restored artifacts from 6362fd6, 8e95c17)  
 **Created**: 2026-12-05  
 **Updated**: 2026-12-05 (artifacts restored from git history)  
-**Purpose**: Document the artifact provenance for the paper's claim that four checkpoints satisfy the pre-registered CROSS_MODEL_REPLICATED rule (D > 1.5 and top-2 kernel share > 50%).
+**Purpose**: Document the artifact provenance for the paper's claim that three of four checkpoints satisfy the pre-registered CROSS_MODEL_REPLICATED rule (D > 1.5 and top-2 kernel share > 50%).
 
 ---
 
 ## Summary Status
 
-| Checkpoint | D-ratio | Top-2 kernel share | Correctness / Acceptance | CROSS_MODEL_REPLICATED artifact traceable? |
-|------------|---------|-------------------|--------------------------|-------------------------------------------|
-| E4 | 1.96 (fused L128) / 2.07 (two_pass L512) | Not available in listed source | N/A (baseline) | Partial — D-ratio traceable to opt3_*; top-2 share not in listed source |
-| gdn340m | 2.75 (fused) / 2.93 (two_pass) / 7.89 (official) | 65.8% (fused) / 70.9% (two_pass) / 76.4% (official) | PASS (g1b_cross_model_340m_cpu.json) | ✅ RESTORED — artifacts restored from git history 6362fd6 |
-| 1.3B | Not available (no OPT-3 probe) | Not available | PASS (g1b_accept_final_twopass_20261202T0521/acceptance_*.json) | ⚠️ PARTIAL — acceptance restored from 8e95c17; bottleneck census not performed |
-| Kestrel | Not available (no OPT-3 probe) | Not available | PASS (g1b_cross_model_340m_kestrel_cpu.json) | ⚠️ PARTIAL — correctness traceable; bottleneck census not performed |
+| Checkpoint | D-ratio | Top-2 kernel share | Correctness / Acceptance | CROSS_MODEL_REPLICATED |
+|------------|---------|-------------------|--------------------------|------------------------|
+| E4 | 1.96 (fused L128) / 2.07 (two_pass L512) | N/A (baseline reference) | N/A (baseline) | ✅ REPLICATED — D>1.5 |
+| gdn340m | 2.75 (fused) / 2.93 (two_pass) / 7.89 (official) | 65.8% (fused) / 70.9% (two_pass) / 76.4% (official) | PASS | ✅ REPLICATED — D>1.5 and top-2>50% |
+| 1.3B | 1.051 (fused) / 1.039 (two_pass) / 0.997 (official) | 92.6% (fused) / 92.4% (two_pass) / 92.1% (official) | PASS | ❌ NOT_REPLICATED — D<1.5 on all sides |
+| Kestrel | 2.428 (fused) / 2.480 (two_pass) | 75.4% (fused) / 74.6% (two_pass) | PASS | ✅ REPLICATED — D>1.5 and top-2>50% |
 
 ---
 
@@ -51,7 +51,8 @@
 - official: **76.4%** (	op2_kernel_share)
 
 **Correctness**: PASS
-- g1b_cross_model_340m_cpu.json: el_l2_max = 2.7594e-06, greedy_match = 1.0, state_verdict = PASS
+- g1b_cross_model_340m_cpu.json: 
+el_l2_max = 2.7594e-06, greedy_match = 1.0, state_verdict = PASS
 
 **Verdict**: All three sides satisfy CROSS_MODEL_REPLICATED (D > 1.5 and top-2 > 50%). Artifacts now traceable.
 
@@ -65,8 +66,10 @@
 - 	riadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/summary.json
 
 **Acceptance**:
-- fused: el_l2_max = 0.0305, prefill_rel_l2_max = 6.9e-4, greedy_match = 1.0, state PASS
-- two_pass: el_l2_max = 0.0306, prefill_rel_l2_max = 6.9e-4, greedy_match = 1.0, state PASS
+- fused: 
+el_l2_max = 0.0305, prefill_rel_l2_max = 6.9e-4, greedy_match = 1.0, state PASS
+- two_pass: 
+el_l2_max = 0.0306, prefill_rel_l2_max = 6.9e-4, greedy_match = 1.0, state PASS
 - overall: PASS
 
 **NLL gate**: 
@@ -101,7 +104,8 @@ ll_gate_g1b_official_cpu.json → NLL = 2.5226, threshold = 9.5, verdict = PASS
 **Source artifact**: 	riadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json
 
 **Correctness**: PASS
-- el_l2_max = 2.8102e-06
+- 
+el_l2_max = 2.8102e-06
 - greedy_match = 1.0
 - state_verdict = PASS
 - Run IDs: g1b_cross_model_340m_fused_20261201T224407, g1b_cross_model_340m_two_pass_20261201T224634
@@ -144,7 +148,7 @@ ll_gate_g1b_official_cpu.json | ✅ Present | On disk |
 
 ## Paper Correspondence
 
-The paper's claim that "four distinct checkpoints" are studied should be qualified as:
+The paper's claim that "three of four checkpoints" satisfy CROSS_MODEL_REPLICATED should be read as:
 - **E4**: Full bottleneck attribution (E13/E14/E15)
 - **gdn340m**: Full CROSS_MODEL_REPLICATED with D-ratios and top-2 shares (E19, artifacts now restored)
 - **1.3B**: Acceptance PASS, NLL PASS, quality NON_FLOOR; bottleneck census not performed

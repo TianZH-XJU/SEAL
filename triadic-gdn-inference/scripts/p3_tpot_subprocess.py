@@ -132,52 +132,75 @@ def _single_step_logits(gpt, idx: torch.Tensor) -> torch.Tensor:
     return logits
 
 
-def _measure_eager(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: int = 20) -> dict:
-    with torch.no_grad():
-        for _ in range(warmup_iters):
-            _ = gpt(idx)
-    torch.cuda.synchronize()
+def _measure_eager(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: int = 20,
+                   total_tokens: int | None = None, apply_capture_safe: bool = False) -> dict:
+    """Measure eager decode TPOT.
 
-    gpu_times = []
-    cpu_times = []
-    out = None
-    for _ in range(timed_iters):
-        start_gpu = torch.cuda.Event(enable_timing=True)
-        end_gpu = torch.cuda.Event(enable_timing=True)
-        start_cpu = time.perf_counter()
+    If apply_capture_safe=True and total_tokens is given, install the same
+    capture-safe monkey-patches used by the graph branch so the comparison
+    isolates the CUDA Graph benefit only.
+    """
+    _orig_prepare = None
+    _orig_forward = None
+    if apply_capture_safe and total_tokens is not None:
+        _orig_prepare, _orig_forward = _install_capture_safe_patch(gpt, total_tokens=total_tokens)
+
+    try:
         with torch.no_grad():
-            start_gpu.record()
-            out = gpt(idx)
-            end_gpu.record()
-        end_cpu = time.perf_counter()
+            for _ in range(warmup_iters):
+                _ = gpt(idx)
         torch.cuda.synchronize()
-        gpu_times.append(float(start_gpu.elapsed_time(end_gpu)))
-        cpu_times.append(float((end_cpu - start_cpu) * 1000.0))
 
-    logits = out[0].detach().clone() if isinstance(out, tuple) else out.logits.detach().clone()
-    gpu_sorted = sorted(gpu_times)
-    cpu_sorted = sorted(cpu_times)
-    return {
-        "logits": logits,
-        "gpu_ms": float(gpu_sorted[len(gpu_sorted) // 2]),
-        "cpu_ms": float(cpu_sorted[len(cpu_sorted) // 2]),
-        "gpu_ms_mean": float(sum(gpu_sorted) / len(gpu_sorted)),
-        "cpu_ms_mean": float(sum(cpu_sorted) / len(cpu_sorted)),
-        "gpu_ms_all": gpu_sorted,
-        "cpu_ms_all": cpu_sorted,
-        "timed_iters": timed_iters,
-        "warmup_iters": warmup_iters,
-    }
+        gpu_times = []
+        cpu_times = []
+        out = None
+        for _ in range(timed_iters):
+            start_gpu = torch.cuda.Event(enable_timing=True)
+            end_gpu = torch.cuda.Event(enable_timing=True)
+            start_cpu = time.perf_counter()
+            with torch.no_grad():
+                start_gpu.record()
+                out = gpt(idx)
+                end_gpu.record()
+            end_cpu = time.perf_counter()
+            torch.cuda.synchronize()
+            gpu_times.append(float(start_gpu.elapsed_time(end_gpu)))
+            cpu_times.append(float((end_cpu - start_cpu) * 1000.0))
+
+        logits = out[0].detach().clone() if isinstance(out, tuple) else out.logits.detach().clone()
+        gpu_sorted = sorted(gpu_times)
+        cpu_sorted = sorted(cpu_times)
+        return {
+            "logits": logits,
+            "gpu_ms": float(gpu_sorted[len(gpu_sorted) // 2]),
+            "cpu_ms": float(cpu_sorted[len(cpu_sorted) // 2]),
+            "gpu_ms_mean": float(sum(gpu_sorted) / len(gpu_sorted)),
+            "cpu_ms_mean": float(sum(cpu_sorted) / len(cpu_sorted)),
+            "gpu_ms_all": gpu_sorted,
+            "cpu_ms_all": cpu_sorted,
+            "timed_iters": timed_iters,
+            "warmup_iters": warmup_iters,
+        }
+    finally:
+        if _orig_prepare is not None:
+            _uninstall_capture_safe_patch(gpt, _orig_prepare, _orig_forward)
 
 
-def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: int = 20) -> dict:
+def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: int = 20,
+                   total_tokens: int | None = None, stability_steps: int = 200) -> dict:
+    """Capture a CUDA Graph and measure replay TPOT.
+
+    Also performs ``stability_steps`` replay iterations after capture to
+    verify that state buffers remain finite across long autoregressive
+    reuse, satisfying the pre-registered replay-stability gate.
+    """
     with torch.no_grad():
         for _ in range(warmup_iters):
             _ = gpt(idx)
     torch.cuda.synchronize()
 
     static_idx = idx.clone()
-    total_tokens = static_idx.shape[1]
+    total_tokens = static_idx.shape[1] if total_tokens is None else total_tokens
     original_prepare, original_forward = _install_capture_safe_patch(gpt, total_tokens=total_tokens)
     g = None
     graph_out = None
@@ -192,6 +215,26 @@ def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
     if graph_out is None:
         raise RuntimeError("Graph capture failed")
 
+    # Logits from the initial capture (before any replay mutates state).
+    first_logits = graph_out[0].detach().clone() if isinstance(graph_out, tuple) else graph_out.logits.detach().clone()
+
+    # ------------------------------------------------------------------
+    # Replay-stability gate: run ``stability_steps`` replays and verify
+    # that recurrent state buffers stay finite throughout.
+    # ------------------------------------------------------------------
+    all_finite = True
+    with torch.no_grad():
+        for step in range(stability_steps):
+            g.replay()
+            torch.cuda.synchronize()
+            for i, block in enumerate(gpt.transformer.h):
+                if id(block.attn) in _ARENA_LAYER_ID:
+                    layer_id = _ARENA_LAYER_ID[id(block.attn)]
+                    buf = get_arena().get_layer(layer_id)
+                    if not torch.isfinite(buf.S).all().item() or not torch.isfinite(buf.conv_hist).all().item():
+                        all_finite = False
+
+    # Warm-up replays after stability check (restores steady-state cache).
     with torch.no_grad():
         for _ in range(warmup_iters):
             g.replay()
@@ -212,11 +255,10 @@ def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
         gpu_times.append(float(start_gpu.elapsed_time(end_gpu)))
         cpu_times.append(float((end_cpu - start_cpu) * 1000.0))
 
-    logits = graph_out[0].detach().clone() if isinstance(graph_out, tuple) else graph_out.logits.detach().clone()
     gpu_sorted = sorted(gpu_times)
     cpu_sorted = sorted(cpu_times)
     return {
-        "logits": logits,
+        "logits": first_logits,
         "gpu_ms": float(gpu_sorted[len(gpu_sorted) // 2]),
         "cpu_ms": float(cpu_sorted[len(cpu_sorted) // 2]),
         "gpu_ms_mean": float(sum(gpu_sorted) / len(gpu_sorted)),
@@ -225,6 +267,8 @@ def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
         "cpu_ms_all": cpu_sorted,
         "timed_iters": timed_iters,
         "warmup_iters": warmup_iters,
+        "stability_steps": stability_steps,
+        "stability_all_finite": all_finite,
     }
 
 
@@ -233,6 +277,7 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
     vocab = json.loads((ckpt_path.parent / "config.json").read_text(encoding="utf-8")).get("vocab_size", 32000)
     input_ids = torch.randint(0, vocab, (1, 128), device=device)
     idx = input_ids[:, -1:].clone()
+    total_tokens = idx.shape[1]
 
     result = {
         "seed": seed,
@@ -246,39 +291,34 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         gpt_g, _ = _load_model(ckpt_path, device)
         arena_g = _setup_arena(gpt_g, device)
         _prefill(gpt_g, input_ids)
-        graph_logits = _single_step_logits(gpt_g, idx)
-        graph_result = _measure_graph(gpt_g, idx)
+        graph_result = _measure_graph(gpt_g, idx, total_tokens=total_tokens, stability_steps=steps)
 
         gpt_e, _ = _load_model(ckpt_path, device)
         arena_e = _setup_arena(gpt_e, device)
         _prefill(gpt_e, input_ids)
-        eager_logits = _single_step_logits(gpt_e, idx)
-        eager_result = _measure_eager(gpt_e, idx)
+        eager_result = _measure_eager(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
     else:
         gpt_e, _ = _load_model(ckpt_path, device)
         arena_e = _setup_arena(gpt_e, device)
         _prefill(gpt_e, input_ids)
-        eager_logits = _single_step_logits(gpt_e, idx)
-        eager_result = _measure_eager(gpt_e, idx)
+        eager_result = _measure_eager(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
 
         gpt_g, _ = _load_model(ckpt_path, device)
         arena_g = _setup_arena(gpt_g, device)
         _prefill(gpt_g, input_ids)
-        graph_logits = _single_step_logits(gpt_g, idx)
-        graph_result = _measure_graph(gpt_g, idx)
+        graph_result = _measure_graph(gpt_g, idx, total_tokens=total_tokens, stability_steps=steps)
 
-    logit_rel_l2 = torch.dist(graph_logits, eager_logits, p=2).item() / (torch.dist(eager_logits, torch.zeros_like(eager_logits), p=2).item() + 1e-8)
+    # Correctness guard: compare actual graph-replay logits vs capture-safe eager logits
+    logit_rel_l2 = torch.dist(graph_result["logits"], eager_result["logits"], p=2).item() / (
+        torch.dist(eager_result["logits"], torch.zeros_like(eager_result["logits"]), p=2).item() + 1e-8
+    )
     result["gates"]["logit_rel_l2"] = float(logit_rel_l2)
     result["gates"]["logit_correctness_pass"] = bool(logit_rel_l2 <= 1e-3)
 
-    all_finite = True
-    for i, block in enumerate(gpt_g.transformer.h):
-        if id(block.attn) in _ARENA_LAYER_ID:
-            layer_id = _ARENA_LAYER_ID[id(block.attn)]
-            buf = arena_g.get_layer(layer_id)
-            if not torch.isfinite(buf.S).all().item() or not torch.isfinite(buf.conv_hist).all().item():
-                all_finite = False
+    # State continuity from graph stability replay
+    all_finite = graph_result.get("stability_all_finite", True)
     result["gates"]["state_finite"] = all_finite
+    result["gates"]["stability_steps"] = graph_result.get("stability_steps", 0)
 
     result["eager"] = {
         "gpu_ms": eager_result["gpu_ms"],
@@ -293,6 +333,8 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         "gpu_ms_mean": graph_result.get("gpu_ms_mean"),
         "cpu_ms_mean": graph_result.get("cpu_ms_mean"),
         "timed_iters": graph_result.get("timed_iters"),
+        "stability_steps": graph_result.get("stability_steps", 0),
+        "stability_all_finite": graph_result.get("stability_all_finite", True),
     }
 
     result["speedup"] = {
