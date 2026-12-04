@@ -216,6 +216,31 @@ WikiText-2 小样本保持性通过；**G3 全量已执行（LAMBADA 5153 全量
 
 管理同步（2026-11-30 更新）：正式 T3 已执行完毕；本轮新增 `FORMAL_T3_RUN_PLAN.md`、E13、`reviews/{ca_formal_plan,ca_formal_diff,ca_formal_post,rm_formal_post,ea_formal_signoff,ea_formal_smoke,ea_formal_results,da_formal_verdict,plan_next_steps}.md`；Issue #3 待以 `T3_DONE_DIAGNOSTIC_COMPLETE_WITH_MECHANISM` 关闭，#7/#8/#9 的 recurrent 方向标注 infeasible。
 
+## 7.5 Phase II 状态（2026-12-05）
+
+| 阶段 | 状态 | 说明 |
+|------|------|------|
+| **P1 Static-State 设计** | **DONE（2026-12-05）** | CA CONDITIONAL PASS → EA SIGN_OFF → DA APPROVED；6/6 CPU tests PASS；`StaticStateArena` 设计完成 |
+| P2 Graph Capture Smoke | PENDING | 需新授权包（CA/EA/DA/RM/PS）；P1 完成后可启动 |
+| P3 Launch-Overhead | PENDING | 需 P2 结果 |
+| P4 Small-Kernel Fusion | PENDING | 需 P3 结果 |
+| P5 Independent Validation | PENDING | 需 P3/P4 结果 |
+
+**P1 交付物**：
+- `src/models/static_state_arena.py`：固定地址 state arena，in-place 更新
+- `tests/test_static_state_arena.py`：6 项 CPU tests，全部 PASS
+- `docs/P1_static_state_design.md`：设计文档（memory layout、pointer stability proof、fallback spec）
+- `audit/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}`：审计工作文件
+- `reviews/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}`：最终签署报告
+
+**P1 关键发现**：
+- 当前 `triadic_gdn_decode.py` 每步 rebind `st["S"]` 和 `st["conv_hist"]`，使 CUDA Graph replay 不合法
+- `StaticStateArena` 通过 pre-allocate + in-place update 消除 rebinding
+- Pointer stability 经 200 步 empirical test 验证
+- Memory budget 与 dict-based state 完全相等
+
+**下一步**：P2 CUDA Graph Capture Feasibility Smoke（需新授权）
+
 ## 8. 潜在贡献层次
 
 1. **已技术贡献**：面向 Triadic GDN recurrent decode 的 single-read fused Triton kernel，SM86 上相对 two-pass 1.809×，reference correctness 对齐，0 spills。

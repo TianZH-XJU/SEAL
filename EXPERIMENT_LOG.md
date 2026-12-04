@@ -312,3 +312,15 @@
 | æµ‹è¯• | 103/103 PASSï¼ˆå« 20/20 gdn340m_adapter testsï¿½?|
 | ç»“è®º | **çœŸæ­£çš„è·¨æ¨¡å‹æ³›åŒ–è¯æ®**ï¼šä¸åŒæ¨¡å‹æº + ä¸åŒè®­ç»ƒæ•°æ® + ä¸åŒé…ç½®ï¼ˆtied vs untiedï¿½? adapter ä»£ç ä¿®å¤ï¼›ä¸¤ï¿½?340M checkpointï¼ˆgdn340m + irodkin/Kestrelï¼‰å‡ PASSï¼Œè·¨æ¨¡å‹æ³›åŒ–ç»“è®ºç¨³å¥ |
 
+
+## E24 ¡ª Phase II P1 Static-State Éè¼Æ£¨CPU only£¬ÎŞ GPU£©
+
+| Ïî | ¼ÇÂ¼ |
+|---|---|
+| Ä¿±ê | Ïû³ı decode bridge µÄ Python-level tensor rebinding£¬Ê¹ CUDA Graph replay ºÏ·¨ |
+| Éè¼Æ | StaticStateArena£ºpre-allocate ¹Ì¶¨µØÖ· S + conv_hist£»in-place update£»pointer stability proof |
+| ÊµÏÖ | src/models/static_state_arena.py£¨79 ĞĞ£©£»LayerBuffer dataclass + StaticStateArena class |
+| ²âÊÔ | 	ests/test_static_state_arena.py£º6/6 PASS£¨allocation¡¢pointer stability¡¢finiteness¡¢reset¡¢no rebind¡¢memory budget£© |
+| Éó¼Æ | CA CONDITIONAL PASS ¡ú EA SIGN_OFF ¡ú DA APPROVED£»udit/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}£»eviews/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md} |
+| Ö¤¾İ | 6 passed in 1.72s£»CPU only£»ÎŞ kernel ¸Ä¶¯£»ÎŞ frozen artifacts ĞŞ¸Ä |
+| ÏÂÒ»²½ | P2 CUDA Graph Capture Feasibility Smoke£¨ĞèĞÂÊÚÈ¨°ü£© |

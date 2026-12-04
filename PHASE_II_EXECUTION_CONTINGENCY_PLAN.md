@@ -171,16 +171,24 @@ Four sub-agents are responsible only for audit; code implementation, smoke tests
 
 ## **8. P1 Static-State Runtime Design Deliverables**
 
-| Deliverable | Owner | Completion Criteria |
-|-------------|-------|---------------------|
-| State arena memory layout diagram | CA | Per-layer allocation pattern, lifetime, cleanup |
-| Pointer stability proof | CA | No Python-side rebinding, no graph invalidation |
-| Fallback specification | CA | Dynamic operations that break capture → eager fallback |
-| CPU logic tests | EA | `tests/test_static_state_arena.py` exits 0 |
-| Design review sign-off | CA + EA | No red-line violation, pointer stability proven |
-| DA approval | DA | Hash manifest links Phase I/II without overwriting |
+| Deliverable | Owner | Completion Criteria | Status |
+|-------------|-------|---------------------|--------|
+| State arena memory layout diagram | CA | Per-layer allocation pattern, lifetime, cleanup | ✅ DONE |
+| Pointer stability proof | CA | No Python-side rebinding, no graph invalidation | ✅ DONE (empirical test) |
+| Fallback specification | CA | Dynamic operations that break capture → eager fallback | ✅ DONE (abort-only) |
+| CPU logic tests | EA | `tests/test_static_state_arena.py` exits 0 | ✅ 6/6 PASS |
+| Design review sign-off | CA + EA | No red-line violation, pointer stability proven | ✅ PASS |
+| DA approval | DA | Hash manifest links Phase I/II without overwriting | ✅ APPROVED |
 
+**Status**: COMPLETE (2026-12-05)  
 **Authorization**: CA design review → EA sign-off → DA approval. No GPU.
+
+**Artifacts**:
+- `src/models/static_state_arena.py` — implementation
+- `tests/test_static_state_arena.py` — 6 CPU tests, all PASS
+- `docs/P1_static_state_design.md` — design doc
+- `audit/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}` — working audits
+- `reviews/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}` — final sign-offs
 
 ---
 
