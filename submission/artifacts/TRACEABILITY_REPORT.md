@@ -89,7 +89,6 @@
 | P1 torch.compile | GUARDRAIL_FAIL | `EXPERIMENT_LOG.md` E20 | âœ?PASS |
 | P2/P3 CUDA Graph | CAPTURE_FEASIBLE / TPOT_SPEEDUP_LOCAL_ONLY | `triadic-gdn-inference/results/phase_ii/p3_tpot/p3_tpot_20261204_211812.json` | âœ?PASS |
 # P3 CUDA Graph TPOT | pending fair-protocol re-run | old artifact invalidated by eager-baseline correction | ?? PENDING |
-# P3 CUDA Graph TPOT | pending fair-protocol re-run | old artifact invalidated by eager-baseline correction | ?? PENDING |
 | P3 logit_rel_l2 | 0.0 | same â†?`logit_rel_l2` | âœ?PASS |
 | P3 state_finite | true (all seeds) | same â†?`state_finite` | âœ?PASS |
 
