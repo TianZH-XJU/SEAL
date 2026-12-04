@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.5)  5 DEC 2026 03:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.5)  5 DEC 2026 04:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -618,6 +618,26 @@ Underfull \hbox (badness 1152) in paragraph at lines 170--171
  []
 
 
+Underfull \hbox (badness 5119) in paragraph at lines 173--174
+[]\T1/ptm/m/n/10.95 The two-level bot-tle-neck repli-cates across
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 173--174
+\T1/ptm/m/n/10.95 **three** of the four check-points (E4,
+ []
+
+
+Underfull \hbox (badness 1132) in paragraph at lines 173--174
+\T1/ptm/m/n/10.95 the same two-level bot-tle-neck. We there-fore
+ []
+
+
+Underfull \hbox (badness 2698) in paragraph at lines 173--174
+\T1/ptm/m/n/10.95 qual-ity NON_FLOOR, but not as bot-tle-neck
+ []
+
+
 Underfull \hbox (badness 2486) in paragraph at lines 177--178
 \T1/ptm/m/n/10.95 LAMBADA eval-u-a-tion on the 1.3B com-mu-
  []
@@ -709,7 +729,7 @@ Here is how much of TeX's memory you used:
  42183 multiletter control sequences out of 15000+600000
  660537 words of font info for 88 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,10n,93p,1644b,576s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,10n,93p,1644b,572s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/zyc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
 mi10.pfb><C:/Users/zyc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
 s/cm/cmr10.pfb><C:/Users/zyc/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
@@ -718,7 +738,7 @@ rw/courier/ucrr8a.pfb><C:/Users/zyc/AppData/Local/Programs/MiKTeX/fonts/type1/u
 rw/times/utmb8a.pfb><C:/Users/zyc/AppData/Local/Programs/MiKTeX/fonts/type1/urw
 /times/utmr8a.pfb><C:/Users/zyc/AppData/Local/Programs/MiKTeX/fonts/type1/urw/t
 imes/utmri8a.pfb>
-Output written on main.pdf (5 pages, 149696 bytes).
+Output written on main.pdf (5 pages, 150303 bytes).
 PDF statistics:
  277 PDF objects out of 1000 (max. 8388607)
  57 named destinations out of 1000 (max. 500000)

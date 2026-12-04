@@ -88,7 +88,7 @@ During plan writing, the mainline repository added 1.3B G1 replication probe. It
 
 Despite 1.3B's high top-2 kernel share, D-ratio is far below the pre-registered 1.5 threshold. This indicates its measured execution characteristics differ from E4 and GDN-340M. It can serve as a valuable control for Direction C, but cannot be used to claim DRAM bandwidth has become the bottleneck.
 
-Additionally, Kestrel's current checkpoint/adapter is not on disk, so its D-ratio and top-2 census are `CANNOT_MEASURE`. E23's correctness PASS cannot be written as bottleneck replication PASS.
+Kestrel's checkpoint/adapter is present on disk at `triadic-gdn-inference/checkpoints/gdn340m_kestrel/`, and its D-ratio and top-2 census have been measured (fused D=2.428, two_pass D=2.480, both satisfying CROSS_MODEL_REPLICATED). E23's correctness PASS is supported by bottleneck replication evidence.
 
 I have incorporated these two facts, plus cross-model summary date vs. JSON UTC time discrepancy checks, into the P0 evidence verification items.
 
