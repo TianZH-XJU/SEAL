@@ -57,7 +57,7 @@
 
 ---
 
-## 3. 1.3B (linear-moe-hub/Gated-Deltanet-1.3B) — PARTIAL
+## 3. 1.3B (linear-moe-hub/Gated-Deltanet-1.3B) — MEASURED (2026-12-05)
 
 **Source artifacts** (restored from git history 8e95c17):
 - 	riadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_fused.json
@@ -74,15 +74,29 @@ ll_gate_g1b_official_cpu.json → NLL = 2.5226, threshold = 9.5, verdict = PASS
 
 **Quality**: g1b_quality_eval_repro5.json → LAMBADA n=200 accuracy = 0.705, verdict = NON_FLOOR
 
-**D-ratio**: **Not available** — no OPT-3 launch-gap measurement performed for 1.3B.
+**D-ratio** (measured 2026-12-05, exp env, RTX 3050 Ti Laptop):
+- fused (ours): **1.051** (D_A_over_Gub)
+- two_pass (ours): **1.039** (D_A_over_Gub)
+- official (FLA fused_recurrent): **0.997** (D_A_over_Gub)
 
-**Top-2 kernel share**: **Not available** — no E14 census performed for 1.3B.
+**Top-2 kernel share** (measured 2026-12-05):
+- fused: **92.6%** (	op2_kernel_share)
+- two_pass: **92.4%** (	op2_kernel_share)
+- official: **92.1%** (	op2_kernel_share)
 
-**Verdict**: Acceptance, NLL, and quality results are traceable. CROSS_MODEL_REPLICATED bottleneck replication is **not available** for 1.3B.
+**Verdict**: All three sides return NOT_REPLICATED (D < 1.5 for all three). The 1.3B checkpoint does NOT satisfy the pre-registered CROSS_MODEL_REPLICATED rule. Bottleneck structure differs from E4/gdn340m. Acceptance, NLL, and quality results remain traceable.
+
+**Source artifacts** (measured 2026-12-05):
+- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m.json (fused, D=1.051)
+- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m_two_pass.json (two_pass, D=1.039)
+- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m_official.json (official, D=0.997)
+- 	riadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_*.json (acceptance PASS)
+- 	riadic-gdn-inference/results/end_to_end/nll_gate_g1b_official_cpu.json (NLL PASS)
+- 	riadic-gdn-inference/results/end_to_end/g1b_quality_eval_repro5.json (quality NON_FLOOR)
 
 ---
 
-## 4. Kestrel (irodkin/GDN-340M-Kestrel) — PARTIAL
+## 4. Kestrel (irodkin/GDN-340M-Kestrel) — CANNOT MEASURE
 
 **Source artifact**: 	riadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json
 
@@ -92,11 +106,11 @@ ll_gate_g1b_official_cpu.json → NLL = 2.5226, threshold = 9.5, verdict = PASS
 - state_verdict = PASS
 - Run IDs: g1b_cross_model_340m_fused_20261201T224407, g1b_cross_model_340m_two_pass_20261201T224634
 
-**D-ratio**: **Not available** — no OPT-3 launch-gap measurement performed for Kestrel.
+**D-ratio**: **Cannot measure** — checkpoint 	riadic-gdn-inference/checkpoints/gdn340m_kestrel and adapter are missing from disk. The checkpoint was used in E23 (CPU-only acceptance, g1b_cross_model_340m_kestrel_cpu.json) but is not available for GPU measurement. Git history does not contain the checkpoint file either.
 
-**Top-2 kernel share**: **Not available** — no E14 census performed for Kestrel.
+**Top-2 kernel share**: **Cannot measure** — same reason as D-ratio (checkpoint missing).
 
-**Verdict**: Correctness PASS is traceable. CROSS_MODEL_REPLICATED bottleneck replication is **not available** for Kestrel.
+**Verdict**: Correctness PASS is traceable (g1b_cross_model_340m_kestrel_cpu.json). CROSS_MODEL_REPLICATED bottleneck replication **cannot be measured** for Kestrel because the checkpoint is not on disk. The paper must qualify the Kestrel result as correctness PASS only, not bottleneck replication.
 
 ---
 
@@ -136,3 +150,6 @@ The strongest claim is: "The two-level bottleneck replicates across multiple che
 1. **Update main.tex** to qualify the CROSS_MODEL_REPLICATED claim: E4 + gdn340m have full bottleneck replication evidence; 1.3B and Kestrel have correctness PASS but bottleneck census was not performed.
 2. **Do not perform OPT-3/E14 census for 1.3B and Kestrel** unless explicitly authorized as a new Phase II experiment — this would require a new five-role audit loop.
 3. **Restore artifacts from git history** when preparing the submission zip for ACL artifact evaluation.
+
+
+

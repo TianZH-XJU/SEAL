@@ -1,0 +1,82 @@
+{
+  "schema_version": "g1_replication_v2",
+  "created_utc": "2026-12-04T19:37:34.744160+00:00",
+  "model": "linear-moe-hub/Gated-Deltanet-1.3B",
+  "side": "ours",
+  "mode": "fused",
+  "prefill_impl": "stepwise_fp32_fused",
+  "length": 128,
+  "steps": 16,
+  "warmup": 4,
+  "seed": 20261202,
+  "fp_fusion": "0",
+  "A_step_ms": 135.31311874999116,
+  "G_ub_step_ms": 128.74936474999922,
+  "D_A_over_Gub": 1.0509808651307695,
+  "top2_kernel_share": 0.9260221505287127,
+  "kernel_census": [
+    {
+      "kernel": "_Z17gemv2T_kernel_valIiiffffLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES3_S1_IfEfEEvT11_T4_S7_",
+      "share": 0.6297256075393601
+    },
+    {
+      "kernel": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+      "share": 0.29629654298935254
+    },
+    {
+      "kernel": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi5ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+      "share": 0.0426664542047771
+    },
+    {
+      "kernel": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_",
+      "share": 0.005362467720448808
+    },
+    {
+      "kernel": "_ZN2at6native51_GLOBAL__N__68a3d168_18_DepthwiseConv2d_cu_2ee6150b39conv_depthwise2d_forward_kernel_genericIfiEEvN5torch10headeronly6detail27GenericPackedTensorAccessorINS5_14TensorAccessorIN3c108ArrayRefIxEEKT_Ly3ENS4_16DefaultPtrTraitsEiEENS_6detail16IndexBoundsCheckILy4EiEESC_Ly4ESD_iEENS6_INS7_ISA_SB_Ly3ESD_iEESH_SB_Ly4ESD_iEESI_NS6_INS7_ISA_SC_Ly0ESD_iEENSG_ILy1EiEESC_Ly1ESD_iEEbT0_iiiiiiiiiiiiii",
+      "share": 0.0024925181232787067
+    },
+    {
+      "kernel": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+      "share": 0.002201518629239586
+    },
+    {
+      "kernel": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+      "share": 0.0020366595633995936
+    },
+    {
+      "kernel": "_fused_recurrent_decode",
+      "share": 0.0020258245584861816
+    },
+    {
+      "kernel": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_61_GLOBAL__N__a30504db_23_ActivationSiluKernel_cu_40bf2255_699211silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE0_clEvEUlfE_EEvS5_RKT_EUliE_EEviT1_",
+      "share": 0.0017470790084040163
+    },
+    {
+      "kernel": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi9ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+      "share": 0.0016941054460604375
+    },
+    {
+      "kernel": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIffLb1EEEviT0_PKT_S6_S6_PS3_S7_PS4_",
+      "share": 0.0015534765968616357
+    },
+    {
+      "kernel": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIfEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+      "share": 0.0014097540430762015
+    },
+    {
+      "kernel": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14func_wrapper_tIfZNS0_11sum_functorIfffEclERNS_14TensorIteratorEEUlffE_EEjfLi4ELi4EEEEEvT1_",
+      "share": 0.0012197463094682684
+    },
+    {
+      "kernel": "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+      "share": 0.0011559799754267963
+    },
+    {
+      "kernel": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_17rsqrt_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE0_clEvEUlfE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+      "share": 0.0010737931621504374
+    }
+  ],
+  "verdict": "NOT_REPLICATED",
+  "pre_registered": "CROSS_MODEL_REPLICATED: top2>50% and D>1.5; PARTIAL: D>1.5 only; NOT_REPLICATED: D<=1.5",
+  "note": "uninstrumented A/step + profiled kernel-time G_ub; wall from profiled run excluded; 1.3B adapter with T7 geometry patch"
+}

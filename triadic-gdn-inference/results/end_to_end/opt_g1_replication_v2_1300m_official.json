@@ -1,0 +1,82 @@
+{
+  "schema_version": "g1_replication_v2",
+  "created_utc": "2026-12-04T19:39:14.126442+00:00",
+  "model": "linear-moe-hub/Gated-Deltanet-1.3B",
+  "side": "official",
+  "mode": "fused",
+  "prefill_impl": "fla_fused_recurrent_official",
+  "length": 128,
+  "steps": 4,
+  "warmup": 4,
+  "seed": 20261202,
+  "fp_fusion": "0",
+  "A_step_ms": 142.4026499998945,
+  "G_ub_step_ms": 142.82139824999942,
+  "D_A_over_Gub": 0.9970680286341131,
+  "top2_kernel_share": 0.9212719407751659,
+  "kernel_census": [
+    {
+      "kernel": "_Z17gemv2T_kernel_valIiiffffLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES3_S1_IfEfEEvT11_T4_S7_",
+      "share": 0.6328954071838476
+    },
+    {
+      "kernel": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+      "share": 0.28837653359131826
+    },
+    {
+      "kernel": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi5ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+      "share": 0.04855009007727618
+    },
+    {
+      "kernel": "FusedRecurrentFunction",
+      "share": 0.011690252794454922
+    },
+    {
+      "kernel": "fused_recurrent_gated_delta_rule_fwd_kernel",
+      "share": 0.011690252794454922
+    },
+    {
+      "kernel": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__a30504db_23_ActivationSiluKernel_cu_40bf2255_699211silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE0_clEvEUlfE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+      "share": 0.001174920229434296
+    },
+    {
+      "kernel": "LayerNormFunction",
+      "share": 0.0009260412068526263
+    },
+    {
+      "kernel": "layer_norm_fwd_kernel_row",
+      "share": 0.0009260412068526263
+    },
+    {
+      "kernel": "_Z10dot_kernelIfLi128ELi0E15cublasDotParamsI30cublasGemvTensorStridedBatchedIKfES1_IfEEEvT2_",
+      "share": 0.0008198333823547674
+    },
+    {
+      "kernel": "_Z20reduce_1Block_kernelIfLi128ELi7E30cublasGemvTensorStridedBatchedIfES0_IKfES1_EvPKT_S4_T2_iS6_S4_T3_T4_19cublasPointerMode_t18cublasLtEpilogue_tS0_IKN8biasTypeINS9_10value_typeES4_E4typeEE",
+      "share": 0.0006712737109059285
+    },
+    {
+      "kernel": "LayerNormGatedFunction",
+      "share": 0.000541270432492748
+    },
+    {
+      "kernel": "layer_norm_gated_fwd_kernel",
+      "share": 0.000541270432492748
+    },
+    {
+      "kernel": "SwiGLULinearFunction",
+      "share": 0.0004212288966297248
+    },
+    {
+      "kernel": "swiglu_fwd_kernel",
+      "share": 0.0004212288966297248
+    },
+    {
+      "kernel": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIfEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+      "share": 0.00033323963063788706
+    }
+  ],
+  "verdict": "NOT_REPLICATED",
+  "pre_registered": "CROSS_MODEL_REPLICATED: top2>50% and D>1.5; PARTIAL: D>1.5 only; NOT_REPLICATED: D<=1.5",
+  "note": "uninstrumented A/step + profiled kernel-time G_ub; wall from profiled run excluded; 1.3B adapter with T7 geometry patch"
+}
