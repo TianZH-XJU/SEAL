@@ -96,7 +96,7 @@ ll_gate_g1b_official_cpu.json → NLL = 2.5226, threshold = 9.5, verdict = PASS
 
 ---
 
-## 4. Kestrel (irodkin/GDN-340M-Kestrel) — CANNOT MEASURE
+## 4. Kestrel (irodkin/GDN-340M-Kestrel) — MEASURED (2026-12-05)
 
 **Source artifact**: 	riadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json
 
@@ -106,11 +106,20 @@ ll_gate_g1b_official_cpu.json → NLL = 2.5226, threshold = 9.5, verdict = PASS
 - state_verdict = PASS
 - Run IDs: g1b_cross_model_340m_fused_20261201T224407, g1b_cross_model_340m_two_pass_20261201T224634
 
-**D-ratio**: **Cannot measure** — checkpoint 	riadic-gdn-inference/checkpoints/gdn340m_kestrel and adapter are missing from disk. The checkpoint was used in E23 (CPU-only acceptance, g1b_cross_model_340m_kestrel_cpu.json) but is not available for GPU measurement. Git history does not contain the checkpoint file either.
+**D-ratio** (measured 2026-12-05, exp env, RTX 3050 Ti Laptop):
+- fused: **2.428** (D_A_over_Gub)
+- two_pass: **2.480** (D_A_over_Gub)
 
-**Top-2 kernel share**: **Cannot measure** — same reason as D-ratio (checkpoint missing).
+**Top-2 kernel share** (measured 2026-12-05):
+- fused: **75.4%** (	op2_kernel_share)
+- two_pass: **74.6%** (	op2_kernel_share)
 
-**Verdict**: Correctness PASS is traceable (g1b_cross_model_340m_kestrel_cpu.json). CROSS_MODEL_REPLICATED bottleneck replication **cannot be measured** for Kestrel because the checkpoint is not on disk. The paper must qualify the Kestrel result as correctness PASS only, not bottleneck replication.
+**Verdict**: All sides satisfy CROSS_MODEL_REPLICATED (D > 1.5 and top-2 > 50%). Bottleneck structure replicates on Kestrel.
+
+**Source artifacts** (measured 2026-12-05):
+- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_kestrel.json (fused, D=2.428)
+- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_kestrel_two_pass.json (two_pass, D=2.480)
+- 	riadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json (acceptance PASS)
 
 ---
 
@@ -150,6 +159,8 @@ The strongest claim is: "The two-level bottleneck replicates across multiple che
 1. **Update main.tex** to qualify the CROSS_MODEL_REPLICATED claim: E4 + gdn340m have full bottleneck replication evidence; 1.3B and Kestrel have correctness PASS but bottleneck census was not performed.
 2. **Do not perform OPT-3/E14 census for 1.3B and Kestrel** unless explicitly authorized as a new Phase II experiment — this would require a new five-role audit loop.
 3. **Restore artifacts from git history** when preparing the submission zip for ACL artifact evaluation.
+
+
 
 
 
