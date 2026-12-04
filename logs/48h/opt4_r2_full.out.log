@@ -1,0 +1,58 @@
+{
+  "run_id": "r2_full",
+  "smoke": false,
+  "aggregate_util_vs_spec": 0.6253,
+  "aggregate_verdict": "WEIGHT_STREAM_MEMORY_BOUND_CONFIRMED",
+  "per_step_weight_stream_us": 10184.2,
+  "sanity": {
+    "L128_fused": "pass",
+    "L128_two_pass": "pass",
+    "L512_fused": "pass",
+    "L512_two_pass": "pass"
+  },
+  "memcpy_d2d_gb_s": 89.5,
+  "families": [
+    {
+      "family": "qkv_proj",
+      "wall_us_per_call": 44.53,
+      "gb_s_wall": 144.2,
+      "util": 0.751
+    },
+    {
+      "family": "gate_proj",
+      "wall_us_per_call": 24.21,
+      "gb_s_wall": 14.2,
+      "util": 0.074
+    },
+    {
+      "family": "gate_out",
+      "wall_us_per_call": 40.17,
+      "gb_s_wall": 6.6,
+      "util": 0.034
+    },
+    {
+      "family": "o_proj",
+      "wall_us_per_call": 104.64,
+      "gb_s_wall": 20.0,
+      "util": 0.104
+    },
+    {
+      "family": "gate_up_proj",
+      "wall_us_per_call": 65.72,
+      "gb_s_wall": 175.5,
+      "util": 0.914
+    },
+    {
+      "family": "down_proj",
+      "wall_us_per_call": 130.22,
+      "gb_s_wall": 44.3,
+      "util": 0.231
+    },
+    {
+      "family": "lm_head",
+      "wall_us_per_call": 356.56,
+      "gb_s_wall": 183.8,
+      "util": 0.957
+    }
+  ]
+}

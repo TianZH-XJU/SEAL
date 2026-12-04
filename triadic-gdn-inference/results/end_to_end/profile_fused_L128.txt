@@ -1,0 +1,32 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                               aten::mm         6.65%      55.588ms        11.46%      95.819ms     197.973us      21.052ms        55.47%      21.052ms      43.496us           484  
+_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128E...         0.00%       0.000us         0.00%       0.000us       0.000us      13.564ms        35.74%      13.564ms      69.202us           196  
+_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_...         0.00%       0.000us         0.00%       0.000us       0.000us       4.264ms        11.24%       4.264ms      44.422us            96  
+                                            aten::copy_         4.35%      36.350ms        13.39%     111.965ms      97.192us       2.995ms         7.89%       2.995ms       2.600us          1152  
+                                _fused_recurrent_decode         0.00%       0.000us         0.00%       0.000us       0.000us       2.456ms         6.47%       2.456ms      25.580us            96  
+_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23...         0.00%       0.000us         0.00%       0.000us       0.000us       2.424ms         6.39%       2.424ms       2.806us           864  
+_ZN7cutlass7Kernel2I66cutlass_80_tensorop_bf16_s1681...         0.00%       0.000us         0.00%       0.000us       0.000us       2.368ms         6.24%       2.368ms      24.669us            96  
+                               aten::linalg_vector_norm         3.01%      25.167ms         5.99%      50.078ms     130.410us       1.594ms         4.20%       1.594ms       4.151us           384  
+                                              aten::mul         3.62%      30.261ms         7.61%      63.655ms     110.513us       1.503ms         3.96%       1.503ms       2.610us           576  
+                                              aten::div         2.39%      20.013ms         5.06%      42.307ms     110.174us       1.153ms         3.04%       1.153ms       3.001us           384  
+                                        aten::clamp_min         2.41%      20.114ms         5.04%      42.138ms     109.733us     834.932us         2.20%     834.932us       2.174us           384  
+                                         aten::softplus         1.81%      15.147ms         3.96%      33.106ms     114.952us     829.633us         2.19%     829.633us       2.881us           288  
+_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOp...         0.00%       0.000us         0.00%       0.000us       0.000us     816.075us         2.15%     816.075us       4.250us           192  
+                                              aten::add         2.48%      20.719ms         5.26%      43.952ms     114.459us     788.171us         2.08%     788.171us       2.053us           384  
+_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOp...         0.00%       0.000us         0.00%       0.000us       0.000us     777.775us         2.05%     777.775us       4.051us           192  
+                                              aten::sum         0.88%       7.394ms         1.66%      13.889ms     144.676us     732.784us         1.93%     732.784us       7.633us            96  
+_ZN2at6native13reduce_kernelILi128ELi4ENS0_8ReduceOp...         0.00%       0.000us         0.00%       0.000us       0.000us     732.784us         1.93%     732.784us       7.633us            96  
+                                  aten::_fused_rms_norm         1.50%      12.544ms         4.29%      35.865ms     182.983us     724.015us         1.91%     724.015us       3.694us           196  
+_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_ke...         0.00%       0.000us         0.00%       0.000us       0.000us     724.015us         1.91%     724.015us       3.694us           196  
+_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22g...         0.00%       0.000us         0.00%       0.000us       0.000us     708.424us         1.87%     708.424us       3.690us           192  
+                                             aten::silu         1.23%      10.293ms         2.75%      23.029ms     119.943us     613.961us         1.62%     613.961us       3.198us           192  
+_ZN2at6native29vectorized_elementwise_kernelILi4EZZZ...         0.00%       0.000us         0.00%       0.000us       0.000us     613.961us         1.62%     613.961us       3.198us           192  
+                                            aten::addmm         1.66%      13.905ms         2.57%      21.463ms     223.573us     591.238us         1.56%     591.238us       6.159us            96  
+_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_...         0.00%       0.000us         0.00%       0.000us       0.000us     591.238us         1.56%     591.238us       6.159us            96  
+_ZN8internal5gemvx6kernelIii13__nv_bfloat16S2_S2_fLb...         0.00%       0.000us         0.00%       0.000us       0.000us     570.925us         1.50%     570.925us       5.947us            96  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 836.238ms
+Self CUDA time total: 37.954ms
+

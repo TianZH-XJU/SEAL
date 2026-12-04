@@ -1,0 +1,322 @@
+{
+  "schema_version": "formal_t3_summary_v1",
+  "n_configs": 4,
+  "configs": [
+    {
+      "mode": "fused",
+      "length": 128,
+      "n_runs": 3,
+      "run_ids": [
+        "L128_fused_r1",
+        "L128_fused_r2",
+        "L128_fused_r3"
+      ],
+      "finite_all": true,
+      "state_count_all": true,
+      "stages": {
+        "qkv_projection": {
+          "status": "ok",
+          "mean_device_us": 87155.93766666221,
+          "min_device_us": 71462.36099999574,
+          "max_device_us": 107456.50799999601,
+          "spread_pct": 41.2985597581016
+        },
+        "short_convolution": {
+          "status": "ok",
+          "mean_device_us": 1013830.226666666,
+          "min_device_us": 984584.8499999971,
+          "max_device_us": 1045499.8230000015,
+          "spread_pct": 6.008399769287256
+        },
+        "gate_projection": {
+          "status": "ok",
+          "mean_device_us": 612600.853333332,
+          "min_device_us": 583992.7639999951,
+          "max_device_us": 627765.6070000017,
+          "spread_pct": 7.1454100597193735
+        },
+        "recurrent_kernel": {
+          "status": "ok",
+          "mean_device_us": 723993.7136666655,
+          "min_device_us": 707618.9770000009,
+          "max_device_us": 745628.3939999989,
+          "spread_pct": 5.249965059433926
+        },
+        "output_norm_projection": {
+          "status": "ok",
+          "mean_device_us": 927072.3456666679,
+          "min_device_us": 885512.9930000047,
+          "max_device_us": 954252.9679999992,
+          "spread_pct": 7.414736867225052
+        },
+        "residual_mlp_rmsnorm": {
+          "status": "ok",
+          "mean_device_us": 529669.5619999984,
+          "min_device_us": 508167.0400000013,
+          "max_device_us": 555321.7869999968,
+          "spread_pct": 8.902672606283458
+        },
+        "host_dispatch_launch_gap": {
+          "status": "derived",
+          "mean_gap_us": 249.16594723860422,
+          "note": "cpu_wall includes profiler overhead; not TPOT"
+        }
+      },
+      "stage_share_of_six": {
+        "qkv_projection": 0.022380256015213637,
+        "short_convolution": 0.26033544743149567,
+        "gate_projection": 0.1573061377088775,
+        "recurrent_kernel": 0.18591004926406843,
+        "output_norm_projection": 0.2380574060254872,
+        "residual_mlp_rmsnorm": 0.13601070355485753
+      },
+      "six_stage_device_sum_us": 3894322.638999992
+    },
+    {
+      "mode": "two_pass",
+      "length": 128,
+      "n_runs": 3,
+      "run_ids": [
+        "L128_two_pass_r1",
+        "L128_two_pass_r2",
+        "L128_two_pass_r3"
+      ],
+      "finite_all": true,
+      "state_count_all": true,
+      "stages": {
+        "qkv_projection": {
+          "status": "ok",
+          "mean_device_us": 62826.60966666954,
+          "min_device_us": 8065.967000000697,
+          "max_device_us": 109454.51300000408,
+          "spread_pct": 161.37834993472762
+        },
+        "short_convolution": {
+          "status": "ok",
+          "mean_device_us": 779587.6163333344,
+          "min_device_us": 462595.05399999977,
+          "max_device_us": 995806.6740000022,
+          "spread_pct": 68.39662519369895
+        },
+        "gate_projection": {
+          "status": "ok",
+          "mean_device_us": 468111.21933333325,
+          "min_device_us": 273860.6390000021,
+          "max_device_us": 594908.0890000007,
+          "spread_pct": 68.58358371696849
+        },
+        "recurrent_kernel": {
+          "status": "ok",
+          "mean_device_us": 634176.3720000007,
+          "min_device_us": 366775.82200000086,
+          "max_device_us": 788047.0349999997,
+          "spread_pct": 66.42808398418198
+        },
+        "output_norm_projection": {
+          "status": "ok",
+          "mean_device_us": 691872.0683333328,
+          "min_device_us": 384790.1020000014,
+          "max_device_us": 853343.4299999997,
+          "spread_pct": 67.72253852199984
+        },
+        "residual_mlp_rmsnorm": {
+          "status": "ok",
+          "mean_device_us": 410093.60933333443,
+          "min_device_us": 206109.80399999945,
+          "max_device_us": 515662.3799999991,
+          "spread_pct": 75.48339426776765
+        },
+        "host_dispatch_launch_gap": {
+          "status": "derived",
+          "mean_gap_us": 865.0478782753149,
+          "note": "cpu_wall includes profiler overhead; not TPOT"
+        }
+      },
+      "stage_share_of_six": {
+        "qkv_projection": 0.02062141988575272,
+        "short_convolution": 0.2558820802114912,
+        "gate_projection": 0.15364696676009681,
+        "recurrent_kernel": 0.20815411364737707,
+        "output_norm_projection": 0.2270914267699999,
+        "residual_mlp_rmsnorm": 0.1346039927252822
+      },
+      "six_stage_device_sum_us": 3046667.4950000052
+    },
+    {
+      "mode": "fused",
+      "length": 512,
+      "n_runs": 3,
+      "run_ids": [
+        "L512_fused_r1",
+        "L512_fused_r2",
+        "L512_fused_r3"
+      ],
+      "finite_all": true,
+      "state_count_all": true,
+      "stages": {
+        "qkv_projection": {
+          "status": "ok",
+          "mean_device_us": 117594.9430000012,
+          "min_device_us": 99122.17600000079,
+          "max_device_us": 136284.71800000168,
+          "spread_pct": 31.602159967032346
+        },
+        "short_convolution": {
+          "status": "ok",
+          "mean_device_us": 1306640.498666669,
+          "min_device_us": 1026172.8849999972,
+          "max_device_us": 1797408.0380000062,
+          "spread_pct": 59.02428049543834
+        },
+        "gate_projection": {
+          "status": "ok",
+          "mean_device_us": 816534.7463333341,
+          "min_device_us": 633106.5010000032,
+          "max_device_us": 1149425.4469999946,
+          "spread_pct": 63.23294242143792
+        },
+        "recurrent_kernel": {
+          "status": "ok",
+          "mean_device_us": 953633.6410000011,
+          "min_device_us": 748234.7910000053,
+          "max_device_us": 1319028.1829999983,
+          "spread_pct": 59.85457805383696
+        },
+        "output_norm_projection": {
+          "status": "ok",
+          "mean_device_us": 1189016.7780000027,
+          "min_device_us": 959418.0930000016,
+          "max_device_us": 1610665.196000003,
+          "spread_pct": 54.77190188143837
+        },
+        "residual_mlp_rmsnorm": {
+          "status": "ok",
+          "mean_device_us": 688233.2029999957,
+          "min_device_us": 554012.3759999978,
+          "max_device_us": 942023.6889999922,
+          "spread_pct": 56.37788344251052
+        },
+        "host_dispatch_launch_gap": {
+          "status": "derived",
+          "mean_gap_us": 903.0180114010969,
+          "note": "cpu_wall includes profiler overhead; not TPOT"
+        }
+      },
+      "stage_share_of_six": {
+        "qkv_projection": 0.023186705442736263,
+        "short_convolution": 0.2576359798238413,
+        "gate_projection": 0.16099970087140736,
+        "recurrent_kernel": 0.18803208513950212,
+        "output_norm_projection": 0.23444360016363217,
+        "residual_mlp_rmsnorm": 0.1357019285588807
+      },
+      "six_stage_device_sum_us": 5071653.810000004
+    },
+    {
+      "mode": "two_pass",
+      "length": 512,
+      "n_runs": 3,
+      "run_ids": [
+        "L512_two_pass_r1",
+        "L512_two_pass_r2",
+        "L512_two_pass_r3"
+      ],
+      "finite_all": true,
+      "state_count_all": true,
+      "stages": {
+        "qkv_projection": {
+          "status": "ok",
+          "mean_device_us": 83040.13466666537,
+          "min_device_us": 60259.35399999712,
+          "max_device_us": 111794.7970000011,
+          "spread_pct": 62.06088562702169
+        },
+        "short_convolution": {
+          "status": "ok",
+          "mean_device_us": 1042141.1433333317,
+          "min_device_us": 1004865.4809999971,
+          "max_device_us": 1067802.8970000013,
+          "spread_pct": 6.0392410761843855
+        },
+        "gate_projection": {
+          "status": "ok",
+          "mean_device_us": 623839.9680000013,
+          "min_device_us": 612856.3249999994,
+          "max_device_us": 632453.9420000031,
+          "spread_pct": 3.1414494109495172
+        },
+        "recurrent_kernel": {
+          "status": "ok",
+          "mean_device_us": 841801.8413333284,
+          "min_device_us": 832864.2959999938,
+          "max_device_us": 856437.5489999956,
+          "spread_pct": 2.800332791226037
+        },
+        "output_norm_projection": {
+          "status": "ok",
+          "mean_device_us": 941493.7686666655,
+          "min_device_us": 930099.6969999977,
+          "max_device_us": 958265.671999999,
+          "spread_pct": 2.991626279151018
+        },
+        "residual_mlp_rmsnorm": {
+          "status": "ok",
+          "mean_device_us": 528978.3406666705,
+          "min_device_us": 519217.1100000021,
+          "max_device_us": 544330.0850000085,
+          "spread_pct": 4.747448632463201
+        },
+        "host_dispatch_launch_gap": {
+          "status": "derived",
+          "mean_gap_us": 238.7007139623165,
+          "note": "cpu_wall includes profiler overhead; not TPOT"
+        }
+      },
+      "stage_share_of_six": {
+        "qkv_projection": 0.02044671235295114,
+        "short_convolution": 0.25660315068667666,
+        "gate_projection": 0.15360616202240665,
+        "recurrent_kernel": 0.2072742316353274,
+        "output_norm_projection": 0.23182106275835437,
+        "residual_mlp_rmsnorm": 0.13024868054428382
+      },
+      "six_stage_device_sum_us": 4061295.1966666626
+    }
+  ],
+  "amdahl_comparisons": [
+    {
+      "length": 128,
+      "recurrent_share_two_pass": 0.20815411364737707,
+      "recurrent_share_fused": 0.18591004926406843,
+      "amdahl_predicted_fused_speedup": 1.102643140896093,
+      "e7_observed_tpot_speedup": 1.032653,
+      "direction_note": "predicted and E7 values are both two_pass_time / fused_time (>1 = fused faster); direction fixed by contract",
+      "stage_device_ratio_two_pass_over_fused": {
+        "qkv_projection": 0.7208528913653255,
+        "short_convolution": 0.7689528244748738,
+        "gate_projection": 0.764137393518487,
+        "recurrent_kernel": 0.8759418210804829,
+        "output_norm_projection": 0.7462978176053779,
+        "residual_mlp_rmsnorm": 0.7742442434955997
+      }
+    },
+    {
+      "length": 512,
+      "recurrent_share_two_pass": 0.2072742316353274,
+      "recurrent_share_fused": 0.18803208513950212,
+      "amdahl_predicted_fused_speedup": 1.1021649338578416,
+      "e7_observed_tpot_speedup": 1.026383,
+      "direction_note": "predicted and E7 values are both two_pass_time / fused_time (>1 = fused faster); direction fixed by contract",
+      "stage_device_ratio_two_pass_over_fused": {
+        "qkv_projection": 0.706153959925509,
+        "short_convolution": 0.7975729700684775,
+        "gate_projection": 0.7640090893882561,
+        "recurrent_kernel": 0.8827308571566295,
+        "output_norm_projection": 0.7918254696542755,
+        "residual_mlp_rmsnorm": 0.768603343112282
+      }
+    }
+  ],
+  "op_speedup_reference": 1.809,
+  "note": "3 repeats per config are for timeline stability only, NOT independent TPOT samples; no bootstrap/CI/speedup claim; shares use the six record_function stages' device-time sum; profile wall-clock is not TPOT; shares never added across metric layers; smoke rows excluded by design."
+}

@@ -1,0 +1,28 @@
+{
+  "label": "fused_smoke",
+  "kernel": "fused",
+  "created_utc": "2026-11-25T18:55:04.533673+00:00",
+  "manifest": "triadic-gdn-inference/results/manifests/benchmark_manifest.json",
+  "repeat": 10,
+  "warmup": 5,
+  "us_per_token_p50": 61.904000118374825,
+  "us_per_token_p90": 81.91999793052673,
+  "us_per_token_p95": 81.91999793052673,
+  "state_read_bytes_per_token": 2097152,
+  "state_write_bytes_per_token": 2097152,
+  "launch_count": 1,
+  "effective_bandwidth_gb_s": 67.75497531628841,
+  "samples_us": [
+    59.328000992536545,
+    60.416001826524734,
+    61.43999844789505,
+    61.43999844789505,
+    61.63199990987778,
+    62.17600032687187,
+    65.72800129652023,
+    67.74400174617767,
+    81.91999793052673,
+    158.720001578331
+  ],
+  "finite": true
+}

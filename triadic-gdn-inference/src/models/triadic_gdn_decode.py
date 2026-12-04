@@ -1,0 +1,197 @@
+"""Real-model prefill/decode bridge for the E4 Triadic GDN checkpoint.
+
+Prefill uses FLA chunk_triadic_gdn (author CuTe kernel is SM90/100 only).
+Decode can select: fused (new single-read kernel), two_pass (fair baseline),
+or reference (FLA naive recurrence). State layout [B,H,E,K,V]; short conv
+history is carried explicitly so decode is a true one-token step.
+
+This is framework-free standalone model integration on Windows.
+"""
+from __future__ import annotations
+
+import contextlib
+import sys
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+from torch.profiler import record_function
+
+ROOT = Path(__file__).resolve().parents[3]
+for p in (ROOT / "triadic-gdn-inference" / "third_party" / "flash-linear-attention",
+          ROOT / "triadic-gdn-inference" / "src" / "kernels"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
+from fla.ops.triadic_gdn import chunk_triadic_gdn, naive_recurrent_triadic_gdn  # noqa: E402
+from triadic_decode_fused import triadic_decode_fused  # noqa: E402
+from triadic_decode_two_pass import triadic_decode_two_pass  # noqa: E402
+
+CONV_SIZE = 4
+_STATE: dict = {}
+_MODE = {"value": "fused"}
+
+# T3 Gate A canonical stage labels. Read-only profiler markers only: they never
+# change state write order, tensor values, conv history or kernel math.
+STAGE_LABELS = (
+    "qkv_projection",
+    "short_convolution",
+    "gate_projection",
+    "recurrent_kernel",
+    "output_norm_projection",
+    "residual_mlp_rmsnorm",
+    "host_dispatch_launch_gap",  # derived in the profiler, not a record_function
+)
+_STAGE_MARKERS = {"enabled": False}
+
+
+def enable_stage_markers(enabled: bool = True) -> None:
+    """Enable read-only torch.profiler.record_function stage ranges (T3 Gate A)."""
+    _STAGE_MARKERS["enabled"] = bool(enabled)
+
+
+def _mark(stage: str):
+    """Return a real trace marker when enabled, a no-op otherwise (T2 default)."""
+    if _STAGE_MARKERS["enabled"]:
+        return record_function(stage)
+    return contextlib.nullcontext()
+
+
+def set_mode(mode: str) -> None:
+    if mode not in ("fused", "two_pass", "reference"):
+        raise ValueError(mode)
+    _MODE["value"] = mode
+
+
+def get_mode() -> str:
+    return _MODE["value"]
+
+
+def reset_states() -> None:
+    _STATE.clear()
+
+
+def get_state_snapshot() -> dict:
+    """Read-only deep copy of recurrent state + conv history for audit.
+
+    Never call inside a timed/profiled region. Does not mutate `_STATE`.
+    """
+    return {mid: {"S": rec["S"].detach().clone(),
+                  "conv_hist": rec["conv_hist"].detach().clone()}
+            for mid, rec in _STATE.items()}
+
+
+def _gate_parts(self, x, B, T):
+    H, D, E = self.n_head, 128, self.E
+    decay_in, beta_in, gate_in = self.gate_proj(x).split(self.gate_sizes, dim=-1)
+    log_alpha = -(self.A_log.float().exp().view(H, E)
+                  * F.softplus(decay_in.float().view(B, T, H, E)
+                               + self.decay_bias.float().view(H, E)))
+    return log_alpha, beta_in.sigmoid().float(), gate_in
+
+
+def _project(self, x, B, T):
+    H, D, E = self.n_head, 128, self.E
+    proj = self.qkv_proj(x)
+    conv = self.qkv_conv1d(proj, None)
+    q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
+    q, k, v = (t.reshape(B, T, H, D) for t in (q, k, v))
+    if E > 1:
+        k2, q2 = (torch.nn.functional.normalize(F.softplus(t).reshape(B, T, H, E).float(), dim=-1)
+                  for t in second)
+    else:
+        k2 = q2 = torch.ones(B, T, H, 1, device=x.device, dtype=torch.float32)
+    return proj, q, k, v, k2, q2
+
+
+def prefill_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
+    B, T, _ = x.shape
+    H, D = self.n_head, 128
+    proj, q, k, v, k2, q2 = _project(self, x, B, T)
+    log_alpha, beta, gate_in = _gate_parts(self, x, B, T)
+    o, S = chunk_triadic_gdn(
+        torch.nn.functional.normalize(q, dim=-1).to(torch.bfloat16),
+        torch.nn.functional.normalize(k, dim=-1).to(torch.bfloat16),
+        v.to(torch.bfloat16), k2, q2, log_alpha, beta,
+        scale=D ** -0.5, output_final_state=True, cu_seqlens=cu_seqlens)
+    # Persistent state must be FP32: BF16 state would accumulate rounding error
+    # across decode steps and break the exact-recurrence equivalence.
+    _STATE[id(self)] = {"S": S.detach().float(), "conv_hist": proj[:, -(CONV_SIZE - 1):, :].detach().clone()}
+    o = self.o_norm(o, self.gate_out(gate_in).view(B, T, H, D))
+    return self.o_proj(o.reshape(B, T, H * D))
+
+
+def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
+    st = _STATE.get(id(self))
+    if st is None:
+        raise RuntimeError("decode before prefill: no recurrent state")
+    B, T, _ = x.shape
+    if T != 1:
+        raise ValueError(f"decode expects one token, got T={T}")
+    H, D = self.n_head, 128
+    with _mark("qkv_projection"):
+        proj = self.qkv_proj(x)
+    with _mark("short_convolution"):
+        hist = torch.cat([st["conv_hist"], proj], dim=1)          # [B,4,C]
+        w = self.qkv_conv1d.weight.T.to(proj.dtype)                 # [4,C]
+        conv = (hist * w[None, :, :]).sum(dim=1)
+        act = self.qkv_conv1d.act_channels
+        conv[:, :act] = F.silu(conv[:, :act])
+        q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
+        q, k, v = (t.reshape(B, 1, H, D) for t in (q, k, v))
+        if self.E > 1:
+            k2, q2 = (torch.nn.functional.normalize(F.softplus(t).reshape(B, 1, H, self.E).float(), dim=-1)
+                      for t in second)
+        else:
+            k2 = q2 = torch.ones(B, 1, H, 1, device=x.device, dtype=torch.float32)
+    with _mark("gate_projection"):
+        log_alpha, beta, gate_in = _gate_parts(self, x, B, 1)
+    with _mark("recurrent_kernel"):
+        qn = torch.nn.functional.normalize(q, dim=-1).to(torch.bfloat16)[:, 0]
+        kn = torch.nn.functional.normalize(k, dim=-1).to(torch.bfloat16)[:, 0]
+        vn = v.to(torch.bfloat16)[:, 0]
+        k2e, q2e = k2[:, 0], q2[:, 0]
+        ge, be = log_alpha[:, 0], beta[:, 0]
+        S = st["S"]
+
+        mode = get_mode()
+        if mode == "fused":
+            o, S = triadic_decode_fused(qn, kn, vn, q2e, k2e, ge, be, S,
+                                        scale=D ** -0.5, block_v=16, num_warps=8)
+        elif mode == "two_pass":
+            o, S = triadic_decode_two_pass(qn, kn, vn, q2e, k2e, ge, be, S,
+                                           scale=D ** -0.5, block_v=8, num_warps=4)
+        else:
+            o, S = naive_recurrent_triadic_gdn(
+                qn.float().unsqueeze(1), kn.float().unsqueeze(1), vn.float().unsqueeze(1),
+                k2, q2, log_alpha, beta,
+                scale=D ** -0.5, initial_state=S, output_final_state=True)
+            o = o[:, 0].to(torch.bfloat16)
+        st["S"] = S.detach()
+        st["conv_hist"] = hist[:, 1:, :].detach().clone()
+    with _mark("output_norm_projection"):
+        o = o.unsqueeze(1)
+        o = self.o_norm(o, self.gate_out(gate_in).view(B, 1, H, D))
+        return self.o_proj(o.reshape(B, 1, H * D))
+
+
+def dispatch_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
+    """Route prefill (T>1) through FLA chunkwise and decode (T=1) through the selected kernel."""
+    if x.shape[1] == 1 and id(self) in _STATE:
+        return decode_forward(self, x, cu_seqlens, pos_ids, block_mask)
+    return prefill_forward(self, x, cu_seqlens, pos_ids, block_mask)
+
+
+def install(author_model_module, gpt_instance) -> None:
+    author_model_module.TriadicGDN.forward = dispatch_forward
+    def decode_step(idx):
+        if idx.ndim == 1:
+            idx = idx.reshape(1, 1)
+        x = gpt_instance.transformer.wte(idx)
+        for block in gpt_instance.transformer.h:
+            x = x + block.attn(block.ln_1(x))
+            with _mark("residual_mlp_rmsnorm"):
+                x = x + block.mlp(block.ln_2(x))
+        x = gpt_instance.transformer.ln_f(x)
+        return gpt_instance.lm_head(x)
+    gpt_instance.decode_step = decode_step

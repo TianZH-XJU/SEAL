@@ -1,0 +1,177 @@
+{
+  "created_utc": "2026-11-25T20:04:38.930903+00:00",
+  "seed": 20261126,
+  "revisions": {
+    "tokenizer": "d02ad6cb9dd2c2296a6332199fa2fdca5938fef0",
+    "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "lambada": "900124bf3b8235c6daf21033af9948b3f07346c4",
+    "pg19": "4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b"
+  },
+  "tokenizer": {
+    "source": "hf-internal-testing/llama-tokenizer",
+    "type": "Llama-2 tokenizer",
+    "vocab_size_expected": 32000,
+    "revision": "d02ad6cb9dd2c2296a6332199fa2fdca5938fef0",
+    "files": {
+      "tokenizer.json": {
+        "path": "checkpoints/tokenizer/tokenizer.json",
+        "bytes": 1842764,
+        "sha256": "8eea70c4866c4f1320ba096fc986ac82038a8374dbe135212ba7628835b4a6f1"
+      },
+      "tokenizer_config.json": {
+        "path": "checkpoints/tokenizer/tokenizer_config.json",
+        "bytes": 1542,
+        "sha256": "c43a787e4eb83e0167f36aff633ebe8523f073e98d684e05f189a2a4e784293d"
+      },
+      "special_tokens_map.json": {
+        "path": "checkpoints/tokenizer/special_tokens_map.json",
+        "bytes": 411,
+        "sha256": "ff3b4a612c4e447acb02d40071bddd989fe0da87eb5b7fe0dbadfc4f74de7531"
+      },
+      "tokenizer.model": {
+        "path": "checkpoints/tokenizer/tokenizer.model",
+        "bytes": 499723,
+        "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+      }
+    },
+    "add_bos_token": false,
+    "vocab_size": 32000,
+    "roundtrip": "The quick brown fox jumps over the lazy dog."
+  },
+  "datasets": {
+    "wikitext2": {
+      "validation": {
+        "path": "data/wikitext2/validation-00000-of-00001.parquet",
+        "bytes": 657209,
+        "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+      },
+      "test": {
+        "path": "data/wikitext2/test-00000-of-00001.parquet",
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      }
+    },
+    "wikitext103": {
+      "validation": {
+        "path": "data/wikitext103/validation-00000-of-00001.parquet",
+        "bytes": 657209,
+        "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+      },
+      "test": {
+        "path": "data/wikitext103/test-00000-of-00001.parquet",
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      },
+      "train_shard_0": {
+        "path": "data/wikitext103/train_shard_0.parquet",
+        "bytes": 156987808,
+        "sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212"
+      }
+    },
+    "lambada": {
+      "test": {
+        "path": "data/lambada/en_test.parquet",
+        "bytes": 1157764,
+        "sha256": "99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7"
+      }
+    },
+    "pg19_subset": {
+      "books": [
+        {
+          "name": "validation/1022.txt",
+          "path": "data/pg19_subset/1022.txt",
+          "bytes": 68996,
+          "sha256": "008528d5f55bce57538fa475e8cbe504d48424f1b4a702c6d7de5e5935e6cc5b"
+        },
+        {
+          "name": "validation/11155.txt",
+          "path": "data/pg19_subset/11155.txt",
+          "bytes": 502104,
+          "sha256": "2df49972f98e3eae8c4ee551be35921a1553366b2ef90a66665c18686a9b598e"
+        },
+        {
+          "name": "validation/13089.txt",
+          "path": "data/pg19_subset/13089.txt",
+          "bytes": 576815,
+          "sha256": "a3eb3813dd81bf2ec2694c9de68f27624b586f73f15156ab06d6efb10a4d44ca"
+        }
+      ],
+      "selection": "first 3 validation files"
+    },
+    "ruler_generated": {
+      "groups": [
+        {
+          "length": 4096,
+          "samples": 6,
+          "path": "data/ruler_generated/niah_4096.jsonl",
+          "bytes": 154127,
+          "sha256": "68f2be282a9a6ded69fb3232c22ba543d658a92f444d27c3531762c6ffa36a36",
+          "sample_ids": [
+            "niah_4096_start_1",
+            "niah_4096_start_2",
+            "niah_4096_middle_1",
+            "niah_4096_middle_2",
+            "niah_4096_end_1",
+            "niah_4096_end_2"
+          ]
+        },
+        {
+          "length": 16384,
+          "samples": 6,
+          "path": "data/ruler_generated/niah_16384.jsonl",
+          "bytes": 613530,
+          "sha256": "4bee68a3603d6260b3d3146f3278d02d0d53e6ec924b478bf090eb41beddcd51",
+          "sample_ids": [
+            "niah_16384_start_1",
+            "niah_16384_start_2",
+            "niah_16384_middle_1",
+            "niah_16384_middle_2",
+            "niah_16384_end_1",
+            "niah_16384_end_2"
+          ]
+        },
+        {
+          "length": 32768,
+          "samples": 6,
+          "path": "data/ruler_generated/niah_32768.jsonl",
+          "bytes": 1226040,
+          "sha256": "5cd1dbc5256d54dc4bbabc1549f037ec8eace437ddc115f2c9e393e6b8f7487c",
+          "sample_ids": [
+            "niah_32768_start_1",
+            "niah_32768_start_2",
+            "niah_32768_middle_1",
+            "niah_32768_middle_2",
+            "niah_32768_end_1",
+            "niah_32768_end_2"
+          ]
+        },
+        {
+          "length": 65536,
+          "samples": 6,
+          "path": "data/ruler_generated/niah_65536.jsonl",
+          "bytes": 2451059,
+          "sha256": "7e6946d4ad16ac461c1d0c01fe1c01e51232f254fe13656dd7f5db3c0ced34b8",
+          "sample_ids": [
+            "niah_65536_start_1",
+            "niah_65536_start_2",
+            "niah_65536_middle_1",
+            "niah_65536_middle_2",
+            "niah_65536_end_1",
+            "niah_65536_end_2"
+          ]
+        }
+      ],
+      "seed": 20261126,
+      "generator": "striped filler + deterministic needle ids"
+    }
+  },
+  "preprocessing": {
+    "bos": false,
+    "eos": "document boundary only",
+    "cross_document_concat": false,
+    "document_boundary_resets_recurrent_state": true,
+    "note": "token-id evaluations use identical sequences for all decode modes"
+  },
+  "total_bytes": 168862321,
+  "within_5GB": true
+}

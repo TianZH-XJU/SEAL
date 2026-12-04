@@ -1,0 +1,137 @@
+START g3 lambada mode=fused pid=24108 2026-12-01T00:41:32.186084+00:00
+END g3 lambada mode=fused pid=24108 exit=1 2026-12-01T00:42:19.117934+00:00
+ERRTAIL g3 lambada mode=fused :: :\experiment-tzh\triadic-gdn-inference\scripts\quality_eval.py", line 435, in <module>
+    main()
+  File "D:\experiment-tzh\triadic-gdn-inference\scripts\quality_eval.py", line 408, in main
+    r = eval_lambada(gpt, cfg, tokenizer, passages, args.mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experiment-tzh\triadic-gdn-inference\scripts\quality_eval.py", line 223, in eval_lambada
+    r = _eval_lambada_one(gpt, cfg, tokenizer, ctx_ids, tgt_ids)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experiment-tzh\triadic-gdn-inference\scripts\quality_eval.py", line 175, in _eval_lambada_one
+    first_pred = int(logits[0, -1].argmax().item())
+                     ~~~~~~^^^^^^^
+TypeError: tuple indices must be integers or slices, not tuple
+START g3 lambada mode=fused pid=53412 2026-12-01T00:43:25.489478+00:00
+END g3 lambada mode=fused pid=53412 exit=0 2026-12-01T00:44:11.988336+00:00
+START g3 ruler mode=fused L=1024 pid=34584 2026-12-01T00:44:11.990842+00:00
+END g3 ruler mode=fused L=1024 pid=34584 exit=0 2026-12-01T00:45:09.381912+00:00
+START g3 lambada mode=two_pass pid=53824 2026-12-01T00:45:09.383450+00:00
+END g3 lambada mode=two_pass pid=53824 exit=0 2026-12-01T00:46:05.135331+00:00
+START g3 ruler mode=two_pass L=1024 pid=54276 2026-12-01T00:46:05.140349+00:00
+END g3 ruler mode=two_pass L=1024 pid=54276 exit=0 2026-12-01T00:47:00.293345+00:00
+START g3 lambada mode=reference pid=17220 2026-12-01T00:47:00.296015+00:00
+END g3 lambada mode=reference pid=17220 exit=0 2026-12-01T00:47:50.295768+00:00
+START g3 ruler mode=reference L=1024 pid=28476 2026-12-01T00:47:50.299484+00:00
+END g3 ruler mode=reference L=1024 pid=28476 exit=0 2026-12-01T00:49:50.431175+00:00
+START g3 summarize fused ruler_L1024 pid=52248 2026-12-01T00:49:50.447113+00:00
+END g3 summarize fused ruler_L1024 pid=52248 exit=0 2026-12-01T00:50:06.253189+00:00
+START g3 summarize two_pass ruler_L1024 pid=50408 2026-12-01T00:50:06.260254+00:00
+END g3 summarize two_pass ruler_L1024 pid=50408 exit=0 2026-12-01T00:50:08.753496+00:00
+START g3 lambada mode=fused pid=55192 2026-12-01T02:11:12.386890+00:00
+END g3 lambada mode=fused pid=55192 exit=0 2026-12-01T02:12:31.356935+00:00
+START g3 ruler mode=fused L=1024 pid=55692 2026-12-01T02:12:31.361466+00:00
+END g3 ruler mode=fused L=1024 pid=55692 exit=0 2026-12-01T02:14:17.662054+00:00
+START g3 lambada mode=two_pass pid=39284 2026-12-01T02:14:17.667622+00:00
+END g3 lambada mode=two_pass pid=39284 exit=0 2026-12-01T02:15:27.785035+00:00
+START g3 ruler mode=two_pass L=1024 pid=18160 2026-12-01T02:15:27.787034+00:00
+END g3 ruler mode=two_pass L=1024 pid=18160 exit=0 2026-12-01T02:16:42.180766+00:00
+START g3 lambada mode=reference pid=17796 2026-12-01T02:16:42.184246+00:00
+END g3 lambada mode=reference pid=17796 exit=0 2026-12-01T02:17:39.459012+00:00
+START g3 ruler mode=reference L=1024 pid=48712 2026-12-01T02:17:39.462611+00:00
+END g3 ruler mode=reference L=1024 pid=48712 exit=0 2026-12-01T02:19:01.029398+00:00
+START g3 summarize fused lambada pid=55948 2026-12-01T02:19:01.040106+00:00
+END g3 summarize fused lambada pid=55948 exit=0 2026-12-01T02:19:04.649291+00:00
+START g3 summarize fused ruler_L1024 pid=45968 2026-12-01T02:19:04.654169+00:00
+END g3 summarize fused ruler_L1024 pid=45968 exit=0 2026-12-01T02:19:06.983459+00:00
+START g3 summarize two_pass lambada pid=47540 2026-12-01T02:19:06.986995+00:00
+END g3 summarize two_pass lambada pid=47540 exit=0 2026-12-01T02:19:09.417003+00:00
+START g3 summarize two_pass ruler_L1024 pid=33660 2026-12-01T02:19:09.419510+00:00
+END g3 summarize two_pass ruler_L1024 pid=33660 exit=0 2026-12-01T02:19:11.577629+00:00
+START g3 lambada mode=fused pid=54664 2026-12-01T02:20:34.495682+00:00
+END g3 lambada mode=fused pid=54664 exit=0 2026-12-01T02:21:33.911622+00:00
+START g3 ruler mode=fused L=1024 pid=56124 2026-12-01T02:21:33.914620+00:00
+END g3 ruler mode=fused L=1024 pid=56124 exit=0 2026-12-01T02:22:43.249240+00:00
+START g3 lambada mode=two_pass pid=43584 2026-12-01T02:22:43.251747+00:00
+END g3 lambada mode=two_pass pid=43584 exit=0 2026-12-01T02:23:39.239699+00:00
+START g3 ruler mode=two_pass L=1024 pid=18784 2026-12-01T02:23:39.240697+00:00
+END g3 ruler mode=two_pass L=1024 pid=18784 exit=0 2026-12-01T02:24:44.987228+00:00
+START g3 lambada mode=reference pid=50664 2026-12-01T02:24:44.989615+00:00
+END g3 lambada mode=reference pid=50664 exit=0 2026-12-01T02:25:41.547187+00:00
+START g3 ruler mode=reference L=1024 pid=7256 2026-12-01T02:25:41.550188+00:00
+END g3 ruler mode=reference L=1024 pid=7256 exit=0 2026-12-01T02:26:53.879382+00:00
+START g3 summarize fused lambada pid=35816 2026-12-01T02:26:53.883910+00:00
+END g3 summarize fused lambada pid=35816 exit=0 2026-12-01T02:26:56.218979+00:00
+START g3 summarize fused ruler_L1024 pid=53000 2026-12-01T02:26:56.223469+00:00
+END g3 summarize fused ruler_L1024 pid=53000 exit=0 2026-12-01T02:26:58.459900+00:00
+START g3 summarize two_pass lambada pid=41080 2026-12-01T02:26:58.461897+00:00
+END g3 summarize two_pass lambada pid=41080 exit=0 2026-12-01T02:27:00.506879+00:00
+START g3 summarize two_pass ruler_L1024 pid=38252 2026-12-01T02:27:00.508893+00:00
+END g3 summarize two_pass ruler_L1024 pid=38252 exit=0 2026-12-01T02:27:02.783357+00:00
+START g3 lambada mode=fused pid=4664 2026-12-01T02:32:50.045912+00:00
+START g3 lambada mode=fused pid=33980 2026-12-01T02:37:29.656879+00:00
+END g3 lambada mode=fused pid=33980 exit=0 2026-12-01T02:38:25.729274+00:00
+START g3 ruler mode=fused L=1024 pid=56108 2026-12-01T02:38:25.732167+00:00
+END g3 ruler mode=fused L=1024 pid=56108 exit=0 2026-12-01T02:39:40.861903+00:00
+START g3 lambada mode=two_pass pid=20892 2026-12-01T02:39:40.866103+00:00
+END g3 lambada mode=two_pass pid=20892 exit=0 2026-12-01T02:40:41.686935+00:00
+START g3 ruler mode=two_pass L=1024 pid=49016 2026-12-01T02:40:41.693061+00:00
+END g3 ruler mode=two_pass L=1024 pid=49016 exit=0 2026-12-01T02:42:00.310437+00:00
+START g3 lambada mode=reference pid=23492 2026-12-01T02:42:00.313500+00:00
+END g3 lambada mode=reference pid=23492 exit=0 2026-12-01T02:43:02.613737+00:00
+START g3 ruler mode=reference L=1024 pid=54396 2026-12-01T02:43:02.615740+00:00
+END g3 ruler mode=reference L=1024 pid=54396 exit=0 2026-12-01T02:44:19.759746+00:00
+START g3 summarize fused lambada pid=53412 2026-12-01T02:44:19.762760+00:00
+END g3 summarize fused lambada pid=53412 exit=0 2026-12-01T02:44:22.652804+00:00
+START g3 summarize fused ruler_L1024 pid=53388 2026-12-01T02:44:22.657805+00:00
+END g3 summarize fused ruler_L1024 pid=53388 exit=0 2026-12-01T02:44:24.898127+00:00
+START g3 summarize two_pass lambada pid=53508 2026-12-01T02:44:24.904133+00:00
+END g3 summarize two_pass lambada pid=53508 exit=0 2026-12-01T02:44:26.981762+00:00
+START g3 summarize two_pass ruler_L1024 pid=53832 2026-12-01T02:44:26.983280+00:00
+END g3 summarize two_pass ruler_L1024 pid=53832 exit=0 2026-12-01T02:44:29.657464+00:00
+START g3 lambada mode=fused pid=53796 2026-12-01T02:44:49.595306+00:00
+END g3 lambada mode=fused pid=53796 exit=0 2026-12-01T03:36:54.510900+00:00
+START g3 ruler mode=fused L=1024 pid=55072 2026-12-01T03:36:54.514595+00:00
+END g3 ruler mode=fused L=1024 pid=55072 exit=0 2026-12-01T03:40:43.514259+00:00
+START g3 ruler mode=fused L=2048 pid=53236 2026-12-01T03:40:43.516269+00:00
+END g3 ruler mode=fused L=2048 pid=53236 exit=0 2026-12-01T03:45:16.015172+00:00
+ERRTAIL g3 ruler mode=fused L=2048 :: [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2090 > 2048). Running this sequence through the model will result in indexing errors
+START g3 ruler mode=fused L=4096 pid=40180 2026-12-01T03:45:16.021854+00:00
+END g3 ruler mode=fused L=4096 pid=40180 exit=0 2026-12-01T03:49:14.641305+00:00
+ERRTAIL g3 ruler mode=fused L=4096 :: [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (4134 > 2048). Running this sequence through the model will result in indexing errors
+START g3 lambada mode=two_pass pid=46132 2026-12-01T03:49:14.646926+00:00
+END g3 lambada mode=two_pass pid=46132 exit=0 2026-12-01T04:36:55.129671+00:00
+START g3 ruler mode=two_pass L=1024 pid=46280 2026-12-01T04:36:55.145742+00:00
+END g3 ruler mode=two_pass L=1024 pid=46280 exit=0 2026-12-01T04:41:55.152336+00:00
+START g3 ruler mode=two_pass L=2048 pid=17160 2026-12-01T04:41:55.168628+00:00
+END g3 ruler mode=two_pass L=2048 pid=17160 exit=0 2026-12-01T04:47:00.622209+00:00
+ERRTAIL g3 ruler mode=two_pass L=2048 :: [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2090 > 2048). Running this sequence through the model will result in indexing errors
+START g3 ruler mode=two_pass L=4096 pid=41080 2026-12-01T04:47:00.633363+00:00
+END g3 ruler mode=two_pass L=4096 pid=41080 exit=0 2026-12-01T04:50:31.641124+00:00
+ERRTAIL g3 ruler mode=two_pass L=4096 :: [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (4134 > 2048). Running this sequence through the model will result in indexing errors
+START g3 lambada mode=reference pid=56108 2026-12-01T04:50:31.643888+00:00
+END g3 lambada mode=reference pid=56108 exit=0 2026-12-01T05:43:24.448578+00:00
+START g3 ruler mode=reference L=1024 pid=50252 2026-12-01T05:43:24.464739+00:00
+END g3 ruler mode=reference L=1024 pid=50252 exit=0 2026-12-01T05:47:20.401442+00:00
+START g3 ruler mode=reference L=2048 pid=49332 2026-12-01T05:47:20.406455+00:00
+END g3 ruler mode=reference L=2048 pid=49332 exit=0 2026-12-01T05:50:55.815769+00:00
+ERRTAIL g3 ruler mode=reference L=2048 :: [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2090 > 2048). Running this sequence through the model will result in indexing errors
+START g3 ruler mode=reference L=4096 pid=35268 2026-12-01T05:50:55.819775+00:00
+END g3 ruler mode=reference L=4096 pid=35268 exit=0 2026-12-01T05:53:35.237949+00:00
+ERRTAIL g3 ruler mode=reference L=4096 :: [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (4134 > 2048). Running this sequence through the model will result in indexing errors
+START g3 summarize fused lambada pid=49692 2026-12-01T05:53:35.262667+00:00
+END g3 summarize fused lambada pid=49692 exit=0 2026-12-01T05:54:42.705495+00:00
+START g3 summarize fused ruler_L1024 pid=50656 2026-12-01T05:54:42.711389+00:00
+END g3 summarize fused ruler_L1024 pid=50656 exit=0 2026-12-01T05:54:44.968343+00:00
+START g3 summarize fused ruler_L2048 pid=46112 2026-12-01T05:54:44.971085+00:00
+END g3 summarize fused ruler_L2048 pid=46112 exit=0 2026-12-01T05:54:47.283361+00:00
+START g3 summarize fused ruler_L4096 pid=50972 2026-12-01T05:54:47.285361+00:00
+END g3 summarize fused ruler_L4096 pid=50972 exit=0 2026-12-01T05:54:49.592152+00:00
+START g3 summarize two_pass lambada pid=10204 2026-12-01T05:54:49.595156+00:00
+END g3 summarize two_pass lambada pid=10204 exit=0 2026-12-01T05:55:52.920100+00:00
+START g3 summarize two_pass ruler_L1024 pid=39916 2026-12-01T05:55:52.924109+00:00
+END g3 summarize two_pass ruler_L1024 pid=39916 exit=0 2026-12-01T05:55:55.194208+00:00
+START g3 summarize two_pass ruler_L2048 pid=39600 2026-12-01T05:55:55.200765+00:00
+END g3 summarize two_pass ruler_L2048 pid=39600 exit=0 2026-12-01T05:55:57.558238+00:00
+START g3 summarize two_pass ruler_L4096 pid=2952 2026-12-01T05:55:57.560782+00:00
+END g3 summarize two_pass ruler_L4096 pid=2952 exit=0 2026-12-01T05:55:59.926129+00:00

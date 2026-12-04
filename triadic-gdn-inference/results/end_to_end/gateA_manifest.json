@@ -1,0 +1,38 @@
+﻿{
+    "analyzers":  [
+                      {
+                          "exit":  0,
+                          "cmd":  "analyze_profile.py --gate-a"
+                      },
+                      {
+                          "exit":  0,
+                          "cmd":  "analyze_profile.py --compare"
+                      }
+                  ],
+    "schema_version":  "gateA_orchestration_v1",
+    "fp_fusion":  "0",
+    "runs":  [
+                 {
+                     "exit":  "NOT_CAPTURED",
+                     "run_id":  "fused_r1",
+                     "elapsed_seconds":  105.7,
+                     "mode":  "fused",
+                     "pid":  23416
+                 },
+                 {
+                     "exit":  "NOT_CAPTURED",
+                     "run_id":  "two_pass_r1",
+                     "elapsed_seconds":  107,
+                     "mode":  "two_pass",
+                     "pid":  32752
+                 }
+             ],
+    "mode_order":  [
+                       "fused",
+                       "two_pass"
+                   ],
+    "created_utc":  "2026-11-27T06:42:00+08:00",
+    "orchestrator_pid":  42956,
+    "logging_gap":  "orchestrator wrote START/END and manifest to wrong base path; recovered from artifacts; child exit codes not directly captured",
+    "head":  "c8c645ead4ec98d94be1a0826250f62c5380b1d1"
+}

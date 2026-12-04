@@ -1,0 +1,20 @@
+# CA G5 pluggable-probe re-diff (current code)
+
+Gate: `TRITON_DEFAULT_FP_FUSION=0 python -m pytest tests/ -q` → 90 passed (30.53s); AST parse → AST_OK; CPU-only synthetic pair tests used for F1/F5/F6/F8.
+
+1. F1 PASS — `analyze` builds `env_rows` without mixed sorting (`pluggable_probe.py:302-312`); synthetic tf32 analysis returned baseline `tf32_precision=highest` + candidate `high`, no TypeError.
+2. F2 PASS — `_arm_filename` embeds candidate (`:338-342`); baseline child gets `--candidate` (`:372-373`) and writes per-method file (`:455-460`); analyze reads `opt_p_baseline_{method}_pair*.json` (`:255`); no cross-method reuse path.
+3. F3 PASS (same-arm plan-vs-plan) — parent O_EXCL claim (`:374-385`) is held through child (`:386-404`); skip validates (`:360-368`); duplicate same-arm plans cannot both launch. Residual: child `dst.exists()`→`os.replace` (`:461-465`) is still TOCTOU for direct `--run`/orphan; stale claim has no liveness recovery; per-arm claims do not serialize different pairs/candidates (no global GPU lock), so concurrent plan invocations can contend and invalidate timing. Non-blocking only if `--run` is internal-only and plans are run serially.
+4. F4 PASS on zero-crossing — `ci_gain_lo <= 0`→NO_EFFECT (`:229-230`); MARGINAL only when point≥5 and CI lower>0; test `:215` expects NO_EFFECT. Residual: no `<10%` upper bound; `(0.01,0.25,0.15)`→MARGINAL though plan says 5–10%; add `point<GAIN_CONFIRM` or erratum.
+5. F5 PASS — any `guardrail_fail` sets `guardrail_failed` (`:287-288`) and returns GUARDRAIL_FAIL/P2_CAPTURE_INFEASIBLE with no CI (`:290-295`); synthetic 9/10 with one 30% rel_logits failure → GUARDRAIL_FAIL, no `ci95_gain`. Residual: all graph failures (including token/rel_logits) map to P2_CAPTURE_INFEASIBLE; distinguish `method_valid=False` from a numerical guardrail failure.
+6. F6 PASS — graph infeasible payload has no timing (`:117-124`, `:183-204`); `_method_infeasible_ok` accepts (`:426-432`); analyze maps `method_valid=False` to P2_CAPTURE_INFEASIBLE with no CI (`:261-266`, `:290-295`); synthetic confirmed.
+7. F7 FAIL (NEW BLOCKING) — `_state_tensors_rebind` resets states, then calls `gpt.decode_step` with `_STATE` empty; dispatch takes prefill (`triadic_gdn_decode.py:180-182`), and `get_state_snapshot` returns clones (`:74-81`), so `ids_before != ids_after` is always True. Fake bridges with empty state and with populated in-place (non-rebinding) state both returned True. Graph is always declared infeasible; the decision is not evidence-based (the bridge's `conv_hist` rebinding is real by inspection, but this probe would also flag a legal in-place bridge). `capture_attempted_unverified` (`:121-124`) never calls `torch.cuda.graph`; a valid rebinding check, not a false-positive probe, is what the plan's "honest infeasible" requires.
+8. F8 PASS — `token_hash` compared (`:272-273`); synthetic mismatch → GUARDRAIL_FAIL. Residual: seed/method/pair/schema not checked.
+9. F9 PASS — effective `tf32_precision` recorded every run (`:125`, `:155-156`), `tf32_requested` separate; env rows both arms (`:302-312`); synthetic tf32 shows both. Residual: fields are top-level, not `env.*`; env only pair0; the guardrail-fail return (`:290-295`) omits env entirely.
+10. F10 PASS — payload `run_id` (`:151`, `:190`), summary `abort_reason` (`:415-417`). Residual: run_id deterministic per (method,pair), not retry-unique; summary lacks run_id; baseline run_id collides across candidates.
+11. F11 PASS — `SEED_BASE=202611300` (`:50`, `:357`); bootstrap seed `20261130` (`:51`).
+12. F12 PASS — `pairs<10` rejected in `run_plan` (`:347-348`) and `--plan`/`--analyze` (`:474-480`).
+13. F20 PASS — test `:206-215` now pins CI-contains-0→NO_EFFECT; 90 passed, AST_OK. Residual: no analyze/rebind/boundary tests; exact 10% gain can compute 0.099999… and demote (prior F15), and F7 is untested.
+14. No other new blocking issue found; F1/F2/F3/F4/F5/F6/F8-F12/F20 fixes are effective.
+
+CA_VERDICT: FAIL (F7 rebind legality probe always returns True—cannot distinguish legal in-place state from rebinding; P2 infeasibility is not honestly established; "capture_attempted_unverified" never attempts capture)

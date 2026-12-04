@@ -1,0 +1,361 @@
+{
+  "schema_version": "artifact_index_v1",
+  "created_utc": "2026-11-30T18:53:08.072514+00:00",
+  "read_only": true,
+  "note": "glob + metadata extraction only; no data copied",
+  "families": {
+    "gateA": {
+      "pattern": "gateA_*_meta.json",
+      "n": 2,
+      "rows": [
+        {
+          "file": "gateA_fused_r1_meta.json",
+          "run_id": "fused_r1",
+          "mode": "fused",
+          "length": 64,
+          "steps": 2,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "gateA_two_pass_r1_meta.json",
+          "run_id": "two_pass_r1",
+          "mode": "two_pass",
+          "length": 64,
+          "steps": 2,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24
+        }
+      ]
+    },
+    "formal_t3": {
+      "pattern": "formal_L*_r?_meta.json",
+      "n": 12,
+      "rows": [
+        {
+          "file": "formal_L128_fused_r1_meta.json",
+          "run_id": "L128_fused_r1",
+          "mode": "fused",
+          "length": 128,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L128_fused_r2_meta.json",
+          "run_id": "L128_fused_r2",
+          "mode": "fused",
+          "length": 128,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L128_fused_r3_meta.json",
+          "run_id": "L128_fused_r3",
+          "mode": "fused",
+          "length": 128,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L128_two_pass_r1_meta.json",
+          "run_id": "L128_two_pass_r1",
+          "mode": "two_pass",
+          "length": 128,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L128_two_pass_r2_meta.json",
+          "run_id": "L128_two_pass_r2",
+          "mode": "two_pass",
+          "length": 128,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L128_two_pass_r3_meta.json",
+          "run_id": "L128_two_pass_r3",
+          "mode": "two_pass",
+          "length": 128,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L512_fused_r1_meta.json",
+          "run_id": "L512_fused_r1",
+          "mode": "fused",
+          "length": 512,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L512_fused_r2_meta.json",
+          "run_id": "L512_fused_r2",
+          "mode": "fused",
+          "length": 512,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L512_fused_r3_meta.json",
+          "run_id": "L512_fused_r3",
+          "mode": "fused",
+          "length": 512,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L512_two_pass_r1_meta.json",
+          "run_id": "L512_two_pass_r1",
+          "mode": "two_pass",
+          "length": 512,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L512_two_pass_r2_meta.json",
+          "run_id": "L512_two_pass_r2",
+          "mode": "two_pass",
+          "length": 512,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        },
+        {
+          "file": "formal_L512_two_pass_r3_meta.json",
+          "run_id": "L512_two_pass_r3",
+          "mode": "two_pass",
+          "length": 512,
+          "steps": 8,
+          "stage_status": "available",
+          "finite": true,
+          "state_count": 24,
+          "smoke": false
+        }
+      ]
+    },
+    "e14_census": {
+      "pattern": "e14_kernel_census.json",
+      "n": 1,
+      "rows": [
+        {
+          "file": "e14_kernel_census.json",
+          "top_keys": [
+            "configs",
+            "excluded",
+            "h8_mode_consistency",
+            "n_traces",
+            "note",
+            "registered_rule",
+            "schema_version",
+            "traces"
+          ]
+        }
+      ]
+    },
+    "opt3": {
+      "pattern": "opt3_*.json",
+      "n": 9,
+      "rows": [
+        {
+          "file": "opt3_L128_fused_r1.json",
+          "run_id": "L128_fused_r1",
+          "mode": "fused",
+          "length": 128,
+          "smoke": false,
+          "a_step_k16_us": 144926.75415628278,
+          "d_ratio_k16": 1.9589196728475837,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "opt3_L128_fused_r2.json",
+          "run_id": "L128_fused_r2",
+          "mode": "fused",
+          "length": 128,
+          "smoke": false,
+          "a_step_k16_us": 145150.68749703155,
+          "d_ratio_k16": 1.9619464944248213,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "opt3_L128_two_pass_r1.json",
+          "run_id": "L128_two_pass_r1",
+          "mode": "two_pass",
+          "length": 128,
+          "smoke": false,
+          "a_step_k16_us": 156617.545823489,
+          "d_ratio_k16": 2.0633907200438584,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "opt3_L128_two_pass_r2.json",
+          "run_id": "L128_two_pass_r2",
+          "mode": "two_pass",
+          "length": 128,
+          "smoke": false,
+          "a_step_k16_us": 151151.84167128368,
+          "d_ratio_k16": 1.9913816538382367,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "opt3_L512_fused_r1.json",
+          "run_id": "L512_fused_r1",
+          "mode": "fused",
+          "length": 512,
+          "smoke": false,
+          "a_step_k16_us": 160001.13333575428,
+          "d_ratio_k16": 1.8847832318591402,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "opt3_L512_fused_r2.json",
+          "run_id": "L512_fused_r2",
+          "mode": "fused",
+          "length": 512,
+          "smoke": false,
+          "a_step_k16_us": 158265.68958194306,
+          "d_ratio_k16": 1.864340031121592,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "opt3_L512_two_pass_r1.json",
+          "run_id": "L512_two_pass_r1",
+          "mode": "two_pass",
+          "length": 512,
+          "smoke": false,
+          "a_step_k16_us": 161844.82291767685,
+          "d_ratio_k16": 2.109936939974407,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "opt3_L512_two_pass_r2.json",
+          "run_id": "L512_two_pass_r2",
+          "mode": "two_pass",
+          "length": 512,
+          "smoke": false,
+          "a_step_k16_us": 158817.16250441968,
+          "d_ratio_k16": 2.070465967517791,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        },
+        {
+          "file": "opt3_smoke_opt3.json",
+          "run_id": "smoke_opt3",
+          "mode": "fused",
+          "length": 128,
+          "smoke": true,
+          "a_step_k16_us": 152907.4083470429,
+          "d_ratio_k16": 2.066791132382343,
+          "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+          "final_logits_finite": true,
+          "state_count": 24
+        }
+      ]
+    },
+    "opt4": {
+      "pattern": "opt4_*.json",
+      "n": 3,
+      "rows": [
+        {
+          "file": "opt4_r1_full.json",
+          "run_id": "r1_full",
+          "smoke": false,
+          "aggregate_util_vs_spec": 0.5682606247144277,
+          "aggregate_verdict": "WEIGHT_STREAM_SUB_ROOFLINE",
+          "per_step_weight_stream_us": 12012.518998235464
+        },
+        {
+          "file": "opt4_r2_full.json",
+          "run_id": "r2_full",
+          "smoke": false,
+          "aggregate_util_vs_spec": 0.6252749007536165,
+          "aggregate_verdict": "WEIGHT_STREAM_MEMORY_BOUND_CONFIRMED",
+          "per_step_weight_stream_us": 10184.156000614166
+        },
+        {
+          "file": "opt4_smoke_opt4.json",
+          "run_id": "smoke_opt4",
+          "smoke": true,
+          "aggregate_util_vs_spec": 0.29646493655265543,
+          "aggregate_verdict": "WEIGHT_STREAM_FAR_OFF_ROOFLINE",
+          "per_step_weight_stream_us": 4863.280011340976
+        }
+      ]
+    },
+    "correctness": {
+      "pattern": "phase1_correctness_state_snapshot.json",
+      "n": 1,
+      "rows": [
+        {
+          "file": "phase1_correctness_state_snapshot.json",
+          "top_keys": [
+            "correctness_pass",
+            "finite_ok",
+            "fused_run_id",
+            "layers",
+            "max_abs_diff",
+            "max_abs_two_pass",
+            "mode_pair",
+            "note",
+            "reference_denominator",
+            "rel_logits",
+            "rel_threshold",
+            "schema_version",
+            "state_count",
+            "state_count_ok",
+            "two_pass_run_id"
+          ]
+        }
+      ]
+    }
+  }
+}

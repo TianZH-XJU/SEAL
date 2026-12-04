@@ -1,0 +1,14 @@
+{
+  "block_size": 65536,
+  "vocab_size": 32000,
+  "n_layer": 24,
+  "n_embd": 1024,
+  "ffn_intermediate_size": 2816,
+  "mixer": "gdn",
+  "second_key_dim": 4,
+  "n_head": 8,
+  "n_kv_head": 0,
+  "rope_theta": 10000.0,
+  "gate_rank": 128,
+  "init_seed": 1337
+}

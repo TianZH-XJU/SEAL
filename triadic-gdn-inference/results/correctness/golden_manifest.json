@@ -1,0 +1,734 @@
+[
+  {
+    "stem": "golden_T128_E2",
+    "T": 128,
+    "E": 2,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      128,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      2,
+      128,
+      128
+    ],
+    "o_sha256": "8c9e2fa168af7a063d6794f23a114290f6a8db711510446620bc3bc25caa6964",
+    "S_sha256": "b6b9d7d857e76496c7eda1a41b2e9aee7ea3ce0582083f7c84f02741b3e3430f",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.616908+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T128_E2_nz",
+    "T": 128,
+    "E": 2,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      128,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      2,
+      128,
+      128
+    ],
+    "o_sha256": "aa26cbe600ef8a3dda25ed7a35165eba2344b67e11f8c3793c1315e68ad7f179",
+    "S_sha256": "25aaf5f8ca00e0b7c74d9026e0b88e6d938206d3e1526ab07ec6efb2f0c40a51",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.801613+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T128_E4",
+    "T": 128,
+    "E": 4,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      128,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "278f54ae0dc55847842b56dbbf68c0aa87a10c5febc8c99d03e8b0f20c761444",
+    "S_sha256": "a9aeedb23ac35ac0b6a6b9ef8145263738ef3a1ffe08fed470308f646380bd81",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:30.522874+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T128_E4_nz",
+    "T": 128,
+    "E": 4,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      128,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "b9e5354285ff3146472ba8141ad700d7896e5b32ffee0af34541b5f1d9f7cd6b",
+    "S_sha256": "061c08942f99ed391084301047456fcdeccaaff3560a86ebb288e180490b4001",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:30.752604+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T128_E8",
+    "T": 128,
+    "E": 8,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      128,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      8,
+      128,
+      128
+    ],
+    "o_sha256": "3dd2eb14084633c94100d64555b6fff92d42dd620bb1d7bba74d2a52eb40f01b",
+    "S_sha256": "d962b97eaa520d983af9879742e38081ac33ca7de00d70eaeea057ecdbd5e606",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:14.552052+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T128_E8_nz",
+    "T": 128,
+    "E": 8,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      128,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      8,
+      128,
+      128
+    ],
+    "o_sha256": "be2393588f1b8b041e683230520199d78f64767d44f22fba819c2369a96727cc",
+    "S_sha256": "6042e638f37ed6c61fe39883d09bd3f9d420ea1f2cc4bf85fb420a6be0567650",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:14.799414+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T16_E2",
+    "T": 16,
+    "E": 2,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      16,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      2,
+      128,
+      128
+    ],
+    "o_sha256": "2b195c200eb3e66ae528709f5f901f7b821c777feee5af8151bba4c687a6c4ba",
+    "S_sha256": "554cf28df06cbe8fc10687a120d71dbba90a9dd0c0afa4610849d84ef629682a",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.415128+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T16_E2_nz",
+    "T": 16,
+    "E": 2,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      16,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      2,
+      128,
+      128
+    ],
+    "o_sha256": "707989615f5e010d72d3750ce1f91ea49dd907a649ca0ed71d782712beb8314e",
+    "S_sha256": "7fccea96068190a910b8c34ac574da32c1f21c369f264f7dd75cc5355db64b52",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.454237+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T16_E4",
+    "T": 16,
+    "E": 4,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      16,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "9302e7f2d4d7f5043b84784d03bf113bc91689c4ee37574f33ac583ad3a32ea1",
+    "S_sha256": "31981407759e35338ded4058d056ae69582152408ab49d000e90d400fce045a3",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:30.249863+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T16_E4_nz",
+    "T": 16,
+    "E": 4,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      16,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "ba4cdf0be78eece451f4162b144cef62820f8c15e45ec1b4f4d253049a6a3f40",
+    "S_sha256": "44fe7b2a2041e95ed1c36c0bac7cb51af519299806bc91e98c233cd8605de38a",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:30.322279+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T16_E8",
+    "T": 16,
+    "E": 8,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      16,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      8,
+      128,
+      128
+    ],
+    "o_sha256": "617f5feaf80bad83a2afccad1a66c7e216e0e03239bda09c89b1796015d905ca",
+    "S_sha256": "2fb3ac9bc4328d776a62f7bf6271b3b643608f81960fc74afbba530fd7b8675e",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:14.176892+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T16_E8_nz",
+    "T": 16,
+    "E": 8,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      16,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      8,
+      128,
+      128
+    ],
+    "o_sha256": "84e128a27cbae04038812b2b5330c674e9b0860e83e4b227b8befdc1ce3dfec5",
+    "S_sha256": "d9387f6170c407079b93843a5ca48adbc8fe873314e7668d017dc2a42e037c3b",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:14.260406+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T1_E2",
+    "T": 1,
+    "E": 2,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      1,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      2,
+      128,
+      128
+    ],
+    "o_sha256": "0c0fc6345153e9d69e19eb156625b9470ad24c816ac58b77ddc16f7d74953656",
+    "S_sha256": "2208b1bff611f916765fafb244202e9e4e649591097f231444c1504772d183e5",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.290984+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T1_E2_nz",
+    "T": 1,
+    "E": 2,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      1,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      2,
+      128,
+      128
+    ],
+    "o_sha256": "77d70efff1d3b07003d2a09da02c296fb5ec5fe14d54bb32c29429200338330a",
+    "S_sha256": "083edbe11e78ce1ee5c36fffb33375722cae121fee77cee1df2424f1f034aa8b",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.312994+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T1_E4",
+    "T": 1,
+    "E": 4,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      1,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "ba19832626a217c9802d205d08f59490e1e53d470231adc7470f1d92e4f64985",
+    "S_sha256": "b2bf0767ad73dbc0a531933de99ec0f489cf82319627cfe6605991fe34ae2c04",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:30.048702+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T1_E4_def",
+    "T": 1,
+    "E": 4,
+    "nonzero_state": false,
+    "default_scale": true,
+    "o_shape": [
+      1,
+      1,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "e998e66dd3504e4966c7437373205dd2da0c6df4766ae722ebed0fb4c5b65d4c",
+    "S_sha256": "9cf89595df61c20d21564d433db451d3a67b0239489920c993edff611c4aa34f",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:49.993588+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T1_E4_nz",
+    "T": 1,
+    "E": 4,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      1,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "c3ce8823b75e7ffcdb176654fae1ee5df4cc3e2b11ba487f2ea0a924abc81c3c",
+    "S_sha256": "cd4bcb7f6a6282f123c33bd6873d00f5ae862c076ffb332c965d8ecdb8575e2b",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:30.091483+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T1_E4_nz_def",
+    "T": 1,
+    "E": 4,
+    "nonzero_state": true,
+    "default_scale": true,
+    "o_shape": [
+      1,
+      1,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "22ce7abe5854d97d77f8649712bb4322d7c8c246259719114cbdeaa7b61ada86",
+    "S_sha256": "3c4ae58c690734f12119d6b35ffa5126e22f611f2cb005833cd8aaa394ffd039",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:50.037350+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T1_E8",
+    "T": 1,
+    "E": 8,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      1,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      8,
+      128,
+      128
+    ],
+    "o_sha256": "fa37553540a1d0b592e9b2aa81891abef134370444ad4d9683929e3931c60ea9",
+    "S_sha256": "c0726bd8c0bff9ead534794c69e97d3d67fb6b705eb9825f784c97fe5825612f",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.859620+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T1_E8_nz",
+    "T": 1,
+    "E": 8,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      1,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      8,
+      128,
+      128
+    ],
+    "o_sha256": "46d75b41f7179fd1370af7a2d376f9a20252d809c1c7c29ec6908ebbb4dba636",
+    "S_sha256": "0e7587ae803fc212ec3e8fc0e445569fb94a75685b722db4685dc62f6a447bde",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.908387+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T2_E2",
+    "T": 2,
+    "E": 2,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      2,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      2,
+      128,
+      128
+    ],
+    "o_sha256": "43f83b0599ca50ad6b48f77fc161fc8d7fd30a914bc3de6e72d788f35de66ea4",
+    "S_sha256": "07ee1c40affae3e919af4e23c376e33178a96744784ae7679da024157b8b238d",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.342690+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T2_E2_nz",
+    "T": 2,
+    "E": 2,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      2,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      2,
+      128,
+      128
+    ],
+    "o_sha256": "cb06fd2159fc54ee07f73a9b42579965ffa505d3fe315b9aa5059ffb7098729c",
+    "S_sha256": "2bc3a3afca0073fe82e1d7959a0c2a1b8582cdf56653ed53a0d1ccc1db9c7176",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.371655+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T2_E4",
+    "T": 2,
+    "E": 4,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      2,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "ca9a17ad59cba7431751bd6b4565820898cd462a109837c9e43dcf7fd795313e",
+    "S_sha256": "d0c744f4227064062a90fb40dc6f780df599a01d19d22c0803c99355be1e2666",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:30.135380+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T2_E4_def",
+    "T": 2,
+    "E": 4,
+    "nonzero_state": false,
+    "default_scale": true,
+    "o_shape": [
+      1,
+      2,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "6ed1d7bb19aebb47ee8162b688e7242b3a57a822d7ae251aa9a8882b6ec3afed",
+    "S_sha256": "b46a9871e711a847848ed7f6b3dd91c7cd59ecdc9e3776ff201a1db22eb800b0",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:50.086095+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T2_E4_nz",
+    "T": 2,
+    "E": 4,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      2,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "dec44c2f5614373fb5f40bdf518ff93f47b8d7b170b165b17df6564a32a54ce4",
+    "S_sha256": "b210ed83d6db1f858a482efc3d0ae03b4129860c0c2a003624d36841e3b4fe96",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:30.178194+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T2_E4_nz_def",
+    "T": 2,
+    "E": 4,
+    "nonzero_state": true,
+    "default_scale": true,
+    "o_shape": [
+      1,
+      2,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      4,
+      128,
+      128
+    ],
+    "o_sha256": "e42308eddb2f614e55b57dfe3a15cfb9d9e7140d50f853b36710e2e9a2ac4bbd",
+    "S_sha256": "55945c021bf28675fd468e2ab1aedc10cbc42ec4114a4ca3418f5ff3826b683a",
+    "finite": true,
+    "created_utc": "2026-11-25T18:39:50.130284+00:00",
+    "fp_fusion": "0"
+  },
+  {
+    "stem": "golden_T2_E8",
+    "T": 2,
+    "E": 8,
+    "nonzero_state": false,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      2,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      8,
+      128,
+      128
+    ],
+    "o_sha256": "a129aa862ace075ca950aff13ca012d1ac69b9e4d96e30a4e407f6038b2573e9",
+    "S_sha256": "5cdc19de667369ff2212fdf40650e0dbdd909c15dd4fbb786b99a63e2b771c33",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:13.977835+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  },
+  {
+    "stem": "golden_T2_E8_nz",
+    "T": 2,
+    "E": 8,
+    "nonzero_state": true,
+    "default_scale": false,
+    "o_shape": [
+      1,
+      2,
+      8,
+      128
+    ],
+    "S_shape": [
+      1,
+      8,
+      8,
+      128,
+      128
+    ],
+    "o_sha256": "fa2d88e860da338552c48a75003a391b2f1d0a010f641e58745bcc0098ff73b9",
+    "S_sha256": "2dbccf1ff1a0f7c66c6dd1e62f118a288992f8a8d1059076fbafaf4f23eab780",
+    "finite": true,
+    "created_utc": "2026-11-25T18:44:14.051117+00:00",
+    "fp_fusion": "0",
+    "status": "PRE_GENERATED_FROZEN_UNUSED",
+    "unlock_condition": "E4 fused >=1.2x over two-pass and EA/PS approval"
+  }
+]

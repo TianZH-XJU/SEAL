@@ -1,0 +1,974 @@
+{
+  "schema_version": "t4_plan_run_v1",
+  "created_utc": "2026-12-01T06:24:25.837708+00:00",
+  "config": "L512",
+  "blocks_planned": 50,
+  "seed_base": 2026112600,
+  "suffix": "_r2",
+  "rows": [
+    {
+      "block": 0,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 0,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 1,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 1,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 2,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 2,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 3,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 3,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 4,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 4,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 5,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 5,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 6,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 6,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 7,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 7,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 8,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 8,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 9,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 9,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 10,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 10,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 11,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 11,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 12,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 12,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 13,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 13,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 14,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 14,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 15,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 15,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 16,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 16,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 17,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 17,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 18,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 18,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 19,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 19,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 20,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 20,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 21,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 21,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 22,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 22,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 23,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 23,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 24,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 24,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 25,
+      "arm": "two_pass",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 25,
+      "arm": "fused",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 26,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 26,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 27,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 27,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 28,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 28,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 29,
+      "arm": "fused",
+      "order": 0,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 29,
+      "arm": "two_pass",
+      "order": 1,
+      "action": "skip_exists",
+      "exit": null
+    },
+    {
+      "block": 30,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 30,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 31,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 31,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 32,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 32,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 33,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 33,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 34,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 34,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 35,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 35,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 36,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 36,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 37,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 37,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 38,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 38,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 39,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 39,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 40,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 40,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 41,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 41,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 42,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 42,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 43,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 43,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 44,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 44,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 45,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 45,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 46,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 46,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 47,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 47,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 48,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 48,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 49,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 49,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    }
+  ],
+  "aborted": false,
+  "log_file": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\phase1_profile_rm_r2.log",
+  "reconciliation": {
+    "start": 200,
+    "end": 200,
+    "unmatched_start": [],
+    "orphan_end": [],
+    "counts_equal": true
+  },
+  "clock_samples": {
+    "start": [
+      "210, 405, 45, 6.60"
+    ],
+    "end": [
+      "367, 810, 48, 8.61"
+    ]
+  },
+  "clock_drift": {
+    "start_sm_mhz": 210.0,
+    "end_sm_mhz": 367.0,
+    "drift_pct": 74.76,
+    "rule": ">10% -> disclose clock drift in final report"
+  },
+  "partial_residue": []
+}

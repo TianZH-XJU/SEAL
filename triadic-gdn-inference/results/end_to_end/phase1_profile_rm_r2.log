@@ -1,0 +1,400 @@
+START t4plan L128 block0 two_pass pid=52216 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:31:22.914250+00:00
+END t4plan L128 block0 two_pass pid=52216 exit=0 attempt=1 2026-11-30T22:33:27.908851+00:00
+START t4plan L128 block0 fused pid=48764 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:33:27.916698+00:00
+END t4plan L128 block0 fused pid=48764 exit=0 attempt=1 2026-11-30T22:35:02.278792+00:00
+START t4plan L128 block1 fused pid=40680 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:35:02.288837+00:00
+END t4plan L128 block1 fused pid=40680 exit=0 attempt=1 2026-11-30T22:36:44.591272+00:00
+START t4plan L128 block1 two_pass pid=54672 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:36:44.600563+00:00
+END t4plan L128 block1 two_pass pid=54672 exit=0 attempt=1 2026-11-30T22:38:26.671114+00:00
+START t4plan L128 block2 two_pass pid=48516 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:38:26.680287+00:00
+END t4plan L128 block2 two_pass pid=48516 exit=0 attempt=1 2026-11-30T22:40:01.460656+00:00
+START t4plan L128 block2 fused pid=39464 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:40:01.467801+00:00
+END t4plan L128 block2 fused pid=39464 exit=0 attempt=1 2026-11-30T22:41:26.891527+00:00
+START t4plan L128 block3 fused pid=39668 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:41:26.900242+00:00
+END t4plan L128 block3 fused pid=39668 exit=0 attempt=1 2026-11-30T22:43:02.226035+00:00
+START t4plan L128 block3 two_pass pid=52044 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:43:02.233052+00:00
+END t4plan L128 block3 two_pass pid=52044 exit=0 attempt=1 2026-11-30T22:44:29.334894+00:00
+START t4plan L128 block4 fused pid=54728 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:44:29.340698+00:00
+END t4plan L128 block4 fused pid=54728 exit=0 attempt=1 2026-11-30T22:46:01.987112+00:00
+START t4plan L128 block4 two_pass pid=48316 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:46:01.993081+00:00
+END t4plan L128 block4 two_pass pid=48316 exit=0 attempt=1 2026-11-30T22:47:31.301431+00:00
+START t4plan L128 block5 fused pid=36760 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:47:31.307702+00:00
+END t4plan L128 block5 fused pid=36760 exit=0 attempt=1 2026-11-30T22:48:52.814795+00:00
+START t4plan L128 block5 two_pass pid=54852 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:48:52.821391+00:00
+END t4plan L128 block5 two_pass pid=54852 exit=0 attempt=1 2026-11-30T22:49:47.941810+00:00
+START t4plan L128 block6 two_pass pid=55456 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:49:47.944807+00:00
+END t4plan L128 block6 two_pass pid=55456 exit=0 attempt=1 2026-11-30T22:50:42.144886+00:00
+START t4plan L128 block6 fused pid=484 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:50:42.153220+00:00
+END t4plan L128 block6 fused pid=484 exit=0 attempt=1 2026-11-30T22:51:38.862343+00:00
+START t4plan L128 block7 two_pass pid=14348 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:51:38.868406+00:00
+END t4plan L128 block7 two_pass pid=14348 exit=0 attempt=1 2026-11-30T22:52:37.066705+00:00
+START t4plan L128 block7 fused pid=52136 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:52:37.072298+00:00
+END t4plan L128 block7 fused pid=52136 exit=0 attempt=1 2026-11-30T22:53:35.049296+00:00
+START t4plan L128 block8 two_pass pid=53480 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:53:35.054765+00:00
+END t4plan L128 block8 two_pass pid=53480 exit=0 attempt=1 2026-11-30T22:54:32.722324+00:00
+START t4plan L128 block8 fused pid=10836 attempt=1 order=['two_pass', 'fused'] 2026-11-30T22:54:32.725378+00:00
+END t4plan L128 block8 fused pid=10836 exit=0 attempt=1 2026-11-30T22:55:30.480055+00:00
+START t4plan L128 block9 fused pid=49672 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:55:30.483582+00:00
+END t4plan L128 block9 fused pid=49672 exit=0 attempt=1 2026-11-30T22:56:28.475063+00:00
+START t4plan L128 block9 two_pass pid=47988 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:56:28.479162+00:00
+END t4plan L128 block9 two_pass pid=47988 exit=0 attempt=1 2026-11-30T22:57:26.026941+00:00
+START t4plan L128 block10 fused pid=51136 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:57:26.029939+00:00
+END t4plan L128 block10 fused pid=51136 exit=0 attempt=1 2026-11-30T22:58:22.815469+00:00
+START t4plan L128 block10 two_pass pid=33980 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:58:22.819471+00:00
+END t4plan L128 block10 two_pass pid=33980 exit=0 attempt=1 2026-11-30T22:59:48.813419+00:00
+START t4plan L128 block11 fused pid=28284 attempt=1 order=['fused', 'two_pass'] 2026-11-30T22:59:48.823420+00:00
+END t4plan L128 block11 fused pid=28284 exit=0 attempt=1 2026-11-30T23:01:22.810713+00:00
+START t4plan L128 block11 two_pass pid=51956 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:01:22.815103+00:00
+END t4plan L128 block11 two_pass pid=51956 exit=0 attempt=1 2026-11-30T23:03:03.333714+00:00
+START t4plan L128 block12 two_pass pid=33588 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:03:03.344522+00:00
+END t4plan L128 block12 two_pass pid=33588 exit=0 attempt=1 2026-11-30T23:04:49.046221+00:00
+START t4plan L128 block12 fused pid=39544 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:04:49.054965+00:00
+END t4plan L128 block12 fused pid=39544 exit=0 attempt=1 2026-11-30T23:06:32.939076+00:00
+START t4plan L128 block13 fused pid=46660 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:06:32.949593+00:00
+END t4plan L128 block13 fused pid=46660 exit=0 attempt=1 2026-11-30T23:08:02.659087+00:00
+START t4plan L128 block13 two_pass pid=39428 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:08:02.665868+00:00
+END t4plan L128 block13 two_pass pid=39428 exit=0 attempt=1 2026-11-30T23:09:35.720717+00:00
+START t4plan L128 block14 two_pass pid=49168 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:09:35.728800+00:00
+END t4plan L128 block14 two_pass pid=49168 exit=0 attempt=1 2026-11-30T23:11:21.921583+00:00
+START t4plan L128 block14 fused pid=49692 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:11:21.934001+00:00
+END t4plan L128 block14 fused pid=49692 exit=0 attempt=1 2026-11-30T23:13:11.263392+00:00
+START t4plan L128 block15 two_pass pid=54548 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:13:11.275338+00:00
+END t4plan L128 block15 two_pass pid=54548 exit=0 attempt=1 2026-11-30T23:15:00.144339+00:00
+START t4plan L128 block15 fused pid=37976 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:15:00.157216+00:00
+END t4plan L128 block15 fused pid=37976 exit=0 attempt=1 2026-11-30T23:16:37.784549+00:00
+START t4plan L128 block16 fused pid=17160 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:16:37.788559+00:00
+END t4plan L128 block16 fused pid=17160 exit=0 attempt=1 2026-11-30T23:17:32.350625+00:00
+START t4plan L128 block16 two_pass pid=47508 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:17:32.356344+00:00
+END t4plan L128 block16 two_pass pid=47508 exit=0 attempt=1 2026-11-30T23:18:40.820018+00:00
+START t4plan L128 block17 two_pass pid=48972 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:18:40.837951+00:00
+END t4plan L128 block17 two_pass pid=48972 exit=0 attempt=1 2026-11-30T23:20:00.513127+00:00
+START t4plan L128 block17 fused pid=54988 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:20:00.520104+00:00
+END t4plan L128 block17 fused pid=54988 exit=0 attempt=1 2026-11-30T23:21:05.766477+00:00
+START t4plan L128 block18 two_pass pid=55272 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:21:05.773188+00:00
+END t4plan L128 block18 two_pass pid=55272 exit=0 attempt=1 2026-11-30T23:22:17.341719+00:00
+START t4plan L128 block18 fused pid=45164 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:22:17.346340+00:00
+END t4plan L128 block18 fused pid=45164 exit=0 attempt=1 2026-11-30T23:23:26.682725+00:00
+START t4plan L128 block19 two_pass pid=39584 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:23:26.688100+00:00
+END t4plan L128 block19 two_pass pid=39584 exit=0 attempt=1 2026-11-30T23:24:44.492823+00:00
+START t4plan L128 block19 fused pid=20844 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:24:44.499808+00:00
+END t4plan L128 block19 fused pid=20844 exit=0 attempt=1 2026-11-30T23:26:00.536442+00:00
+START t4plan L128 block20 fused pid=55704 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:26:00.548667+00:00
+END t4plan L128 block20 fused pid=55704 exit=0 attempt=1 2026-11-30T23:27:10.031330+00:00
+START t4plan L128 block20 two_pass pid=54224 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:27:10.035413+00:00
+END t4plan L128 block20 two_pass pid=54224 exit=0 attempt=1 2026-11-30T23:28:28.385148+00:00
+START t4plan L128 block21 two_pass pid=50340 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:28:28.392607+00:00
+END t4plan L128 block21 two_pass pid=50340 exit=0 attempt=1 2026-11-30T23:29:47.067849+00:00
+START t4plan L128 block21 fused pid=41080 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:29:47.074338+00:00
+END t4plan L128 block21 fused pid=41080 exit=0 attempt=1 2026-11-30T23:31:07.289252+00:00
+START t4plan L128 block22 two_pass pid=55288 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:31:07.296833+00:00
+END t4plan L128 block22 two_pass pid=55288 exit=0 attempt=1 2026-11-30T23:32:22.487959+00:00
+START t4plan L128 block22 fused pid=51348 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:32:22.496331+00:00
+END t4plan L128 block22 fused pid=51348 exit=0 attempt=1 2026-11-30T23:33:26.636583+00:00
+START t4plan L128 block23 two_pass pid=29416 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:33:26.642219+00:00
+END t4plan L128 block23 two_pass pid=29416 exit=0 attempt=1 2026-11-30T23:34:46.604605+00:00
+START t4plan L128 block23 fused pid=53036 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:34:46.620284+00:00
+END t4plan L128 block23 fused pid=53036 exit=0 attempt=1 2026-11-30T23:36:09.258184+00:00
+START t4plan L128 block24 two_pass pid=54960 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:36:09.266801+00:00
+END t4plan L128 block24 two_pass pid=54960 exit=0 attempt=1 2026-11-30T23:37:28.752029+00:00
+START t4plan L128 block24 fused pid=2824 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:37:28.758371+00:00
+END t4plan L128 block24 fused pid=2824 exit=0 attempt=1 2026-11-30T23:38:42.010540+00:00
+START t4plan L128 block25 two_pass pid=41516 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:38:42.017624+00:00
+END t4plan L128 block25 two_pass pid=41516 exit=0 attempt=1 2026-11-30T23:40:15.282212+00:00
+START t4plan L128 block25 fused pid=16468 attempt=1 order=['two_pass', 'fused'] 2026-11-30T23:40:15.298781+00:00
+END t4plan L128 block25 fused pid=16468 exit=0 attempt=1 2026-11-30T23:42:04.171853+00:00
+START t4plan L128 block26 fused pid=55736 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:42:04.178902+00:00
+END t4plan L128 block26 fused pid=55736 exit=0 attempt=1 2026-11-30T23:43:46.837989+00:00
+START t4plan L128 block26 two_pass pid=53400 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:43:46.845698+00:00
+END t4plan L128 block26 two_pass pid=53400 exit=0 attempt=1 2026-11-30T23:45:25.798015+00:00
+START t4plan L128 block27 fused pid=53328 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:45:25.808722+00:00
+END t4plan L128 block27 fused pid=53328 exit=0 attempt=1 2026-11-30T23:47:01.023939+00:00
+START t4plan L128 block27 two_pass pid=45688 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:47:01.035290+00:00
+END t4plan L128 block27 two_pass pid=45688 exit=0 attempt=1 2026-11-30T23:48:43.544973+00:00
+START t4plan L128 block28 fused pid=51176 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:48:43.556788+00:00
+END t4plan L128 block28 fused pid=51176 exit=0 attempt=1 2026-11-30T23:50:23.901597+00:00
+START t4plan L128 block28 two_pass pid=55244 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:50:23.912819+00:00
+END t4plan L128 block28 two_pass pid=55244 exit=0 attempt=1 2026-11-30T23:52:04.862212+00:00
+START t4plan L128 block29 fused pid=49288 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:52:04.868151+00:00
+END t4plan L128 block29 fused pid=49288 exit=0 attempt=1 2026-11-30T23:53:48.469596+00:00
+START t4plan L128 block29 two_pass pid=38044 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:53:48.483824+00:00
+END t4plan L128 block29 two_pass pid=38044 exit=0 attempt=1 2026-11-30T23:55:29.615030+00:00
+START t4plan L128 block30 fused pid=49168 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:55:48.170675+00:00
+END t4plan L128 block30 fused pid=49168 exit=0 attempt=1 2026-11-30T23:57:19.949012+00:00
+START t4plan L128 block30 two_pass pid=4680 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:57:19.957864+00:00
+END t4plan L128 block30 two_pass pid=4680 exit=0 attempt=1 2026-11-30T23:58:55.673203+00:00
+START t4plan L128 block31 fused pid=52232 attempt=1 order=['fused', 'two_pass'] 2026-11-30T23:58:55.680552+00:00
+END t4plan L128 block31 fused pid=52232 exit=0 attempt=1 2026-12-01T00:00:33.282762+00:00
+START t4plan L128 block31 two_pass pid=47364 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:00:33.294668+00:00
+END t4plan L128 block31 two_pass pid=47364 exit=0 attempt=1 2026-12-01T00:02:07.426240+00:00
+START t4plan L128 block32 fused pid=39916 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:02:07.435236+00:00
+END t4plan L128 block32 fused pid=39916 exit=0 attempt=1 2026-12-01T00:03:40.086233+00:00
+START t4plan L128 block32 two_pass pid=52544 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:03:40.097685+00:00
+END t4plan L128 block32 two_pass pid=52544 exit=0 attempt=1 2026-12-01T00:05:15.885317+00:00
+START t4plan L128 block33 fused pid=31384 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:05:15.899117+00:00
+END t4plan L128 block33 fused pid=31384 exit=0 attempt=1 2026-12-01T00:06:49.380658+00:00
+START t4plan L128 block33 two_pass pid=37308 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:06:49.386678+00:00
+END t4plan L128 block33 two_pass pid=37308 exit=0 attempt=1 2026-12-01T00:08:24.349835+00:00
+START t4plan L128 block34 two_pass pid=54080 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:08:24.357561+00:00
+END t4plan L128 block34 two_pass pid=54080 exit=0 attempt=1 2026-12-01T00:09:49.065101+00:00
+START t4plan L128 block34 fused pid=16468 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:09:49.072572+00:00
+END t4plan L128 block34 fused pid=16468 exit=0 attempt=1 2026-12-01T00:11:11.655975+00:00
+START t4plan L128 block35 two_pass pid=47844 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:11:11.664013+00:00
+END t4plan L128 block35 two_pass pid=47844 exit=0 attempt=1 2026-12-01T00:12:39.355217+00:00
+START t4plan L128 block35 fused pid=55804 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:12:39.361074+00:00
+END t4plan L128 block35 fused pid=55804 exit=0 attempt=1 2026-12-01T00:13:51.773373+00:00
+START t4plan L128 block36 fused pid=55716 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:13:51.776505+00:00
+END t4plan L128 block36 fused pid=55716 exit=0 attempt=1 2026-12-01T00:15:01.293809+00:00
+START t4plan L128 block36 two_pass pid=52476 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:15:01.299325+00:00
+END t4plan L128 block36 two_pass pid=52476 exit=0 attempt=1 2026-12-01T00:16:09.808936+00:00
+START t4plan L128 block37 fused pid=52428 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:16:09.813969+00:00
+END t4plan L128 block37 fused pid=52428 exit=0 attempt=1 2026-12-01T00:17:15.035163+00:00
+START t4plan L128 block37 two_pass pid=42360 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:17:15.040848+00:00
+END t4plan L128 block37 two_pass pid=42360 exit=0 attempt=1 2026-12-01T00:18:11.184255+00:00
+START t4plan L128 block38 fused pid=48188 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:18:11.186813+00:00
+END t4plan L128 block38 fused pid=48188 exit=0 attempt=1 2026-12-01T00:19:10.697197+00:00
+START t4plan L128 block38 two_pass pid=14460 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:19:10.702538+00:00
+END t4plan L128 block38 two_pass pid=14460 exit=0 attempt=1 2026-12-01T00:20:08.005669+00:00
+START t4plan L128 block39 two_pass pid=46128 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:20:08.010413+00:00
+END t4plan L128 block39 two_pass pid=46128 exit=0 attempt=1 2026-12-01T00:21:04.525023+00:00
+START t4plan L128 block39 fused pid=55192 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:21:04.530744+00:00
+END t4plan L128 block39 fused pid=55192 exit=0 attempt=1 2026-12-01T00:22:01.129729+00:00
+START t4plan L128 block40 fused pid=42368 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:22:01.133677+00:00
+END t4plan L128 block40 fused pid=42368 exit=0 attempt=1 2026-12-01T00:22:58.113980+00:00
+START t4plan L128 block40 two_pass pid=53484 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:22:58.117957+00:00
+END t4plan L128 block40 two_pass pid=53484 exit=0 attempt=1 2026-12-01T00:23:55.794563+00:00
+START t4plan L128 block41 two_pass pid=53032 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:23:55.801694+00:00
+END t4plan L128 block41 two_pass pid=53032 exit=0 attempt=1 2026-12-01T00:24:51.402430+00:00
+START t4plan L128 block41 fused pid=41344 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:24:51.406982+00:00
+END t4plan L128 block41 fused pid=41344 exit=0 attempt=1 2026-12-01T00:25:48.358806+00:00
+START t4plan L128 block42 fused pid=48316 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:25:48.363867+00:00
+END t4plan L128 block42 fused pid=48316 exit=0 attempt=1 2026-12-01T00:26:43.660210+00:00
+START t4plan L128 block42 two_pass pid=45160 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:26:43.666819+00:00
+END t4plan L128 block42 two_pass pid=45160 exit=0 attempt=1 2026-12-01T00:27:37.929233+00:00
+START t4plan L128 block43 fused pid=54196 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:27:37.933803+00:00
+END t4plan L128 block43 fused pid=54196 exit=0 attempt=1 2026-12-01T00:28:33.821683+00:00
+START t4plan L128 block43 two_pass pid=50240 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:28:33.827230+00:00
+END t4plan L128 block43 two_pass pid=50240 exit=0 attempt=1 2026-12-01T00:29:31.977776+00:00
+START t4plan L128 block44 fused pid=53876 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:29:31.983452+00:00
+END t4plan L128 block44 fused pid=53876 exit=0 attempt=1 2026-12-01T00:30:23.244887+00:00
+START t4plan L128 block44 two_pass pid=48052 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:30:23.251482+00:00
+END t4plan L128 block44 two_pass pid=48052 exit=0 attempt=1 2026-12-01T00:31:18.147019+00:00
+START t4plan L128 block45 two_pass pid=54212 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:31:18.152536+00:00
+END t4plan L128 block45 two_pass pid=54212 exit=0 attempt=1 2026-12-01T00:32:15.527632+00:00
+START t4plan L128 block45 fused pid=56012 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:32:15.533145+00:00
+END t4plan L128 block45 fused pid=56012 exit=0 attempt=1 2026-12-01T00:33:19.913964+00:00
+START t4plan L128 block46 fused pid=53400 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:33:19.916964+00:00
+END t4plan L128 block46 fused pid=53400 exit=0 attempt=1 2026-12-01T00:34:18.174509+00:00
+START t4plan L128 block46 two_pass pid=52996 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:34:18.178708+00:00
+END t4plan L128 block46 two_pass pid=52996 exit=0 attempt=1 2026-12-01T00:35:16.345238+00:00
+START t4plan L128 block47 two_pass pid=56012 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:35:16.350928+00:00
+END t4plan L128 block47 two_pass pid=56012 exit=0 attempt=1 2026-12-01T00:36:12.236437+00:00
+START t4plan L128 block47 fused pid=39380 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:36:12.240644+00:00
+END t4plan L128 block47 fused pid=39380 exit=0 attempt=1 2026-12-01T00:37:12.051358+00:00
+START t4plan L128 block48 fused pid=39168 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:37:12.055912+00:00
+END t4plan L128 block48 fused pid=39168 exit=0 attempt=1 2026-12-01T00:38:11.251599+00:00
+START t4plan L128 block48 two_pass pid=56080 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:38:11.255534+00:00
+END t4plan L128 block48 two_pass pid=56080 exit=0 attempt=1 2026-12-01T00:39:06.715605+00:00
+START t4plan L128 block49 two_pass pid=51596 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:39:06.721153+00:00
+END t4plan L128 block49 two_pass pid=51596 exit=0 attempt=1 2026-12-01T00:40:01.268324+00:00
+START t4plan L128 block49 fused pid=38764 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:40:01.272832+00:00
+END t4plan L128 block49 fused pid=38764 exit=0 attempt=1 2026-12-01T00:41:05.411667+00:00
+START t4plan L512 block0 two_pass pid=38184 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:50:15.348747+00:00
+END t4plan L512 block0 two_pass pid=38184 exit=0 attempt=1 2026-12-01T00:52:03.089047+00:00
+START t4plan L512 block0 fused pid=51668 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:52:03.099152+00:00
+END t4plan L512 block0 fused pid=51668 exit=0 attempt=1 2026-12-01T00:53:58.809061+00:00
+START t4plan L512 block1 fused pid=48120 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:53:58.816580+00:00
+END t4plan L512 block1 fused pid=48120 exit=0 attempt=1 2026-12-01T00:55:27.862977+00:00
+START t4plan L512 block1 two_pass pid=55612 attempt=1 order=['fused', 'two_pass'] 2026-12-01T00:55:27.873063+00:00
+END t4plan L512 block1 two_pass pid=55612 exit=0 attempt=1 2026-12-01T00:57:28.364189+00:00
+START t4plan L512 block2 two_pass pid=53020 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:57:28.373988+00:00
+END t4plan L512 block2 two_pass pid=53020 exit=0 attempt=1 2026-12-01T00:59:27.462210+00:00
+START t4plan L512 block2 fused pid=54640 attempt=1 order=['two_pass', 'fused'] 2026-12-01T00:59:27.470023+00:00
+END t4plan L512 block2 fused pid=54640 exit=0 attempt=1 2026-12-01T01:00:59.909736+00:00
+START t4plan L512 block3 fused pid=16820 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:00:59.914248+00:00
+END t4plan L512 block3 fused pid=16820 exit=0 attempt=1 2026-12-01T01:01:56.083030+00:00
+START t4plan L512 block3 two_pass pid=36764 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:01:56.086102+00:00
+END t4plan L512 block3 two_pass pid=36764 exit=0 attempt=1 2026-12-01T01:02:55.267619+00:00
+START t4plan L512 block4 fused pid=24788 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:02:55.276282+00:00
+END t4plan L512 block4 fused pid=24788 exit=0 attempt=1 2026-12-01T01:03:58.982117+00:00
+START t4plan L512 block4 two_pass pid=44768 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:03:59.013104+00:00
+END t4plan L512 block4 two_pass pid=44768 exit=0 attempt=1 2026-12-01T01:05:01.463574+00:00
+START t4plan L512 block5 fused pid=44712 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:05:01.467278+00:00
+END t4plan L512 block5 fused pid=44712 exit=0 attempt=1 2026-12-01T01:06:04.492824+00:00
+START t4plan L512 block5 two_pass pid=53492 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:06:04.500867+00:00
+END t4plan L512 block5 two_pass pid=53492 exit=0 attempt=1 2026-12-01T01:07:02.270490+00:00
+START t4plan L512 block6 two_pass pid=33440 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:07:02.278537+00:00
+END t4plan L512 block6 two_pass pid=33440 exit=0 attempt=1 2026-12-01T01:08:04.839681+00:00
+START t4plan L512 block6 fused pid=54472 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:08:04.844652+00:00
+END t4plan L512 block6 fused pid=54472 exit=0 attempt=1 2026-12-01T01:09:08.091142+00:00
+START t4plan L512 block7 two_pass pid=54612 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:09:08.097234+00:00
+END t4plan L512 block7 two_pass pid=54612 exit=0 attempt=1 2026-12-01T01:10:06.441207+00:00
+START t4plan L512 block7 fused pid=45968 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:10:06.452195+00:00
+END t4plan L512 block7 fused pid=45968 exit=0 attempt=1 2026-12-01T01:11:43.800680+00:00
+START t4plan L512 block8 two_pass pid=53876 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:11:43.806701+00:00
+END t4plan L512 block8 two_pass pid=53876 exit=0 attempt=1 2026-12-01T01:13:23.915412+00:00
+START t4plan L512 block8 fused pid=54688 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:13:23.923425+00:00
+END t4plan L512 block8 fused pid=54688 exit=0 attempt=1 2026-12-01T01:14:59.319945+00:00
+START t4plan L512 block9 fused pid=52488 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:14:59.327309+00:00
+END t4plan L512 block9 fused pid=52488 exit=0 attempt=1 2026-12-01T01:16:21.067556+00:00
+START t4plan L512 block9 two_pass pid=56176 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:16:21.072350+00:00
+END t4plan L512 block9 two_pass pid=56176 exit=0 attempt=1 2026-12-01T01:17:16.384248+00:00
+START t4plan L512 block10 fused pid=52936 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:17:16.389771+00:00
+END t4plan L512 block10 fused pid=52936 exit=0 attempt=1 2026-12-01T01:18:15.012817+00:00
+START t4plan L512 block10 two_pass pid=54952 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:18:15.016629+00:00
+END t4plan L512 block10 two_pass pid=54952 exit=0 attempt=1 2026-12-01T01:19:16.068505+00:00
+START t4plan L512 block11 fused pid=40480 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:19:16.074522+00:00
+END t4plan L512 block11 fused pid=40480 exit=0 attempt=1 2026-12-01T01:20:17.474319+00:00
+START t4plan L512 block11 two_pass pid=26452 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:20:17.480367+00:00
+END t4plan L512 block11 two_pass pid=26452 exit=0 attempt=1 2026-12-01T01:21:21.052673+00:00
+START t4plan L512 block12 two_pass pid=53068 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:21:21.060515+00:00
+END t4plan L512 block12 two_pass pid=53068 exit=0 attempt=1 2026-12-01T01:22:22.545140+00:00
+START t4plan L512 block12 fused pid=32028 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:22:22.550139+00:00
+END t4plan L512 block12 fused pid=32028 exit=0 attempt=1 2026-12-01T01:23:20.994804+00:00
+START t4plan L512 block13 fused pid=51052 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:23:20.999360+00:00
+END t4plan L512 block13 fused pid=51052 exit=0 attempt=1 2026-12-01T01:24:26.057562+00:00
+START t4plan L512 block13 two_pass pid=47992 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:24:26.063682+00:00
+END t4plan L512 block13 two_pass pid=47992 exit=0 attempt=1 2026-12-01T01:25:25.803054+00:00
+START t4plan L512 block14 two_pass pid=54452 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:25:25.806277+00:00
+END t4plan L512 block14 two_pass pid=54452 exit=0 attempt=1 2026-12-01T01:26:31.291080+00:00
+START t4plan L512 block14 fused pid=27516 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:26:31.300479+00:00
+END t4plan L512 block14 fused pid=27516 exit=0 attempt=1 2026-12-01T01:27:33.392420+00:00
+START t4plan L512 block15 two_pass pid=49236 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:27:33.398183+00:00
+END t4plan L512 block15 two_pass pid=49236 exit=0 attempt=1 2026-12-01T01:28:35.277841+00:00
+START t4plan L512 block15 fused pid=49276 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:28:35.283848+00:00
+END t4plan L512 block15 fused pid=49276 exit=0 attempt=1 2026-12-01T01:29:36.592908+00:00
+START t4plan L512 block16 fused pid=47512 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:29:36.597079+00:00
+END t4plan L512 block16 fused pid=47512 exit=0 attempt=1 2026-12-01T01:31:01.573422+00:00
+START t4plan L512 block16 two_pass pid=14968 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:31:01.583040+00:00
+END t4plan L512 block16 two_pass pid=14968 exit=0 attempt=1 2026-12-01T01:32:37.657050+00:00
+START t4plan L512 block17 two_pass pid=48188 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:32:37.663334+00:00
+END t4plan L512 block17 two_pass pid=48188 exit=0 attempt=1 2026-12-01T01:34:02.570335+00:00
+START t4plan L512 block17 fused pid=46352 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:34:02.583993+00:00
+END t4plan L512 block17 fused pid=46352 exit=0 attempt=1 2026-12-01T01:35:28.711782+00:00
+START t4plan L512 block18 two_pass pid=24552 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:35:28.717775+00:00
+END t4plan L512 block18 two_pass pid=24552 exit=0 attempt=1 2026-12-01T01:36:45.960567+00:00
+START t4plan L512 block18 fused pid=48236 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:36:45.964169+00:00
+END t4plan L512 block18 fused pid=48236 exit=0 attempt=1 2026-12-01T01:37:57.717245+00:00
+START t4plan L512 block19 two_pass pid=2824 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:37:57.730894+00:00
+END t4plan L512 block19 two_pass pid=2824 exit=0 attempt=1 2026-12-01T01:39:34.140094+00:00
+START t4plan L512 block19 fused pid=49604 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:39:34.149139+00:00
+END t4plan L512 block19 fused pid=49604 exit=0 attempt=1 2026-12-01T01:41:05.678611+00:00
+START t4plan L512 block20 fused pid=49168 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:41:05.689159+00:00
+END t4plan L512 block20 fused pid=49168 exit=0 attempt=1 2026-12-01T01:42:34.129175+00:00
+START t4plan L512 block20 two_pass pid=35268 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:42:34.135699+00:00
+END t4plan L512 block20 two_pass pid=35268 exit=0 attempt=1 2026-12-01T01:43:59.065204+00:00
+START t4plan L512 block21 two_pass pid=46692 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:43:59.072285+00:00
+END t4plan L512 block21 two_pass pid=46692 exit=0 attempt=1 2026-12-01T01:45:26.292194+00:00
+START t4plan L512 block21 fused pid=56268 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:45:26.308729+00:00
+END t4plan L512 block21 fused pid=56268 exit=0 attempt=1 2026-12-01T01:46:50.093379+00:00
+START t4plan L512 block22 two_pass pid=32028 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:46:50.101440+00:00
+END t4plan L512 block22 two_pass pid=32028 exit=0 attempt=1 2026-12-01T01:48:17.536860+00:00
+START t4plan L512 block22 fused pid=45340 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:48:17.544371+00:00
+END t4plan L512 block22 fused pid=45340 exit=0 attempt=1 2026-12-01T01:49:48.800790+00:00
+START t4plan L512 block23 two_pass pid=40680 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:49:48.808860+00:00
+END t4plan L512 block23 two_pass pid=40680 exit=0 attempt=1 2026-12-01T01:51:12.083119+00:00
+START t4plan L512 block23 fused pid=32832 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:51:12.091271+00:00
+END t4plan L512 block23 fused pid=32832 exit=0 attempt=1 2026-12-01T01:52:37.439798+00:00
+START t4plan L512 block24 two_pass pid=6024 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:52:37.459588+00:00
+END t4plan L512 block24 two_pass pid=6024 exit=0 attempt=1 2026-12-01T01:54:02.494425+00:00
+START t4plan L512 block24 fused pid=55532 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:54:02.505532+00:00
+END t4plan L512 block24 fused pid=55532 exit=0 attempt=1 2026-12-01T01:55:31.729717+00:00
+START t4plan L512 block25 two_pass pid=53364 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:55:31.737352+00:00
+END t4plan L512 block25 two_pass pid=53364 exit=0 attempt=1 2026-12-01T01:56:59.742671+00:00
+START t4plan L512 block25 fused pid=51736 attempt=1 order=['two_pass', 'fused'] 2026-12-01T01:56:59.750726+00:00
+END t4plan L512 block25 fused pid=51736 exit=0 attempt=1 2026-12-01T01:58:20.430539+00:00
+START t4plan L512 block26 fused pid=55340 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:58:20.438145+00:00
+END t4plan L512 block26 fused pid=55340 exit=0 attempt=1 2026-12-01T01:59:50.498090+00:00
+START t4plan L512 block26 two_pass pid=51820 attempt=1 order=['fused', 'two_pass'] 2026-12-01T01:59:50.507113+00:00
+END t4plan L512 block26 two_pass pid=51820 exit=0 attempt=1 2026-12-01T02:01:17.038489+00:00
+START t4plan L512 block27 fused pid=2668 attempt=1 order=['fused', 'two_pass'] 2026-12-01T02:01:17.048551+00:00
+END t4plan L512 block27 fused pid=2668 exit=0 attempt=1 2026-12-01T02:02:39.901970+00:00
+START t4plan L512 block27 two_pass pid=46392 attempt=1 order=['fused', 'two_pass'] 2026-12-01T02:02:39.909020+00:00
+END t4plan L512 block27 two_pass pid=46392 exit=0 attempt=1 2026-12-01T02:04:08.476846+00:00
+START t4plan L512 block28 fused pid=48196 attempt=1 order=['fused', 'two_pass'] 2026-12-01T02:04:08.490044+00:00
+END t4plan L512 block28 fused pid=48196 exit=0 attempt=1 2026-12-01T02:05:33.141522+00:00
+START t4plan L512 block28 two_pass pid=33956 attempt=1 order=['fused', 'two_pass'] 2026-12-01T02:05:33.149057+00:00
+END t4plan L512 block28 two_pass pid=33956 exit=0 attempt=1 2026-12-01T02:06:56.627448+00:00
+START t4plan L512 block29 fused pid=56120 attempt=1 order=['fused', 'two_pass'] 2026-12-01T02:06:56.636006+00:00
+END t4plan L512 block29 fused pid=56120 exit=0 attempt=1 2026-12-01T02:08:22.997825+00:00
+START t4plan L512 block29 two_pass pid=40780 attempt=1 order=['fused', 'two_pass'] 2026-12-01T02:08:23.004351+00:00
+END t4plan L512 block29 two_pass pid=40780 exit=0 attempt=1 2026-12-01T02:09:53.856267+00:00
+START t4plan L512 block30 fused pid=33376 attempt=1 order=['fused', 'two_pass'] 2026-12-01T05:56:38.115259+00:00
+END t4plan L512 block30 fused pid=33376 exit=0 attempt=1 2026-12-01T05:57:18.003281+00:00
+START t4plan L512 block30 two_pass pid=52588 attempt=1 order=['fused', 'two_pass'] 2026-12-01T05:57:18.006242+00:00
+END t4plan L512 block30 two_pass pid=52588 exit=0 attempt=1 2026-12-01T05:57:59.424196+00:00
+START t4plan L512 block31 fused pid=33376 attempt=1 order=['fused', 'two_pass'] 2026-12-01T05:57:59.431406+00:00
+END t4plan L512 block31 fused pid=33376 exit=0 attempt=1 2026-12-01T05:58:41.593606+00:00
+START t4plan L512 block31 two_pass pid=53072 attempt=1 order=['fused', 'two_pass'] 2026-12-01T05:58:41.609016+00:00
+END t4plan L512 block31 two_pass pid=53072 exit=0 attempt=1 2026-12-01T05:59:23.053124+00:00
+START t4plan L512 block32 fused pid=47788 attempt=1 order=['fused', 'two_pass'] 2026-12-01T05:59:23.056476+00:00
+END t4plan L512 block32 fused pid=47788 exit=0 attempt=1 2026-12-01T06:00:04.215620+00:00
+START t4plan L512 block32 two_pass pid=52728 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:00:04.218609+00:00
+END t4plan L512 block32 two_pass pid=52728 exit=0 attempt=1 2026-12-01T06:00:45.473326+00:00
+START t4plan L512 block33 fused pid=53524 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:00:45.476340+00:00
+END t4plan L512 block33 fused pid=53524 exit=0 attempt=1 2026-12-01T06:01:27.251168+00:00
+START t4plan L512 block33 two_pass pid=53412 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:01:27.255168+00:00
+END t4plan L512 block33 two_pass pid=53412 exit=0 attempt=1 2026-12-01T06:02:09.912409+00:00
+START t4plan L512 block34 two_pass pid=49564 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:02:09.916514+00:00
+END t4plan L512 block34 two_pass pid=49564 exit=0 attempt=1 2026-12-01T06:02:51.421054+00:00
+START t4plan L512 block34 fused pid=54812 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:02:51.425051+00:00
+END t4plan L512 block34 fused pid=54812 exit=0 attempt=1 2026-12-01T06:03:36.850226+00:00
+START t4plan L512 block35 two_pass pid=46940 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:03:36.862276+00:00
+END t4plan L512 block35 two_pass pid=46940 exit=0 attempt=1 2026-12-01T06:04:17.446102+00:00
+START t4plan L512 block35 fused pid=53796 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:04:17.454212+00:00
+END t4plan L512 block35 fused pid=53796 exit=0 attempt=1 2026-12-01T06:05:01.581923+00:00
+START t4plan L512 block36 fused pid=35744 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:05:01.584973+00:00
+END t4plan L512 block36 fused pid=35744 exit=0 attempt=1 2026-12-01T06:05:42.955379+00:00
+START t4plan L512 block36 two_pass pid=53364 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:05:42.958379+00:00
+END t4plan L512 block36 two_pass pid=53364 exit=0 attempt=1 2026-12-01T06:06:25.285906+00:00
+START t4plan L512 block37 fused pid=51640 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:06:25.289041+00:00
+END t4plan L512 block37 fused pid=51640 exit=0 attempt=1 2026-12-01T06:07:07.585756+00:00
+START t4plan L512 block37 two_pass pid=53032 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:07:07.590134+00:00
+END t4plan L512 block37 two_pass pid=53032 exit=0 attempt=1 2026-12-01T06:07:50.258757+00:00
+START t4plan L512 block38 fused pid=51616 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:07:50.261261+00:00
+END t4plan L512 block38 fused pid=51616 exit=0 attempt=1 2026-12-01T06:08:32.729207+00:00
+START t4plan L512 block38 two_pass pid=50984 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:08:32.733214+00:00
+END t4plan L512 block38 two_pass pid=50984 exit=0 attempt=1 2026-12-01T06:09:15.713535+00:00
+START t4plan L512 block39 two_pass pid=49012 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:09:15.719047+00:00
+END t4plan L512 block39 two_pass pid=49012 exit=0 attempt=1 2026-12-01T06:09:58.179285+00:00
+START t4plan L512 block39 fused pid=53652 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:09:58.183215+00:00
+END t4plan L512 block39 fused pid=53652 exit=0 attempt=1 2026-12-01T06:10:40.356974+00:00
+START t4plan L512 block40 fused pid=32628 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:10:40.364556+00:00
+END t4plan L512 block40 fused pid=32628 exit=0 attempt=1 2026-12-01T06:11:22.686780+00:00
+START t4plan L512 block40 two_pass pid=48616 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:11:22.697070+00:00
+END t4plan L512 block40 two_pass pid=48616 exit=0 attempt=1 2026-12-01T06:12:06.541605+00:00
+START t4plan L512 block41 two_pass pid=55044 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:12:06.543935+00:00
+END t4plan L512 block41 two_pass pid=55044 exit=0 attempt=1 2026-12-01T06:12:48.826024+00:00
+START t4plan L512 block41 fused pid=28600 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:12:48.829558+00:00
+END t4plan L512 block41 fused pid=28600 exit=0 attempt=1 2026-12-01T06:13:27.612946+00:00
+START t4plan L512 block42 fused pid=34372 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:13:27.616824+00:00
+END t4plan L512 block42 fused pid=34372 exit=0 attempt=1 2026-12-01T06:14:07.766009+00:00
+START t4plan L512 block42 two_pass pid=9340 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:14:07.768530+00:00
+END t4plan L512 block42 two_pass pid=9340 exit=0 attempt=1 2026-12-01T06:14:44.321712+00:00
+START t4plan L512 block43 fused pid=55472 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:14:44.324015+00:00
+END t4plan L512 block43 fused pid=55472 exit=0 attempt=1 2026-12-01T06:15:23.801551+00:00
+START t4plan L512 block43 two_pass pid=50644 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:15:23.804552+00:00
+END t4plan L512 block43 two_pass pid=50644 exit=0 attempt=1 2026-12-01T06:16:03.813708+00:00
+START t4plan L512 block44 fused pid=54824 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:16:03.818903+00:00
+END t4plan L512 block44 fused pid=54824 exit=0 attempt=1 2026-12-01T06:16:44.410437+00:00
+START t4plan L512 block44 two_pass pid=56212 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:16:44.416582+00:00
+END t4plan L512 block44 two_pass pid=56212 exit=0 attempt=1 2026-12-01T06:17:26.032497+00:00
+START t4plan L512 block45 two_pass pid=54516 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:17:26.035995+00:00
+END t4plan L512 block45 two_pass pid=54516 exit=0 attempt=1 2026-12-01T06:18:07.397070+00:00
+START t4plan L512 block45 fused pid=50080 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:18:07.401776+00:00
+END t4plan L512 block45 fused pid=50080 exit=0 attempt=1 2026-12-01T06:18:48.863520+00:00
+START t4plan L512 block46 fused pid=52264 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:18:48.866194+00:00
+END t4plan L512 block46 fused pid=52264 exit=0 attempt=1 2026-12-01T06:19:30.508118+00:00
+START t4plan L512 block46 two_pass pid=30036 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:19:30.511133+00:00
+END t4plan L512 block46 two_pass pid=30036 exit=0 attempt=1 2026-12-01T06:20:10.423363+00:00
+START t4plan L512 block47 two_pass pid=46692 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:20:10.425482+00:00
+END t4plan L512 block47 two_pass pid=46692 exit=0 attempt=1 2026-12-01T06:20:52.888387+00:00
+START t4plan L512 block47 fused pid=47520 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:20:52.891396+00:00
+END t4plan L512 block47 fused pid=47520 exit=0 attempt=1 2026-12-01T06:21:34.950607+00:00
+START t4plan L512 block48 fused pid=24952 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:21:34.953592+00:00
+END t4plan L512 block48 fused pid=24952 exit=0 attempt=1 2026-12-01T06:22:19.434038+00:00
+START t4plan L512 block48 two_pass pid=56176 attempt=1 order=['fused', 'two_pass'] 2026-12-01T06:22:19.439406+00:00
+END t4plan L512 block48 two_pass pid=56176 exit=0 attempt=1 2026-12-01T06:23:00.422060+00:00
+START t4plan L512 block49 two_pass pid=27204 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:23:00.423184+00:00
+END t4plan L512 block49 two_pass pid=27204 exit=0 attempt=1 2026-12-01T06:23:42.531534+00:00
+START t4plan L512 block49 fused pid=54336 attempt=1 order=['two_pass', 'fused'] 2026-12-01T06:23:42.538684+00:00
+END t4plan L512 block49 fused pid=54336 exit=0 attempt=1 2026-12-01T06:24:25.744753+00:00

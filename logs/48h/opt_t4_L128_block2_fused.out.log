@@ -1,0 +1,10 @@
+number of parameters: 383.05M
+{
+  "config": "L128",
+  "block": 2,
+  "arm": "fused",
+  "step_wall_us": 699164.0187334269,
+  "finite": true,
+  "state_count": 24,
+  "peak_memory_mb": 1029.7861328125
+}

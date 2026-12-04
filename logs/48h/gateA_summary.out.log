@@ -1,0 +1,77 @@
+{
+  "schema_version": "gate_a_summary_v1",
+  "n": 2,
+  "stage_labels": [
+    "qkv_projection",
+    "short_convolution",
+    "gate_projection",
+    "recurrent_kernel",
+    "output_norm_projection",
+    "residual_mlp_rmsnorm",
+    "host_dispatch_launch_gap"
+  ],
+  "all_stages_identifiable": true,
+  "rows": [
+    {
+      "file": "gateA_fused_r1_meta.json",
+      "run_id": "fused_r1",
+      "mode": "fused",
+      "mode_order": [
+        "fused",
+        "two_pass"
+      ],
+      "length": 64,
+      "steps": 2,
+      "stage_status": "available",
+      "missing_stages": [],
+      "stages": {
+        "qkv_projection": "ok",
+        "short_convolution": "ok",
+        "gate_projection": "ok",
+        "recurrent_kernel": "ok",
+        "output_norm_projection": "ok",
+        "residual_mlp_rmsnorm": "ok",
+        "host_dispatch_launch_gap": "derived"
+      },
+      "trace_backend": "chrome",
+      "trace_error": null,
+      "finite": true,
+      "state_count": 24,
+      "peak_memory_mb_load": 1028.76953125,
+      "peak_memory_mb_profile": 820.31640625,
+      "instrumentation_overhead_us": null,
+      "independent": false
+    },
+    {
+      "file": "gateA_two_pass_r1_meta.json",
+      "run_id": "two_pass_r1",
+      "mode": "two_pass",
+      "mode_order": [
+        "fused",
+        "two_pass"
+      ],
+      "length": 64,
+      "steps": 2,
+      "stage_status": "available",
+      "missing_stages": [],
+      "stages": {
+        "qkv_projection": "ok",
+        "short_convolution": "ok",
+        "gate_projection": "ok",
+        "recurrent_kernel": "ok",
+        "output_norm_projection": "ok",
+        "residual_mlp_rmsnorm": "ok",
+        "host_dispatch_launch_gap": "derived"
+      },
+      "trace_backend": "chrome",
+      "trace_error": null,
+      "finite": true,
+      "state_count": 24,
+      "peak_memory_mb_load": 1028.76953125,
+      "peak_memory_mb_profile": 820.31640625,
+      "instrumentation_overhead_us": null,
+      "independent": false
+    }
+  ],
+  "note": "Gate A checks stage-marker availability only; NOT a TPOT/bottleneck measurement. No speedup, bootstrap or system-gate claim."
+}

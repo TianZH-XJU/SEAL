@@ -1,0 +1,25 @@
+MCP chrome-devtools navigation + take_snapshot evidence (2026-11-26)
+URL: https://arxiv.org/abs/2609.36529
+Tool: tools["chrome-devtools"].navigate_page + take_snapshot (pageId=1)
+
+## Latest page snapshot (verbatim capture)
+
+uid=1_0 RootWebArea "[2609.36529] Triadic Linear Attention: Three-Di... (https://arxiv.org/abs/2609.36529)"
+  uid=1_16 heading "Computer Science > Machine Learning" level="1"
+  uid=1_17 "[Submitted on 29 Sep 2026]"
+  uid=1_18 heading "Triadic Linear Attention: Three-Dimensional Recurrent States for Long-Context Sequence Modeling" level="1"
+  uid=1_19 link "Oliver Sieberling"
+  uid=1_22 link "Bharat Runwal"
+  uid=1_25 link "David Jin"
+  uid=1_28 link "Ryan Chin"
+  uid=1_31 link "Rameswar Panda"
+  uid=1_34 link "Yoon Kim"
+  uid=1_36 "Recurrent neural networks (RNNs) compress the historical context into a memory state of fixed size, thus allowing for constant-time inference. The memory state size is a crucial factor in their performance, as exemplified by the strong performance and resurgence of linear attention, which extends the vector-valued hidden states of ordinary RNNs to matrix-valued hidden states. Crucially, linear attention does so in a parameter-efficient way, in particular by using an outer product of the key and value vectors to write to the matrix-valued hidden state. We generalize this construction and propose triadic linear attention, which writes the triadic outer product of a key, a second key, and a value, into a third-order (i.e., 3D) tensor state, and reads from it by contracting both key axes with two queries. An E-dimensional second key thus yields an E-fold increase in state size while adding only two projections. Triadic linear attention is compatible with data-dependent forgetting, the delta rule, and chunkwise-parallel training. Applied to Gated DeltaNet and scalar-gated linear attention, triadic linear attention substantially improves long-context language modeling and recall, outperforming alternatives that enlarge the state."
+  uid=1_43 "Comments:"
+  uid=1_44 "Preprint"
+  uid=1_45 "Subjects:"
+  uid=1_46 "Machine Learning (cs.LG)"
+  uid=1_47 "; Computation and Language (cs.CL)"
+  uid=1_49 link "arXiv:2609.36529"
+
+Note: this is the a11y snapshot captured via MCP chrome-devtools; it verifies metadata/abstract only, not full-text reading.

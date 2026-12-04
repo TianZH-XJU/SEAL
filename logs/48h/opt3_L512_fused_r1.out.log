@@ -1,0 +1,15 @@
+number of parameters: 383.05M
+{
+  "run_id": "L512_fused_r1",
+  "mode": "fused",
+  "length": 512,
+  "smoke": false,
+  "a_step_k16_us": 160001.1,
+  "g_ub_us": 84891.0,
+  "d_ratio_k16": 1.8848,
+  "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+  "k_spread_pct": 4.16,
+  "k_saturation_stable_lt5pct": true,
+  "finite": true,
+  "state_count": 24
+}

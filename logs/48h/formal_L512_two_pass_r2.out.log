@@ -1,0 +1,22 @@
+number of parameters: 383.05M
+{
+  "mode": "two_pass",
+  "length": 512,
+  "steps": 8,
+  "smoke": false,
+  "gate_a": false,
+  "formal": true,
+  "smoke_run": false,
+  "run_id": "L512_two_pass_r2",
+  "mode_order": [
+    "two_pass",
+    "fused"
+  ],
+  "finite": true,
+  "state_count": 24,
+  "trace_backend": "chrome",
+  "stage_status": "available",
+  "missing_stages": [],
+  "peak_memory_mb_load": 1035.8857421875,
+  "peak_memory_mb_profile": 820.31982421875
+}

@@ -1,0 +1,9 @@
+{
+  "nll": 2.5225911219681696,
+  "threshold": 9.5,
+  "verdict": "PASS",
+  "side": "official_fused_recurrent",
+  "device": "cpu",
+  "model_dtype": "float32",
+  "swap_probe_done": false
+}

@@ -1,0 +1,28 @@
+{
+  "cand": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\opt_q_lambada_fused_L1024.json",
+  "ref": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\opt_q_lambada_reference_L1024.json",
+  "margin_pp": 5.0,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261130,
+    "method": "percentile",
+    "unit": "passage"
+  },
+  "strata": [
+    {
+      "key": "lambada",
+      "n_paired": 5153,
+      "sha256_mismatches": 0,
+      "cand_acc": 0.0448282553852125,
+      "ref_acc": 0.045022317096836795,
+      "diff_pp": -0.019406171162429653
+    }
+  ],
+  "ci_95": [
+    -0.05821851348728896,
+    0.0
+  ],
+  "n_total_paired": 5153,
+  "prefill_mode_invariant": true,
+  "outcome": "QUALITY_PARITY_WITHIN_CI"
+}

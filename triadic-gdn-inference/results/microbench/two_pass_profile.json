@@ -1,0 +1,11 @@
+{
+  "pass1_n_regs": 62,
+  "pass1_n_spills": 0,
+  "pass1_shared_bytes": 2048,
+  "pass1_num_warps": 4,
+  "pass2_n_regs": 94,
+  "pass2_n_spills": 0,
+  "pass2_shared_bytes": 2048,
+  "pass2_num_warps": 4,
+  "occupancy_note": "SM86 occupancy not directly exposed by triton-windows 3.9; registers/spills/shared recorded instead"
+}

@@ -1,0 +1,22 @@
+number of parameters: 383.05M
+{
+  "mode": "fused",
+  "length": 128,
+  "steps": 8,
+  "smoke": false,
+  "gate_a": false,
+  "formal": true,
+  "smoke_run": false,
+  "run_id": "L128_fused_r3",
+  "mode_order": [
+    "fused",
+    "two_pass"
+  ],
+  "finite": true,
+  "state_count": 24,
+  "trace_backend": "chrome",
+  "stage_status": "available",
+  "missing_stages": [],
+  "peak_memory_mb_load": 1029.7861328125,
+  "peak_memory_mb_profile": 820.31689453125
+}

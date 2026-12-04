@@ -1,0 +1,15 @@
+{
+  "label": "two_pass_smoke",
+  "created_utc": "2026-11-25T18:46:43.832127+00:00",
+  "manifest": "triadic-gdn-inference/results/manifests/benchmark_manifest.json",
+  "repeat": 10,
+  "warmup": 5,
+  "us_per_token_p50": 347.6480096578598,
+  "us_per_token_p90": 497.6640045642853,
+  "us_per_token_p95": 497.6640045642853,
+  "state_read_bytes_per_token": 4194304,
+  "state_write_bytes_per_token": 2097152,
+  "launch_count": 2,
+  "effective_bandwidth_gb_s": 18.097201264554283,
+  "finite": true
+}

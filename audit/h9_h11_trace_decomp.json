@@ -1,0 +1,630 @@
+{
+ "schema": "h9_h11_trace_decomp_v1",
+ "method": "same attribution rules as scripts/analyze_formal_traces.py; CPU-only read-only parse of existing traces; r3 excluded by E14 rule",
+ "rows": [
+  {
+   "file": "formal_L128_fused_r1.trace.json",
+   "mode": "fused",
+   "length": 128,
+   "tpot_ms_per_token": 153.691,
+   "n_kernels": 10776,
+   "kernels_per_step": 1347.0,
+   "total_exec_us": 497813.8250000032,
+   "total_exec_us_per_step": 62226.7281250004,
+   "unattributed_count": 408,
+   "unattributed_count_per_step": 51.0,
+   "unattributed_exec_us": 38914.21400000001,
+   "unattributed_exec_us_per_step": 4864.276750000001,
+   "unattributed_share_of_kernel_exec": 0.07817021554192424,
+   "unattributed_share_of_tpot": 0.03164971761521495,
+   "unattributed_median_dur_us": 10.880500000000001,
+   "unattributed_top_by_exec": [
+    {
+     "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 34100.071,
+     "exec_us_per_step": 4262.508875,
+     "median_dur_us": 3286.959,
+     "max_dur_us": 7408.684,
+     "max_dur_us_per_step": 926.0855
+    },
+    {
+     "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+     "count": 200,
+     "count_per_step": 25.0,
+     "exec_us": 2963.833,
+     "exec_us_per_step": 370.479125,
+     "median_dur_us": 15.904,
+     "max_dur_us": 19.233,
+     "max_dur_us_per_step": 2.404125
+    },
+    {
+     "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+     "count": 192,
+     "count_per_step": 24.0,
+     "exec_us": 1734.5630000000017,
+     "exec_us_per_step": 216.8203750000002,
+     "median_dur_us": 9.312,
+     "max_dur_us": 14.272,
+     "max_dur_us_per_step": 1.784
+    },
+    {
+     "name": "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 115.74700000000001,
+     "exec_us_per_step": 14.468375000000002,
+     "median_dur_us": 15.4725,
+     "max_dur_us": 21.44,
+     "max_dur_us_per_step": 2.68
+    }
+   ],
+   "gemv2T_unattributed": {
+    "count_per_step": 1.0,
+    "exec_us_per_step": 4262.5088749999995,
+    "median_dur_us": 3286.959,
+    "max_dur_us_per_step": 926.0855
+   },
+   "gemv2T_all": {
+    "count_per_step": 49.0,
+    "exec_us_per_step": 29224.72475,
+    "median_dur_us": 339.67100000000005
+   },
+   "gather_like_kernels": {
+    "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x": {
+     "count": 8,
+     "exec_us": 115.74700000000001,
+     "in_unattributed": 8,
+     "unattributed_exec_us": 115.74700000000001
+    }
+   }
+  },
+  {
+   "file": "formal_L128_fused_r2.trace.json",
+   "mode": "fused",
+   "length": 128,
+   "tpot_ms_per_token": 153.691,
+   "n_kernels": 10776,
+   "kernels_per_step": 1347.0,
+   "total_exec_us": 685908.1870000018,
+   "total_exec_us_per_step": 85738.52337500022,
+   "unattributed_count": 408,
+   "unattributed_count_per_step": 51.0,
+   "unattributed_exec_us": 51973.517,
+   "unattributed_exec_us_per_step": 6496.689625,
+   "unattributed_share_of_kernel_exec": 0.07577328567445699,
+   "unattributed_share_of_tpot": 0.04227111297994027,
+   "unattributed_median_dur_us": 12.576,
+   "unattributed_top_by_exec": [
+    {
+     "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 46787.682,
+     "exec_us_per_step": 5848.46025,
+     "median_dur_us": 7373.507,
+     "max_dur_us": 7409.625,
+     "max_dur_us_per_step": 926.203125
+    },
+    {
+     "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+     "count": 200,
+     "count_per_step": 25.0,
+     "exec_us": 3128.5109999999977,
+     "exec_us_per_step": 391.0638749999997,
+     "median_dur_us": 17.8565,
+     "max_dur_us": 19.456,
+     "max_dur_us_per_step": 2.432
+    },
+    {
+     "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+     "count": 192,
+     "count_per_step": 24.0,
+     "exec_us": 1930.5050000000017,
+     "exec_us_per_step": 241.3131250000002,
+     "median_dur_us": 10.72,
+     "max_dur_us": 14.752,
+     "max_dur_us_per_step": 1.844
+    },
+    {
+     "name": "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 126.81899999999999,
+     "exec_us_per_step": 15.852374999999999,
+     "median_dur_us": 17.0885,
+     "max_dur_us": 21.696,
+     "max_dur_us_per_step": 2.712
+    }
+   ],
+   "gemv2T_unattributed": {
+    "count_per_step": 1.0,
+    "exec_us_per_step": 5848.46025,
+    "median_dur_us": 7373.507,
+    "max_dur_us_per_step": 926.203125
+   },
+   "gemv2T_all": {
+    "count_per_step": 49.0,
+    "exec_us_per_step": 43354.04125,
+    "median_dur_us": 741.1825
+   },
+   "gather_like_kernels": {
+    "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x": {
+     "count": 8,
+     "exec_us": 126.81899999999999,
+     "in_unattributed": 8,
+     "unattributed_exec_us": 126.81899999999999
+    }
+   }
+  },
+  {
+   "file": "formal_L128_two_pass_r1.trace.json",
+   "mode": "two_pass",
+   "length": 128,
+   "tpot_ms_per_token": 158.71,
+   "n_kernels": 10968,
+   "kernels_per_step": 1371.0,
+   "total_exec_us": 707892.5410000028,
+   "total_exec_us_per_step": 88486.56762500035,
+   "unattributed_count": 408,
+   "unattributed_count_per_step": 51.0,
+   "unattributed_exec_us": 52171.684,
+   "unattributed_exec_us_per_step": 6521.4605,
+   "unattributed_share_of_kernel_exec": 0.07370000526675954,
+   "unattributed_share_of_tpot": 0.04109041963329343,
+   "unattributed_median_dur_us": 12.304,
+   "unattributed_top_by_exec": [
+    {
+     "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 46869.734,
+     "exec_us_per_step": 5858.71675,
+     "median_dur_us": 7390.152,
+     "max_dur_us": 7429.835,
+     "max_dur_us_per_step": 928.729375
+    },
+    {
+     "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+     "count": 200,
+     "count_per_step": 25.0,
+     "exec_us": 3273.0849999999996,
+     "exec_us_per_step": 409.13562499999995,
+     "median_dur_us": 17.856,
+     "max_dur_us": 19.361,
+     "max_dur_us_per_step": 2.420125
+    },
+    {
+     "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+     "count": 192,
+     "count_per_step": 24.0,
+     "exec_us": 1898.4010000000012,
+     "exec_us_per_step": 237.30012500000015,
+     "median_dur_us": 10.688,
+     "max_dur_us": 12.992,
+     "max_dur_us_per_step": 1.624
+    },
+    {
+     "name": "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 130.464,
+     "exec_us_per_step": 16.308,
+     "median_dur_us": 17.136,
+     "max_dur_us": 21.44,
+     "max_dur_us_per_step": 2.68
+    }
+   ],
+   "gemv2T_unattributed": {
+    "count_per_step": 1.0,
+    "exec_us_per_step": 5858.7167500000005,
+    "median_dur_us": 7390.152,
+    "max_dur_us_per_step": 928.729375
+   },
+   "gemv2T_all": {
+    "count_per_step": 49.0,
+    "exec_us_per_step": 44302.24575,
+    "median_dur_us": 741.1335
+   },
+   "gather_like_kernels": {
+    "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x": {
+     "count": 8,
+     "exec_us": 130.464,
+     "in_unattributed": 8,
+     "unattributed_exec_us": 130.464
+    }
+   }
+  },
+  {
+   "file": "formal_L128_two_pass_r2.trace.json",
+   "mode": "two_pass",
+   "length": 128,
+   "tpot_ms_per_token": 158.71,
+   "n_kernels": 10968,
+   "kernels_per_step": 1371.0,
+   "total_exec_us": 506552.96500000526,
+   "total_exec_us_per_step": 63319.12062500066,
+   "unattributed_count": 408,
+   "unattributed_count_per_step": 51.0,
+   "unattributed_exec_us": 39302.697,
+   "unattributed_exec_us_per_step": 4912.837125,
+   "unattributed_share_of_kernel_exec": 0.07758852423260337,
+   "unattributed_share_of_tpot": 0.030954805147753766,
+   "unattributed_median_dur_us": 11.4565,
+   "unattributed_top_by_exec": [
+    {
+     "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 34350.005,
+     "exec_us_per_step": 4293.750625,
+     "median_dur_us": 3290.781,
+     "max_dur_us": 7425.704,
+     "max_dur_us_per_step": 928.213
+    },
+    {
+     "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+     "count": 200,
+     "count_per_step": 25.0,
+     "exec_us": 3016.5369999999984,
+     "exec_us_per_step": 377.0671249999998,
+     "median_dur_us": 15.904499999999999,
+     "max_dur_us": 19.424,
+     "max_dur_us_per_step": 2.428
+    },
+    {
+     "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+     "count": 192,
+     "count_per_step": 24.0,
+     "exec_us": 1819.6720000000012,
+     "exec_us_per_step": 227.45900000000015,
+     "median_dur_us": 9.408,
+     "max_dur_us": 14.4,
+     "max_dur_us_per_step": 1.8
+    },
+    {
+     "name": "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 116.483,
+     "exec_us_per_step": 14.560375,
+     "median_dur_us": 15.376,
+     "max_dur_us": 21.473,
+     "max_dur_us_per_step": 2.684125
+    }
+   ],
+   "gemv2T_unattributed": {
+    "count_per_step": 1.0,
+    "exec_us_per_step": 4293.750625,
+    "median_dur_us": 3290.781,
+    "max_dur_us_per_step": 928.213
+   },
+   "gemv2T_all": {
+    "count_per_step": 49.0,
+    "exec_us_per_step": 29170.666875,
+    "median_dur_us": 339.5905
+   },
+   "gather_like_kernels": {
+    "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x": {
+     "count": 8,
+     "exec_us": 116.483,
+     "in_unattributed": 8,
+     "unattributed_exec_us": 116.483
+    }
+   }
+  },
+  {
+   "file": "formal_L512_fused_r1.trace.json",
+   "mode": "fused",
+   "length": 512,
+   "tpot_ms_per_token": 154.265,
+   "n_kernels": 10776,
+   "kernels_per_step": 1347.0,
+   "total_exec_us": 724002.1940000033,
+   "total_exec_us_per_step": 90500.27425000041,
+   "unattributed_count": 408,
+   "unattributed_count_per_step": 51.0,
+   "unattributed_exec_us": 55681.21899999999,
+   "unattributed_exec_us_per_step": 6960.152374999999,
+   "unattributed_share_of_kernel_exec": 0.07690752799017034,
+   "unattributed_share_of_tpot": 0.04511815625709007,
+   "unattributed_median_dur_us": 10.689,
+   "unattributed_top_by_exec": [
+    {
+     "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 50892.899999999994,
+     "exec_us_per_step": 6361.612499999999,
+     "median_dur_us": 7387.304,
+     "max_dur_us": 7407.143,
+     "max_dur_us_per_step": 925.892875
+    },
+    {
+     "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+     "count": 200,
+     "count_per_step": 25.0,
+     "exec_us": 2968.4119999999975,
+     "exec_us_per_step": 371.0514999999997,
+     "median_dur_us": 16.8005,
+     "max_dur_us": 19.296,
+     "max_dur_us_per_step": 2.412
+    },
+    {
+     "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+     "count": 192,
+     "count_per_step": 24.0,
+     "exec_us": 1693.0870000000007,
+     "exec_us_per_step": 211.63587500000008,
+     "median_dur_us": 9.936,
+     "max_dur_us": 14.273,
+     "max_dur_us_per_step": 1.784125
+    },
+    {
+     "name": "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 126.82,
+     "exec_us_per_step": 15.8525,
+     "median_dur_us": 17.1845,
+     "max_dur_us": 21.76,
+     "max_dur_us_per_step": 2.72
+    }
+   ],
+   "gemv2T_unattributed": {
+    "count_per_step": 1.0,
+    "exec_us_per_step": 6361.6125,
+    "median_dur_us": 7387.304,
+    "max_dur_us_per_step": 925.892875
+   },
+   "gemv2T_all": {
+    "count_per_step": 49.0,
+    "exec_us_per_step": 47578.169125,
+    "median_dur_us": 741.63
+   },
+   "gather_like_kernels": {
+    "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x": {
+     "count": 8,
+     "exec_us": 126.82,
+     "in_unattributed": 8,
+     "unattributed_exec_us": 126.82
+    }
+   }
+  },
+  {
+   "file": "formal_L512_fused_r2.trace.json",
+   "mode": "fused",
+   "length": 512,
+   "tpot_ms_per_token": 154.265,
+   "n_kernels": 10776,
+   "kernels_per_step": 1347.0,
+   "total_exec_us": 634261.5090000049,
+   "total_exec_us_per_step": 79282.6886250006,
+   "unattributed_count": 408,
+   "unattributed_count_per_step": 51.0,
+   "unattributed_exec_us": 48938.073000000004,
+   "unattributed_exec_us_per_step": 6117.2591250000005,
+   "unattributed_share_of_kernel_exec": 0.07715756404193153,
+   "unattributed_share_of_tpot": 0.039654225683077825,
+   "unattributed_median_dur_us": 10.816,
+   "unattributed_top_by_exec": [
+    {
+     "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 44168.37,
+     "exec_us_per_step": 5521.04625,
+     "median_dur_us": 7371.768,
+     "max_dur_us": 7403.039,
+     "max_dur_us_per_step": 925.379875
+    },
+    {
+     "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+     "count": 200,
+     "count_per_step": 25.0,
+     "exec_us": 2966.1799999999994,
+     "exec_us_per_step": 370.7724999999999,
+     "median_dur_us": 17.824,
+     "max_dur_us": 19.329,
+     "max_dur_us_per_step": 2.416125
+    },
+    {
+     "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+     "count": 192,
+     "count_per_step": 24.0,
+     "exec_us": 1683.7450000000008,
+     "exec_us_per_step": 210.4681250000001,
+     "median_dur_us": 10.24,
+     "max_dur_us": 12.481,
+     "max_dur_us_per_step": 1.560125
+    },
+    {
+     "name": "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 119.778,
+     "exec_us_per_step": 14.97225,
+     "median_dur_us": 16.3365,
+     "max_dur_us": 21.632,
+     "max_dur_us_per_step": 2.704
+    }
+   ],
+   "gemv2T_unattributed": {
+    "count_per_step": 1.0,
+    "exec_us_per_step": 5521.04625,
+    "median_dur_us": 7371.768,
+    "max_dur_us_per_step": 925.379875
+   },
+   "gemv2T_all": {
+    "count_per_step": 49.0,
+    "exec_us_per_step": 40344.74175,
+    "median_dur_us": 740.2375
+   },
+   "gather_like_kernels": {
+    "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x": {
+     "count": 8,
+     "exec_us": 119.778,
+     "in_unattributed": 8,
+     "unattributed_exec_us": 119.778
+    }
+   }
+  },
+  {
+   "file": "formal_L512_two_pass_r1.trace.json",
+   "mode": "two_pass",
+   "length": 512,
+   "tpot_ms_per_token": 158.335,
+   "n_kernels": 10968,
+   "kernels_per_step": 1371.0,
+   "total_exec_us": 529079.8140000022,
+   "total_exec_us_per_step": 66134.97675000028,
+   "unattributed_count": 408,
+   "unattributed_count_per_step": 51.0,
+   "unattributed_exec_us": 38521.557,
+   "unattributed_exec_us_per_step": 4815.194625,
+   "unattributed_share_of_kernel_exec": 0.07280859329855256,
+   "unattributed_share_of_tpot": 0.030411435405943096,
+   "unattributed_median_dur_us": 10.6405,
+   "unattributed_top_by_exec": [
+    {
+     "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 33803.749,
+     "exec_us_per_step": 4225.468625,
+     "median_dur_us": 3283.804,
+     "max_dur_us": 7380.218,
+     "max_dur_us_per_step": 922.52725
+    },
+    {
+     "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+     "count": 200,
+     "count_per_step": 25.0,
+     "exec_us": 2937.029999999999,
+     "exec_us_per_step": 367.12874999999985,
+     "median_dur_us": 16.032,
+     "max_dur_us": 19.329,
+     "max_dur_us_per_step": 2.416125
+    },
+    {
+     "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+     "count": 192,
+     "count_per_step": 24.0,
+     "exec_us": 1669.4160000000006,
+     "exec_us_per_step": 208.67700000000008,
+     "median_dur_us": 9.248,
+     "max_dur_us": 12.673,
+     "max_dur_us_per_step": 1.584125
+    },
+    {
+     "name": "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 111.36200000000001,
+     "exec_us_per_step": 13.920250000000001,
+     "median_dur_us": 15.056000000000001,
+     "max_dur_us": 21.088,
+     "max_dur_us_per_step": 2.636
+    }
+   ],
+   "gemv2T_unattributed": {
+    "count_per_step": 1.0,
+    "exec_us_per_step": 4225.468625,
+    "median_dur_us": 3283.804,
+    "max_dur_us_per_step": 922.52725
+   },
+   "gemv2T_all": {
+    "count_per_step": 49.0,
+    "exec_us_per_step": 31277.890375,
+    "median_dur_us": 598.363
+   },
+   "gather_like_kernels": {
+    "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x": {
+     "count": 8,
+     "exec_us": 111.36200000000001,
+     "in_unattributed": 8,
+     "unattributed_exec_us": 111.36200000000001
+    }
+   }
+  },
+  {
+   "file": "formal_L512_two_pass_r2.trace.json",
+   "mode": "two_pass",
+   "length": 512,
+   "tpot_ms_per_token": 158.335,
+   "n_kernels": 10968,
+   "kernels_per_step": 1371.0,
+   "total_exec_us": 698220.358999999,
+   "total_exec_us_per_step": 87277.54487499988,
+   "unattributed_count": 408,
+   "unattributed_count_per_step": 51.0,
+   "unattributed_exec_us": 55336.007,
+   "unattributed_exec_us_per_step": 6917.000875,
+   "unattributed_share_of_kernel_exec": 0.07925292679699716,
+   "unattributed_share_of_tpot": 0.04368586146461616,
+   "unattributed_median_dur_us": 10.369,
+   "unattributed_top_by_exec": [
+    {
+     "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 50896.395,
+     "exec_us_per_step": 6362.049375,
+     "median_dur_us": 7379.208500000001,
+     "max_dur_us": 7418.378,
+     "max_dur_us_per_step": 927.29725
+    },
+    {
+     "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+     "count": 200,
+     "count_per_step": 25.0,
+     "exec_us": 2771.2889999999993,
+     "exec_us_per_step": 346.4111249999999,
+     "median_dur_us": 15.680499999999999,
+     "max_dur_us": 19.488,
+     "max_dur_us_per_step": 2.436
+    },
+    {
+     "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+     "count": 192,
+     "count_per_step": 24.0,
+     "exec_us": 1554.848000000001,
+     "exec_us_per_step": 194.35600000000014,
+     "median_dur_us": 8.992,
+     "max_dur_us": 12.448,
+     "max_dur_us_per_step": 1.556
+    },
+    {
+     "name": "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x",
+     "count": 8,
+     "count_per_step": 1.0,
+     "exec_us": 113.475,
+     "exec_us_per_step": 14.184375,
+     "median_dur_us": 16.2085,
+     "max_dur_us": 21.121,
+     "max_dur_us_per_step": 2.640125
+    }
+   ],
+   "gemv2T_unattributed": {
+    "count_per_step": 1.0,
+    "exec_us_per_step": 6362.049375,
+    "median_dur_us": 7379.208500000001,
+    "max_dur_us_per_step": 927.29725
+   },
+   "gemv2T_all": {
+    "count_per_step": 49.0,
+    "exec_us_per_step": 45724.28075,
+    "median_dur_us": 741.358
+   },
+   "gather_like_kernels": {
+    "_ZN2at6native44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e21indexSelectSmallIndexIN3c108BFloat16ExjLi2ELi2ELin2EEEvNS_4cuda6detail10TensorInfoIT_T1_EENS7_IKS8_S9_EENS7_IKT0_S9_EEiiS9_x": {
+     "count": 8,
+     "exec_us": 113.475,
+     "in_unattributed": 8,
+     "unattributed_exec_us": 113.475
+    }
+   }
+  }
+ ]
+}

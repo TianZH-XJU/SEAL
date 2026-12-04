@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-11-26",
+  "purpose": "Two-pass Triton baseline operator latency freeze (E4, SM86, Windows)",
+  "git_head": "94302a85e2615886ea13f5e4c57e9f480fdd65a9",
+  "fp_fusion": "0",
+  "oracle": "fla.ops.triadic_gdn.naive.naive_recurrent_triadic_gdn (vendored commit 7e68f3d9ae3a511884eb82b29d5b4f15ef632e10)",
+  "golden": "results/correctness/golden_T1_E4.pt",
+  "seed": 20261126,
+  "shape": {
+    "B": 1,
+    "H": 8,
+    "K": 128,
+    "V": 128,
+    "E": 4
+  },
+  "dtype": {
+    "q": "float16",
+    "k": "float16",
+    "v": "float16",
+    "q2": "float32",
+    "k2": "float32",
+    "g": "float32",
+    "beta": "float32",
+    "state": "float32",
+    "output": "float16"
+  },
+  "kernel": {
+    "block_v": 8,
+    "num_warps": 4,
+    "block_ek": 512
+  },
+  "timing": {
+    "warmup": 50,
+    "repeat": 300,
+    "timer": "torch.cuda.Event",
+    "metrics": ["us_per_token", "p50", "p90", "p95", "state_read_bytes", "state_write_bytes", "launch_count", "effective_bandwidth_gb_s"]
+  },
+  "state_traffic": {
+    "state_bytes_per_token": 2097152,
+    "reads": 2,
+    "writes": 1
+  },
+  "scope": "Windows only; no WSL2, vLLM, SGLang or mini-SGLang"
+}

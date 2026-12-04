@@ -1,0 +1,18 @@
+{
+  "schema_version": "g1_accept_run_v1",
+  "created_utc": "2026-12-01T07:37:49.195428+00:00",
+  "device": "cuda",
+  "seq_len": 512,
+  "greedy_tokens": 200,
+  "rows": [
+    {
+      "mode": "fused",
+      "exit": 1,
+      "output_written": true,
+      "stderr_tail": "[gdn340m_adapter] wrote D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\opt_g1_acceptance_fused.json"
+    }
+  ],
+  "aborted": "fused",
+  "overall": null,
+  "log_file": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\phase1_profile_g1.log"
+}

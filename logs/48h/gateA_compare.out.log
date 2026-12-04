@@ -1,0 +1,213 @@
+{
+  "schema_version": "gate_a_correctness_v1",
+  "fused_run_id": "fused_r1",
+  "two_pass_run_id": "two_pass_r1",
+  "mode_pair": [
+    "fused",
+    "two_pass"
+  ],
+  "reference_denominator": "two_pass final-position full-vocab logits (NOT FLA reference)",
+  "max_abs_diff": 0.0,
+  "max_abs_two_pass": 8.375,
+  "rel_logits": 0.0,
+  "rel_threshold": 0.05,
+  "finite_ok": true,
+  "state_count": 24,
+  "state_count_ok": true,
+  "layers": [
+    {
+      "layer": 0,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 1,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 2,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 3,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 4,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 5,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 6,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 7,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 8,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 9,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 10,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 11,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 12,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 13,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 14,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 15,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 16,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 17,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 18,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 19,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 20,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 21,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 22,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    },
+    {
+      "layer": 23,
+      "S_finite_fused": true,
+      "S_finite_two_pass": true,
+      "conv_finite_fused": true,
+      "conv_finite_two_pass": true,
+      "S_shape_match": true
+    }
+  ],
+  "correctness_pass": true,
+  "note": "Correctness sidecar comparison only; no speedup/TPOT/bottleneck claim."
+}

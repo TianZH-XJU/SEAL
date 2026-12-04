@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-11-25T19:31:50.348414+00:00",
+  "checkpoint_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "config": {
+    "block_size": 65536,
+    "vocab_size": 32000,
+    "n_layer": 24,
+    "n_embd": 1024,
+    "ffn_intermediate_size": 2816,
+    "mixer": "gdn",
+    "second_key_dim": 4,
+    "n_head": 8,
+    "n_kv_head": 0,
+    "rope_theta": 10000.0,
+    "gate_rank": 128,
+    "init_seed": 1337
+  },
+  "length": 16,
+  "steps": 4,
+  "dtype": "bfloat16",
+  "fp_fusion": "0",
+  "finite": {
+    "reference": true,
+    "two_pass": true,
+    "fused": true
+  },
+  "logits_error": {
+    "fused_vs_reference": {
+      "max": 0.109375,
+      "mean": 0.016444209963083267,
+      "ref_max_abs": 10.125,
+      "relative_max": 0.010802469135802469
+    },
+    "fused_vs_two_pass": {
+      "max": 0.125,
+      "mean": 0.020247235894203186,
+      "ref_max_abs": 10.125,
+      "relative_max": 0.012345679012345678
+    },
+    "two_pass_vs_reference": {
+      "max": 0.13671875,
+      "mean": 0.009783702902495861,
+      "ref_max_abs": 10.125,
+      "relative_max": 0.013503086419753086
+    }
+  },
+  "us_per_token": {
+    "reference": {
+      "samples": [
+        874269.7143554688
+      ],
+      "p50": 874269.7143554688
+    },
+    "two_pass": {
+      "samples": [
+        718313.4765625
+      ],
+      "p50": 718313.4765625
+    },
+    "fused": {
+      "samples": [
+        585810.9741210938
+      ],
+      "p50": 585810.9741210938
+    }
+  },
+  "peak_memory_mb": 1028.0078125
+}

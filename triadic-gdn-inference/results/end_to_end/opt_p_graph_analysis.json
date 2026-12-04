@@ -1,0 +1,89 @@
+{
+  "schema_version": "opt_p_pluggable_analysis_v1",
+  "method": "graph",
+  "pairs": 10,
+  "rows": [
+    {
+      "pair": 0,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 1,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 2,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 3,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 4,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 5,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 6,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 7,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 8,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    },
+    {
+      "pair": 9,
+      "method_valid": false,
+      "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+      "guardrail_fail": [
+        "method_infeasible"
+      ]
+    }
+  ],
+  "verdict": "P2_CAPTURE_INFEASIBLE",
+  "note": "one or more pairs failed a pre-registered guardrail (or the method was infeasible); no gain verdict is computed"
+}

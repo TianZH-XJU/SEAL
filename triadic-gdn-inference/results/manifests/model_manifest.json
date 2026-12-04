@@ -1,0 +1,51 @@
+{
+  "created_utc": "2026-11-26",
+  "model": "OliverSieberling/triadic-gdn-e4-400m-64k",
+  "purpose": "E4 real-model integration for fused recurrent decode (Windows only)",
+  "config": {
+    "block_size": 65536,
+    "vocab_size": 32000,
+    "n_layer": 24,
+    "n_embd": 1024,
+    "ffn_intermediate_size": 2816,
+    "mixer": "gdn",
+    "second_key_dim": 4,
+    "n_head": 8,
+    "n_kv_head": 0,
+    "rope_theta": 10000.0,
+    "gate_rank": 128,
+    "init_seed": 1337
+  },
+  "checkpoint": {
+    "file": "checkpoints/original/model.safetensors",
+    "bytes": 1532214360,
+    "sha256": "295ECD6605855B3BED9A6BE6291064003B6A74BF97C8FCA1B64BDC1CB9BDF9D5",
+    "tensor_count": 315,
+    "dtype": "F32"
+  },
+  "tokenizer": {
+    "type": "Llama-2 tokenizer",
+    "source": "hf-internal-testing/llama-tokenizer",
+    "revision": "d02ad6cb9dd2c2296a6332199fa2fdca5938fef0",
+    "files": "see results/manifests/dataset_manifest.json for per-file sha256",
+    "vocab_size": 32000,
+    "add_bos_token": false,
+    "note": "Model repo has no tokenizer files; revision pinned via public Llama-2 tokenizer before quality evaluation"
+  },
+  "conversion_error": {
+    "evidence": "results/correctness/conversion_error.json",
+    "level": "checkpoint weights (315 tensors), max_relative=0.003857",
+    "note": "logits-level FP32 vs BF16 conversion error not yet measured"
+  },
+  "dependencies": {
+    "author_code": "third_party/TriadicLinearAttention (model.py, GPTConfig, checkpoint.py)",
+    "cute_kernel": "third_party/cute-triadic-gdn (import OK on Windows; SM86 execution not assumed)",
+    "fla": "third_party/flash-linear-attention commit 7e68f3d9ae3a511884eb82b29d5b4f15ef632e10",
+    "load_method": "author GPT + safetensors load_file; NOT AutoModelForCausalLM"
+  },
+  "conversion": {
+    "policy": "load FP32 on CPU -> convert BF16/FP16 on CPU -> move to GPU (avoid 4GB peak)",
+    "conversion_error_check_required": true
+  },
+  "scope": "Windows only; no WSL2, vLLM, SGLang or mini-SGLang"
+}

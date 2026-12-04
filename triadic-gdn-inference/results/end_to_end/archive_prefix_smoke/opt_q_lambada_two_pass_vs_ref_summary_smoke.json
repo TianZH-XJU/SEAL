@@ -1,0 +1,28 @@
+{
+  "cand": "results\\end_to_end\\opt_q_lambada_two_pass_L1024_smoke.json",
+  "ref": "results\\end_to_end\\opt_q_lambada_reference_L1024_smoke.json",
+  "margin_pp": 5.0,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261130,
+    "method": "percentile",
+    "unit": "passage"
+  },
+  "strata": [
+    {
+      "key": "lambada",
+      "n_paired": 5,
+      "sha256_mismatches": 0,
+      "cand_acc": 0.0,
+      "ref_acc": 0.0,
+      "diff_pp": 0.0
+    }
+  ],
+  "ci_95": [
+    0.0,
+    0.0
+  ],
+  "n_total_paired": 5,
+  "prefill_mode_invariant": true,
+  "outcome": "QUALITY_PARITY_WITHIN_CI"
+}

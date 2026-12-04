@@ -1,0 +1,146 @@
+{
+  "schema_version": "opt_p_plan_v1",
+  "method": "tf32",
+  "pairs": 10,
+  "rows": [
+    {
+      "pair": 0,
+      "arm": "baseline",
+      "action": "skip_exists"
+    },
+    {
+      "pair": 0,
+      "arm": "tf32",
+      "action": "skip_exists"
+    },
+    {
+      "pair": 1,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 1,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 2,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 2,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 3,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 3,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 4,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 4,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 5,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 5,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 6,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 6,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 7,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 7,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 8,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 8,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 9,
+      "arm": "tf32",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 9,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    }
+  ],
+  "aborted": false,
+  "abort_reason": null,
+  "log_file": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\phase1_profile_g5.log"
+}

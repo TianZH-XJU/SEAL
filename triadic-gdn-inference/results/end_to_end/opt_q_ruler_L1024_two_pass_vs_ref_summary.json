@@ -1,0 +1,44 @@
+{
+  "cand": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\opt_q_ruler_two_pass_L1024.json",
+  "ref": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\opt_q_ruler_reference_L1024.json",
+  "margin_pp": 5.0,
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261130,
+    "method": "percentile",
+    "unit": "passage"
+  },
+  "strata": [
+    {
+      "key": "s_niah_1:L1024",
+      "n_paired": 50,
+      "sha256_mismatches": 0,
+      "cand_acc": 0.0,
+      "ref_acc": 0.0,
+      "diff_pp": 0.0
+    },
+    {
+      "key": "s_niah_2:L1024",
+      "n_paired": 50,
+      "sha256_mismatches": 0,
+      "cand_acc": 0.0,
+      "ref_acc": 0.0,
+      "diff_pp": 0.0
+    },
+    {
+      "key": "s_niah_3:L1024",
+      "n_paired": 50,
+      "sha256_mismatches": 0,
+      "cand_acc": 0.0,
+      "ref_acc": 0.0,
+      "diff_pp": 0.0
+    }
+  ],
+  "ci_95": [
+    0.0,
+    0.0
+  ],
+  "n_total_paired": 150,
+  "prefill_mode_invariant": true,
+  "outcome": "QUALITY_PARITY_WITHIN_CI"
+}

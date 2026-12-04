@@ -1,0 +1,156 @@
+[
+  {
+    "mode": "two_pass",
+    "task": "s_niah_1",
+    "length": 1024,
+    "n_samples": 5,
+    "n_valid": 5,
+    "em_acc": 0.0,
+    "em_by_bucket": {
+      "back": 0.0,
+      "front": 0.0,
+      "mid": 0.0
+    },
+    "records": [
+      {
+        "index": 0,
+        "em": false,
+        "bucket": "back",
+        "input_ids_sha256": "4e8c2f00f9f50802ae25699624742453df1837716a62346ad59d4c965688afb8",
+        "seed_namespace": 20261126
+      },
+      {
+        "index": 1,
+        "em": false,
+        "bucket": "back",
+        "input_ids_sha256": "633b3c1b8dac2adb2b43c05925a0b8c4abf3d40dceb1f61c63a2528c40ec3c91",
+        "seed_namespace": 20261127
+      },
+      {
+        "index": 2,
+        "em": false,
+        "bucket": "front",
+        "input_ids_sha256": "736ce22456ae2bd1e998b343e4f6117d2a0dd5b0a7877894ee3a8752ec779d90",
+        "seed_namespace": 20261128
+      },
+      {
+        "index": 3,
+        "em": false,
+        "bucket": "mid",
+        "input_ids_sha256": "1ac2656493b6bf7223d26a65cee1d0af1445795a290e52028f41ffe2cd5d464c",
+        "seed_namespace": 20261129
+      },
+      {
+        "index": 4,
+        "em": false,
+        "bucket": "back",
+        "input_ids_sha256": "24bac4b115bc1aeae7dab6559a11997b1ccd50fe890f645367d4bab9b3ef61a8",
+        "seed_namespace": 20261130
+      }
+    ],
+    "memory_peak_mb": 1043.79638671875,
+    "note": "synthetic short-context; labeled synthetic; no standard RULER claim"
+  },
+  {
+    "mode": "two_pass",
+    "task": "s_niah_2",
+    "length": 1024,
+    "n_samples": 5,
+    "n_valid": 5,
+    "em_acc": 0.0,
+    "em_by_bucket": {
+      "front": 0.0,
+      "mid": 0.0
+    },
+    "records": [
+      {
+        "index": 0,
+        "em": false,
+        "bucket": "front",
+        "input_ids_sha256": "440f90a6c2101993fa84cc130e9084c7cbe5b3b14a7e46d9ed7bb371d59a8e2c",
+        "seed_namespace": 20361126
+      },
+      {
+        "index": 1,
+        "em": false,
+        "bucket": "front",
+        "input_ids_sha256": "79170c0f49ce20765aca0c20ceb8edfe50a9cd93375114980358695aa2f0bdbf",
+        "seed_namespace": 20361127
+      },
+      {
+        "index": 2,
+        "em": false,
+        "bucket": "mid",
+        "input_ids_sha256": "61a1f27fd1b1419e0a2991f1184a2e5de27ad07efbd7589e6d85c1b79705bf6a",
+        "seed_namespace": 20361128
+      },
+      {
+        "index": 3,
+        "em": false,
+        "bucket": "front",
+        "input_ids_sha256": "ce81c18bba52aca0a0dad4f6e29e9ab50835c8d07af4221908b2387ba0d22824",
+        "seed_namespace": 20361129
+      },
+      {
+        "index": 4,
+        "em": false,
+        "bucket": "mid",
+        "input_ids_sha256": "9caafea833e2bebdf83e7ea3cc3ab38d4a6fb2522586805a059a130d4cbdbb32",
+        "seed_namespace": 20361130
+      }
+    ],
+    "memory_peak_mb": 1043.79638671875,
+    "note": "synthetic short-context; labeled synthetic; no standard RULER claim"
+  },
+  {
+    "mode": "two_pass",
+    "task": "s_niah_3",
+    "length": 1024,
+    "n_samples": 5,
+    "n_valid": 5,
+    "em_acc": 0.0,
+    "em_by_bucket": {
+      "front": 0.0,
+      "mid": 0.0
+    },
+    "records": [
+      {
+        "index": 0,
+        "em": false,
+        "bucket": "front",
+        "input_ids_sha256": "25c5f7cbfec1c2abf2b435ed1d00b4c4eb176db39834280ce63345bd0bcfceab",
+        "seed_namespace": 20461126
+      },
+      {
+        "index": 1,
+        "em": false,
+        "bucket": "mid",
+        "input_ids_sha256": "bf380fa6ee21db6f2b4fca0724077a5df29f2333d9b0420151e500df5177008c",
+        "seed_namespace": 20461127
+      },
+      {
+        "index": 2,
+        "em": false,
+        "bucket": "mid",
+        "input_ids_sha256": "c24f184e85af232905857b952e19565b0a6d89888eb34158c367bca82ae0873f",
+        "seed_namespace": 20461128
+      },
+      {
+        "index": 3,
+        "em": false,
+        "bucket": "front",
+        "input_ids_sha256": "ffa63849eff124587c5bcabe22627b96e1a6b40b3e9cd138b88b2527586f7362",
+        "seed_namespace": 20461129
+      },
+      {
+        "index": 4,
+        "em": false,
+        "bucket": "front",
+        "input_ids_sha256": "2ba36e619e20ea478c7d6d04fb5793ace7d01ef49907dab6f45c82cb90807d8f",
+        "seed_namespace": 20461130
+      }
+    ],
+    "memory_peak_mb": 1043.79638671875,
+    "note": "synthetic short-context; labeled synthetic; no standard RULER claim"
+  }
+]

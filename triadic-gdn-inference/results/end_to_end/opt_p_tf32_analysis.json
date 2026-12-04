@@ -1,0 +1,151 @@
+{
+  "schema_version": "opt_p_pluggable_analysis_v1",
+  "method": "tf32",
+  "pairs": 10,
+  "n_valid": 10,
+  "point_gain": 0.002613034087224242,
+  "ci95_gain": [
+    -0.059764521120863945,
+    0.06096710686051754
+  ],
+  "verdict": "NO_EFFECT",
+  "bootstrap": {
+    "n_resamples": 10000,
+    "seed": 20261130,
+    "method": "percentile",
+    "unit": "pair"
+  },
+  "rows": [
+    {
+      "pair": 0,
+      "baseline_us": 157088.8062415179,
+      "cand_us": 161354.1562401224,
+      "ratio": 1.027152475727944,
+      "log_ratio": 0.026790387042086614,
+      "gain": -0.027152475727943992,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 1,
+      "baseline_us": 173325.36249887198,
+      "cand_us": 166765.0750023313,
+      "ratio": 0.9621504469861796,
+      "log_ratio": -0.03858445074551681,
+      "gain": 0.037849553013820425,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 2,
+      "baseline_us": 173548.83125517517,
+      "cand_us": 189402.44376426563,
+      "ratio": 1.0913495780664768,
+      "log_ratio": 0.08741507538673587,
+      "gain": -0.09134957806647681,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 3,
+      "baseline_us": 175398.90622720122,
+      "cand_us": 161877.94372672215,
+      "ratio": 0.9229130740247329,
+      "log_ratio": -0.08022022656895593,
+      "gain": 0.07708692597526712,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 4,
+      "baseline_us": 170152.78749749996,
+      "cand_us": 156536.68125742115,
+      "ratio": 0.9199771779214674,
+      "log_ratio": -0.08340641585384069,
+      "gain": 0.08002282207853262,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 5,
+      "baseline_us": 159542.35626850277,
+      "cand_us": 150368.55623475276,
+      "ratio": 0.942499282019435,
+      "log_ratio": -0.059220121443354215,
+      "gain": 0.057500717980565,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 6,
+      "baseline_us": 139213.12501770444,
+      "cand_us": 165722.2250069026,
+      "ratio": 1.1904209821152054,
+      "log_ratio": 0.17430701104619567,
+      "gain": -0.19042098211520542,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 7,
+      "baseline_us": 170811.6125082597,
+      "cand_us": 187686.32499268278,
+      "ratio": 1.0987913657428126,
+      "log_ratio": 0.09421081731114121,
+      "gain": -0.09879136574281255,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 8,
+      "baseline_us": 165894.65623837896,
+      "cand_us": 169759.90624632686,
+      "ratio": 1.02329942443953,
+      "log_ratio": 0.02303213665515205,
+      "gain": -0.023299424439529925,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 9,
+      "baseline_us": 186539.82499381527,
+      "cand_us": 157300.1875076443,
+      "ratio": 0.8432525736145597,
+      "log_ratio": -0.17048875302658273,
+      "gain": 0.15674742638544026,
+      "rel_logits": 0.0,
+      "guardrail_fail": [],
+      "graph_status": null
+    }
+  ],
+  "guardrail_policy": {
+    "rel_logits_limit_pct": 1.0,
+    "finite": true,
+    "state_count": 24,
+    "token_hash_pairing": true
+  },
+  "env": [
+    {
+      "arm": "baseline",
+      "fp_fusion": "0",
+      "tf32_precision": "highest",
+      "tf32_requested": null
+    },
+    {
+      "arm": "tf32",
+      "fp_fusion": "0",
+      "tf32_precision": "high",
+      "tf32_requested": "high"
+    }
+  ],
+  "note": "paired A/step ratio per pair; NOT a speedup claim; A/step reduction only; deterministic seeded AB/BA order"
+}

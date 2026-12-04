@@ -1,0 +1,282 @@
+{
+  "schema_version": "seal_48h_checkpoint_v1",
+  "updated_utc": "2026-12-01T07:30:00Z",
+  "timezone": "UTC+08:00",
+  "window_start": "2026-11-27",
+  "window_end_estimate": "2026-11-29",
+  "window_reality_note": "48h is an upper bound; actual active window ~35 min. No claim of having run a full 48h; no claim of bypassing platform termination.",
+  "head_at_start": "c8c645ead4ec98d94be1a0826250f62c5380b1d1",
+  "ahead_behind_at_start": [
+    0,
+    0
+  ],
+  "dirty_expected_files": [
+    "reviews/plan_supervisor_init.md (§46/§47)",
+    "triadic-gdn-inference/scripts/analyze_profile.py",
+    "triadic-gdn-inference/scripts/profile_model_decode.py",
+    "triadic-gdn-inference/src/models/triadic_gdn_decode.py",
+    "triadic-gdn-inference/tests/test_profile_tool.py",
+    "reviews/ca_gate_a_diff.md",
+    "reviews/ea_gate_a_signoff.md",
+    "reviews/gate_a_execution_record.md",
+    "reviews/round1_ca.md",
+    "reviews/round1_rm.md",
+    "reviews/round1_ea.md",
+    "reviews/round1_da.md",
+    "reviews/round2_ca.md",
+    "reviews/round2_rm.md",
+    "reviews/round2_ea.md",
+    "reviews/round2_da.md",
+    "reviews/round3_ca.md",
+    "reviews/round3_rm.md",
+    "reviews/round3_ea.md",
+    "reviews/round3_da.md",
+    "reviews/round4_ca.md",
+    "reviews/round4_rm.md",
+    "reviews/round4_ea.md",
+    "reviews/round4_da.md",
+    "reviews/round5_ca.md",
+    "reviews/round5_rm.md",
+    "reviews/round5_ea.md",
+    "reviews/round5_da.md",
+    "PROFILING_GUIDANCE_NOTES.md",
+    "SEAL_48H_LEDGER.md",
+    "FORMAL_T3_APPROVAL_REQUEST.md",
+    "DATA_CONTRACT_FIELDS.md",
+    "T4_PAIRED_TPOT_PROTOCOL_DRAFT.md",
+    "T5A_OPTIMIZATION_PROPOSAL_SKELETON.md",
+    "SEAL_48H_PHASE_REPORT.md",
+    "checkpoints/seal_48h_checkpoint.json"
+  ],
+  "current_round": 16,
+  "current_phase": "B4_DONE_CPU_REACHABLE_SET_EXHAUSTED",
+  "next_task": "USER_GATED_ONLY_GENERALIZATION_T4_QUALITY",
+  "e14_bottleneck_census": {
+    "status": "DONE_E14_VERDICT_STAND",
+    "two_level_bottleneck": {
+      "wall_level": "host launch/dispatch >= 45.0-52.2% of TPOT (lower bound; MIXED_GPU_LAUNCH 0.4782-0.5503)",
+      "gpu_level": "GEMV/GEMM weight-streaming family 75.0-77.6% of exec (MLP 42.5-45.2% largest; recurrent 9.9-11.5%)"
+    },
+    "h_verdicts": {
+      "H1": "PARTIAL",
+      "H2": "CONFIRMED",
+      "H3": "CONFIRMED",
+      "H4": "CONFIRMED",
+      "H5": "CONFIRMED_CORRECTED",
+      "H6": "CONFIRMED",
+      "H7": "PARTIAL_STRUCTURAL",
+      "H8": "CONFIRMED"
+    },
+    "r3_exclusion_rule": "all r3 runs excluded from census (CUPTI contamination L128 two_pass; clock confound L512 fused)",
+    "corrections_applied": "EA section-F items 1-6 written verbatim into EXPERIMENT_LOG E14"
+  },
+  "user_authorization": {
+    "date_utc": "2026-11-30",
+    "quote": "完成全部的归因设计实验并跑完，请你在找到为什么 1.89会变成1.03之前不要停止。……严禁等我审批，必须你自己持续运行",
+    "scope": "formal T3 attribution matrix only (L128/L512 x fused/two_pass x S=8 x 3 runs)",
+    "not_covered": [
+      "T4 paired TPOT",
+      "T5/T6 optimization"
+    ],
+    "pending_ratification": "PS section 48"
+  },
+  "task_status": {
+    "gate_a": "DONE_GATE_A_PASS",
+    "gate_a_post_review": "DONE_R1_R2_FOUR_AUDITS_PS47",
+    "formal_t3_approval": "DONE_PREP_DESIGN_READY_PENDING_PS",
+    "formal_t3": "DONE_DIAGNOSTIC_COMPLETE_WITH_MECHANISM",
+    "t4_baseline_tpot": "OPTIONAL_PENDING_OWNER_DECISION",
+    "t5a_proposal": "RECURRENT_BRANCH_SCIENTIFICALLY_INFEASIBLE",
+    "t5b_implementation": "INFEASIBLE_FOR_RECURRENT_BRANCH_OTHER_STAGES_NEED_NEW_AUTHORIZATION",
+    "t6_post_opt_tpot": "NOT_AUTHORIZED",
+    "t7_closure": "READY_TO_DRAFT_NEGATIVE_RESULT_WITH_MECHANISM"
+  },
+  "prerequisites": {
+    "ca_diff": "PASS",
+    "ea_signoff": "SIGN_OFF",
+    "ps_gate_a": "SECTION47_GATE_A_PASS",
+    "ps_formal_t3": "SECTION48_FORMAL_T3_AUTHORIZED",
+    "logic_tests": "9 passed",
+    "full_rm_required_for_formal": true,
+    "exit_must_be_directly_captured": true
+  },
+  "run_ids_used": [
+    "fused_r1",
+    "two_pass_r1",
+    "smoke_r0",
+    "smoke_r0b",
+    "L128_fused_r1",
+    "L128_fused_r2",
+    "L128_fused_r3",
+    "L128_two_pass_r1",
+    "L128_two_pass_r2",
+    "L128_two_pass_r3",
+    "L512_two_pass_r1",
+    "L512_two_pass_r2",
+    "L512_two_pass_r3",
+    "L512_fused_r1",
+    "L512_fused_r2",
+    "L512_fused_r3"
+  ],
+  "completed_runs": [
+    {
+      "mode": "fused",
+      "run_id": "fused_r1",
+      "pid": 23416,
+      "exit": "NOT_CAPTURED",
+      "elapsed_s": 105.7,
+      "stage_status": "available",
+      "finite": true,
+      "state_count": 24
+    },
+    {
+      "mode": "two_pass",
+      "run_id": "two_pass_r1",
+      "pid": 32752,
+      "exit": "NOT_CAPTURED",
+      "elapsed_s": 107.0,
+      "stage_status": "available",
+      "finite": true,
+      "state_count": 24
+    },
+    {
+      "batch": "formal_smoke",
+      "run_id": "smoke_r0b",
+      "pid": 45380,
+      "exit": 0,
+      "elapsed_s": 103,
+      "note": "smoke:true excluded from aggregation"
+    },
+    {
+      "batch": "formal_L128_fused",
+      "runs": [
+        "L128_fused_r1",
+        "L128_fused_r2",
+        "L128_fused_r3"
+      ],
+      "pids": [
+        44020,
+        51880,
+        50196
+      ],
+      "exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "batch": "formal_L128_two_pass",
+      "runs": [
+        "L128_two_pass_r1",
+        "L128_two_pass_r2",
+        "L128_two_pass_r3"
+      ],
+      "pids": [
+        41220,
+        45672,
+        38316
+      ],
+      "exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "batch": "formal_L512_two_pass",
+      "runs": [
+        "L512_two_pass_r1",
+        "L512_two_pass_r2",
+        "L512_two_pass_r3"
+      ],
+      "pids": [
+        46256,
+        42528,
+        46060
+      ],
+      "exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "batch": "formal_L512_fused",
+      "runs": [
+        "L512_fused_r1",
+        "L512_fused_r2",
+        "L512_fused_r3"
+      ],
+      "pids": [
+        8412,
+        48388,
+        47336
+      ],
+      "exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "item": "correctness_compare_L128",
+      "rel_logits": 0.0079365,
+      "pass": true,
+      "root": "formal_cmp_L128"
+    },
+    {
+      "item": "correctness_compare_L512",
+      "rel_logits": 0.0128205,
+      "pass": true,
+      "root": "formal_cmp_L512"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "issue": "orchestrator wrote RM log/manifest to wrong base path",
+      "impact": "live START/END timestamps and child exit codes not captured",
+      "mitigation": "recovered from artifact mtimes with exit=NOT_CAPTURED disclosure; R2 RM/EA judged non-blocking; must not carry over to formal runs"
+    },
+    {
+      "issue": "formal smoke attempt 1 (run_id smoke_r0, PID 48008)",
+      "impact": "PS wrapper ExitCode unreadable, stdout unflushed, zero artifacts",
+      "mitigation": "ABORT per S48.4 with RM log line, no mtime backfill; retried foreground via $LASTEXITCODE as smoke_r0b, passed exit=0"
+    }
+  ],
+  "audit_rounds": {
+    "R1": "CA PASS -> RM conditional PASS -> EA SIGN_OFF -> DA CONTINUE",
+    "R2": "CA PASS -> RM PASS -> EA GATE_A_PASS -> DA CONTINUE",
+    "R3": "CA PASS -> RM PASS -> EA DESIGN_READY_PENDING_PS -> DA BLOCKED",
+    "R4": "CA PASS -> RM PASS -> EA T4/T5a DESIGN_READY_PENDING_PS -> DA BLOCKED",
+    "R5": "CA PASS (misquote fixed) -> RM PASS -> EA EVIDENCE_ADMISSIBLE_READONLY -> DA BLOCKED + bounded doc update"
+  },
+  "abort_conditions": [
+    "nonzero exit",
+    "Traceback",
+    "CUDA OOM",
+    "non-finite",
+    "state_count!=24",
+    "rel_logits>5%",
+    "trace+fallback both missing",
+    "frozen hash change",
+    "peak>3600MiB"
+  ],
+  "permanent_boundary": {
+    "operator_speedup": 1.809,
+    "model_tpot_l128": 1.032653,
+    "model_tpot_l512": 1.026383,
+    "system_gate": "FAIL_NO_GO",
+    "stage7": "BLOCKED_BY_ENV",
+    "stage8": "CLOSED_NO_GO",
+    "e2_e8": "FROZEN",
+    "quality_nonis_inferiority": "NOT_PROVEN",
+    "lambada_ruler": "NOT_EVALUATED",
+    "full_text_read": 10
+  },
+  "recovery_point": {
+    "do_not_rerun": "Gate A (already DONE_GATE_A_PASS)",
+    "on_ps_yes": "start at FORMAL_T3_APPROVAL_REQUEST.md §7: PS pre-check -> CA pre-review, then full round R6 CA->RM(full)->EA->DA",
+    "downstream": "T4/T5b/T6 each require new approval and full audit chain"
+  }
+}

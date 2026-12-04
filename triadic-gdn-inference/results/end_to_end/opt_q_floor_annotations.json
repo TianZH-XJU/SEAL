@@ -1,0 +1,95 @@
+{
+  "schema_version": "g3_floor_annotations_v1",
+  "created_utc": "2026-12-01T07:00:00+00:00",
+  "note": "DA G3 condition C1: artifact-level floor labels for summaries with degenerate CI [0,0]. Originals are not modified (append-only evidence); this derived file is the authoritative interpretation layer.",
+  "summaries": [
+    {
+      "summary": "opt_q_lambada_fused_vs_ref_summary.json",
+      "n_total_paired": 5153,
+      "ci_95": [
+        -0.05821851348728896,
+        0.0
+      ],
+      "outcome_formal": "QUALITY_PARITY_WITHIN_CI",
+      "floor_flag": false,
+      "interpretation": "non-degenerate CI; see plan \u00a76.1 floor disclosure"
+    },
+    {
+      "summary": "opt_q_lambada_two_pass_vs_ref_summary.json",
+      "n_total_paired": 5153,
+      "ci_95": [
+        -0.05821851348728896,
+        0.0
+      ],
+      "outcome_formal": "QUALITY_PARITY_WITHIN_CI",
+      "floor_flag": false,
+      "interpretation": "non-degenerate CI; see plan \u00a76.1 floor disclosure"
+    },
+    {
+      "summary": "opt_q_ruler_L1024_fused_vs_ref_summary.json",
+      "n_total_paired": 150,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "outcome_formal": "QUALITY_PARITY_WITHIN_CI",
+      "floor_flag": true,
+      "interpretation": "FLOOR_EFFECT: parity CI degenerate at 0; the formal QUALITY_PARITY_WITHIN_CI label is a mechanical four-branch mapping and is NOT evidence of non-inferiority"
+    },
+    {
+      "summary": "opt_q_ruler_L1024_two_pass_vs_ref_summary.json",
+      "n_total_paired": 150,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "outcome_formal": "QUALITY_PARITY_WITHIN_CI",
+      "floor_flag": true,
+      "interpretation": "FLOOR_EFFECT: parity CI degenerate at 0; the formal QUALITY_PARITY_WITHIN_CI label is a mechanical four-branch mapping and is NOT evidence of non-inferiority"
+    },
+    {
+      "summary": "opt_q_ruler_L2048_fused_vs_ref_summary.json",
+      "n_total_paired": 150,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "outcome_formal": "QUALITY_PARITY_WITHIN_CI",
+      "floor_flag": true,
+      "interpretation": "FLOOR_EFFECT: parity CI degenerate at 0; the formal QUALITY_PARITY_WITHIN_CI label is a mechanical four-branch mapping and is NOT evidence of non-inferiority"
+    },
+    {
+      "summary": "opt_q_ruler_L2048_two_pass_vs_ref_summary.json",
+      "n_total_paired": 150,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "outcome_formal": "QUALITY_PARITY_WITHIN_CI",
+      "floor_flag": true,
+      "interpretation": "FLOOR_EFFECT: parity CI degenerate at 0; the formal QUALITY_PARITY_WITHIN_CI label is a mechanical four-branch mapping and is NOT evidence of non-inferiority"
+    },
+    {
+      "summary": "opt_q_ruler_L4096_fused_vs_ref_summary.json",
+      "n_total_paired": 150,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "outcome_formal": "QUALITY_PARITY_WITHIN_CI",
+      "floor_flag": true,
+      "interpretation": "FLOOR_EFFECT: parity CI degenerate at 0; the formal QUALITY_PARITY_WITHIN_CI label is a mechanical four-branch mapping and is NOT evidence of non-inferiority"
+    },
+    {
+      "summary": "opt_q_ruler_L4096_two_pass_vs_ref_summary.json",
+      "n_total_paired": 150,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "outcome_formal": "QUALITY_PARITY_WITHIN_CI",
+      "floor_flag": true,
+      "interpretation": "FLOOR_EFFECT: parity CI degenerate at 0; the formal QUALITY_PARITY_WITHIN_CI label is a mechanical four-branch mapping and is NOT evidence of non-inferiority"
+    }
+  ]
+}

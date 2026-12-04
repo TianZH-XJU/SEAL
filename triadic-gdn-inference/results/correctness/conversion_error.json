@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-11-25T19:40:56.422389+00:00",
+  "checkpoint_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "tensors": 315,
+  "max_abs_weight_error": 0.015554428100585938,
+  "mean_abs_weight_error": 0.001109567339402034,
+  "max_relative_weight_error": 0.0038570131442916935,
+  "worst_tensor": "transformer.h.17.attn.decay_bias",
+  "fp_fusion": "0",
+  "note": "checkpoint weight conversion only; logits-level FP32 vs BF16 comparison requires model-dtype plumbing in SM86 fallback"
+}

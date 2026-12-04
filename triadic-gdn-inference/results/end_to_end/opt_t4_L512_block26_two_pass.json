@@ -1,0 +1,23 @@
+{
+  "schema_version": "t4_paired_block_v1",
+  "created_utc": "2026-11-30T22:15:05.239215+00:00",
+  "baseline_commit": "ad714b86634d756e2b14f60e5b8ad722555b9786",
+  "run_id": "t4_L512_block26_two_pass",
+  "config": "L512",
+  "block": 26,
+  "arm": "two_pass",
+  "seed": 2026112626,
+  "length": 512,
+  "steps": 16,
+  "batch": 1,
+  "fp_fusion": "0",
+  "tokenizer_revision": "d02ad6cb9dd2c2296a6332199fa2fdca5938fef0",
+  "token_hash": "979f3c464cd3f5181803347e2fc26064984350639606530c51b82bbed122ceed",
+  "wall_us": 5732922.199647874,
+  "step_wall_us": 358307.6374779921,
+  "finite": true,
+  "state_count": 24,
+  "final_state_sha256": "409d5c2f7410dc086889cef1cf766eb43cf4386757d81ff6cbe50134a053dffd",
+  "peak_memory_mb": 1035.8857421875,
+  "correctness_note": "finite + state_count only (paired comparison by block index)"
+}

@@ -1,0 +1,259 @@
+{
+  "schema_version": "gate_a_v1",
+  "created_utc": "2026-11-29T22:27:50.341857+00:00",
+  "checkpoint_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "baseline_commit": "2e922451c9b2ed81e4a0775c25509d010e2cdd12",
+  "run_id": "L512_two_pass_r1",
+  "gate_a": false,
+  "formal": true,
+  "smoke": false,
+  "mode": "two_pass",
+  "mode_order": [
+    "two_pass",
+    "fused"
+  ],
+  "length": 512,
+  "steps": 8,
+  "batch": 1,
+  "fp_fusion": "0",
+  "tokenizer_revision": "d02ad6cb9dd2c2296a6332199fa2fdca5938fef0",
+  "token_hash": "fb11a2ba8e16fca0cc875d9bbb468a0e1b05ea573e8ab794be0febe206658b0b",
+  "seed": 20261126,
+  "abort_reason": null,
+  "instrumented": true,
+  "trace": {
+    "requested": "chrome",
+    "active": "chrome",
+    "error": null,
+    "events_path": null,
+    "nsight": "unavailable (not attempted)"
+  },
+  "stage_table": [
+    {
+      "stage": "qkv_projection",
+      "status": "ok",
+      "count": 384,
+      "self_cpu_us": 46251.08199999804,
+      "self_device_us": 77066.25299999789
+    },
+    {
+      "stage": "short_convolution",
+      "status": "ok",
+      "count": 384,
+      "self_cpu_us": 371751.02000002615,
+      "self_device_us": 1067802.8970000013
+    },
+    {
+      "stage": "gate_projection",
+      "status": "ok",
+      "count": 384,
+      "self_cpu_us": 192239.84000002407,
+      "self_device_us": 626209.6370000015
+    },
+    {
+      "stage": "recurrent_kernel",
+      "status": "ok",
+      "count": 384,
+      "self_cpu_us": 479356.8050000053,
+      "self_device_us": 856437.5489999956
+    },
+    {
+      "stage": "output_norm_projection",
+      "status": "ok",
+      "count": 384,
+      "self_cpu_us": 274057.28699998616,
+      "self_device_us": 958265.671999999
+    },
+    {
+      "stage": "residual_mlp_rmsnorm",
+      "status": "ok",
+      "count": 384,
+      "self_cpu_us": 155617.77199998428,
+      "self_device_us": 523387.8270000007
+    },
+    {
+      "stage": "host_dispatch_launch_gap",
+      "status": "derived",
+      "cpu_wall_us": 7067947.099916637,
+      "cuda_event_us": 7067695.3125,
+      "value_us": 251.78741663694382,
+      "host_gap_clamped": false,
+      "note": "derived; cpu_wall_us includes profiler overhead, not TPOT"
+    }
+  ],
+  "stage_status": "available",
+  "missing_stages": [],
+  "stage_labels": [
+    "qkv_projection",
+    "short_convolution",
+    "gate_projection",
+    "recurrent_kernel",
+    "output_norm_projection",
+    "residual_mlp_rmsnorm",
+    "host_dispatch_launch_gap"
+  ],
+  "top_events": [
+    {
+      "key": "short_convolution",
+      "self_device_us": 1067802.8970000013,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "output_norm_projection",
+      "self_device_us": 958265.671999999,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "recurrent_kernel",
+      "self_device_us": 856437.5489999956,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "gate_projection",
+      "self_device_us": 626209.6370000015,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "residual_mlp_rmsnorm",
+      "self_device_us": 523387.8270000007,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "aten::mm",
+      "self_device_us": 372183.3269999997,
+      "self_cpu_us": 234416.31399999338,
+      "count": 968
+    },
+    {
+      "key": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+      "self_device_us": 250223.12299999606,
+      "self_cpu_us": 0,
+      "count": 392
+    },
+    {
+      "key": "qkv_projection",
+      "self_device_us": 77066.25299999789,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8EEvNT_6ParamsE",
+      "self_device_us": 72242.50200000571,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "_ZN7cutlass7Kernel2I66cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+      "self_device_us": 40656.90599999443,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "_pass1_delta",
+      "self_device_us": 29064.92899999817,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "aten::copy_",
+      "self_device_us": 23224.633999995393,
+      "self_cpu_us": 146597.2210000062,
+      "count": 2304
+    },
+    {
+      "key": "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+      "self_device_us": 18585.42899999058,
+      "self_cpu_us": 0,
+      "count": 1728
+    },
+    {
+      "key": "_pass2_update",
+      "self_device_us": 17931.614999997808,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "aten::linalg_vector_norm",
+      "self_device_us": 12271.489999987358,
+      "self_cpu_us": 110108.22599999458,
+      "count": 768
+    },
+    {
+      "key": "aten::mul",
+      "self_device_us": 11569.86200000538,
+      "self_cpu_us": 114612.37900001003,
+      "count": 1152
+    },
+    {
+      "key": "aten::div",
+      "self_device_us": 8539.79400000074,
+      "self_cpu_us": 79969.23999999985,
+      "count": 768
+    },
+    {
+      "key": "aten::addmm",
+      "self_device_us": 7090.659000002419,
+      "self_cpu_us": 61714.940999998646,
+      "count": 192
+    },
+    {
+      "key": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8EEvNT_6ParamsE",
+      "self_device_us": 7090.659000002419,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "_ZN8internal5gemvx6kernelIii13__nv_bfloat16S2_S2_fLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+      "self_device_us": 6697.826000004701,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "aten::softplus",
+      "self_device_us": 6482.627999994085,
+      "self_cpu_us": 65434.32399998608,
+      "count": 576
+    },
+    {
+      "key": "aten::clamp_min",
+      "self_device_us": 6336.104999998126,
+      "self_cpu_us": 90181.7100000041,
+      "count": 768
+    },
+    {
+      "key": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIN3c108BFloat16ENS0_10NormTwoOpsIS4_fS4_Lb1EEEjS4_Li4ELi4EEEEEvT1_",
+      "self_device_us": 6293.215999991944,
+      "self_cpu_us": 0,
+      "count": 384
+    },
+    {
+      "key": "aten::add",
+      "self_device_us": 6003.424000000581,
+      "self_cpu_us": 78094.44200001468,
+      "count": 768
+    },
+    {
+      "key": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_10NormTwoOpsIfffLb1EEEjfLi4ELi4EEEEEvT1_",
+      "self_device_us": 5978.273999995414,
+      "self_cpu_us": 0,
+      "count": 384
+    }
+  ],
+  "cpu_wall_us": 7067947.099916637,
+  "cuda_event_us": 7067695.3125,
+  "instrumentation_overhead_us": null,
+  "overhead_note": "not measured separately; profiler overhead is inside cpu_wall_us; profile is NOT TPOT",
+  "independent": false,
+  "purpose": "formal_t3_diagnostic",
+  "finite": true,
+  "state_count": 24,
+  "snapshot_tensors": 24,
+  "peak_memory_mb_load": 1035.8857421875,
+  "peak_memory_mb_profile": 820.31982421875,
+  "peak_memory_note": "load peak read before reset_peak_memory_stats; profile peak read after reset"
+}

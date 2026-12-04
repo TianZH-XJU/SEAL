@@ -1,0 +1,20 @@
+number of parameters: 383.05M
+{
+  "mode": "two_pass",
+  "length": 64,
+  "steps": 2,
+  "smoke": false,
+  "gate_a": true,
+  "run_id": "two_pass_r1",
+  "mode_order": [
+    "fused",
+    "two_pass"
+  ],
+  "finite": true,
+  "state_count": 24,
+  "trace_backend": "chrome",
+  "stage_status": "available",
+  "missing_stages": [],
+  "peak_memory_mb_load": 1028.76953125,
+  "peak_memory_mb_profile": 820.31640625
+}

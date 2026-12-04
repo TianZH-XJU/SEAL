@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-11-25T18:33:35.410543+00:00",
+  "os": "Windows-11-10.0.26100-SP0",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_capability": [
+    8,
+    6
+  ],
+  "triton": "3.9.0",
+  "triton_default_fp_fusion": "0",
+  "git_head": "94302a85e2615886ea13f5e4c57e9f480fdd65a9",
+  "git_dirty": true,
+  "fla_source": "third_party/flash-linear-attention",
+  "fla_commit": "7e68f3d9ae3a511884eb82b29d5b4f15ef632e10",
+  "scope": "Windows only; WSL2/vLLM/SGLang/mini-SGLang excluded by user directive",
+  "stage_a_smoke": "results/stage_a_smoke.log (4 passed)"
+}

@@ -1,0 +1,21 @@
+{
+  "dataset": "lambada_openai",
+  "dataset_sha256": "0542f06e08fc85386db837feec0ba334c9729ba8df4f5d8c0a55ad836fad3f61",
+  "n_samples": 100,
+  "seed": 20261202,
+  "device": "cpu",
+  "modes_requested": [
+    "reference"
+  ],
+  "results": {
+    "reference": {
+      "accuracy": 0.73,
+      "n": 100,
+      "mode": "reference",
+      "device": "cpu",
+      "model_dtype": "torch.float32",
+      "decode_kernel_dtype": "torch.float32"
+    }
+  },
+  "verdict": "NON_FLOOR"
+}

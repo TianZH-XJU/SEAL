@@ -1,0 +1,5 @@
+P0 helper smoke (offline, no GPU experiment), 2026-11-26
+Command: python -c "import sys; sys.path.insert(0,'triadic-gdn-inference/scripts'); from check_model_decode import per_token_us; print(per_token_us(16000.0,16), per_token_us(16000.0,1))"
+Output: 1000.0 16000.0
+Meaning: elapsed microseconds divided by tokens.shape[1]=16 yields per-token microseconds; len(tokens)=1 is batch and must not be used.
+Evidence for CA audit record #18; no new model/GPU experiment was run.

@@ -1,0 +1,10 @@
+{
+  "label": "fused",
+  "block_v": 8,
+  "num_warps": 4,
+  "fused_n_regs": 96,
+  "fused_n_spills": 0,
+  "fused_shared_bytes": 2048,
+  "fused_num_warps": 4,
+  "occupancy_note": "SM86 occupancy not directly exposed by triton-windows 3.9"
+}

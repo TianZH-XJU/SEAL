@@ -1,0 +1,146 @@
+START g5 tf32 pair1 arm=baseline pid=47788 order=['baseline', 'tf32'] 2026-12-01T07:55:47.708526+00:00
+END g5 tf32 pair1 arm=baseline pid=47788 exit=0 2026-12-01T07:56:31.608218+00:00
+START g5 tf32 pair1 arm=tf32 pid=39600 order=['baseline', 'tf32'] 2026-12-01T07:56:31.632912+00:00
+END g5 tf32 pair1 arm=tf32 pid=39600 exit=0 2026-12-01T07:57:15.902216+00:00
+START g5 tf32 pair2 arm=tf32 pid=57092 order=['tf32', 'baseline'] 2026-12-01T07:57:15.939356+00:00
+END g5 tf32 pair2 arm=tf32 pid=57092 exit=0 2026-12-01T07:57:59.865935+00:00
+START g5 tf32 pair2 arm=baseline pid=55260 order=['tf32', 'baseline'] 2026-12-01T07:57:59.889244+00:00
+END g5 tf32 pair2 arm=baseline pid=55260 exit=0 2026-12-01T07:58:45.471156+00:00
+START g5 tf32 pair3 arm=baseline pid=56308 order=['baseline', 'tf32'] 2026-12-01T07:58:45.501964+00:00
+END g5 tf32 pair3 arm=baseline pid=56308 exit=0 2026-12-01T07:59:29.463898+00:00
+START g5 tf32 pair3 arm=tf32 pid=33140 order=['baseline', 'tf32'] 2026-12-01T07:59:29.538612+00:00
+END g5 tf32 pair3 arm=tf32 pid=33140 exit=0 2026-12-01T08:00:15.148346+00:00
+START g5 tf32 pair4 arm=tf32 pid=52832 order=['tf32', 'baseline'] 2026-12-01T08:00:15.167595+00:00
+END g5 tf32 pair4 arm=tf32 pid=52832 exit=0 2026-12-01T08:00:57.721607+00:00
+START g5 tf32 pair4 arm=baseline pid=23864 order=['tf32', 'baseline'] 2026-12-01T08:00:57.740993+00:00
+END g5 tf32 pair4 arm=baseline pid=23864 exit=0 2026-12-01T08:01:42.527860+00:00
+START g5 tf32 pair5 arm=tf32 pid=13584 order=['tf32', 'baseline'] 2026-12-01T08:01:42.552577+00:00
+END g5 tf32 pair5 arm=tf32 pid=13584 exit=0 2026-12-01T08:02:30.054337+00:00
+START g5 tf32 pair5 arm=baseline pid=46684 order=['tf32', 'baseline'] 2026-12-01T08:02:30.075889+00:00
+END g5 tf32 pair5 arm=baseline pid=46684 exit=0 2026-12-01T08:03:17.339536+00:00
+START g5 tf32 pair6 arm=baseline pid=18636 order=['baseline', 'tf32'] 2026-12-01T08:03:17.367663+00:00
+END g5 tf32 pair6 arm=baseline pid=18636 exit=0 2026-12-01T08:04:01.637713+00:00
+START g5 tf32 pair6 arm=tf32 pid=48832 order=['baseline', 'tf32'] 2026-12-01T08:04:01.658873+00:00
+END g5 tf32 pair6 arm=tf32 pid=48832 exit=0 2026-12-01T08:04:45.604151+00:00
+START g5 tf32 pair7 arm=tf32 pid=56968 order=['tf32', 'baseline'] 2026-12-01T08:04:45.624430+00:00
+END g5 tf32 pair7 arm=tf32 pid=56968 exit=0 2026-12-01T08:05:30.168237+00:00
+START g5 tf32 pair7 arm=baseline pid=55876 order=['tf32', 'baseline'] 2026-12-01T08:05:30.189810+00:00
+END g5 tf32 pair7 arm=baseline pid=55876 exit=0 2026-12-01T08:06:15.319131+00:00
+START g5 tf32 pair8 arm=tf32 pid=4672 order=['tf32', 'baseline'] 2026-12-01T08:06:15.340004+00:00
+END g5 tf32 pair8 arm=tf32 pid=4672 exit=0 2026-12-01T08:06:58.955127+00:00
+START g5 tf32 pair8 arm=baseline pid=49312 order=['tf32', 'baseline'] 2026-12-01T08:06:58.979508+00:00
+END g5 tf32 pair8 arm=baseline pid=49312 exit=0 2026-12-01T08:07:45.458160+00:00
+START g5 tf32 pair9 arm=tf32 pid=51776 order=['tf32', 'baseline'] 2026-12-01T08:07:45.478274+00:00
+END g5 tf32 pair9 arm=tf32 pid=51776 exit=0 2026-12-01T08:08:29.703213+00:00
+START g5 tf32 pair9 arm=baseline pid=45412 order=['tf32', 'baseline'] 2026-12-01T08:08:29.723209+00:00
+END g5 tf32 pair9 arm=baseline pid=45412 exit=0 2026-12-01T08:09:14.553938+00:00
+START g5 compile pair0 arm=baseline pid=46060 order=['baseline', 'compile'] 2026-12-01T08:09:59.092799+00:00
+END g5 compile pair0 arm=baseline pid=46060 exit=0 2026-12-01T08:10:47.014997+00:00
+START g5 compile pair0 arm=compile pid=7184 order=['baseline', 'compile'] 2026-12-01T08:10:47.035566+00:00
+END g5 compile pair0 arm=compile pid=7184 exit=0 2026-12-01T08:16:39.256633+00:00
+ERRTAIL g5 compile pair0 arm=compile :: W1201 16:12:44.072000 7184 site-packages\torch\_inductor\utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+W1201 16:14:12.902000 7184 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:16:33.492000 7184 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair1 arm=baseline pid=55028 order=['baseline', 'compile'] 2026-12-01T08:16:39.279176+00:00
+END g5 compile pair1 arm=baseline pid=55028 exit=0 2026-12-01T08:17:29.253696+00:00
+START g5 compile pair1 arm=compile pid=9340 order=['baseline', 'compile'] 2026-12-01T08:17:29.281122+00:00
+END g5 compile pair1 arm=compile pid=9340 exit=0 2026-12-01T08:21:24.097198+00:00
+ERRTAIL g5 compile pair1 arm=compile :: W1201 16:18:59.857000 9340 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:20:00.444000 9340 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:21:18.854000 9340 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair2 arm=compile pid=42116 order=['compile', 'baseline'] 2026-12-01T08:21:24.123034+00:00
+END g5 compile pair2 arm=compile pid=42116 exit=0 2026-12-01T08:25:37.120439+00:00
+ERRTAIL g5 compile pair2 arm=compile :: W1201 16:23:12.462000 42116 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:24:13.340000 42116 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:25:31.694000 42116 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair2 arm=baseline pid=26052 order=['compile', 'baseline'] 2026-12-01T08:25:37.141189+00:00
+END g5 compile pair2 arm=baseline pid=26052 exit=0 2026-12-01T08:26:26.924256+00:00
+START g5 compile pair3 arm=baseline pid=7392 order=['baseline', 'compile'] 2026-12-01T08:26:26.950888+00:00
+END g5 compile pair3 arm=baseline pid=7392 exit=0 2026-12-01T08:27:10.332061+00:00
+START g5 compile pair3 arm=compile pid=55312 order=['baseline', 'compile'] 2026-12-01T08:27:10.354829+00:00
+END g5 compile pair3 arm=compile pid=55312 exit=0 2026-12-01T08:31:00.476988+00:00
+ERRTAIL g5 compile pair3 arm=compile :: W1201 16:28:38.898000 55312 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:29:39.470000 55312 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:30:56.009000 55312 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair4 arm=compile pid=51300 order=['compile', 'baseline'] 2026-12-01T08:31:00.500540+00:00
+END g5 compile pair4 arm=compile pid=51300 exit=0 2026-12-01T08:34:46.874400+00:00
+ERRTAIL g5 compile pair4 arm=compile :: W1201 16:32:29.168000 51300 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:33:27.930000 51300 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:34:42.244000 51300 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair4 arm=baseline pid=27088 order=['compile', 'baseline'] 2026-12-01T08:34:46.897775+00:00
+END g5 compile pair4 arm=baseline pid=27088 exit=0 2026-12-01T08:35:35.643283+00:00
+START g5 compile pair5 arm=compile pid=57184 order=['compile', 'baseline'] 2026-12-01T08:35:35.668466+00:00
+END g5 compile pair5 arm=compile pid=57184 exit=0 2026-12-01T08:39:32.657475+00:00
+ERRTAIL g5 compile pair5 arm=compile :: W1201 16:37:09.248000 57184 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:38:10.621000 57184 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:39:27.726000 57184 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair5 arm=baseline pid=47756 order=['compile', 'baseline'] 2026-12-01T08:39:32.677235+00:00
+END g5 compile pair5 arm=baseline pid=47756 exit=0 2026-12-01T08:40:17.030394+00:00
+START g5 compile pair6 arm=baseline pid=52732 order=['baseline', 'compile'] 2026-12-01T08:40:17.051544+00:00
+END g5 compile pair6 arm=baseline pid=52732 exit=0 2026-12-01T08:41:01.054841+00:00
+START g5 compile pair6 arm=compile pid=54408 order=['baseline', 'compile'] 2026-12-01T08:41:01.076025+00:00
+END g5 compile pair6 arm=compile pid=54408 exit=0 2026-12-01T08:44:53.131479+00:00
+ERRTAIL g5 compile pair6 arm=compile :: W1201 16:42:31.450000 54408 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:43:31.399000 54408 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:44:48.101000 54408 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair7 arm=compile pid=15628 order=['compile', 'baseline'] 2026-12-01T08:44:53.155803+00:00
+END g5 compile pair7 arm=compile pid=15628 exit=0 2026-12-01T08:48:44.194274+00:00
+ERRTAIL g5 compile pair7 arm=compile :: W1201 16:46:21.426000 15628 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:47:21.561000 15628 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:48:39.273000 15628 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair7 arm=baseline pid=51124 order=['compile', 'baseline'] 2026-12-01T08:48:44.216870+00:00
+END g5 compile pair7 arm=baseline pid=51124 exit=0 2026-12-01T08:49:31.700999+00:00
+START g5 compile pair8 arm=compile pid=26252 order=['compile', 'baseline'] 2026-12-01T08:49:31.723251+00:00
+END g5 compile pair8 arm=compile pid=26252 exit=0 2026-12-01T08:53:32.311508+00:00
+ERRTAIL g5 compile pair8 arm=compile :: W1201 16:51:03.430000 26252 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:52:02.931000 26252 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:53:24.399000 26252 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair8 arm=baseline pid=27964 order=['compile', 'baseline'] 2026-12-01T08:53:32.340626+00:00
+END g5 compile pair8 arm=baseline pid=27964 exit=0 2026-12-01T08:54:23.479354+00:00
+START g5 compile pair9 arm=compile pid=54224 order=['compile', 'baseline'] 2026-12-01T08:54:23.498825+00:00
+END g5 compile pair9 arm=compile pid=54224 exit=0 2026-12-01T08:58:13.995865+00:00
+ERRTAIL g5 compile pair9 arm=compile :: W1201 16:55:52.104000 54224 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+W1201 16:56:52.449000 54224 site-packages\torch\_inductor\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+W1201 16:58:09.204000 54224 site-packages\torch\_inductor\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)
+START g5 compile pair9 arm=baseline pid=56776 order=['compile', 'baseline'] 2026-12-01T08:58:14.024138+00:00
+END g5 compile pair9 arm=baseline pid=56776 exit=0 2026-12-01T08:58:59.258111+00:00
+START g5 graph pair0 arm=baseline pid=48156 order=['baseline', 'graph'] 2026-12-01T08:59:29.637320+00:00
+END g5 graph pair0 arm=baseline pid=48156 exit=0 2026-12-01T09:00:13.094025+00:00
+START g5 graph pair0 arm=graph pid=53812 order=['baseline', 'graph'] 2026-12-01T09:00:13.117643+00:00
+END g5 graph pair0 arm=graph pid=53812 exit=0 2026-12-01T09:00:54.590602+00:00
+START g5 graph pair1 arm=baseline pid=28424 order=['baseline', 'graph'] 2026-12-01T09:00:54.606399+00:00
+END g5 graph pair1 arm=baseline pid=28424 exit=0 2026-12-01T09:01:37.652664+00:00
+START g5 graph pair1 arm=graph pid=53184 order=['baseline', 'graph'] 2026-12-01T09:01:37.668821+00:00
+END g5 graph pair1 arm=graph pid=53184 exit=0 2026-12-01T09:02:19.266146+00:00
+START g5 graph pair2 arm=graph pid=53836 order=['graph', 'baseline'] 2026-12-01T09:02:19.274801+00:00
+END g5 graph pair2 arm=graph pid=53836 exit=0 2026-12-01T09:02:58.847152+00:00
+START g5 graph pair2 arm=baseline pid=46128 order=['graph', 'baseline'] 2026-12-01T09:02:58.853725+00:00
+END g5 graph pair2 arm=baseline pid=46128 exit=0 2026-12-01T09:03:44.593321+00:00
+START g5 graph pair3 arm=baseline pid=49484 order=['baseline', 'graph'] 2026-12-01T09:03:44.614414+00:00
+END g5 graph pair3 arm=baseline pid=49484 exit=0 2026-12-01T09:04:32.048027+00:00
+START g5 graph pair3 arm=graph pid=55060 order=['baseline', 'graph'] 2026-12-01T09:04:32.076505+00:00
+END g5 graph pair3 arm=graph pid=55060 exit=0 2026-12-01T09:05:17.327506+00:00
+START g5 graph pair4 arm=graph pid=27196 order=['graph', 'baseline'] 2026-12-01T09:05:17.337847+00:00
+END g5 graph pair4 arm=graph pid=27196 exit=0 2026-12-01T09:05:56.999911+00:00
+START g5 graph pair4 arm=baseline pid=27600 order=['graph', 'baseline'] 2026-12-01T09:05:57.005049+00:00
+END g5 graph pair4 arm=baseline pid=27600 exit=0 2026-12-01T09:06:41.292533+00:00
+START g5 graph pair5 arm=graph pid=31636 order=['graph', 'baseline'] 2026-12-01T09:06:41.317057+00:00
+END g5 graph pair5 arm=graph pid=31636 exit=0 2026-12-01T09:07:20.825532+00:00
+START g5 graph pair5 arm=baseline pid=53200 order=['graph', 'baseline'] 2026-12-01T09:07:20.831259+00:00
+END g5 graph pair5 arm=baseline pid=53200 exit=0 2026-12-01T09:08:03.681516+00:00
+START g5 graph pair6 arm=baseline pid=32888 order=['baseline', 'graph'] 2026-12-01T09:08:03.699948+00:00
+END g5 graph pair6 arm=baseline pid=32888 exit=0 2026-12-01T09:08:48.885610+00:00
+START g5 graph pair6 arm=graph pid=51920 order=['baseline', 'graph'] 2026-12-01T09:08:48.908229+00:00
+END g5 graph pair6 arm=graph pid=51920 exit=0 2026-12-01T09:09:28.945169+00:00
+START g5 graph pair7 arm=graph pid=44052 order=['graph', 'baseline'] 2026-12-01T09:09:28.948949+00:00
+END g5 graph pair7 arm=graph pid=44052 exit=0 2026-12-01T09:10:09.730089+00:00
+START g5 graph pair7 arm=baseline pid=53344 order=['graph', 'baseline'] 2026-12-01T09:10:09.737818+00:00
+END g5 graph pair7 arm=baseline pid=53344 exit=0 2026-12-01T09:10:53.483171+00:00
+START g5 graph pair8 arm=graph pid=46256 order=['graph', 'baseline'] 2026-12-01T09:10:53.504901+00:00
+END g5 graph pair8 arm=graph pid=46256 exit=0 2026-12-01T09:11:36.591547+00:00
+START g5 graph pair8 arm=baseline pid=30852 order=['graph', 'baseline'] 2026-12-01T09:11:36.602096+00:00
+END g5 graph pair8 arm=baseline pid=30852 exit=0 2026-12-01T09:12:25.819052+00:00
+START g5 graph pair9 arm=graph pid=50468 order=['graph', 'baseline'] 2026-12-01T09:12:25.840277+00:00
+END g5 graph pair9 arm=graph pid=50468 exit=0 2026-12-01T09:13:04.583332+00:00
+START g5 graph pair9 arm=baseline pid=55820 order=['graph', 'baseline'] 2026-12-01T09:13:04.588505+00:00
+END g5 graph pair9 arm=baseline pid=55820 exit=0 2026-12-01T09:13:46.572819+00:00

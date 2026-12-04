@@ -1,0 +1,15 @@
+number of parameters: 383.05M
+{
+  "run_id": "smoke_opt3",
+  "mode": "fused",
+  "length": 128,
+  "smoke": true,
+  "a_step_k16_us": 152907.4,
+  "g_ub_us": 73983.0,
+  "d_ratio_k16": 2.0668,
+  "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+  "k_spread_pct": 0.0,
+  "k_saturation_stable_lt5pct": true,
+  "finite": true,
+  "state_count": 24
+}

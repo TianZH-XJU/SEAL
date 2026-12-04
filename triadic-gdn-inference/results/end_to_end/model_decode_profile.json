@@ -1,0 +1,160 @@
+{
+  "created_utc": "2026-11-25T19:49:53.174035+00:00",
+  "checkpoint_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "length": 128,
+  "steps": 8,
+  "mode": "fused",
+  "fp_fusion": "0",
+  "top_events": [
+    {
+      "key": "aten::mm",
+      "self_device_us": 45099.589999999975,
+      "self_cpu_us": 95876.92499999993,
+      "count": 968
+    },
+    {
+      "key": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+      "self_device_us": 28800.111999999655,
+      "self_cpu_us": 0,
+      "count": 392
+    },
+    {
+      "key": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8EEvNT_6ParamsE",
+      "self_device_us": 9170.076999999685,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "aten::copy_",
+      "self_device_us": 6617.157000002686,
+      "self_cpu_us": 65862.94200000032,
+      "count": 2304
+    },
+    {
+      "key": "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+      "self_device_us": 5381.491000001592,
+      "self_cpu_us": 0,
+      "count": 1728
+    },
+    {
+      "key": "_fused_recurrent_decode",
+      "self_device_us": 5336.809000000003,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "_ZN7cutlass7Kernel2I66cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+      "self_device_us": 5262.137999999555,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "aten::linalg_vector_norm",
+      "self_device_us": 3543.047000000186,
+      "self_cpu_us": 45991.93900000405,
+      "count": 768
+    },
+    {
+      "key": "aten::mul",
+      "self_device_us": 3413.3020000009237,
+      "self_cpu_us": 54040.556999992914,
+      "count": 1152
+    },
+    {
+      "key": "aten::div",
+      "self_device_us": 2544.9760000031474,
+      "self_cpu_us": 35625.54799999826,
+      "count": 768
+    },
+    {
+      "key": "aten::softplus",
+      "self_device_us": 1849.84999999729,
+      "self_cpu_us": 27444.72899999884,
+      "count": 576
+    },
+    {
+      "key": "aten::clamp_min",
+      "self_device_us": 1843.6509999992868,
+      "self_cpu_us": 35877.16900000401,
+      "count": 768
+    },
+    {
+      "key": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIN3c108BFloat16ENS0_10NormTwoOpsIS4_fS4_Lb1EEEjS4_Li4ELi4EEEEEvT1_",
+      "self_device_us": 1819.0109999992292,
+      "self_cpu_us": 0,
+      "count": 384
+    },
+    {
+      "key": "aten::add",
+      "self_device_us": 1800.547000004357,
+      "self_cpu_us": 37792.29300000037,
+      "count": 768
+    },
+    {
+      "key": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_10NormTwoOpsIfffLb1EEEjfLi4ELi4EEEEEvT1_",
+      "self_device_us": 1724.0360000009568,
+      "self_cpu_us": 0,
+      "count": 384
+    },
+    {
+      "key": "aten::_fused_rms_norm",
+      "self_device_us": 1593.910000000883,
+      "self_cpu_us": 21853.307000005985,
+      "count": 392
+    },
+    {
+      "key": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+      "self_device_us": 1593.910000000883,
+      "self_cpu_us": 0,
+      "count": 392
+    },
+    {
+      "key": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10DivFunctorIS5_EEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+      "self_device_us": 1568.9860000013105,
+      "self_cpu_us": 0,
+      "count": 384
+    },
+    {
+      "key": "aten::silu",
+      "self_device_us": 1363.5840000010248,
+      "self_cpu_us": 18781.398000000387,
+      "count": 384
+    },
+    {
+      "key": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__a30504db_23_ActivationSiluKernel_cu_40bf2255_699211silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE4_clEvEUlN3c108BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+      "self_device_us": 1363.5840000010248,
+      "self_cpu_us": 0,
+      "count": 384
+    },
+    {
+      "key": "aten::sum",
+      "self_device_us": 1327.292999999514,
+      "self_cpu_us": 12390.661000000766,
+      "count": 192
+    },
+    {
+      "key": "_ZN2at6native13reduce_kernelILi128ELi4ENS0_8ReduceOpIN3c108BFloat16ENS0_14func_wrapper_tIS4_ZNS0_11sum_functorIS4_fS4_EclERNS_14TensorIteratorEEUlffE_EEjS4_Li4ELi8EEEEEvT1_",
+      "self_device_us": 1327.292999999514,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "aten::addmm",
+      "self_device_us": 1279.310999998499,
+      "self_cpu_us": 24230.47000000195,
+      "count": 192
+    },
+    {
+      "key": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8EEvNT_6ParamsE",
+      "self_device_us": 1279.310999998499,
+      "self_cpu_us": 0,
+      "count": 192
+    },
+    {
+      "key": "_ZN8internal5gemvx6kernelIii13__nv_bfloat16S2_S2_fLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+      "self_device_us": 1245.1110000005538,
+      "self_cpu_us": 0,
+      "count": 192
+    }
+  ]
+}

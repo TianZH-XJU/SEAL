@@ -1,0 +1,17 @@
+# EA — G3 final smoke re-review (attempt 4; 2026-12-01 ~03:02Z; read-only)
+
+1. **Exit capture — PASS.** Final 6-run + 4-summary block is 02:37:29–02:44:29Z (not 03:0x; local +08:00 10:37–10:44): 10/10 START/END, pids matched, all exit=0; matrix has 6 runs / 4 summaries, `aborted:null`. The 11th START 02:44:49Z is the full matrix (pid 40744/child 53796), not smoke. Prior attempts archived (`archive_prefix_smoke{,2,3}` + `opt_q_summary_smoke.aborted_attempt1.json`); ERRATUM-2 covers the 02:27 void and 02:32 kill, but the 00:41 `TypeError` crash is only in the archive/prior EA review, not the errata text.
+
+2. **Artifacts — PASS.** All 6 run JSONs parse; 5 records each, `n_valid=5`, unique 64-hex `input_ids_sha256`, finite peaks 1029.3/1044.0 MB; `_smoke` naming consistent; 4 summaries + matrix indexed. Buckets front/mid/back appear across tasks (s_niah_2 lacks mid at n=5; full 50×3 reconstruction at 1K/2K/4K gives all three, 13–24 each). No stale non-smoke `opt_q_*` except `opt_q_ruler_fused_L1024.prefx_archive.json`; archives intact, no overwrite.
+
+3. **RULER structural validity — PASS.** Real-tokenizer rebuild of all 450 planned samples (50×3 tasks×3 lengths): 450/450 len≤L (max L−4), decoded tail ends exactly `Question: What is the magic number?\nAnswer:`, answer_ids decode to the needle number; 15/15 smoke RULER shas and 5/5 LAMBADA shas reproduce exactly. The 2K/4K truncation bug is fixed; the full matrix's RULER inputs are valid.
+
+4. **Metric honesty — CONDITION.** All accuracies 0.0 (LAMBADA 0/5; RULER 0/15 per mode, reference too); CI [0,0] and `QUALITY_PARITY_WITHIN_CI` are degenerate plumbing, not parity. Recorded WikiText NLL is 10.7862 (> ln 32000=10.37) on this exact checkpoint sha256, not the brief's 8.71; no 8.71 exists in evidence. Floor is credible. The plan erratum requires an explicit "parity 不具信息量" floor disclosure; it is absent from the smoke artifacts/ledger, and no doc claims a G3 pass. Full may continue only as a floor-disclosed null run; never cite the outcome as parity/non-degradation.
+
+5. **Full-run readiness — CONDITION.** Code builds 12 children + 8 summaries; no stale outputs; ~3h plausible; 3.5GB abort is above the card's ~2.9GB free (OOM may pre-empt it) but observed peaks are ~1.03GB, so low risk. GPU is exclusive at read time (1170MiB, 29–47%, one child). However, the full matrix (pid 40744) started 02:44:49Z, ~20s after smoke and before this EA sign-off: a chain-order deviation to record; if strict gating is required, this run is post-hoc/conditional or must be repeated.
+
+6. **Residual spec gaps — CONDITION.** `TOKENIZER_REVISION`/`dataset_manifest.json` still not verified in `quality_eval.py` (only `vocab_size==32000`); LAMBADA EM is free-running token-id equality, stricter than §2.1's string-normalized teacher-forced EM; §2.3 per-sample id lists are not persisted (sha only); the 4096 tail test uses a char-level stub (this audit's real-tokenizer check covers it).
+
+7. **Judgment.** Sign-off is appropriate for structural/plumbing validity only. Do not block the full solely because it will be floor: the erratum pre-commits floor disclosure and the run is already in flight; abort only on a new structural failure. Do not treat G3 as quality evidence on this checkpoint; if a quality claim is needed, fix/replace the evaluand first.
+
+EA_VERDICT: PASS (structural fixes verified; conditions: "parity 不具信息量" floor disclosure, no parity/non-degradation claim, record pre-signoff full launch, close tokenizer/manifest and LAMBADA-metric gaps).

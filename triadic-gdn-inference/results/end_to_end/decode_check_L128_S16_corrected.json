@@ -1,0 +1,75 @@
+{
+  "corrected_from": "decode_check_L128_S16.json",
+  "steps": 16,
+  "batch": 1,
+  "root_cause": "len(tokens) returned batch dimension 1, not token count 16",
+  "speedup_fused_over_two_pass": 1.0326526851682796,
+  "speedup_reference_over_fused": 1.276010937311209,
+  "modes": {
+    "reference": {
+      "total_loop_us_samples": [
+        3022268.310546875,
+        3166514.16015625,
+        3079323.73046875,
+        3226494.873046875,
+        3137787.841796875
+      ],
+      "us_per_token_samples": [
+        188891.7694091797,
+        197907.13500976562,
+        192457.73315429688,
+        201655.9295654297,
+        196111.7401123047
+      ],
+      "us_per_token_p50": 196111.7401123047,
+      "ms_per_token_p50": 196.1117401123047,
+      "recorded_p50_was_total_loop_us": 3137787.841796875
+    },
+    "two_pass": {
+      "total_loop_us_samples": [
+        2572983.3984375,
+        2499377.197265625,
+        2539355.224609375,
+        2538092.529296875,
+        2543467.529296875
+      ],
+      "us_per_token_samples": [
+        160811.46240234375,
+        156211.07482910156,
+        158709.70153808594,
+        158630.7830810547,
+        158966.7205810547
+      ],
+      "us_per_token_p50": 158709.70153808594,
+      "ms_per_token_p50": 158.70970153808594,
+      "recorded_p50_was_total_loop_us": 2539355.224609375
+    },
+    "fused": {
+      "total_loop_us_samples": [
+        2612617.1875,
+        2375758.7890625,
+        2459060.302734375,
+        2375092.28515625,
+        2578200.68359375
+      ],
+      "us_per_token_samples": [
+        163288.57421875,
+        148484.92431640625,
+        153691.26892089844,
+        148443.26782226562,
+        161137.54272460938
+      ],
+      "us_per_token_p50": 153691.26892089844,
+      "ms_per_token_p50": 153.69126892089844,
+      "recorded_p50_was_total_loop_us": 2459060.302734375
+    }
+  },
+  "source_file": "results/end_to_end/decode_check_L128_S16.json",
+  "audit_baseline_commit": "427a84f24124530356b17715c6e716bd1efbce24",
+  "correction_commit": "a134217baa5c2794d09d7b20e96a0980f2de4a53",
+  "formula": "per_token_us = elapsed_time_ms * 1000 / tokens.shape[1]; p50_us_per_token = median(samples_us)/1; ms_per_token = us_per_token/1000",
+  "units": {
+    "raw_side": "total microseconds for 16-token loop (mislabeled us_per_token)",
+    "corrected": "microseconds per token; display also shows ms/token"
+  }
+}

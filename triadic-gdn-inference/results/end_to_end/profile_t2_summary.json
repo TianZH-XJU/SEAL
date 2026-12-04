@@ -1,0 +1,32 @@
+{
+  "n": 2,
+  "rows": [
+    {
+      "file": "profile_fused_L128_stages.json",
+      "mode": "fused",
+      "length": 128,
+      "steps": 4,
+      "fp_fusion": "0",
+      "instrumented": true,
+      "trace_backend": "chrome",
+      "stage_status": "unavailable (stage ranges belong to T3, not authorized here)",
+      "finite": true,
+      "state_count": 24,
+      "top_event": "aten::mm"
+    },
+    {
+      "file": "profile_two_pass_L128_stages.json",
+      "mode": "two_pass",
+      "length": 128,
+      "steps": 4,
+      "fp_fusion": "0",
+      "instrumented": true,
+      "trace_backend": "chrome",
+      "stage_status": "unavailable (stage ranges belong to T3, not authorized here)",
+      "finite": true,
+      "state_count": 24,
+      "top_event": "aten::mm"
+    }
+  ],
+  "note": "T2 smoke only: no speedup, bootstrap or bottleneck claim"
+}

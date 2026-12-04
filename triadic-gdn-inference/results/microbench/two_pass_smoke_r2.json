@@ -1,0 +1,32 @@
+{
+  "label": "two_pass_smoke_r2",
+  "kernel": "two_pass",
+  "created_utc": "2026-11-25T18:56:47.350851+00:00",
+  "manifest": "triadic-gdn-inference/results/manifests/benchmark_manifest.json",
+  "git_head": "94302a85e2615886ea13f5e4c57e9f480fdd65a9",
+  "git_dirty": true,
+  "runtime_fp_fusion": "0",
+  "repeat": 10,
+  "warmup": 5,
+  "us_per_token_p50": 96.43199667334557,
+  "us_per_token_p90": 113.79200220108032,
+  "us_per_token_p95": 113.79200220108032,
+  "state_read_bytes_per_token": 4194304,
+  "state_write_bytes_per_token": 2097152,
+  "launch_count": 2,
+  "effective_bandwidth_gb_s": 65.24241140947981,
+  "samples_us": [
+    91.13600105047226,
+    92.25600212812424,
+    92.96000003814697,
+    95.2640026807785,
+    95.45599669218063,
+    97.4079966545105,
+    99.32799637317657,
+    101.3759970664978,
+    113.79200220108032,
+    182.46400356292725
+  ],
+  "samples_sorted_ascending": true,
+  "finite": true
+}

@@ -1,0 +1,24 @@
+START g1_export pid=55184 2026-12-01T07:20:31.236132+00:00
+END g1_export pid=55184 exit=0 2026-12-01T07:23:06.318975+00:00
+ERRTAIL g1_export :: [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+START g1_accept mode=fused pid=53884 2026-12-01T07:23:06.322487+00:00
+END g1_accept mode=fused pid=53884 exit=1 2026-12-01T07:24:32.485579+00:00
+ERRTAIL g1_accept mode=fused :: ", line 785, in run
+    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\triton\compiler\compiler.py", line 501, in launch_metadata
+    self._init_handles()
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\triton\compiler\compiler.py", line 472, in _init_handles
+    raise_(OutOfResources(self.metadata.shared, max_shared, "shared memory"))
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\triton\compiler\compiler.py", line 464, in raise_
+    raise err
+triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 132612, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+START g1_accept mode=fused pid=44028 2026-12-01T07:32:21.393073+00:00
+END g1_accept mode=fused pid=44028 exit=1 2026-12-01T07:37:49.191087+00:00
+ERRTAIL g1_accept mode=fused :: [gdn340m_adapter] wrote D:\experiment-tzh\triadic-gdn-inference\results\end_to_end\opt_g1_acceptance_fused.json
+START g1_accept mode=two_pass pid=42832 2026-12-01T07:40:29.710484+00:00
+END g1_accept mode=two_pass pid=42832 exit=0 2026-12-01T07:45:50.220295+00:00
+ERRTAIL g1_accept mode=two_pass :: [gdn340m_adapter] wrote D:\experiment-tzh\triadic-gdn-inference\results\end_to_end\opt_g1_acceptance_two_pass.json
+START g1_accept mode=fused pid=56672 2026-12-01T07:46:08.290810+00:00
+END g1_accept mode=fused pid=56672 exit=0 2026-12-01T07:51:30.108742+00:00
+ERRTAIL g1_accept mode=fused :: [gdn340m_adapter] wrote D:\experiment-tzh\triadic-gdn-inference\results\end_to_end\opt_g1_acceptance_fused.json

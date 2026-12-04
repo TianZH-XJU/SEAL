@@ -1,0 +1,23 @@
+{
+  "schema_version": "opt_p_pluggable_v1",
+  "created_utc": "2026-12-01T09:10:07.852858+00:00",
+  "run_id": "g5_graph_pair7",
+  "method": "graph",
+  "pair": 7,
+  "seed": 202611307,
+  "length": 128,
+  "steps": 16,
+  "fp_fusion": "0",
+  "tf32_precision": "highest",
+  "tf32_requested": null,
+  "token_hash": null,
+  "wall_us": null,
+  "step_wall_us": null,
+  "finite": null,
+  "state_count": null,
+  "peak_memory_mb": null,
+  "graph_status": "rebind detected on 24/24 layers: decode_step replaces S/conv_hist tensor objects (Python-level rebinding makes CUDA Graph replay illegal)",
+  "method_valid": false,
+  "final_logits_last_position": null,
+  "correctness_note": "method reported infeasible per G5 plan \u00a72 (no timing)"
+}

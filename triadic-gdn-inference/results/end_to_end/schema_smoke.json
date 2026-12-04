@@ -1,0 +1,82 @@
+{
+  "created_utc": "2026-11-25T19:35:57.383791+00:00",
+  "checkpoint_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "config": {
+    "block_size": 65536,
+    "vocab_size": 32000,
+    "n_layer": 24,
+    "n_embd": 1024,
+    "ffn_intermediate_size": 2816,
+    "mixer": "gdn",
+    "second_key_dim": 4,
+    "n_head": 8,
+    "n_kv_head": 0,
+    "rope_theta": 10000.0,
+    "gate_rank": 128,
+    "init_seed": 1337
+  },
+  "length": 8,
+  "steps": 2,
+  "dtype": "bfloat16",
+  "fp_fusion": "0",
+  "seed": 20261126,
+  "kernel_config": {
+    "fused": {
+      "block_v": 16,
+      "num_warps": 8
+    },
+    "two_pass": {
+      "block_v": 8,
+      "num_warps": 4
+    },
+    "reference": "fla.naive_recurrent_triadic_gdn",
+    "prefill": "fla.chunk_triadic_gdn (SM86 fallback for author CuTE)"
+  },
+  "state_count_per_mode": 24,
+  "finite": {
+    "reference": true,
+    "two_pass": true,
+    "fused": true
+  },
+  "logits_error": {
+    "fused_vs_reference": {
+      "max": 0.0,
+      "mean": 0.0,
+      "ref_max_abs": 10.25,
+      "relative_max": 0.0
+    },
+    "fused_vs_two_pass": {
+      "max": 0.0,
+      "mean": 0.0,
+      "ref_max_abs": 10.25,
+      "relative_max": 0.0
+    },
+    "two_pass_vs_reference": {
+      "max": 0.0,
+      "mean": 0.0,
+      "ref_max_abs": 10.25,
+      "relative_max": 0.0
+    }
+  },
+  "us_per_token": {
+    "reference": {
+      "samples": [
+        388942.8405761719
+      ],
+      "p50": 388942.8405761719
+    },
+    "two_pass": {
+      "samples": [
+        315418.6096191406
+      ],
+      "p50": 315418.6096191406
+    },
+    "fused": {
+      "samples": [
+        328280.0598144531
+      ],
+      "p50": 328280.0598144531
+    }
+  },
+  "peak_memory_mb": 1027.880859375
+}

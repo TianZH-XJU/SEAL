@@ -1,0 +1,47 @@
+{
+  "model": "linear-moe-hub/Gated-Deltanet-1.3B",
+  "hf_repo_sha": "871079371adab842ea82efc56d9c303c45460eee",
+  "download_exit": 0,
+  "files": {
+    "config.json": {
+      "bytes": 753,
+      "sha256": "69c5fddf7cb39ab07b1b5ce402e39840fdbd5bf5aa7ff643c86bfeb45b8f110c"
+    },
+    "generation_config.json": {
+      "bytes": 111,
+      "sha256": "dfbf1d6403235b70efa8fc7a6ebf225aeb886b9d89ad09e2178c422cede8abc2"
+    },
+    "model.safetensors": {
+      "bytes": 2427443728,
+      "sha256": "05aaf44abb487b86e0f5e95f2d3f319e85ac8f08b4b4d6107585810a08152a6d"
+    },
+    "README.md": {
+      "bytes": 353,
+      "sha256": "892525a62c73532bef001b7617add503f4b790c4b0889c6d2b2642a75e4867de"
+    },
+    "special_tokens_map.json": {
+      "bytes": 437,
+      "sha256": "4452b845ab9ca2afa863f59f1411a959e8a32bb4334e264b0e71d5d17dd4dcb9"
+    },
+    "tokenizer.json": {
+      "bytes": 3505751,
+      "sha256": "a2699839c243202a04a90537576fc719283f638e90fe80feb469888275289575"
+    },
+    "tokenizer.model": {
+      "bytes": 493443,
+      "sha256": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055"
+    },
+    "tokenizer_config.json": {
+      "bytes": 1027,
+      "sha256": "cc3fdc5126e4d2e3a3934bc29779bf811c2eeefb60237017cddfd03acf9a7562"
+    }
+  },
+  "config_asserts": "GatedDeltaNetForCausalLM / use_short_conv=false / tie=true / 2048/4x256",
+  "tokenizer": {
+    "vocab": 32000,
+    "roundtrip": "The quick brown fox jumps over the lazy dog.",
+    "pinned": true,
+    "tokenizer.model_sha256": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055"
+  },
+  "note": "plan A2: pin+sha+roundtrip before any LAMBADA use; bf16 1.21B verified sizes"
+}

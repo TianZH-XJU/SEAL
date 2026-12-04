@@ -1,0 +1,91 @@
+{
+  "schema_version": "opt3_launch_gap_v1",
+  "created_utc": "2026-11-30T13:01:01.368108+00:00",
+  "baseline_commit": "7e690a10815d8e106bc597d96b2c9509ba5f4318",
+  "checkpoint_sha256_prefix": "295ecd6605855b3b",
+  "mode": "fused",
+  "length": 128,
+  "run_id": "smoke_opt3",
+  "smoke": true,
+  "seed": 20261126,
+  "fp_fusion": "0",
+  "tokenizer_revision": "d02ad6cb9dd2c2296a6332199fa2fdca5938fef0",
+  "token_hash": "db485d370588e602ff707a5e41537c5c83aa58dac395fb91ee367cfe3351079e",
+  "k_list": [
+    4
+  ],
+  "blocks": [
+    {
+      "k": 4,
+      "regime": "S",
+      "step_walls_us": [
+        177388.39983940125,
+        167381.49989396334,
+        165860.699955374,
+        165727.80022397637
+      ],
+      "end_state_sha256": "0e79f74396739a9dadee9c4a159fe7e84c253206ab29a654c185ecf89c8a8b78"
+    },
+    {
+      "k": 4,
+      "regime": "A",
+      "block_wall_us": 609799.9000921845,
+      "a_step_us": 152449.97502304614,
+      "end_state_sha256": "5172d0fb091701461761f9ede34218174b80271e91b13ee42b792972aea788c8"
+    },
+    {
+      "k": 4,
+      "regime": "S",
+      "step_walls_us": [
+        166779.899969697,
+        167705.10002970695,
+        166113.30024898052,
+        167702.70001143217
+      ],
+      "end_state_sha256": "4ed0f3d61bbf8c5691d671cb560a7f7358875149658d8326c3c6831e347eb03f"
+    },
+    {
+      "k": 4,
+      "regime": "A",
+      "block_wall_us": 639630.6999959052,
+      "a_step_us": 159907.6749989763,
+      "end_state_sha256": "4d7e89fe0f27c16c57697a6becff7a4102255f3b88673d4a427878f41d1bae8c"
+    },
+    {
+      "k": 4,
+      "regime": "S",
+      "step_walls_us": [
+        188768.89999955893,
+        182341.80007129908,
+        222612.69995942712,
+        264036.6000123322
+      ],
+      "end_state_sha256": "c58770417f95c90dc81bfefc2af539cc4397f395074d761c812875248e1ef1c1"
+    },
+    {
+      "k": 4,
+      "regime": "A",
+      "block_wall_us": 585458.3000764251,
+      "a_step_us": 146364.57501910627,
+      "end_state_sha256": "2fbfcee51ae4fc3874d9492716c4f362db6b32dde4588d304d7083941da23c32"
+    }
+  ],
+  "a_step_us_mean_by_k": {
+    "4": 152907.4083470429
+  },
+  "s_step_us_mean_by_k": {
+    "4": 183534.95001792908
+  },
+  "as_ratio_descriptive_k16": null,
+  "a_step_k16_us": 152907.4083470429,
+  "g_ub_us": 73983.0,
+  "g_ub_source": "e14_kernel_census.json configs.kernel_sum_us_per_step_mean (raw, CUPTI upper bound)",
+  "d_ratio_k16": 2.066791132382343,
+  "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+  "k_spread_pct": 0.0,
+  "k_saturation_stable_lt5pct": true,
+  "final_logits_finite": true,
+  "state_count": 24,
+  "final_state_sha256": "ab80835e8d12855b39ad4d9f000ac38d6c8ef9bf4a0c71f611ed2c13fdad814e",
+  "correctness_rel_logits": "N/A (unpaired probe; guardrail = finite + state_count + cross-run final-hash determinism check)"
+}

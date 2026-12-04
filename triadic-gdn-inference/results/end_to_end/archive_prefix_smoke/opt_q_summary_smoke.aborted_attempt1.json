@@ -1,0 +1,23 @@
+{
+  "schema_version": "g3_matrix_v1",
+  "created_utc": "2026-12-01T00:42:19.122940+00:00",
+  "smoke": true,
+  "modes": [
+    "fused",
+    "two_pass",
+    "reference"
+  ],
+  "lengths": [
+    1024
+  ],
+  "runs": [
+    {
+      "tag": "lambada mode=fused",
+      "exit": 1
+    }
+  ],
+  "summaries": [],
+  "aborted": "lambada mode=fused",
+  "log_file": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\phase1_profile_g3.log",
+  "note": "all exit codes captured directly from OS at run time"
+}

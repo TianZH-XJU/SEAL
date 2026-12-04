@@ -1,0 +1,10 @@
+number of parameters: 383.05M
+{
+  "config": "L128",
+  "block": 2,
+  "arm": "two_pass",
+  "step_wall_us": 709942.3499894328,
+  "finite": true,
+  "state_count": 24,
+  "peak_memory_mb": 1029.7861328125
+}

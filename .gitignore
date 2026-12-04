@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# HuggingFace caches and model weights: >100MB single files, cannot be pushed
+# to normal GitHub repos. Regenerate with scripts/download_*.py.
+.hf_cache/
+*.safetensors
+*.bin
+*.pt
+
+# Generated datasets (regenerate via scripts/gen_smoke_data.py,
+# scripts/download_wikitext.py, scripts/download_longbench.py,
+# scripts/gen_ruler_style.py)
+data/
+
+# Cloned upstream frameworks: store only our patches in patches/
+nano-vllm/
+mini-vllm/
+mini-sglang/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Uploaded chunk packages and vendored framework source (re-include after
+# the blanket rules above); paths inside chunks/ are sanitized.
+!chunks/
+!chunks/**
+!vendor/
+!vendor/**
+
+# Never re-include credentials, even under chunks/ or vendored trees.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+credentials
+secrets
+id_rsa
+id_dsa
+chunks/**/.env
+chunks/**/.env.*
+chunks/**/*.pem
+chunks/**/*.key
+chunks/**/*.p12
+chunks/**/*.pfx
+vendor/**/.env
+vendor/**/.env.*
+vendor/**/*.pem
+vendor/**/*.key
+
+# Kestrel checkpoint (large binary, download via script)
+triadic-gdn-inference/checkpoints/gdn340m_kestrel/
+
+
+# Large acceptance bundles (exceed GitHub 100MB limit)
+official_bundle.npz

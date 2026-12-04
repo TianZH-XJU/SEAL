@@ -1,0 +1,60 @@
+{
+  "schema_version": "g3_matrix_v1",
+  "created_utc": "2026-12-01T02:44:29.659470+00:00",
+  "smoke": true,
+  "modes": [
+    "fused",
+    "two_pass",
+    "reference"
+  ],
+  "lengths": [
+    1024
+  ],
+  "runs": [
+    {
+      "tag": "lambada mode=fused",
+      "exit": 0
+    },
+    {
+      "tag": "ruler mode=fused L=1024",
+      "exit": 0
+    },
+    {
+      "tag": "lambada mode=two_pass",
+      "exit": 0
+    },
+    {
+      "tag": "ruler mode=two_pass L=1024",
+      "exit": 0
+    },
+    {
+      "tag": "lambada mode=reference",
+      "exit": 0
+    },
+    {
+      "tag": "ruler mode=reference L=1024",
+      "exit": 0
+    }
+  ],
+  "summaries": [
+    {
+      "tag": "summarize fused lambada",
+      "exit": 0
+    },
+    {
+      "tag": "summarize fused ruler_L1024",
+      "exit": 0
+    },
+    {
+      "tag": "summarize two_pass lambada",
+      "exit": 0
+    },
+    {
+      "tag": "summarize two_pass ruler_L1024",
+      "exit": 0
+    }
+  ],
+  "aborted": null,
+  "log_file": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\phase1_profile_g3.log",
+  "note": "all exit codes captured directly from OS at run time"
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "smoke_opt4",
+  "smoke": true,
+  "aggregate_util_vs_spec": 0.2965,
+  "aggregate_verdict": "WEIGHT_STREAM_FAR_OFF_ROOFLINE",
+  "per_step_weight_stream_us": 4863.3,
+  "sanity": {
+    "L128_fused": "pass",
+    "L128_two_pass": "pass",
+    "L512_fused": "pass",
+    "L512_two_pass": "pass"
+  },
+  "memcpy_d2d_gb_s": null,
+  "families": [
+    {
+      "family": "gate_up_proj",
+      "wall_us_per_call": 202.64,
+      "gb_s_wall": 56.9,
+      "util": 0.296
+    }
+  ]
+}

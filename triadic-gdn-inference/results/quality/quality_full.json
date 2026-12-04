@@ -1,0 +1,134 @@
+{
+  "created_utc": "2026-11-25T20:23:37.439140+00:00",
+  "checkpoint_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "tokenizer_revision": "d02ad6cb9dd2c2296a6332199fa2fdca5938fef0",
+  "config": {
+    "block_size": 65536,
+    "vocab_size": 32000,
+    "n_layer": 24,
+    "n_embd": 1024,
+    "ffn_intermediate_size": 2816,
+    "mixer": "gdn",
+    "second_key_dim": 4,
+    "n_head": 8,
+    "n_kv_head": 0,
+    "rope_theta": 10000.0,
+    "gate_rank": 128,
+    "init_seed": 1337
+  },
+  "dtype": "bfloat16",
+  "fp_fusion": "0",
+  "seed": 20261126,
+  "modes": {
+    "fused": {
+      "wikitext_nll_per_token": 10.786211917442934,
+      "wikitext_ppl": 48349.53664296849,
+      "wikitext_samples": 4,
+      "wikitext_relative_to_oracle": 0.9930915451519791,
+      "lambada_exact_match": 0.0,
+      "lambada_samples": 20,
+      "ruler_exact_match": 0.0,
+      "ruler_by_length": {
+        "4096": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "16384": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "32768": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "65536": {
+          "n": 2,
+          "exact": 0.0
+        }
+      }
+    },
+    "two_pass": {
+      "wikitext_nll_per_token": 10.786277037646089,
+      "wikitext_ppl": 48352.685277135875,
+      "wikitext_samples": 4,
+      "wikitext_relative_to_oracle": 0.9930975407993543,
+      "lambada_exact_match": 0.0,
+      "lambada_samples": 20,
+      "ruler_exact_match": 0.0,
+      "ruler_by_length": {
+        "4096": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "16384": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "32768": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "65536": {
+          "n": 2,
+          "exact": 0.0
+        }
+      }
+    },
+    "reference": {
+      "wikitext_nll_per_token": 10.784368496920381,
+      "wikitext_ppl": 48260.49021508769,
+      "wikitext_samples": 4,
+      "wikitext_relative_to_oracle": 0.9929218205675634,
+      "lambada_exact_match": 0.0,
+      "lambada_samples": 20,
+      "ruler_exact_match": 0.0,
+      "ruler_by_length": {
+        "4096": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "16384": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "32768": {
+          "n": 2,
+          "exact": 0.0
+        },
+        "65536": {
+          "n": 2,
+          "exact": 0.0
+        }
+      }
+    }
+  },
+  "scope": "quality preservation only; does not reverse system NO-GO",
+  "manifest_files_verified": 4,
+  "metric_note": "wikitext uses full teacher-forced NLL/PPL over positions; oracle is original-model forward path",
+  "wikitext_oracle": [
+    {
+      "sample_id": "wt2_3",
+      "nll_per_token": 10.811671257019043,
+      "ppl": 49596.28729653903,
+      "scored_tokens": 28
+    },
+    {
+      "sample_id": "wt2_7",
+      "nll_per_token": 10.89919662475586,
+      "ppl": 54132.857325557816,
+      "scored_tokens": 28
+    },
+    {
+      "sample_id": "wt2_8",
+      "nll_per_token": 10.584758758544922,
+      "ppl": 39527.77065997363,
+      "scored_tokens": 28
+    },
+    {
+      "sample_id": "wt2_9",
+      "nll_per_token": 11.149358749389648,
+      "ppl": 69519.23455080407,
+      "scored_tokens": 28
+    }
+  ]
+}

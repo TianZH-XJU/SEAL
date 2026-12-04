@@ -1,0 +1,15 @@
+number of parameters: 383.05M
+{
+  "run_id": "L128_two_pass_r1",
+  "mode": "two_pass",
+  "length": 128,
+  "smoke": false,
+  "a_step_k16_us": 156617.5,
+  "g_ub_us": 75903.0,
+  "d_ratio_k16": 2.0634,
+  "verdict_joint": "LAUNCH_BOUND_CONFIRMED_JOINT",
+  "k_spread_pct": 11.18,
+  "k_saturation_stable_lt5pct": false,
+  "finite": true,
+  "state_count": 24
+}

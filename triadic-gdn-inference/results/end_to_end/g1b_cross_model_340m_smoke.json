@@ -1,0 +1,32 @@
+{
+  "model_id": "gdn340m (existing checkpoint)",
+  "checkpoint_path": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\gdn340m",
+  "checkpoint_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
+  "device": "cpu",
+  "timestamp": "2026-12-01T22:35:46.816123+00:00",
+  "results": {
+    "fused": {
+      "mode": "fused",
+      "status": "PASS",
+      "rel_l2_max": 2.7594151106313802e-06,
+      "prefill_rel_l2_max": 2.7594151106313802e-06,
+      "decode_rel_l2_max": 5.087949261906033e-07,
+      "greedy_match": 1.0,
+      "state_verdict": "PASS",
+      "run_id": "g1b_cross_model_340m_fused_20261201T223102",
+      "out_path": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\g1b_cross_model_340m_fused_20261201T223102.json"
+    },
+    "two_pass": {
+      "mode": "two_pass",
+      "status": "PASS",
+      "rel_l2_max": 2.7594151106313802e-06,
+      "prefill_rel_l2_max": 2.7594151106313802e-06,
+      "decode_rel_l2_max": 5.087949261906033e-07,
+      "greedy_match": 1.0,
+      "state_verdict": "PASS",
+      "run_id": "g1b_cross_model_340m_two_pass_20261201T223327",
+      "out_path": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\g1b_cross_model_340m_two_pass_20261201T223327.json"
+    }
+  },
+  "overall": "PASS"
+}

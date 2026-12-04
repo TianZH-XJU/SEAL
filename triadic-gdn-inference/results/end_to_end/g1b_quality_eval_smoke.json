@@ -1,0 +1,33 @@
+{
+  "dataset": "lambada_openai",
+  "n_samples": 2,
+  "seed": 20261202,
+  "device": "cpu",
+  "results": {
+    "fused": {
+      "accuracy": 0.5,
+      "n": 2,
+      "mode": "fused",
+      "device": "cpu",
+      "model_dtype": "torch.float32",
+      "decode_kernel_dtype": "torch.float32"
+    },
+    "two_pass": {
+      "accuracy": 0.5,
+      "n": 2,
+      "mode": "two_pass",
+      "device": "cpu",
+      "model_dtype": "torch.float32",
+      "decode_kernel_dtype": "torch.float32"
+    },
+    "reference": {
+      "accuracy": 0.5,
+      "n": 2,
+      "mode": "reference",
+      "device": "cpu",
+      "model_dtype": "torch.float32",
+      "decode_kernel_dtype": "torch.float32"
+    }
+  },
+  "verdict": "NON_FLOOR"
+}

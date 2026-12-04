@@ -1,0 +1,94 @@
+{
+  "created_utc": "2026-11-25T19:43:55.992166+00:00",
+  "checkpoint_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "config": {
+    "block_size": 65536,
+    "vocab_size": 32000,
+    "n_layer": 24,
+    "n_embd": 1024,
+    "ffn_intermediate_size": 2816,
+    "mixer": "gdn",
+    "second_key_dim": 4,
+    "n_head": 8,
+    "n_kv_head": 0,
+    "rope_theta": 10000.0,
+    "gate_rank": 128,
+    "init_seed": 1337
+  },
+  "length": 128,
+  "steps": 16,
+  "dtype": "bfloat16",
+  "fp_fusion": "0",
+  "seed": 20261126,
+  "kernel_config": {
+    "fused": {
+      "block_v": 16,
+      "num_warps": 8
+    },
+    "two_pass": {
+      "block_v": 8,
+      "num_warps": 4
+    },
+    "reference": "fla.naive_recurrent_triadic_gdn",
+    "prefill": "fla.chunk_triadic_gdn (SM86 fallback for author CuTE)"
+  },
+  "state_count_per_mode": 24,
+  "finite": {
+    "reference": true,
+    "two_pass": true,
+    "fused": true
+  },
+  "logits_error": {
+    "fused_vs_reference": {
+      "max": 0.15625,
+      "mean": 0.015584614127874374,
+      "ref_max_abs": 12.0625,
+      "relative_max": 0.012953367875647668
+    },
+    "fused_vs_two_pass": {
+      "max": 0.078125,
+      "mean": 0.011544525623321533,
+      "ref_max_abs": 12.125,
+      "relative_max": 0.006443298969072165
+    },
+    "two_pass_vs_reference": {
+      "max": 0.140625,
+      "mean": 0.014036772772669792,
+      "ref_max_abs": 12.0625,
+      "relative_max": 0.011658031088082901
+    }
+  },
+  "us_per_token": {
+    "reference": {
+      "samples": [
+        3022268.310546875,
+        3166514.16015625,
+        3079323.73046875,
+        3226494.873046875,
+        3137787.841796875
+      ],
+      "p50": 3137787.841796875
+    },
+    "two_pass": {
+      "samples": [
+        2572983.3984375,
+        2499377.197265625,
+        2539355.224609375,
+        2538092.529296875,
+        2543467.529296875
+      ],
+      "p50": 2539355.224609375
+    },
+    "fused": {
+      "samples": [
+        2612617.1875,
+        2375758.7890625,
+        2459060.302734375,
+        2375092.28515625,
+        2578200.68359375
+      ],
+      "p50": 2459060.302734375
+    }
+  },
+  "peak_memory_mb": 1029.7861328125
+}

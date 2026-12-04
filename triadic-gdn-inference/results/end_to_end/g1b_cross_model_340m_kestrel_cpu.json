@@ -1,0 +1,32 @@
+{
+  "model_id": "irodkin/GDN-340M-Kestrel (tied embeddings, different training data)",
+  "checkpoint_path": "triadic-gdn-inference\\checkpoints\\gdn340m_kestrel",
+  "checkpoint_sha256": "9a4ef95877a3c2bfbc67e8deedb85cc8d519b4ac24d3f2d756afab6b28c65f52",
+  "device": "cpu",
+  "timestamp": "2026-12-01T22:48:52.829563+00:00",
+  "results": {
+    "fused": {
+      "mode": "fused",
+      "status": "PASS",
+      "rel_l2_max": 2.8102151645725826e-06,
+      "prefill_rel_l2_max": 2.8102151645725826e-06,
+      "decode_rel_l2_max": 9.173332955469959e-07,
+      "greedy_match": 1.0,
+      "state_verdict": "PASS",
+      "run_id": "g1b_cross_model_340m_fused_20261201T224407",
+      "out_path": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\g1b_cross_model_340m_fused_20261201T224407.json"
+    },
+    "two_pass": {
+      "mode": "two_pass",
+      "status": "PASS",
+      "rel_l2_max": 2.8102151645725826e-06,
+      "prefill_rel_l2_max": 2.8102151645725826e-06,
+      "decode_rel_l2_max": 9.173332955469959e-07,
+      "greedy_match": 1.0,
+      "state_verdict": "PASS",
+      "run_id": "g1b_cross_model_340m_two_pass_20261201T224634",
+      "out_path": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\g1b_cross_model_340m_two_pass_20261201T224634.json"
+    }
+  },
+  "overall": "PASS"
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "opt_p_plan_v1",
+  "method": "compile",
+  "pairs": 10,
+  "rows": [
+    {
+      "pair": 0,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 0,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:12:44.072000 7184 site-packages\\torch\\_inductor\\utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode\nW1201 16:14:12.902000 7184 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:16:33.492000 7184 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 1,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 1,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:18:59.857000 9340 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:20:00.444000 9340 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:21:18.854000 9340 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 2,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:23:12.462000 42116 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:24:13.340000 42116 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:25:31.694000 42116 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 2,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 3,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 3,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:28:38.898000 55312 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:29:39.470000 55312 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:30:56.009000 55312 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 4,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:32:29.168000 51300 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:33:27.930000 51300 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:34:42.244000 51300 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 4,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 5,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:37:09.248000 57184 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:38:10.621000 57184 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:39:27.726000 57184 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 5,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 6,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 6,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:42:31.450000 54408 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:43:31.399000 54408 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:44:48.101000 54408 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 7,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:46:21.426000 15628 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:47:21.561000 15628 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:48:39.273000 15628 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 7,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 8,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:51:03.430000 26252 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:52:02.931000 26252 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:53:24.399000 26252 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 8,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    },
+    {
+      "pair": 9,
+      "arm": "compile",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": "W1201 16:55:52.104000 54224 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)\nW1201 16:56:52.449000 54224 site-packages\\torch\\_inductor\\utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode\nW1201 16:58:09.204000 54224 site-packages\\torch\\_inductor\\cudagraph_utils.py:401] [__cudagraphs] skipping cudagraphs due to mutated inputs (24 instances)"
+    },
+    {
+      "pair": 9,
+      "arm": "baseline",
+      "exit": 0,
+      "action": "ran",
+      "stderr_tail": ""
+    }
+  ],
+  "aborted": false,
+  "abort_reason": null,
+  "log_file": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\phase1_profile_g5.log"
+}

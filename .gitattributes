@@ -1,0 +1,6 @@
+# Unified-diff context blank lines legitimately contain one leading space.
+patches/*.patch whitespace=-blank-at-eol
+*.py text eol=lf
+*.md text eol=lf
+*.patch text eol=lf
+chunks/files/seal-attention/_hf_cache_/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json filter=lfs diff=lfs merge=lfs -text

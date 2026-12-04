@@ -1,0 +1,807 @@
+{
+  "schema_version": "t4_plan_run_v1",
+  "created_utc": "2026-11-30T23:55:29.786052+00:00",
+  "config": "L128",
+  "blocks_planned": 30,
+  "seed_base": 2026112600,
+  "suffix": "_r2",
+  "rows": [
+    {
+      "block": 0,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 0,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 1,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 1,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 2,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 2,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 3,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 3,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 4,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 4,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 5,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 5,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 6,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 6,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 7,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 7,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 8,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 8,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 9,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 9,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 10,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 10,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 11,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 11,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 12,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 12,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 13,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 13,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 14,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 14,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 15,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 15,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 16,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 16,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 17,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 17,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 18,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 18,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 19,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 19,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 20,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 20,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 21,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 21,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 22,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 22,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 23,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 23,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 24,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 24,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 25,
+      "arm": "two_pass",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 25,
+      "arm": "fused",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 26,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 26,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 27,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 27,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 28,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 28,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 29,
+      "arm": "fused",
+      "order": 0,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    },
+    {
+      "block": 29,
+      "arm": "two_pass",
+      "order": 1,
+      "attempts": [
+        0
+      ],
+      "exit": 0,
+      "output_present": true,
+      "output_valid": true,
+      "stderr_tail": "",
+      "action": "ran"
+    }
+  ],
+  "aborted": false,
+  "log_file": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\end_to_end\\phase1_profile_rm_r2.log",
+  "reconciliation": {
+    "start": 60,
+    "end": 60,
+    "unmatched_start": [],
+    "orphan_end": [],
+    "counts_equal": true
+  },
+  "clock_samples": {
+    "start": [
+      "210, 405, 48, 6.72"
+    ],
+    "end": [
+      "210, 405, 46, 6.73"
+    ]
+  }
+}

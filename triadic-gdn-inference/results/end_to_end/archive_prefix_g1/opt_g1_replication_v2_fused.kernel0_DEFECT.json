@@ -1,0 +1,21 @@
+{
+  "schema_version": "g1_replication_v1",
+  "created_utc": "2026-12-01T09:21:46.964155+00:00",
+  "model": "m-a-p/340M-20B-GatedDeltaNet-pure-baseline",
+  "side": "ours",
+  "mode": "fused",
+  "prefill_impl": "stepwise_fp32_fused",
+  "length": 128,
+  "steps": 16,
+  "warmup": 4,
+  "seed": 20261201,
+  "fp_fusion": "0",
+  "A_step_ms": 119.1235875012353,
+  "G_ub_step_ms": 0.0,
+  "D_A_over_Gub": Infinity,
+  "top2_kernel_share": 0,
+  "kernel_census": [],
+  "verdict": "PARTIAL_REPLICATION",
+  "pre_registered": "CROSS_MODEL_REPLICATED: top2>50% and D>1.5; PARTIAL: D>1.5 only; NOT_REPLICATED: D<=1.5",
+  "note": "uninstrumented A/step + profiled kernel-time G_ub; wall from profiled run excluded; disclosure: prefill uses stepwise fallback (FLA chunk SMEM 132612>101376 on this GPU)"
+}

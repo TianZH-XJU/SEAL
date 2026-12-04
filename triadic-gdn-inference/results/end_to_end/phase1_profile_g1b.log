@@ -1,0 +1,22 @@
+START g1b_accept pid=56912 2026-12-01T15:51:25.196546+00:00
+END g1b_accept pid=56912 exit=1 2026-12-01T15:54:52.785801+00:00
+START g1b_export pid=28500 2026-12-01T18:28:03.953987+00:00
+END g1b_export pid=28500 exit=1 2026-12-01T18:28:04.037819+00:00
+ERRTAIL g1b_export :: Traceback (most recent call last):
+  File "D:\experiment-tzh\triadic-gdn-inference\src\models\gdn1300m_adapter.py", line 54, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+START g1b_export pid=15096 2026-12-01T18:28:59.191625+00:00
+END g1b_export pid=15096 exit=0 2026-12-01T18:30:50.867059+00:00
+ERRTAIL g1b_export :: D:\experiment-tzh\triadic-gdn-inference\third_party\flash-linear-attention\fla\layers\gated_deltanet.py:189: UserWarning: ShortConvolution is crucial to the performance. Do not turn it off, i.e., setting `use_short_conv=False` unless you know what you are doing.
+  warnings.warn(
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+START g1b_accept pid=33356 2026-12-01T18:30:50.868060+00:00
+END g1b_accept pid=33356 exit=1 2026-12-01T18:32:11.430272+00:00
+START g1b_export pid=50660 2026-12-01T18:38:09.936113+00:00
+END g1b_export pid=50660 exit=0 2026-12-01T18:39:37.728138+00:00
+ERRTAIL g1b_export :: D:\experiment-tzh\triadic-gdn-inference\third_party\flash-linear-attention\fla\layers\gated_deltanet.py:189: UserWarning: ShortConvolution is crucial to the performance. Do not turn it off, i.e., setting `use_short_conv=False` unless you know what you are doing.
+  warnings.warn(
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+START g1b_accept pid=28456 2026-12-01T18:39:37.730676+00:00
+END g1b_accept pid=28456 exit=1 2026-12-01T18:40:52.528673+00:00

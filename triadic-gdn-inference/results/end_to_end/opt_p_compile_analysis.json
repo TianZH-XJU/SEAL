@@ -1,0 +1,127 @@
+{
+  "schema_version": "opt_p_pluggable_analysis_v1",
+  "method": "compile",
+  "pairs": 10,
+  "rows": [
+    {
+      "pair": 0,
+      "baseline_us": 166779.07499251887,
+      "cand_us": 45538.612495874986,
+      "ratio": 0.2730475180889311,
+      "log_ratio": -1.2981094400098625,
+      "gain": 0.7269524819110689,
+      "rel_logits": 0.007501020566598846,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 1,
+      "baseline_us": 177078.03123630583,
+      "cand_us": 38371.33749038912,
+      "ratio": 0.21669168796655305,
+      "log_ratio": -1.5292797285056507,
+      "gain": 0.783308312033447,
+      "rel_logits": 0.021250452641162845,
+      "guardrail_fail": [
+        "rel_logits 2.125% > 1.0%"
+      ],
+      "graph_status": null
+    },
+    {
+      "pair": 2,
+      "baseline_us": 160447.7374930866,
+      "cand_us": 37038.96247316152,
+      "ratio": 0.23084752114225018,
+      "log_ratio": -1.4659978680454218,
+      "gain": 0.7691524788577498,
+      "rel_logits": 0.011157223711351699,
+      "guardrail_fail": [
+        "rel_logits 1.116% > 1.0%"
+      ],
+      "graph_status": null
+    },
+    {
+      "pair": 3,
+      "baseline_us": 169034.64373899624,
+      "cand_us": 38041.01873538457,
+      "ratio": 0.22504865212200592,
+      "log_ratio": -1.4914386684990517,
+      "gain": 0.7749513478779941,
+      "rel_logits": 0.008927987422506134,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 4,
+      "baseline_us": 163368.66249912418,
+      "cand_us": 37626.21249188669,
+      "ratio": 0.23031474896287654,
+      "log_ratio": -1.4683084318141286,
+      "gain": 0.7696852510371235,
+      "rel_logits": 0.011019254332233535,
+      "guardrail_fail": [
+        "rel_logits 1.102% > 1.0%"
+      ],
+      "graph_status": null
+    },
+    {
+      "pair": 5,
+      "baseline_us": 171706.4687400125,
+      "cand_us": 42263.8125019148,
+      "ratio": 0.2461398968370149,
+      "log_ratio": -1.401855218361237,
+      "gain": 0.7538601031629851,
+      "rel_logits": 0.009885671247804406,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 6,
+      "baseline_us": 193405.14377108775,
+      "cand_us": 41536.57497954555,
+      "ratio": 0.2147645826251022,
+      "log_ratio": -1.5382128153005097,
+      "gain": 0.7852354173748978,
+      "rel_logits": 0.012537249837406374,
+      "guardrail_fail": [
+        "rel_logits 1.254% > 1.0%"
+      ],
+      "graph_status": null
+    },
+    {
+      "pair": 7,
+      "baseline_us": 155177.83124232665,
+      "cand_us": 38986.94374947809,
+      "ratio": 0.2512404216333958,
+      "log_ratio": -1.3813449431877018,
+      "gain": 0.7487595783666041,
+      "rel_logits": 0.006226452874948366,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 8,
+      "baseline_us": 169226.44997248426,
+      "cand_us": 75981.18751775473,
+      "ratio": 0.4489912039761459,
+      "log_ratio": -0.8007519816853469,
+      "gain": 0.5510087960238541,
+      "rel_logits": 0.007069875788958926,
+      "guardrail_fail": [],
+      "graph_status": null
+    },
+    {
+      "pair": 9,
+      "baseline_us": 161097.75000950322,
+      "cand_us": 42244.91250352003,
+      "ratio": 0.26223154886413985,
+      "log_ratio": -1.3385273912289881,
+      "gain": 0.7377684511358602,
+      "rel_logits": 0.007370090872421104,
+      "guardrail_fail": [],
+      "graph_status": null
+    }
+  ],
+  "verdict": "GUARDRAIL_FAIL",
+  "note": "one or more pairs failed a pre-registered guardrail (or the method was infeasible); no gain verdict is computed"
+}

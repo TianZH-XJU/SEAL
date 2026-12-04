@@ -1,0 +1,45 @@
+[
+  {
+    "mode": "fused",
+    "task": "lambada",
+    "n_passages": 5,
+    "n_valid": 5,
+    "exact_match_acc": 0.0,
+    "first_token_acc": 0.0,
+    "single_token_coverage": 0.4,
+    "records": [
+      {
+        "index": 0,
+        "exact_match": false,
+        "first_token_match": false,
+        "input_ids_sha256": "694552474cf694fa0234eaa02ae1df6275a39074b99d5bf72d4ced394fffb1a6"
+      },
+      {
+        "index": 1,
+        "exact_match": false,
+        "first_token_match": false,
+        "input_ids_sha256": "bef3e997b0f4989b9b6932a4925575c4c2a094421c14bcfba116860d9fc2c481"
+      },
+      {
+        "index": 2,
+        "exact_match": false,
+        "first_token_match": false,
+        "input_ids_sha256": "f310caccdde11eb638ee28341760744b04b8167e43d1fa0ed1ce7e074104ea72"
+      },
+      {
+        "index": 3,
+        "exact_match": false,
+        "first_token_match": false,
+        "input_ids_sha256": "4c0f5878ac34b45e2d5f23ee629efc5b024bf42be46f2c39c7af8badf7613b25"
+      },
+      {
+        "index": 4,
+        "exact_match": false,
+        "first_token_match": false,
+        "input_ids_sha256": "379ac551a28a90a97cca68260306a880f865aa777bb5c10ba5ef28948c6c51cb"
+      }
+    ],
+    "memory_peak_mb": 1029.27783203125,
+    "note": "exact_match on full last word; first_token is diagnostic only; prefill_mode_invariant asserted at summary stage via input_ids_sha256 cross-mode equality"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-01T06:40:00+00:00",
+  "model": "m-a-p/340M-20B-GatedDeltaNet-pure-baseline",
+  "arch": "gated_deltanet",
+  "relation_to_triadic": "E=1 instance (Triadic paper 2.2: E=1 is Gated DeltaNet)",
+  "config": {
+    "num_hidden_layers": 24,
+    "hidden_size": 1024,
+    "num_heads": 4,
+    "head_dim": 256,
+    "conv_size": 4,
+    "vocab_size": 32000
+  },
+  "files": {
+    "model.safetensors": {
+      "bytes": 1598174184,
+      "sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551"
+    }
+  },
+  "hf_repo": "m-a-p/340M-20B-GatedDeltaNet-pure-baseline",
+  "download_exit": 0,
+  "note": "SHA256 registered per PHASE_G_PLAN G1 gate (download complete -> five-role chain may start). Adapter acceptance criteria pre-registered in PHASE_G_PLAN.md (logits rel L2 <= 1e-2 vs FLA official, greedy match >= 95%, finite + state shape)."
+}

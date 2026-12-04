@@ -1,0 +1,14 @@
+{
+  "python": "3.12.16",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_capability": [
+    8,
+    6
+  ],
+  "gpu_total_mem_mb": 4095.5,
+  "os": "Windows 11",
+  "triton_fp_fusion_env": "UNSET (ambient shell; every run sets TRITON_DEFAULT_FP_FUSION=0 explicitly at launch)",
+  "note": "read-only driver query; no GPU workload executed; fingerprint has no user/host/path identifiers. Cross-reference results/manifests/model_manifest.json and results/correctness/conversion_error.json for checkpoint/precision details."
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "mode": "fused",
+    "task": "s_niah_1",
+    "length": 1024,
+    "n_samples": 5,
+    "n_valid": 5,
+    "em_acc": 0.0,
+    "prefill_mode_invariant": true,
+    "memory_peak_mb": 1044.01806640625,
+    "note": "synthetic short-context; labeled synthetic; no standard RULER claim"
+  },
+  {
+    "mode": "fused",
+    "task": "s_niah_2",
+    "length": 1024,
+    "n_samples": 5,
+    "n_valid": 5,
+    "em_acc": 0.0,
+    "prefill_mode_invariant": true,
+    "memory_peak_mb": 1044.01806640625,
+    "note": "synthetic short-context; labeled synthetic; no standard RULER claim"
+  },
+  {
+    "mode": "fused",
+    "task": "s_niah_3",
+    "length": 1024,
+    "n_samples": 5,
+    "n_valid": 5,
+    "em_acc": 0.0,
+    "prefill_mode_invariant": true,
+    "memory_peak_mb": 1044.01806640625,
+    "note": "synthetic short-context; labeled synthetic; no standard RULER claim"
+  }
+]
