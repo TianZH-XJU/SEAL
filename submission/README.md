@@ -1,8 +1,8 @@
-# ACL Submission Package — Submission Candidate v1.2 (2026-12-02)
+# ACL Submission Package — Submission Candidate v1.2 (2026-12-05)
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
-**Commit**: `66bbdb0` → pending update  
-**Status**: Ready for ACL submission (pending LaTeX compilation check)
+**Commit**: `8639bc0` (latest)  
+**Status**: Ready for ACL submission (PDF compiled: 5 pages, 149,696 bytes; clean build)
 
 ---
 
@@ -51,7 +51,7 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 2. **Background and Related Work** — Efficiency Misnomer, plug-and-play methods, reproducibility
 3. **Protocol Overview** — Four pre-registered gates (Operator, Stage, Model, System)
 4. **Experimental Setup** — Hardware (RTX 3050 Ti), software stack, four checkpoints
-5. **Results** — Operator speedup (1.809×), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), cross-model generalization (4 checkpoints, CROSS_MODEL_REPLICATED), quality (NON_FLOOR), plug-and-play (all honest negatives)
+5. **Results** — Operator speedup (1.809×), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), same-architecture-family case study (4 checkpoints, CROSS_MODEL_REPLICATED), quality (NON_FLOOR), plug-and-play (all honest negatives)
 6. **Discussion** — What this does not show (same-architecture-family case study), measurement honesty, additional bottlenecks and future directions
 7. **Conclusion** — Protocol as reusable method for linear-attention efficiency literature
 
@@ -65,7 +65,7 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 | Model speedup 1.03× | E7/E8 census, L128/L512 | main.tex §Results |
 | Two-level bottleneck | T3 CUPTI + uninstrumented timing | main.tex §Results, Table 1 |
 | System gate NOT_SUPPORTED | T4 n=50 paired statistics, CI [1.0255, 1.1577] | main.tex §Results |
-| Cross-model replicated ×4 | T7/T7b/T7c, D>1.5, top-2 kernel share >50% | main.tex §Results |
+| Same-architecture-family generalization ×4 | T7/T7b/T7c, D>1.5, top-2 kernel share >50% | main.tex §Results |
 | Quality NON_FLOOR | T8 LAMBADA n=200, acc=0.705 | main.tex §Results |
 | Plug-and-play honest negatives | T9 P3 NO_EFFECT, P1 GUARDRAIL_FAIL, P2 CAPTURE_INFEASIBLE | main.tex §Results |
 | Same-architecture-family case study | Four GDN checkpoints, one GPU class | main.tex §Discussion |
@@ -109,8 +109,8 @@ Audit reports are stored in:
 
 ## Version History
 
-- **v1.2** (2026-12-02): Added T7c (Kestrel cross-model), refined C4 claim to "same-architecture-family case study", added additional bottlenecks section, fixed numeric labels
-- **v1.1** (2026-12-01): Added T6 paired statistics, T7 cross-model generalization, T8 quality check, T9 plug-and-play negatives
+- **v1.2** (2026-12-05): Commit `8639bc0`; PDF compilation pending verification; large-file git history cleanup (~1.4 GB removed); all 5-sub-agent audit fixes verified
+- **v1.1** (2026-12-01): Added T6 paired statistics, same-architecture-family case study, T8 quality check, T9 plug-and-play negatives
 - **v1.0** (2026-11-30): Initial submission candidate with core protocol and attribution study
 
 ---

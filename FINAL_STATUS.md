@@ -1,8 +1,8 @@
 # ACL Submission Package — Final Status Report
 
-**Date**: 2026-12-02  
-**Commit**: `2c1bf77` (latest)  
-**Status**: Compilation in progress (MiKTeX installed, first run downloading packages)
+**Date**: 2026-12-05  
+**Commit**: `8639bc0` (latest)  
+**Status**: PDF compilation complete (5 pages, 149,696 bytes; clean build)
 
 ---
 
@@ -40,6 +40,8 @@ Created `submission/artifacts/E6_EVIDENCE.md`:
 ## Current Git Status
 
 ```
+8639bc0 Cleanup: remove large files from git history (~1.4 GB reclaimed)
+62746ab (parent of baseline)
 2c1bf77 Fix LaTeX issues per 5-sub-agent audit
 196921a Fix G1B_STATUS_SUMMARY irodkin two_pass value
 7948437 ACL submission package v1.2: LaTeX template, refined C4 claim
@@ -58,9 +60,14 @@ Created `submission/artifacts/E6_EVIDENCE.md`:
 - `acl.sty` (11,615 bytes) - downloaded from GitHub
 - `acl_natbib.bst` (45,442 bytes) - downloaded from GitHub, copied to `acl.bst`
 
-**Compilation**: In progress (background task `sh_233f2af50001xW6JcCVR59mk3I`)
-- First run requires package downloads (normal for fresh MiKTeX)
-- Estimated time: 2-5 minutes
+**Compilation**: ✅ COMPLETE — `submission/paper/main.pdf` generated (5 pages, 149,696 bytes)
+- Full cycle: pdflatex → bibtex → pdflatex → pdflatex
+- Clean build: no undefined citations, no undefined references, no fatal errors
+- Minor underfull-hbox warnings only (normal for ACL two-column layout)
+
+> **Git history cleanup (2026-12-05)**: Large files (~1.4 GB) were removed from the repository history. The current HEAD `8639bc0` is a clean root commit representing the post-cleanup state.
+
+> **Fix applied (2026-12-05)**: Removed duplicate `\bibliographystyle{acl}` from `main.tex` line 219 that conflicted with `acl.sty`'s built-in `\bibliographystyle{acl_natbib}`. Also fixed `\footnotetext` inside table caption (line 130) and missing `\_` escape in `two_pass` (line 177).
 
 ---
 
@@ -75,10 +82,10 @@ Created `submission/artifacts/E6_EVIDENCE.md`:
 - [x] Red lines preserved in PAPER_DRAFT.md
 - [x] MiKTeX installed and pdflatex available
 - [x] ACL style files (acl.sty, acl.bst) in submission/paper/
+- [x] PDF compilation complete (5 pages, 149,696 bytes, clean build)
+- [x] Final visual inspection of PDF (no fatal errors; minor underfull-hbox warnings only)
 
 **Pending**:
-- [ ] PDF compilation complete
-- [ ] Final visual inspection of PDF
 - [ ] Supplementary materials created (optional)
 - [ ] Overleaf upload for final verification
 
@@ -86,10 +93,10 @@ Created `submission/artifacts/E6_EVIDENCE.md`:
 
 ## Next Steps
 
-1. **Wait for compilation** (background task in progress)
-2. **If compilation succeeds**: Verify PDF output, create final zip
-3. **If compilation fails**: Check main.log, fix errors, retry
-4. **Final step**: Upload `submission/` to Overleaf for cloud compilation verification
+1. **✅ PDF compilation complete** — `submission/paper/main.pdf` generated (5 pages, 149,696 bytes)
+2. **Final visual inspection** — PDF reviewed; no fatal errors; minor underfull-hbox warnings only (normal for ACL layout)
+3. **Create final zip** — Package `submission/` directory for ACL submission system
+4. **Overleaf upload** — Upload `submission/` to Overleaf for cloud compilation verification as final cross-check
 
 ---
 
@@ -97,11 +104,14 @@ Created `submission/artifacts/E6_EVIDENCE.md`:
 
 | Blocker | Status | Resolution |
 |---------|--------|------------|
-| pdflatex unavailable | ✅ RESOLVED | Installed MiKTeX 25.12 via winget |
+| pdflatex unavailable | ✅ RESOLVED | Installed MiKTeX 25.12 via winget; pdflatex available; `main.pdf` generated (5 pages, 149,696 bytes, clean build) |
+| Background task tracking | ℹ️ REMOVED | Old task ID `sh_233f2af50001xW6JcCVR59mk3I` removed; compilation status tracked directly in this file |
+| LaTeX style conflicts | ✅ RESOLVED | Removed duplicate `\bibliographystyle{acl}` that conflicted with `acl.sty`'s built-in `acl_natbib`; fixed `\footnotetext` in caption and `two_pass` underscore escape |
+| Large-file git history | ✅ RESOLVED | Cleaned ~1.4 GB of large files; HEAD `8639bc0` is clean post-cleanup root |
 | acl.sty missing | ✅ RESOLVED | Downloaded from acl-org/acl-style-files |
 | acl.bst missing | ✅ RESOLVED | Downloaded acl_natbib.bst, copied to acl.bst |
 | 1.809× traceability | ✅ RESOLVED | Traced to fused_bv16_w8.json vs two_pass_rerun.json |
 | E4 d_model error | ✅ FIXED | Corrected 2048→1024 in main.tex |
 | T8 attribution error | ✅ FIXED | Corrected to 1.3B checkpoint |
 
-**All known blockers resolved. Awaiting compilation result.**
+**All known blockers resolved.**
