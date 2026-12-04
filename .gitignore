@@ -65,3 +65,12 @@ triadic-gdn-inference/checkpoints/gdn340m_kestrel/
 
 # Large acceptance bundles (exceed GitHub 100MB limit)
 official_bundle.npz
+
+# LaTeX build artifacts
+submission/paper/*.aux
+submission/paper/*.bbl
+submission/paper/*.blg
+submission/paper/*.log
+submission/paper/*.out
+submission/paper/*.pdf
+submission/paper/*.synctex.gz
