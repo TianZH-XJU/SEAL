@@ -1,0 +1,4713 @@
+{
+  "schema_version": "p2_full_v1",
+  "run_id": "p2_full_20261204_205406",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+  "device": "cuda",
+  "steps": 200,
+  "seeds": [
+    20261202,
+    20261203,
+    20261204
+  ],
+  "timestamp_utc": "2026-12-04T20:54:26.326592+00:00",
+  "results": [
+    {
+      "seed": 20261202,
+      "graph_captured": true,
+      "graph_error": null,
+      "gates": {
+        "logit_rel_l2": 0.0,
+        "logit_correctness_pass": true,
+        "state_finite": true,
+        "replay_steps": 200,
+        "replay_stability_pass": true,
+        "exit_code": 0,
+        "conv_history_shape_consistent": true,
+        "conv_history_finite_rate": 1.0,
+        "conv_history_no_corruption": true
+      },
+      "graph_states": [
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "seed": 20261203,
+      "graph_captured": true,
+      "graph_error": null,
+      "gates": {
+        "logit_rel_l2": 0.0,
+        "logit_correctness_pass": true,
+        "state_finite": true,
+        "replay_steps": 200,
+        "replay_stability_pass": true,
+        "exit_code": 0,
+        "conv_history_shape_consistent": true,
+        "conv_history_finite_rate": 1.0,
+        "conv_history_no_corruption": true
+      },
+      "graph_states": [
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "seed": 20261204,
+      "graph_captured": true,
+      "graph_error": null,
+      "gates": {
+        "logit_rel_l2": 0.0,
+        "logit_correctness_pass": true,
+        "state_finite": true,
+        "replay_steps": 200,
+        "replay_stability_pass": true,
+        "exit_code": 0,
+        "conv_history_shape_consistent": true,
+        "conv_history_finite_rate": 1.0,
+        "conv_history_no_corruption": true
+      },
+      "graph_states": [
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        },
+        {
+          "0": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "1": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "2": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "3": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "4": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "5": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "6": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "7": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "8": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "9": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "10": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "11": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "12": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "13": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "14": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "15": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "16": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "17": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "18": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "19": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "20": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "21": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "22": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          },
+          "23": {
+            "S_shape": [
+              1,
+              8,
+              4,
+              128,
+              128
+            ],
+            "conv_hist_shape": [
+              1,
+              3,
+              3136
+            ],
+            "S_finite": true,
+            "conv_hist_finite": true
+          }
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "aggregate": {
+    "all_pass": true,
+    "any_capture": true,
+    "n_pass": 3,
+    "n_total": 3,
+    "verdict": "PASS"
+  },
+  "rm_pid": 464,
+  "exit_code": 0
+}

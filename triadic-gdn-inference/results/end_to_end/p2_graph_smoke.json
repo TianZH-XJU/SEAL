@@ -1,0 +1,19 @@
+{
+  "schema_version": "p2_graph_smoke_v1",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+  "device": "cuda",
+  "length": 128,
+  "steps": 200,
+  "seed": 20261202,
+  "graph_captured": true,
+  "graph_error": null,
+  "gates": {
+    "logit_rel_l2": 0.0,
+    "logit_correctness_pass": true,
+    "state_finite": true,
+    "replay_steps": 200,
+    "replay_stability_pass": true,
+    "exit_code": 0
+  },
+  "verdict": "PASS"
+}
