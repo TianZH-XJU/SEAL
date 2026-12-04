@@ -2,7 +2,7 @@
 
 **Date**: 2026-12-05  
 **Auditor**: EA (Experiment Results Auditor)  
-**Status**: IN PROGRESS — awaiting final CA re-audit (ses_dbce3e801ffeY6IkilTqVWW229)
+**Status**: PASS
 
 ---
 
@@ -54,6 +54,11 @@
 
 ## 3. EA Verdict
 
-**PENDING CA completion.**
+**PASS** — CA final re-audit passed (`ses_dbce3e801ffeY6IkilTqVWW229`). All blocking conditions resolved:
+- PAPER_DRAFT.md abstract/conclusion: "three of four" ✅
+- main.tex abstract/T7 intro/conclusion: "three of four" ✅
+- LaTeX compilation: clean (pdflatex ×3 + bibtex, 0 errors) ✅
+- No duplicate \bibliographystyle ✅
+- No \footnotetext inside \caption ✅
 
-If CA passes, EA will approve ACL submission readiness.
+ACL submission readiness approved.

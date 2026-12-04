@@ -2,7 +2,7 @@
 
 **Date**: 2026-12-05  
 **Auditor**: DA (Mainline Deviation Auditor)  
-**Status**: IN PROGRESS — awaiting final CA re-audit (ses_dbce3e801ffeY6IkilTqVWW229)
+**Status**: APPROVED
 
 ---
 
@@ -46,6 +46,6 @@ All claims in `main.tex` trace to audited artifacts in `TRACEABILITY_REPORT.md`.
 
 ## 4. DA Verdict
 
-**PENDING CA/EA completion.**
+**APPROVED** — CA final re-audit passed (`ses_dbce3e801ffeY6IkilTqVWW229`). All blocking conditions resolved, no deviations from authorized scope. ACL submission package is approved for finalization.
 
-If CA/EA pass, DA will approve ACL submission readiness.
+**Next action**: NP final ACL-READY plan execution.
