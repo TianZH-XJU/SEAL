@@ -1,0 +1,156 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Blalock et~al.(2022)Blalock, Ortiz et~al.}]{blalock2022state}
+Davis Blalock, Jose Ortiz, et~al. 2022.
+\newblock What is the state of neural network reproducibility?
+\newblock \emph{arXiv preprint arXiv:2006.14093}.
+\newblock Reproducibility crisis in ML systems.
+
+\bibitem[{Casper(2025)}]{orionsbelt2025}
+Alex Casper. 2025.
+\newblock Orionsbelt: Gated deltanet decode on memory-bandwidth-limited
+  hardware.
+\newblock \emph{GitHub repository}.
+\newblock Explicitly does not claim large decode speedup; physics is against
+  it.
+
+\bibitem[{Cheng et~al.(2025)Cheng, Zhang, Zhou, Ji, Jiang, Zhao, Xiao, Ye,
+  Huang, Lai, Jin, Hou, Wu, Dong, Yip, Ye, Wang, Yang, Miao, Chen, and
+  Jia}]{mpk2025}
+Xinhao Cheng, Zhihao Zhang, Yu~Zhou, Jianan Ji, Jinchen Jiang, Zepeng Zhao,
+  Ziruo Xiao, Zihao Ye, Yingyi Huang, Ruihang Lai, Hongyi Jin, Bohan Hou,
+  Mengdi Wu, Yixin Dong, Anthony Yip, Zihao Ye, Songting Wang, Wenqin Yang,
+  Xupeng Miao, and 2 others. 2025.
+\newblock Mpk: A compiler and runtime for mega-kernelizing tensor programs.
+\newblock \emph{arXiv preprint arXiv:2512.22219}.
+\newblock 1.0-1.7x faster than SGLang/vLLM.
+
+\bibitem[{Dao et~al.(2026)}]{replayssm2026}
+Tri Dao et~al. 2026.
+\newblock Replayssm: Cache ssm inputs, not state.
+\newblock \emph{arXiv preprint arXiv:2610.13778}.
+\newblock Reduces state traffic by ~2x for GDN/KDA.
+
+\bibitem[{Dehghani et~al.(2022)Dehghani, Tay, Arnab
+  et~al.}]{dehghani2022misnomer}
+Mostafa Dehghani, Yi~Tay, Anurag Arnab, et~al. 2022.
+\newblock The efficiency misnomer.
+\newblock \emph{arXiv preprint arXiv:2206.08985}.
+\newblock Efficiency evaluation methodology.
+
+\bibitem[{Dodge et~al.(2019)Dodge, Gururangan, Schwartz
+  et~al.}]{dodge2019evaluation}
+Jesse Dodge, Suchin Gururangan, Dallas Schwartz, et~al. 2019.
+\newblock Evaluation of language models is a maze.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 2193--2198.
+
+\bibitem[{Dong et~al.(2026)Dong, Hu, Yu, Fu, Xu, Xu, Xing, Jiao, Li, and
+  Liu}]{adamk2026}
+Wenxin Dong, Mingqing Hu, Guanghui Yu, Qiang Fu, Peng Xu, Hui Xu, Yue Xing,
+  Xuewu Jiao, Shuanglong Li, and Lin Liu. 2026.
+\newblock Ada-mk: Adaptive megakernel optimization via automated dag-based
+  search for llm inference.
+\newblock \emph{arXiv preprint arXiv:2605.11581}.
+\newblock Eliminates kernel launch overhead for LLM decode.
+
+\bibitem[{Ghantasala(2026)}]{treewy2026}
+Sneha~Murthy Ghantasala. 2026.
+\newblock Treewy: Removing the memory wall in speculative decoding for gated
+  deltanet hybrids.
+\newblock \emph{arXiv preprint arXiv:2608.20961}.
+
+\bibitem[{Kozyrev and Maiboroda(2026)}]{minima2026}
+Sergii Kozyrev and Davyd Maiboroda. 2026.
+\newblock Why gated deltanet survives 4-bit quantization: Nvfp4 w4a4 for the
+  recurrent half of a hybrid 27b llm.
+\newblock \emph{arXiv preprint arXiv:2609.04098}.
+\newblock GDN block at 4-bit, 2.9x smaller, perplexity within seed noise.
+
+\bibitem[{Lin et~al.(2026{\natexlab{a}})Lin, Sun, and Sun}]{deltalog2026}
+Junqing Lin, Jingwei Sun, and Guangzhong Sun. 2026{\natexlab{a}}.
+\newblock Deltalog: Deferred materialization of recurrent states for linear
+  attention decoding.
+\newblock \emph{arXiv preprint arXiv:2608.15533}.
+\newblock Up to 1.86x kernel speedup, 7.83x state write reduction.
+
+\bibitem[{Lin et~al.(2026{\natexlab{b}})Lin, Zhang, Jiang, Li, Wang, Feng, Mao,
+  Zhang, Wang, Yuan, Men, Zheng, Lin, Liu, Zhou, and Zhuang}]{flashqla2026}
+Xi~Lin, Chengruidong Zhang, Huiqiang Jiang, Xiao Li, Zekun Wang, Junda Feng,
+  Yunfei Mao, Siqi Zhang, Siyu Wang, Man Yuan, Rui Men, Bo~Zheng, Junyang Lin,
+  Dayiheng Liu, Jingren Zhou, and Bohan Zhuang. 2026{\natexlab{b}}.
+\newblock Flashqla: Efficient context parallelism for gated deltanet.
+\newblock \emph{arXiv preprint arXiv:2611.32039}.
+\newblock 1.7-3.1x forward speedup over FLA on single GPU.
+
+\bibitem[{Park et~al.(2026)Park, Cui, Jiang, Guo, Gopal, Agarwalla, Liu, Chen,
+  and Xu}]{cudnn2026}
+Joshua Park, Jingze Cui, Sherry Jiang, Mengyu Guo, Anerudhan Gopal, Vedaanta
+  Agarwalla, Timmy Liu, Yu-Jung Chen, and Yang Xu. 2026.
+\newblock cudnn linear attention: Optimized mamba-2, gdn, gdp, kda, and gdn-2
+  kernels for nvidia gpus.
+\newblock \emph{arXiv preprint arXiv:2611.36424}.
+\newblock Up to 7.1x faster than Triton reference for GDN.
+
+\bibitem[{Reeder(2025)}]{qwen2025megakernel}
+Samuel Reeder. 2025.
+\newblock Qwen3.5-0.8b megakernel: Entire decode in one persistent kernel.
+\newblock \emph{GitHub repository}.
+\newblock 94\% of roofline bandwidth on RTX 5080.
+
+\bibitem[{Sieberling et~al.(2026)}]{sieberling2026triadic}
+S.~Sieberling et~al. 2026.
+\newblock \href {https://arxiv.org/abs/2609.36529} {Triadic linear attention: A
+  high-order recurrent architecture for language models}.
+\newblock In \emph{Manuscript / Preprint}.
+\newblock Triadic GDN architecture with third-order state.
+
+\bibitem[{Team(2025)}]{fla2025}
+FLA Team. 2025.
+\newblock \href {https://github.com/sustcsonglin/flash-linear-attention}
+  {Flashlinearattention (fla): A library for fast linear attention}.
+\newblock \emph{GitHub repository}.
+
+\bibitem[{Tumma et~al.(2026)Tumma, Nazari, Cherukuri, Rus, and
+  Rusch}]{linquant2026}
+Neehal Tumma, Philipp Nazari, Rohan Cherukuri, Daniela Rus, and T.~Konstantin
+  Rusch. 2026.
+\newblock Linquant: Functional invariances for low-precision linear
+  recurrences.
+\newblock \emph{arXiv preprint arXiv:2610.39418}.
+\newblock Up to 1.59x for Gated DeltaNet INT8 prefill.
+
+\bibitem[{Wang et~al.(2026{\natexlab{a}})Wang, Su, Wu, You, Liu, Qiu, Zhang,
+  Zheng, Liu, Zhang, Tian, and Huan}]{twig2026}
+Li~Wang, Yi~Su, Xiabao Wu, Chiran You, Yongchao Liu, Zhan Qiu, Juelu Zhang,
+  Jiajun Zheng, Fangxin Liu, Jie Zhang, Chen Tian, and Chengying Huan.
+  2026{\natexlab{a}}.
+\newblock Twig: Parallel and memory-efficient tree speculative decoding for
+  hybrid-attention llms.
+\newblock \emph{arXiv preprint arXiv:2608.01651}.
+\newblock Up to 4.72x offline decode throughput.
+
+\bibitem[{Wang et~al.(2026{\natexlab{b}})Wang, Han, Yang, Liu, Li, Gu, Zhong,
+  and Tian}]{specla2026}
+Zhibin Wang, Xuying Han, Zhaohua Yang, Fuliang Liu, Xue Li, Rong Gu, Sheng
+  Zhong, and Chen Tian. 2026{\natexlab{b}}.
+\newblock Specla: Efficient speculative decoding for linear-attention models.
+\newblock \emph{arXiv preprint arXiv:2607.16673}.
+\newblock Up to 1.70x speedup on GDN-1.3B.
+
+\bibitem[{Yang et~al.(2024)Yang, Kautz, and Hatamizadeh}]{yang2025gated}
+S.~Yang, J.~Kautz, and A.~Hatamizadeh. 2024.
+\newblock Gated delta networks: Improving mamba2 with delta rule.
+\newblock \emph{arXiv preprint arXiv:2412.06464}.
+\newblock Gated linear attention with data-dependent gating.
+
+\bibitem[{Zhang et~al.(2026)Zhang, Tan, Sun, Yu, Su, Jiang, Xie, Cai, and
+  Zeng}]{damp2026}
+Tao Zhang, Jianchao Tan, Pingwei Sun, Yanqi Yu, Zunhai Su, Zixu Jiang, Yuchen
+  Xie, Xunliang Cai, and Ziqian Zeng. 2026.
+\newblock Damp: Decay-aware mixed-precision recurrent-state quantization.
+\newblock \emph{arXiv preprint arXiv:2608.27513}.
+\newblock Up to 2.59x kernel speedup for GDN/KDA state updates.
+
+\end{thebibliography}

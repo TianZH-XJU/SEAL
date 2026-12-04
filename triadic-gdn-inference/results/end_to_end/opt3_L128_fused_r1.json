@@ -5,7 +5,7 @@
   "checkpoint_sha256_prefix": "295ecd6605855b3b",
   "mode": "fused",
   "length": 128,
-  "run_id": "L128_fused_r1",
+  "run_id": "opt3_L128_fused_r1",
   "smoke": false,
   "seed": 20261126,
   "fp_fusion": "0",

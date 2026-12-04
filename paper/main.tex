@@ -35,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-Efficiency claims for linear-attention language models are usually kernel-level measurements reported as if they were model-level facts. We propose and release \textbf{a pre-registered, five-role-audited attribution protocol} that forces every link in that chain---operator $\to$ stage $\to$ model $\to$ system gate---to be measured, bounded, and signed off before an NLP efficiency claim may be made, and we demonstrate it end-to-end on the Triadic Gated DeltaNet family. Applied to our fused recurrent decode kernel (1.809$\times$ operator-level speedup over a fair two-pass baseline on a 4GB consumer GPU), the protocol finds the model-level gain is 1.03$\times$, and shows \textit{why}: a replicated two-level bottleneck---host launch/dispatch ($\geq$45--52\% of decode wall) and GEMV/GEMM weight streaming (75--78\% of GPU execution)---bounds any recurrent-kernel improvement below $\sim$1.06$\times$. Pre-registered paired statistics at $n$=50 per configuration find the 1.2$\times$ system gate unsupported, and the bottleneck structure \textbf{replicates across four distinct checkpoints of the family} in a same-architecture-family case study. Two further pre-registered studies return honest negatives at their gates---a plug-and-play compile gain blocked by a $\leq$1\% logit guardrail, and a quality matrix aborted by an NLL floor gate---showing the protocol refuses results that would not survive scrutiny. We release the protocol, the audit chain, and the falsified predictions as reusable method for the linear-attention efficiency literature.
+Efficiency claims for linear-attention language models are usually kernel-level measurements reported as if they were model-level facts. We propose and release \textbf{a pre-registered, five-role-audited attribution protocol} that forces every link in that chain---operator $\to$ stage $\to$ model $\to$ system gate---to be measured, bounded, and signed off before an NLP efficiency claim may be made, and we demonstrate it end-to-end on the Triadic Gated DeltaNet family. Applied to our fused recurrent decode kernel (1.809$\times$ operator-level speedup over a fair two-pass baseline on a 4GB consumer GPU), the protocol finds the model-level gain is 1.03$\times$, and shows \textit{why}: a replicated two-level bottleneck---host launch/dispatch ($\geq$45--52\% of decode wall) and weight-streaming stages (MLP~+~QKV~+~output-norm~+~gate, 75--78\% of GPU execution)---bounds any recurrent-kernel improvement below $\sim$1.06$\times$. Pre-registered paired statistics at $n$=50 per configuration find the 1.2$\times$ system gate unsupported, and the bottleneck structure \textbf{replicates across four distinct checkpoints of the family} in a same-architecture-family case study. Two further pre-registered studies return honest negatives at their gates---a plug-and-play compile gain blocked by a $\leq$1\% logit guardrail, and a quality matrix aborted by an NLL floor gate---showing the protocol refuses results that would not survive scrutiny. We release the protocol, the audit chain, and the falsified predictions as reusable method for the linear-attention efficiency literature.
 \end{abstract}
 
 \section{Introduction}
@@ -50,7 +50,7 @@ We ask: \textbf{where does a kernel-level speedup go?} Our fused recurrent decod
 
 \subsection{Efficiency Claims in Linear Attention}
 
-Linear-attention models promise $O(n)$ context cost, but decode remains dominated by non-recurrent overhead. The Gated DeltaNet architecture \cite{yang2025gated} replaces the fixed-state recurrent mechanism with a data-dependent gating scheme, but its official kernels target training throughput, not decode latency. Recent work (cuDNN \cite{cudnn2026}, FlashQLA \cite{flashqla2025}) has optimized linear-attention kernels, but decode remains memory-bandwidth-bound on consumer GPUs \cite{orionsbelt2025, qwen2025megakernel}.
+Linear-attention models promise $O(n)$ context cost, but decode remains dominated by non-recurrent overhead. The Gated DeltaNet architecture \cite{yang2025gated} replaces the fixed-state recurrent mechanism with a data-dependent gating scheme, but its official kernels target training throughput, not decode latency. Recent work (cuDNN \cite{cudnn2026}, FlashQLA \cite{flashqla2026}) has optimized linear-attention kernels, but decode remains memory-bandwidth-bound on consumer GPUs \cite{orionsbelt2025, qwen2025megakernel}.
 
 \subsection{The Efficiency Misnomer}
 
@@ -79,7 +79,9 @@ Blalock et al. \cite{blalock2022state} documented the reproducibility crisis in 
 
 \subsection{Cross-Model Generalization}
 
-Our work builds on the linear-attention efficiency literature by providing the first pre-registered, audited attribution study that spans multiple model checkpoints within the same architecture family.
+Our work builds on the linear-attention efficiency literature by providing one of the first pre-registered, audited attribution studies that spans multiple model checkpoints within the same architecture family.
+
+\textbf{Why this is an NLP paper.} Linear attention is an active language-model architecture family whose efficiency claims travel through the same operator$\to$model$\to$system chain this protocol audits. The replicated bottleneck is actionable for architecture and serving design decisions of NLP models on consumer hardware.
 
 \section{Protocol Overview}
 \label{sec:protocol}
@@ -124,7 +126,7 @@ Table \ref{tab:t3} shows the two-level bottleneck structure.
 
 \begin{table}[h]
 \centering
-\caption{Stage shares (span / kernel-exec) across configurations.}
+\caption{Stage shares (span / kernel-exec) across configurations.\footnotetext{``Span'' = stage share of six: device-time fraction among the six \texttt{record\_function} stages (qkv, conv, gate, MLP, out-norm, recurrent); not CPU-wall span. Kernel-exec values are CUPTI-inflated upper bounds.}}
 \label{tab:t3}
 \begin{tabular}{lcc}
 \toprule
@@ -187,7 +189,7 @@ The structural finding is a \textbf{same-architecture-family case study} coverin
 
 \subsection{Additional Bottlenecks and Future Directions}
 
-Our T5 roofline analysis (38.5--39.8$\times$ gap) and T3 stage attribution confirm that GDN decode is memory-bandwidth-bound at batch-1 on consumer GPUs. Recent concurrent work validates and extends this diagnosis:
+Our T5 roofline analysis (38.5--39.8$\times$ gap) and T3 stage attribution confirm that GDN decode is memory-bandwidth-bound at batch-1 on consumer GPUs. The weight-streaming stages (MLP~+~QKV~+~output-norm~+~gate) account for 75--78\% of GPU execution; the recurrent kernel itself is only 9.9--11.5\%. Recent concurrent work validates and extends this diagnosis:
 
 \begin{itemize}
     \item \textbf{Memory bandwidth}: OrionsBelt \cite{orionsbelt2025} and the Qwen3.5 megakernel \cite{qwen2025megakernel} confirm that single-token decode streams the full model weights from DRAM, sustaining 94\% of roofline bandwidth.

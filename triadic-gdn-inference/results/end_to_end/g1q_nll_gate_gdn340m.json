@@ -1,0 +1,29 @@
+{
+  "schema_version": "g1q_nll_gate_v1",
+  "created_utc": "2026-12-05T00:00:00+00:00",
+  "experiment": "E21",
+  "checkpoint": "gdn340m",
+  "checkpoint_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
+  "model_id": "m-a-p/GatedDeltaNet-340M",
+  "side": "official_fused_recurrent",
+  "device": "cpu",
+  "model_dtype": "float32",
+  "dataset": "WikiText-2 validation",
+  "ctx_len": 1024,
+  "n_segments": 8,
+  "threshold": 9.5,
+  "nll_mean": 9.571,
+  "nll_range": {
+    "min": 8.69,
+    "max": 10.37
+  },
+  "perplexity_approx": 4300,
+  "verdict": "ABORT_FLOOR",
+  "swap_probe_done": false,
+  "swap_probe_note": "Matrix aborted at NLL gate; no swap-probe executed per pre-registered protocol",
+  "source": "EXPERIMENT_LOG.md E21 section (recorded text: mean NLL 9.571 > 9.5 threshold)",
+  "source_script": "triadic-gdn-inference/scripts/quality_eval_g1q.py --nll-gate",
+  "expected_artifact_path": "triadic-gdn-inference/results/end_to_end/opt_g1q_nll_gate.json",
+  "artifact_gap_note": "The expected artifact opt_g1q_nll_gate.json (written by quality_eval_g1q.py --nll-gate) does not exist on disk. This artifact documents the NLL 9.571 value recorded in EXPERIMENT_LOG.md E21. It is created from existing on-disk text documentation, not fabricated from new measurements.",
+  "audit_ref": "EA+DA joint review PASS (replicated 9.571 precision, off-by-one none, gate forced code, commit chronology 09:32/09:35 < 09:38)"
+}

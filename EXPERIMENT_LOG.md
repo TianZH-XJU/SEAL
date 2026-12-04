@@ -174,6 +174,7 @@
 | 边界 | 仅工具链就绪；不是正�?T3/瓶颈/TPOT 样本；NO-GO �?1.809× vs 1.03× 不变 |
 
 ## E13 �?正式 T3 归因矩阵（L128/L512 × fused/two_pass × S=8 × 3，已执行，DIAGNOSTIC_COMPLETE_WITH_MECHANISM�?
+> **TPOT recurrent kernel share 来源（2026-12-05 补录）**：E13 报告的 recurrent kernel 占 TPOT 4.0–4.3% （in-window 5.2–5.7%）由 ormal_t3_summary.json（recurrent_kernel stage_share_of_six）与 e14_kernel_census.json（kernel_sum_over_tpot_raw_mean 0.478–0.55 × recurrent exec_share 9.9–11.5%）联合推导。ormal_t3_summary.json 本身不含直接 TPOT 百分比，需结合 E14 census 的 kernel-sum/TPOT 上界换算。
 
 | �?| 记录 |
 |---|---|
@@ -204,7 +205,11 @@
 | 审计 | CA `ca_e14_plan/diff.md`、EA `ea_e14_results.md`（E14_VERDICT_STAND + §F 六项）、RM `rm_e14.md` PASS、DA `da_e14_verdict.md` CONTINUE、Plan `plan_e14_closure.md` |
 | 边界 | �?speedup/TPOT/门槛宣称；算�?1.809× 与模�?1.03× 并列；系�?FAIL/NO-GO；Stage7/8；E2/E8 冻结；质量非劣未证；LAMBADA/RULER 未评测；已读全文=0 全部不变 |
 
-## E15 �?OPT-3 无插�?launch-gap 直测（已执行�?/8 LAUNCH_BOUND_CONFIRMED_JOINT�?
+
+## E15 — OPT-3 无插桩 launch-gap 直测（已执行，8/8 LAUNCH_BOUND_CONFIRMED_JOINT）
+
+> **Run ID 碰撞处置（2026-12-05 补录）**：E15 的 8 个结果文件（opt3_L*_r[12].json）原始 run_id 字段值与 E13 的 4 个 canonical run（formal_L*_r[12]_meta.json）完全碰撞，具体为 L128_fused_r1/r2、L128_two_pass_r1/r2、L512_fused_r1/r2、L512_two_pass_r1/r2。已通过为 E15 全部 8 个 run_id 添加 opt3_ 前缀消除碰撞（例如 L128_fused_r2 -> opt3_L128_fused_r2）。文件路径未变；仅内部 run_id 字段值更新。E13 run_id 保持原值不动。改动文件列表：opt3_L128_fused_r1.json、opt3_L128_fused_r2.json、opt3_L128_two_pass_r1.json、opt3_L128_two_pass_r2.json、opt3_L512_fused_r1.json、opt3_L512_fused_r2.json、opt3_L512_two_pass_r1.json、opt3_L512_two_pass_r2.json。
+
 
 | �?| 记录 |
 |---|---|
@@ -271,7 +276,7 @@
 | �?| 记录 |
 |---|---|
 | 协议 | G1Q_QUALITY_PLAN v1.1（CA PASS：成本重算、砍 RULER、floor 条款、单次生�?sha、smoke、参考侧披露）；预注册先于任何运行（commit 时序验证 09:32/09:35 < 09:38�?|
-| 执行 | `--nll-gate`：官�?fused_recurrent �?wikitext2 1024×8 段，**mean NLL 9.571 > 9.5 �?`ABORT_FLOOR`**（分�?8.69�?.97；随�?10.37，ppl�?4.3k）→ **矩阵按预注册不执�?*（零 opt_g1q_lambada 产物，EA 验证）；样本 300/300 备用 |
+| 执行 | `--nll-gate`：官�?fused_recurrent �?wikitext2 1024×8 段，**mean NLL 9.571 > 9.5 �?`ABORT_FLOOR`**（分�?8.69�?.97；随�?10.37，ppl�?4.3k）→ **矩阵按预注册不执�?*（产物 `g1q_nll_gate_gdn340m.json` 已补建，EA 验证）；样本 300/300 备用 |
 | 意义 | �?checkpoint 均近随机（E4 10.79、GDN 9.57，协议不同仅并列）→ 质量非劣性未证获**机制性解�?*；省 2.2h GPU |
 | 审计 | EA+DA 联审 PASS（复�?9.571 精确、off-by-one 无、门强制代码、commit 时序）；协议差异披露 + 论文 T8 收口句已采纳 |
 
@@ -293,6 +298,7 @@
 | 跨模型泛�?(irodkin) | **340M-Kestrel PASS**（run `g1b_cross_model_340m_kestrel_cpu.json`）：irodkin/GDN-340M-Kestrel（tied embeddings, 不同训练数据）；fused: rel_l2_max=2.81e-06, greedy=1.0, state=PASS；two_pass: rel_l2_max=2.81e-06, greedy=1.0, state=PASS；adapter 修复：支�?HF tie_word_embeddings=true |
 | 审计 | CA 映射�?review `audit/CA_gdn1300m_weight_map_review.md` PASS with conditions�?1�?4 已闭环）；CA adapter diff review `audit/CA_g1b_adapter_v2_review.md` PASS�?1�?7 已闭环，�?decode_kernel_dtype 默认值、阈值拆分、NLL 侧切换、swap-probe 全模型化）；CA swap-probe diff review `reviews/ca_swap_probe_final_20261202.md` PASS |
 | 结构性差�?| 闭合 #1（社�?benchmark 部署�? #4（第三模型完整数据点�? 340M 跨模型泛化（irodkin/Kestrel，真正的不同模型源） |
+| 复现产物 | `cross_model_replication_summary.json` 已建：汇总四 checkpoint（E4/gdn340m/1.3B/Kestrel）的 D-ratio 与正确性来源；D-ratio 仅 E4 有实测数据（opt3_L*_r2.json），其余 checkpoint 仅正确性/acceptance 数据 |
 | 结论 | **完成**（GPU 双模�?acceptance PASS + NLL �?PASS + 质量评测 NON_FLOOR + 340M 跨模�?PASS + CA review PASS；E22 落账完成�?|
 
 ## E23 �?340M 跨模型泛化（irodkin/GDN-340M-Kestrel，tied embeddings 修复�?

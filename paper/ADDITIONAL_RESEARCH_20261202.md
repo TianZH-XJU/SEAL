@@ -10,7 +10,7 @@
 
 ### 1.1 Memory Bandwidth (Primary Bottleneck)
 
-**Finding**: GDN decode is fundamentally memory-bandwidth-bound at batch-1.
+**Finding**: GDN decode is predominantly memory-bandwidth-limited at batch-1.
 
 | Source | Key Finding |
 |--------|-------------|

@@ -5,7 +5,7 @@
   "checkpoint_sha256_prefix": "295ecd6605855b3b",
   "mode": "two_pass",
   "length": 512,
-  "run_id": "L512_two_pass_r1",
+  "run_id": "opt3_L512_two_pass_r1",
   "smoke": false,
   "seed": 20261126,
   "fp_fusion": "0",

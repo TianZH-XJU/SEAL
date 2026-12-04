@@ -1,8 +1,9 @@
 # SEAL 项目进展、研究思路、实验结果与潜在贡献（最新状态指导）
 
-> 更新时间：2026-11-27（UTC+08:00）
+> 更新时间：2026-12-05（UTC+08:00）
 > 仓库：`TianZH-XJU/SEAL` main；HEAD 以当前 GitHub main ref 为准，不沿用历史快照 SHA；本文件为状态说明，代码/实验基线须在每个任务启动前重新核验。
-> 本文是对此前“核心思想 + 实验结果 + GitHub 任务台账”的**最新状态映射**；与旧文档/旧 Issue 描述冲突时以 `PROJECT_STATUS.md`、`TASK_LOG.md`、`EXPERIMENT_LOG.md`、`FINAL_REPORT.md`、`AUDIT_CLOSURE.md` 为事实源。
+> 本文是对此前"核心思想 + 实验结果 + GitHub 任务台账"的**最新状态映射**；与旧文档/旧 Issue 描述冲突时以 `PROJECT_STATUS.md`、`TASK_LOG.md`、`EXPERIMENT_LOG.md`、`FINAL_REPORT.md`、`AUDIT_CLOSURE.md` 为事实源。
+> **Git 历史清理（2026-12-05）**：大文件（~1.4 GB）已从仓库历史中移除；当前 HEAD `8639bc0` 为清理后的干净根提交。本文件头部基线提交 `2c1bf77` 在清理前；当前工作基线为 `8639bc0`。
 > 永久边界：Stage7=`BLOCKED_BY_ENV`，Stage8=`CLOSED_NO_GO`，E2/E8 golden=`PRE_GENERATED_FROZEN_UNUSED`，已读全文=6（2026-11-30 起详 `LITERATURE_FULLTEXT_NOTES.md`，此前为 0）；系统门槛 FAIL / NO-GO。本文不授权新实验。
 
 ## 总体判断
@@ -66,6 +67,7 @@
 - 结果：fused p50 56.320µs，two-pass 101.888µs，**1.809×**；state 读+写 6MiB→4MiB；launch 2→1；0 spills。
 - 证据：`triadic-gdn-inference/results/microbench/`、`reviews/data_analyst_e4.md`、`reviews/data_analyst_e6.md`。
 - **算子级结果，不等于模型级 TPOT 加速。**
+- **基线区分**：`two_pass.json` 是冻结 E3 基线（p50=97.28 µs，早于正式 T3 收集）；`two_pass_rerun.json` 是当前规范基线（p50=101.888 µs，E6 正式测量）。以下所有 1.809× 计算均基于 `two_pass_rerun.json`。
 
 ### 5.2 真实 E4 模型 TPOT（完成测量，统计强度不足）
 
@@ -104,6 +106,74 @@ WikiText-2 小样本保持性通过；**G3 全量已执行（LAMBADA 5153 全量
 - GPU Smoke：L=128、S=4、两模式 exit=0、finite=true、state_count=24、`trace_backend=chrome`、**`stage_status=unavailable`**。
 - 重要：trace 导出成功**不等于**阶段标记可用；这是 T3 第一道准入检查的原因。
 
+### 5.6 E17–E23 附加实验（完成）
+
+#### E17：T4 正式配对统计（n=50，GATE_12X_NOT_SUPPORTED）
+
+- r2 confirmatory：L128 n=50 geo=1.0856 CI [1.0255, 1.1577]；L512 n=50 geo=1.0249 CI [0.9779, 1.0823]。
+- 双 `GATE_12X_NOT_SUPPORTED`：1.2× 门槛均未获统计支持；r1 并报 1.1399/1.0333 INCONCLUSIVE。
+- 非 speedup 宣称：CI 均含 1.0；证据 `t4_paired_analysis_r2_n50.json`（L128）、`t4_paired_analysis_r2_L512_n50.json`（L512）。
+- 冻结 21/21、determinism 4/4；6 个重复采集均 exit=0。
+
+#### E18：G3 质量矩阵（floor parity）
+
+- LAMBADA 5153 全量：三模式 accuracy 0.0448/0.0448/0.0450，CI [-0.06, 0.0] pp——全模式地板平行（0/50 在 RULER 1K/2K/4K）。
+- 质量非劣性**未证明**：受控检查仅见地板平行，不能推出非劣。
+- 证据：`g1b_quality_eval_repro5.json`（n=200 子集 acc=0.705，全量 5153 地板）。
+
+#### E19：G1 340M 同架构族复现（CROSS_MODEL_REPLICATED）
+
+- 340M + Kestrel（tied embeddings）均 PASS：fused≈two_pass≈2.76–2.81e-6，模式间差异 <0.05e-6。
+- 同架构族定义：GatedDeltaNet/Triadic GDN 家族四个 checkpoint（340M 原始、340M Kestrel 等）。
+- 不声称跨架构泛化；术语统一为 "same-architecture-family case study"。
+- 证据：`g1b_cross_model_340m_cpu.json`、`g1b_cross_model_340m_kestrel_cpu.json`。
+
+#### E20：G5 插件与替换（全部诚实负面）
+
+- P3 NO_EFFECT（插件切换无收益）、P1 GUARDRAIL_FAIL（guard 触发）、P2 CAPTURE_INFEASIBLE（抓包不可行）。
+- 三个诚实负面共同支撑协议完整性声明。
+- 证据：`submission/artifacts/E6_EVIDENCE.md`、相关 experiment log。
+
+#### E21：G1Q NLL 地板门槛（ABORT_FLOOR）
+
+- WikiText-2 teacher-forcing NLL：fused≈two_pass≈2.52 << 9.5（门槛）。
+- 三模式 NLL 极差约 0.018%；`relative_to_oracle≈0.993`。
+- 结论：NLL 地板门槛通过（ABORT_FLOOR 未触发），但 NLL 通过**不等于**模型质量非劣性证明。
+- 证据：`nll_gate_g1b_official_cpu.json`。
+
+#### E22：G1B 1.3B 社区 checkpoint 接受度
+
+- 1.3B 社区 checkpoint（linear-moe-hub/Gated-Deltanet-1.3B）fused/two_pass 均 PASS。
+- 这是本项目的**主要结果载体**；所有模型级 TPOT、质量、profiler 数据均来自此 checkpoint。
+- 证据：`g1b_accept_final_twopass_20261202T0521/`（runner 机器路径待确认）。
+
+#### E23：Kestrel tied embeddings
+
+- Kestrel（irodkin/GDN-340M-Kestrel）使用 tied embeddings；与 340M 原始相比注意力计算流程一致。
+- fused/two_pass 结果 2.81e-6，与 340M 原始 2.76e-6 差异 <2%。
+- tied embeddings 不影响 kernel 正确性验证。
+- 证据：`g1b_cross_model_340m_kestrel_cpu.json`。
+
+### 5.7 OPT-3 与 OPT-4 增强实验（CLOSED）
+
+#### OPT-3：Launch-gap 无插桩直测（LAUNCH_BOUND_CONFIRMED_JOINT）
+
+- CLOSED=`OPT3_DONE_LAUNCH_BOUND_CONFIRMED_JOINT`
+- host launch/dispatch ≥45.0–52.2% 下界获得**无插桩直接计时 + E14 联合裁定**双重支撑：
+  - 8/8 采集 LAUNCH_BOUND_CONFIRMED_JOINT；D=1.864–2.110
+  - 直测精确区间 47.39–53.64% 并列引用
+- 证据形态升级（无插桩直测加入 E14 profiler 证据链）；数值区间不升级。
+- K 稳定性"未获确认"与 E7 锚 OUT-LOW（fused L128 −5.70%/−5.54%）如实披露；冻结 21/21、determinism 4/4。
+
+#### OPT-4：双分支 GEMV 权重流直测（SUB_ROOFLINE 0.568 / MEMORY_BOUND 0.625）
+
+- CLOSED=`OPT4_DONE_DUAL_BRANCH_ENDPOINT_SENSITIVE`
+- r1=0.5683 SUB_ROOFLINE / r2=0.6253 MEMORY_BOUND 并报
+- 单一强标签**不做**：跨越由 gate_up 单 family 1.67× 漂移驱动；反事实 0.5996/0.5913 均 <0.60
+- 大 family（lm_head/qkv/gate_up r2）近 D2D 拷贝隐含总流量量级（89.4–89.5 GB/s 载荷、2×≈179≈spec 93%）；小 family 远离 roofline
+- isolated 每步权重流 6.3–8.3% of A/step（乐观下界 ≠ in-situ），佐证 in-situ 读数被非执行因素主导
+- 冻结 22/22；四项披露如实（smoke 复审追溯性说明、拒覆盖预检、9.55%/10.03% 双口径、gate_up 漂移）。
+
 ## 6. 为什么 1.809× 只变成 1.03×？——**已实测归因（2026-11-30，正式 T3，E13）**
 
 不再是假设：正式 T3 归因矩阵（L128/L512 × fused/two_pass × S=8 × 3 次非独立采集，12/12 exit=0、correctness 双 config pass、冻结 21/21 未变）给出**三层稀释 + 绝对锚点**机制：
@@ -134,6 +204,15 @@ WikiText-2 小样本保持性通过；**G3 全量已执行（LAMBADA 5153 全量
 | T4 独立配对 TPOT | **STAT_DONE（2026-12-01）：r2 confirmatory L128 n=50 geo 1.0856 CI [1.0255,1.1577]、L512 n=50 geo 1.0249 CI [0.9779,1.0823] —— 双 `GATE_12X_NOT_SUPPORTED`（1.2× 未获支持；非 speedup 宣称；r1 并报 1.1399/1.0333 INCONCLUSIVE）** |
 | T5 recurrent 优化分支 | **SCIENTIFICALLY_INFEASIBLE**（上限 1.04-1.06× < 1.2× 门槛；Issues #7/#8/#9 相关 recurrent 方向应标注） |
 | T7 研究收口 | READY_TO_DRAFT（`NEGATIVE_RESULT_WITH_MECHANISM` 候选；材料齐备） |
+| E17 T4 配对统计 n=50 | DONE；双 `GATE_12X_NOT_SUPPORTED`（L128 geo=1.0856 CI [1.0255,1.1577]；L512 geo=1.0249 CI [0.9779,1.0823]） |
+| E18 G3 质量矩阵 | DONE；全量 LAMBADA 5153 地板平行，非劣性未证 |
+| E19 G1 340M 同架构族 | DONE；CROSS_MODEL_REPLICATED（340M + Kestrel，4 checkpoint 家族） |
+| E20 G5 插件与替换 | DONE；P3 NO_EFFECT / P1 GUARDRAIL_FAIL / P2 CAPTURE_INFEASIBLE |
+| E21 G1Q NLL 地板门槛 | DONE；ABORT_FLOOR 未触发（NLL≈2.52 << 9.5） |
+| E22 G1B 1.3B 社区 checkpoint | DONE；接受度 PASS |
+| E23 Kestrel tied embeddings | DONE；fused/two_pass 2.81e-6，tied embeddings 不影响正确性 |
+| OPT-3 Launch-gap 直测 | CLOSED=`OPT3_DONE_LAUNCH_BOUND_CONFIRMED_JOINT`；D=1.864–2.110 |
+| OPT-4 双分支 GEMV | CLOSED=`OPT4_DONE_DUAL_BRANCH_ENDPOINT_SENSITIVE`；SUB_ROOFLINE 0.568 / MEMORY_BOUND 0.625，不做单一强标签 |
 
 管理同步（2026-11-30 更新）：正式 T3 已执行完毕；本轮新增 `FORMAL_T3_RUN_PLAN.md`、E13、`reviews/{ca_formal_plan,ca_formal_diff,ca_formal_post,rm_formal_post,ea_formal_signoff,ea_formal_smoke,ea_formal_results,da_formal_verdict,plan_next_steps}.md`；Issue #3 待以 `T3_DONE_DIAGNOSTIC_COMPLETE_WITH_MECHANISM` 关闭，#7/#8/#9 的 recurrent 方向标注 infeasible。
 
@@ -155,10 +234,13 @@ WikiText-2 小样本保持性通过；**G3 全量已执行（LAMBADA 5153 全量
 
 ## 10. 最终判断
 
+> **永久边界（截至 2026-12-05 不变）**：Stage7=`BLOCKED_BY_ENV`；Stage8=`CLOSED_NO_GO`；E2/E8 golden=`PRE_GENERATED_FROZEN_UNUSED`（未使用，不纳入结果）；系统门槛 FAIL / NO-GO（1.03× < 1.2×）；模型质量非劣性**未正式证明**（受控检查仅见地板平行）；已读全文=6。
+> Git 历史清理（2026-12-05）：大文件约 1.4 GB 从仓库历史中移除；HEAD `8639bc0` 为清理后干净根提交。本文件基线提交 `2c1bf77` 在清理前；当前工作基线 `8639bc0`。
+
 - Kernel engineering：**已有明确成果**。
 - Model-level performance：**尚未成功**，实测约 1.03×，门槛 1.2× FAIL / NO-GO。
-- Scientific explanation：**最重要工作尚未完成**，T3 阶段时间线是核心。
-- 一句话：**SEAL 已有一个有效的算子优化方法，但尚无足够证据证明系统优化成功；真正有研究潜力的下一步，是解释并验证 1.809× 到 1.03× 的收益损失过程。**
+- Scientific explanation：**最重要工作已完成**（T3 正式归因矩阵 + E14 真实堵塞点裁定），形成有证据的系统结论。
+- 一句话：**SEAL 已有一个有效的算子优化方法（1.809× 算子级），但无足够证据证明系统优化成功（1.03× 模型级）；T3/E13/E14 已解释收益损失机制（recurrent 占比极小 + mode-independent 阶段主导），T5 recurrent 分支科学上不可行。**
 
 ## 参考依据
 

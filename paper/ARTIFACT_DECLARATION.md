@@ -16,7 +16,7 @@
 | `triadic-gdn-inference/src/models/gdn1300m_adapter.py` | G1B 1.3B adapter with all bridge tricks (T7-T10) | `import gdn1300m_adapter as g1b` |
 | `triadic-gdn-inference/src/models/gdn340m_adapter.py` | 340M adapter with TIED_COPY support | `import gdn340m_adapter as g340` |
 | `triadic-gdn-inference/scripts/run_g1b_acceptance.py` | GPU acceptance runner (fused + two_pass) | `python run_g1b_acceptance.py --device cuda` |
-| `triadic-gdn-inference/scripts/run_g1b_cross_model_acceptance.py` | Cross-model acceptance (340M + Kestrel) | `python run_g1b_cross_model_acceptance.py --ckpt <path>` |
+| `triadic-gdn-inference/scripts/run_g1b_cross_model_acceptance.py` | Same-architecture-family acceptance (340M + Kestrel) | `python run_g1b_cross_model_acceptance.py --ckpt <path>` |
 | `triadic-gdn-inference/scripts/run_g1b_quality_eval.py` | LAMBADA quality evaluation | `python run_g1b_quality_eval.py --device cpu --n 200` |
 | `triadic-gdn-inference/scripts/run_g1b_nll_gate.py` | NLL floor gate (WikiText2) | `python run_g1b_nll_gate.py --device cpu` |
 | `triadic-gdn-inference/tests/test_gdn1300m_adapter.py` | 103 unit tests for adapter | `pytest triadic-gdn-inference/tests/ -v` |
@@ -36,10 +36,12 @@ All results are stored in `triadic-gdn-inference/results/end_to_end/`:
 | Result File | Experiment | Key Finding |
 |-------------|------------|-------------|
 | `g1b_accept_final_twopass_20261202T0521/` | 1.3B GPU acceptance | fused/two_pass PASS |
-| `g1b_cross_model_340m_cpu.json` | 340M cross-model | PASS (fused: 2.76e-6, two_pass: 2.76e-6) |
-| `g1b_cross_model_340m_kestrel_cpu.json` | Kestrel cross-model | PASS (fused: 2.81e-6, two_pass: 2.81e-6) |
+| `g1b_cross_model_340m_cpu.json` | 340M same-architecture-family case study | PASS (fused: 2.76e-6, two_pass: 2.76e-6) |
+| `g1b_cross_model_340m_kestrel_cpu.json` | Kestrel same-architecture-family case study | PASS (fused: 2.81e-6, two_pass: 2.81e-6) |
 | `g1b_quality_eval_repro5.json` | Quality eval n=200 | NON_FLOOR (acc=0.705) |
 | `nll_gate_g1b_official_cpu.json` | NLL gate | PASS (NLL=2.52 << 9.5) |
+| `g1q_nll_gate_gdn340m.json` | E21 GDN 340M NLL gate | ABORT_FLOOR (NLL=9.571 > 9.5) |
+| `cross_model_replication_summary.json` | Cross-model replication (E19/E22/E23) | D-ratios + correctness for E4/gdn340m/1.3B/Kestrel |
 | `formal_t3_summary.json` | T3 mechanism | Two-level bottleneck confirmed |
 | `t4_paired_analysis_r2_L128_n50.json` | T4 statistics | geo=1.0856, CI [1.0255, 1.1577] |
 | `t4_paired_analysis_r2_L512_n50.json` | T4 statistics | geo=1.0249, CI [0.9779, 1.0823] |
@@ -158,6 +160,13 @@ Audit reports are stored in:
 
 ---
 
+---
+
+## 6. Corrections (2026-12-05)
+
+### E15 Run ID Collision Fix
+
+All 8 E15 result files had run_id values colliding with E13 canonical run IDs. Fixed by adding opt3_ prefix to all E15 run_id fields. E13 run_ids unchanged.
 ## 7. License
 
 - **Code**: MIT License (see LICENSE file)
