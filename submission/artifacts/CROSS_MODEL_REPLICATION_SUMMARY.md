@@ -1,7 +1,7 @@
 ﻿# CROSS_MODEL_REPLICATION_SUMMARY — Three-of-Four Checkpoint Traceability
 
 **Baseline commit**: 2c1bf77  
-**Current HEAD**: 575bad7 (with restored artifacts from 6362fd6, 8e95c17)  
+**Current HEAD**: f220778 (with restored artifacts from 6362fd6, 8e95c17)  
 **Created**: 2026-12-05  
 **Updated**: 2026-12-05 (artifacts restored from git history)  
 **Purpose**: Document the artifact provenance for the paper's claim that three of four checkpoints satisfy the pre-registered CROSS_MODEL_REPLICATED rule (D > 1.5 and top-2 kernel share > 50%).
@@ -21,11 +21,11 @@
 
 ## 1. E4 (Triadic E=4, original training data)
 
-**Source artifact**: 	riadic-gdn-inference/results/end_to_end/e14_kernel_census.json
+**Source artifact**: 	tttriadic-gdn-inference/results/end_to_end/e14_kernel_census.json
 
 **D-ratio**: Available from related on-disk OPT-3 artifacts:
-- 	riadic-gdn-inference/results/end_to_end/opt3_L128_fused_r2.json → d_ratio_k16 = 1.9619
-- 	riadic-gdn-inference/results/end_to_end/opt3_L512_two_pass_r2.json → d_ratio_k16 = 2.0705
+- 	tttriadic-gdn-inference/results/end_to_end/opt3_L128_fused_r2.json → d_ratio_k16 = 1.9619
+- 	tttriadic-gdn-inference/results/end_to_end/opt3_L512_two_pass_r2.json → d_ratio_k16 = 2.0705
 
 **Top-2 kernel share**: Not available as a single aggregated field in e14_kernel_census.json.
 
@@ -36,9 +36,9 @@
 ## 2. gdn340m (m-a-p/GatedDeltaNet-340M) — RESTORED
 
 **Source artifacts** (restored from git history 6362fd6):
-- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_fused.json
-- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_two_pass.json
-- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_official.json
+- 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_fused.json
+- 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_two_pass.json
+- 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_official.json
 
 **D-ratio**:
 - fused: **2.7501** (D_A_over_Gub)
@@ -61,9 +61,9 @@ el_l2_max = 2.7594e-06, greedy_match = 1.0, state_verdict = PASS
 ## 3. 1.3B (linear-moe-hub/Gated-Deltanet-1.3B) — MEASURED (2026-12-05)
 
 **Source artifacts** (restored from git history 8e95c17):
-- 	riadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_fused.json
-- 	riadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_two_pass.json
-- 	riadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/summary.json
+- 	tttriadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_fused.json
+- 	tttriadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_two_pass.json
+- 	tttriadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/summary.json
 
 **Acceptance**:
 - fused: 
@@ -90,18 +90,18 @@ ll_gate_g1b_official_cpu.json → NLL = 2.5226, threshold = 9.5, verdict = PASS
 **Verdict**: All three sides return NOT_REPLICATED (D < 1.5 for all three). The 1.3B checkpoint does NOT satisfy the pre-registered CROSS_MODEL_REPLICATED rule. Bottleneck structure differs from E4/gdn340m. Acceptance, NLL, and quality results remain traceable.
 
 **Source artifacts** (measured 2026-12-05):
-- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m.json (fused, D=1.051)
-- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m_two_pass.json (two_pass, D=1.039)
-- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m_official.json (official, D=0.997)
-- 	riadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_*.json (acceptance PASS)
-- 	riadic-gdn-inference/results/end_to_end/nll_gate_g1b_official_cpu.json (NLL PASS)
-- 	riadic-gdn-inference/results/end_to_end/g1b_quality_eval_repro5.json (quality NON_FLOOR)
+- 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m.json (fused, D=1.051)
+- 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m_two_pass.json (two_pass, D=1.039)
+- 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_1300m_official.json (official, D=0.997)
+- 	tttriadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_*.json (acceptance PASS)
+- 	tttriadic-gdn-inference/results/end_to_end/nll_gate_g1b_official_cpu.json (NLL PASS)
+- 	tttriadic-gdn-inference/results/end_to_end/g1b_quality_eval_repro5.json (quality NON_FLOOR)
 
 ---
 
 ## 4. Kestrel (irodkin/GDN-340M-Kestrel) — MEASURED (2026-12-05)
 
-**Source artifact**: 	riadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json
+**Source artifact**: 	tttriadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json
 
 **Correctness**: PASS
 - 
@@ -121,9 +121,9 @@ el_l2_max = 2.8102e-06
 **Verdict**: All sides satisfy CROSS_MODEL_REPLICATED (D > 1.5 and top-2 > 50%). Bottleneck structure replicates on Kestrel.
 
 **Source artifacts** (measured 2026-12-05):
-- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_kestrel.json (fused, D=2.428)
-- 	riadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_kestrel_two_pass.json (two_pass, D=2.480)
-- 	riadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json (acceptance PASS)
+- 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_kestrel.json (fused, D=2.428)
+- 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_kestrel_two_pass.json (two_pass, D=2.480)
+- 	tttriadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json (acceptance PASS)
 
 ---
 

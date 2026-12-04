@@ -1,4 +1,4 @@
-# ACL Submission Package — Submission Candidate v1.3 (2026-12-05)
+# ACL Submission Package �?Submission Candidate v1.3 (2026-12-05)
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
 **Commit**: `d25a35b` (latest)  
@@ -11,16 +11,16 @@
 ```
 submission/
 ├── paper/
-│   ├── main.tex          # ACL LaTeX template (anonymous)
-│   └── acl.bib           # Bibliography with all citations
+�?  ├── main.tex          # ACL LaTeX template (anonymous)
+�?  └── acl.bib           # Bibliography with all citations
 ├── artifacts/
-│   ├── ARTIFACT_DECLARATION.md  # File-to-script mapping, reproducibility commands
-│   ├── ADDITIONAL_RESEARCH_20261202.md  # Additional bottlenecks and plug-and-play research
-│   ├── TRACEABILITY_REPORT.md  # Claim-by-claim traceability to audited artifacts
-│   ├── CROSS_MODEL_REPLICATION_SUMMARY.md  # Three-of-Four checkpoint generalization evidence
-│   ├── E6_EVIDENCE.md    # 1.809× operator speedup traceability
-│   ├── E13_RECURRENT_SHARE.md  # Recurrent TPOT share documentation
-│   └── E21_NLL_GATE_GDN340M.md  # GDN 340M NLL floor gate documentation
+�?  ├── ARTIFACT_DECLARATION.md  # File-to-script mapping, reproducibility commands
+�?  ├── ADDITIONAL_RESEARCH_20261202.md  # Additional bottlenecks and plug-and-play research
+�?  ├── TRACEABILITY_REPORT.md  # Claim-by-claim traceability to audited artifacts
+�?  ├── CROSS_MODEL_REPLICATION_SUMMARY.md  # Three-of-Four checkpoint generalization evidence
+�?  ├── E6_EVIDENCE.md    # 1.809× operator speedup traceability
+�?  ├── E13_RECURRENT_SHARE.md  # Recurrent TPOT share documentation
+�?  └── E21_NLL_GATE_GDN340M.md  # GDN 340M NLL floor gate documentation
 └── README.md             # This file
 ```
 
@@ -52,13 +52,13 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 
 ## Paper Sections
 
-1. **Introduction** — Problem statement: kernel-level wins ≠ model-level wins
-2. **Background and Related Work** — Efficiency Misnomer, plug-and-play methods, reproducibility
-3. **Protocol Overview** — Four pre-registered gates (Operator, Stage, Model, System)
-4. **Experimental Setup** — Hardware (RTX 3050 Ti), software stack, three of four checkpoints
-5. **Results** — Operator speedup (1.809×), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), same-architecture-family case study (3 of 4 checkpoints, CROSS_MODEL_REPLICATED), quality (statistical parity at model floor), CUDA Graph capture (5.47× single-step TPOT reduction, local only), plug-and-play (all honest negatives)
-6. **Discussion** — What this does not show (same-architecture-family case study), measurement honesty, additional bottlenecks and future directions
-7. **Conclusion** — Protocol as reusable method for linear-attention efficiency literature
+1. **Introduction** �?Problem statement: kernel-level wins �?model-level wins
+2. **Background and Related Work** �?Efficiency Misnomer, plug-and-play methods, reproducibility
+3. **Protocol Overview** �?Four pre-registered gates (Operator, Stage, Model, System)
+4. **Experimental Setup** �?Hardware (RTX 3050 Ti), software stack, three of four checkpoints
+5. **Results** �?Operator speedup (1.809×), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), same-architecture-family case study (3 of 4 checkpoints, CROSS_MODEL_REPLICATED), quality (statistical parity at model floor), CUDA Graph capture (5.47× single-step TPOT reduction, local only), plug-and-play (all honest negatives)
+6. **Discussion** �?What this does not show (same-architecture-family case study), measurement honesty, additional bottlenecks and future directions
+7. **Conclusion** �?Protocol as reusable method for linear-attention efficiency literature
 
 ---
 
@@ -123,4 +123,5 @@ Audit reports are stored in:
 
 ---
 
-*Anonymous ACL Submission — Do not include author names or affiliations in review version*
+*Anonymous ACL Submission �?Do not include author names or affiliations in review version*
+
