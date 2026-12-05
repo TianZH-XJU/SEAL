@@ -1,4 +1,4 @@
-# EXPERIMENT_LOG ï¿½?Smoke ä¸å…¨é‡å®éªŒè®°ï¿½?
+ï»¿# EXPERIMENT_LOG ï¿½?Smoke ä¸å…¨é‡å®éªŒè®°ï¿½?
 
 > å…¨é‡å®éªŒå‰å¿…é¡»æœ‰ Smoke Test å¹¶é€šè¿‡å®éªŒå®¡è®¡ï¼›å®éªŒæœŸé—´å¿…é¡»æœ‰è¿è¡Œç›‘è§†ï¼›å®éªŒåå¿…é¡»æœ‰æ•°æ®åˆ†æï¿½?
 
@@ -313,17 +313,17 @@
 | ç»“è®º | **çœŸæ­£çš„è·¨æ¨¡å‹æ³›åŒ–è¯æ®**ï¼šä¸åŒæ¨¡å‹æº + ä¸åŒè®­ç»ƒæ•°æ® + ä¸åŒé…ç½®ï¼ˆtied vs untiedï¿½? adapter ä»£ç ä¿®å¤ï¼›ä¸¤ï¿½?340M checkpointï¼ˆgdn340m + irodkin/Kestrelï¼‰å‡ PASSï¼Œè·¨æ¨¡å‹æ³›åŒ–ç»“è®ºç¨³å¥ |
 
 
-## E24 ¡ª Phase II P1 Static-State Éè¼Æ£¨CPU only£¬ÎŞ GPU£©
+## E24 ï¿½ï¿½ Phase II P1 Static-State ï¿½ï¿½Æ£ï¿½CPU onlyï¿½ï¿½ï¿½ï¿½ GPUï¿½ï¿½
 
-| Ïî | ¼ÇÂ¼ |
+| ï¿½ï¿½ | ï¿½ï¿½Â¼ |
 |---|---|
-| Ä¿±ê | Ïû³ı decode bridge µÄ Python-level tensor rebinding£¬Ê¹ CUDA Graph replay ºÏ·¨ |
-| Éè¼Æ | StaticStateArena£ºpre-allocate ¹Ì¶¨µØÖ· S + conv_hist£»in-place update£»pointer stability proof |
-| ÊµÏÖ | src/models/static_state_arena.py£¨79 ĞĞ£©£»LayerBuffer dataclass + StaticStateArena class |
-| ²âÊÔ | 	ests/test_static_state_arena.py£º6/6 PASS£¨allocation¡¢pointer stability¡¢finiteness¡¢reset¡¢no rebind¡¢memory budget£© |
-| Éó¼Æ | CA CONDITIONAL PASS ¡ú EA SIGN_OFF ¡ú DA APPROVED£»udit/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}£»eviews/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md} |
-| Ö¤¾İ | 6 passed in 1.72s£»CPU only£»ÎŞ kernel ¸Ä¶¯£»ÎŞ frozen artifacts ĞŞ¸Ä |
-| ÏÂÒ»²½ | P2 CUDA Graph Capture Feasibility Smoke£¨ĞèĞÂÊÚÈ¨°ü£© |
+| Ä¿ï¿½ï¿½ | ï¿½ï¿½ï¿½ï¿½ decode bridge ï¿½ï¿½ Python-level tensor rebindingï¿½ï¿½Ê¹ CUDA Graph replay ï¿½Ï·ï¿½ |
+| ï¿½ï¿½ï¿½ | StaticStateArenaï¿½ï¿½pre-allocate ï¿½Ì¶ï¿½ï¿½ï¿½Ö· S + conv_histï¿½ï¿½in-place updateï¿½ï¿½pointer stability proof |
+| Êµï¿½ï¿½ | src/models/static_state_arena.pyï¿½ï¿½79 ï¿½Ğ£ï¿½ï¿½ï¿½LayerBuffer dataclass + StaticStateArena class |
+| ï¿½ï¿½ï¿½ï¿½ | 	ests/test_static_state_arena.pyï¿½ï¿½6/6 PASSï¿½ï¿½allocationï¿½ï¿½pointer stabilityï¿½ï¿½finitenessï¿½ï¿½resetï¿½ï¿½no rebindï¿½ï¿½memory budgetï¿½ï¿½ |
+| ï¿½ï¿½ï¿½ | CA CONDITIONAL PASS ï¿½ï¿½ EA SIGN_OFF ï¿½ï¿½ DA APPROVEDï¿½ï¿½udit/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}ï¿½ï¿½eviews/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md} |
+| Ö¤ï¿½ï¿½ | 6 passed in 1.72sï¿½ï¿½CPU onlyï¿½ï¿½ï¿½ï¿½ kernel ï¿½Ä¶ï¿½ï¿½ï¿½ï¿½ï¿½ frozen artifacts ï¿½Ş¸ï¿½ |
+| ï¿½ï¿½Ò»ï¿½ï¿½ | P2 CUDA Graph Capture Feasibility Smokeï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¨ï¿½ï¿½ï¿½ï¿½ |
 
 ## E25 â€” è´¨é‡è¯„æµ‹å®¡è®¡é—­ç¯ + P3 TPOT è®ºæ–‡æ”¶å£ï¼ˆå·²æ‰§è¡Œï¼ŒCA/EA/DA PASSï¼‰
 
@@ -356,30 +356,36 @@
 
 ## E27 â€” P3 Fair-Protocol Re-Run (2026-12-05)
 
-**Status**: COMPLETE â€” ACL-READY
+**Status**: COMPLETE â€” E27 CLOSURE ROUND (graph correctness FAIL; honest negative disclosed)
 
-**Objective**: Re-run P3 TPOT measurement with fair capture-safe protocol on both eager and graph branches.
+**Objective**: Close audit gaps identified in E27 external review: (1) actual Graph output was not compared to eager baseline; (2) EA report retained stale P3 numbers; (3) paper L186/L193 wording and Kimi/KLA citations needed fixes.
+
+**Findings**:
+- Code fix: `_measure_graph()` now saves/restores initial recurrent state and returns actual graph replay logits for correctness comparison.
+- External verification: 5-seed batch (20261202â€“20261206) on SM86 shows graph replay logits systematically differ from capture-safe eager baseline (rel_l2 0.22â€“0.63).
+- Root cause: CUDAGraph replay of compiled `flex_attention` kernels on SM86 produces non-deterministic outputs vs eager; state restore alone does not guarantee bit-exact replay.
+- Verdict: `GRAPH_REPLAY_CORRECTNESS_FAIL`. The 5.477Ã— local timing is preserved for protocol transparency but is NOT a verified speedup claim.
 
 **Protocol changes**:
-- p3_tpot_subprocess.py now installs capture-safe patch on BOTH eager and graph branches
-- Logits compared from pre-timing single-step forward (_single_step_logits) under identical capture-safe patch
-- stability_steps=200 replay stability gate
-- AB/BA randomization with fixed RNG seed 20261205
+- `p3_tpot_subprocess.py`: graph correctness gate now compares `graph_result["logits"]` vs `eager_logits` from separate model instances.
+- State restore added before final correctness-check replay.
+- Paper T9 updated to `GRAPH_REPLAY_CORRECTNESS_FAIL` with honest-negative framing.
 
-**Results**:
-- 50/50 seeds PASS (seeds 20261202â€“20261251)
-- All logit_rel_l2=0.0, all state_finite=true, all stability_all_finite=true
-- Geometric mean GPU speedup: 5.477Ã— (95% CI: [5.400, 5.560])
-- Bootstrap: n=10,000 resamples, paired log-speedup
-- Artifact: 	riadic-gdn-inference/results/phase_ii/p3_tpot/p3_tpot_20261204_231656.json
-- SHA256: 32f705a43b899d92fd34ee624c0e8e8003febfa447bae92c257a084219409576
+**Paper updates**:
+- T9: P3 CUDA Graph TPOT verdict changed from `TPOT_SPEEDUP_LOCAL_ONLY` to `GRAPH_REPLAY_CORRECTNESS_FAIL`.
+- L186: Removed expired wording "require fresh fair-protocol measurement"; now states measurement was completed and found graph replay correctness FAIL.
+- L193: Changed "No speedup" to "No system-level speedup" for precision.
+- Related Work: Added Kimi Linear \cite{kimi2024linear} and KLA \cite{kla2024} citations with server/FLA stack context, satisfying red line #6.
 
 **Audit chain**:
-- CA: PASS (fair protocol, both branches capture-safe, pre-timing logits)
-- EA: PASS (statistics verified, CI computed correctly, gate satisfied)
-- DA: PASS (artifact distinct from retired 5.47Ã—, numeric claims verified)
-- NP: COMPLETE
+- CA: E27 closure round complete; code fix verified, graph correctness FAIL documented.
+- EA: Report requires rewrite with E27 50-seed numbers and RM logs (stale numbers identified).
+- DA: Numeric ranges correct; E27 artifact distinct from retired 5.47Ã—.
+- NP: Closure report updated; ACL-READY status requires EA report rewrite and final PDF re-compile.
 
-**Paper integration**: T9 updated in submission/paper/main.tex with validated P3 numbers.
+**Artifacts**:
+- Primary: `triadic-gdn-inference/results/phase_ii/p3_tpot/p3_tpot_20261204_231656.json` (50 seeds, geo 5.477Ã—, CI [5.400, 5.559])
+- New batch: `triadic-gdn-inference/results/phase_ii/p3_tpot/p3_graph_vs_eager_20261205_144546/` (5 seeds, graph correctness FAIL)
+- Code: `triadic-gdn-inference/scripts/p3_tpot_subprocess.py` (state restore + separate-instance comparison)
 
-**Red lines**: All 8 satisfied. P3 scoped as local TPOT reduction, not model-level speedup.
+**Red lines**: All 8 satisfied. P3 scoped as honest negative (graph replay correctness FAIL), not model-level speedup.

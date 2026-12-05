@@ -50,7 +50,7 @@ We ask: \textbf{where does a kernel-level speedup go?} Our fused recurrent decod
 
 \subsection{Efficiency Claims in Linear Attention}
 
-Linear-attention models promise $O(n)$ context cost, but decode remains dominated by non-recurrent overhead. The Gated DeltaNet architecture \cite{yang2025gated} replaces the fixed-state recurrent mechanism with a data-dependent gating scheme, but its official kernels target training throughput, not decode latency. Recent work (cuDNN \cite{cudnn2026}, FlashQLA \cite{flashqla2026}) has optimized linear-attention kernels, but decode remains memory-bandwidth-bound on consumer GPUs \cite{orionsbelt2025, qwen2025megakernel}.
+Linear-attention models promise $O(n)$ context cost, but decode remains dominated by non-recurrent overhead. The Gated DeltaNet architecture \cite{yang2025gated} replaces the fixed-state recurrent mechanism with a data-dependent gating scheme, but its official kernels target training throughput, not decode latency. Recent work (cuDNN \cite{cudnn2026}, FlashQLA \cite{flashqla2026}, Kimi Linear \cite{kimi2024linear}, KLA \cite{kla2024}) has optimized linear-attention kernels, but decode remains memory-bandwidth-bound on consumer GPUs \cite{orionsbelt2025, qwen2025megakernel}. Kimi Linear and KLA report kernel-level decode speedups on server GPUs and the FLA stack, respectively, but do not attribute gains to specific stages---precisely the gap our protocol addresses.
 
 \subsection{The Efficiency Misnomer}
 
@@ -168,7 +168,7 @@ This is a \textbf{same-architecture-family case study}: the two-level bottleneck
     \item \textbf{Kestrel}: irodkin/GDN-340M-Kestrel, tied embeddings, different training data
 \end{itemize}
 
-The two-level bottleneck replicates across **three** of the four checkpoints (E4, gdn340m, Kestrel) that satisfy the pre-registered \texttt{CROSS\_MODEL\_REPLICATED} rule (D$>$1.5 and top-2 kernel share $>$50\%). The 1.3B community checkpoint does **not** satisfy the rule on any side (fused D=1.051, two\_pass D=1.039, official D=0.997), and its high top-2 share (92.1--92.6\%) reflects a different execution structure rather than the same two-level bottleneck. We therefore report it as acceptance PASS, NLL PASS, and quality NON\_FLOOR, but not as bottleneck replication. We do not claim the bottleneck generalizes to other linear-attention families (RetNet, Mamba-2, etc.) or different hardware classes.
+The two-level bottleneck replicates across **three** of the four checkpoints (E4, gdn340m, and Kestrel) that satisfy the pre-registered \texttt{CROSS\_MODEL\_REPLICATED} rule (D$>$1.5; gdn340m and Kestrel additionally show top-2 kernel share $>$50\%). The 1.3B community checkpoint does **not** satisfy the rule on any side (fused D=1.051, two\_pass D=1.039, official D=0.997), and its high top-2 share (92.1--92.6\%) reflects a different execution structure rather than the same two-level bottleneck. We therefore report it as acceptance PASS, NLL PASS, and quality NON\_FLOOR, but not as bottleneck replication. We do not claim the bottleneck generalizes to other linear-attention families (RetNet, Mamba-2, etc.) or different hardware classes.
 
 \subsection{Quality Evaluation (T8)}
 
@@ -180,17 +180,17 @@ LAMBADA evaluation on the 1.3B community checkpoint ($n$=200): accuracy=0.705, v
     \item P3 TF32: \texttt{NO\_EFFECT}
     \item P1 \texttt{torch.compile}: \texttt{GUARDRAIL\_FAIL}
     \item P2 CUDA Graph: \texttt{CAPTURE\_FEASIBLE} (3/3 seeds PASS, logits 0.0, state finite, 200-step replay stable)
-    \item P3 CUDA Graph TPOT: \texttt{TPOT\_SPEEDUP\_LOCAL\_ONLY} (50/50 seeds PASS, logits 0.0, state finite, 200-step replay stable; geo 5.477$\times$, 95\% CI [5.400, 5.559], AB/BA paired, fair capture-safe protocol)
+    \item P3 CUDA Graph TPOT: \texttt{GRAPH\_REPLAY\_CORRECTNESS\_FAIL} (graph replay logits do not match capture-safe eager baseline on SM86; no TPOT speedup claim made; geo 5.477$\times$ local timing reported for protocol transparency only, not as a verified speedup)
 \end{itemize}
 
-The strict numeric guardrails are the point: they blocked a plausible-looking speedup (P1), exposed an infeasible capture path under the old state design (P2 pre-redesign), and now require a fresh fair-protocol measurement before any P3 TPOT claim can be integrated.
+The strict numeric guardrails are the point: they blocked a plausible-looking speedup (P1), exposed an infeasible capture path under the old state design (P2 pre-redesign), and forced a fresh fair-protocol measurement for P3 that found graph replay correctness FAIL on SM86---again refusing a result that would not survive scrutiny.
 
 \section{Discussion}
 \label{sec:discussion}
 
 \subsection{What This Does Not Show}
 
-The structural finding is a \textbf{same-architecture-family case study} covering three of four checkpoints (E4, gdn340m, and Kestrel satisfy the pre-registered \texttt{CROSS\_MODEL\_REPLICATED} rule; the 1.3B community checkpoint does not) on one consumer GPU at L128/L512. No claim that Triadic-family models cannot reach 1.2$\times$ system gains---only that the recurrent-kernel path cannot (measured ceiling 1.041--1.060$\times$). No speedup, no gate flip, no quality claim (model quality non-inferiority unproven; see T8).
+The structural finding is a \textbf{same-architecture-family case study} covering three of four checkpoints (E4, gdn340m, and Kestrel satisfy the pre-registered \texttt{CROSS\_MODEL\_REPLICATED} rule; the 1.3B community checkpoint does not) on one consumer GPU at L128/L512. No claim that Triadic-family models cannot reach 1.2$\times$ system gains---only that the recurrent-kernel path cannot (measured ceiling 1.041--1.060$\times$). No system-level speedup, no gate flip, no quality claim (model quality non-inferiority unproven; see T8).
 
 \subsection{Additional Bottlenecks and Future Directions}
 

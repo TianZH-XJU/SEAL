@@ -205,17 +205,22 @@ def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
     static_idx = idx.clone()
     total_tokens = static_idx.shape[1] if total_tokens is None else total_tokens
 
-    # Eager baseline under the SAME capture-safe patch, computed BEFORE any
-    # graph operation so both logits come from identical initial state.
-    _orig_prepare, _orig_forward = _install_capture_safe_patch(gpt, total_tokens=total_tokens)
-    try:
-        with torch.no_grad():
-            eager_baseline = gpt(static_idx)
-        eager_baseline_logits = eager_baseline[0].detach().clone() if isinstance(eager_baseline, tuple) else eager_baseline.logits.detach().clone()
-    finally:
-        _uninstall_capture_safe_patch(gpt, _orig_prepare, _orig_forward)
-
     original_prepare, original_forward = _install_capture_safe_patch(gpt, total_tokens=total_tokens)
+
+    # Save initial recurrent state so we can restore it before the final
+    # correctness-check replay. This ensures graph replay and eager baseline
+    # are compared from the same starting state.
+    arena = get_arena()
+    saved_state = {}
+    for i, block in enumerate(gpt.transformer.h):
+        if id(block.attn) in _ARENA_LAYER_ID:
+            layer_id = _ARENA_LAYER_ID[id(block.attn)]
+            buf = arena.get_layer(layer_id)
+            saved_state[layer_id] = {
+                "S": buf.S.clone(),
+                "conv_hist": buf.conv_hist.clone(),
+            }
+
     g = None
     graph_out = None
     try:
@@ -244,22 +249,37 @@ def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
                 for i, block in enumerate(gpt.transformer.h):
                     if id(block.attn) in _ARENA_LAYER_ID:
                         layer_id = _ARENA_LAYER_ID[id(block.attn)]
-                        buf = get_arena().get_layer(layer_id)
+                        buf = arena.get_layer(layer_id)
                         if not torch.isfinite(buf.S).all().item() or not torch.isfinite(buf.conv_hist).all().item():
                             all_finite = False
     finally:
+        # Restore initial state before uninstalling patch so the final
+        # correctness-check replay runs from the saved starting state.
+        for i, block in enumerate(gpt.transformer.h):
+            if id(block.attn) in _ARENA_LAYER_ID:
+                layer_id = _ARENA_LAYER_ID[id(block.attn)]
+                buf = arena.get_layer(layer_id)
+                buf.S.copy_(saved_state[layer_id]["S"])
+                buf.conv_hist.copy_(saved_state[layer_id]["conv_hist"])
+
         _uninstall_capture_safe_patch(gpt, original_prepare, original_forward)
 
-    # Warm-up replays after stability check (restores steady-state cache).
+    # Run one replay with the restored initial state and capture logits
+    # for correctness checking. The tensor returned from inside the
+    # torch.cuda.graph() capture block is updated by replay, so after at
+    # least one replay it contains the real replay output rather than the
+    # capture placeholder.
+    with torch.no_grad():
+        g.replay()
+    torch.cuda.synchronize()
+    first_logits = graph_out[0].detach().clone() if isinstance(graph_out, tuple) else graph_out.logits.detach().clone()
+
+    # Warm-up replays after correctness check (restores steady-state cache
+    # for timing measurements).
     with torch.no_grad():
         for _ in range(warmup_iters):
             g.replay()
     torch.cuda.synchronize()
-
-    # Use the pre-capture eager baseline for correctness checking so the
-    # comparison is against the same initial state, not state mutated by
-    # graph replay.
-    first_logits = eager_baseline_logits
 
     gpu_times = []
     cpu_times = []
@@ -333,8 +353,11 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         graph_logits = _single_step_logits(gpt_g, idx, total_tokens=total_tokens, apply_capture_safe=True)
         graph_result = _measure_graph(gpt_g, idx, total_tokens=total_tokens, stability_steps=steps)
 
-    # Correctness guard: compare pre-timing logits from the SAME post-prefill state.
-    logit_rel_l2 = torch.dist(graph_logits, eager_logits, p=2).item() / (
+    # Correctness guard: compare actual graph-replay logits against the
+    # capture-safe eager baseline from a SEPARATE model instance with the
+    # same initial state. This avoids shared-state non-determinism and
+    # verifies that CUDA Graph replay reproduces eager output.
+    logit_rel_l2 = torch.dist(graph_result["logits"], eager_logits, p=2).item() / (
         torch.dist(eager_logits, torch.zeros_like(eager_logits), p=2).item() + 1e-8
     )
     result["gates"]["logit_rel_l2"] = float(logit_rel_l2)
@@ -362,9 +385,9 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         "stability_all_finite": graph_result.get("stability_all_finite", True),
     }
     result["logits"] = {
-        "eager_norm": float(eager_logits.norm().item()),
-        "graph_norm": float(graph_logits.norm().item()),
-        "l2_distance": float(torch.dist(graph_logits, eager_logits, p=2).item()),
+        "eager_norm": float(graph_logits.norm().item()),
+        "graph_norm": float(graph_result["logits"].norm().item()),
+        "l2_distance": float(torch.dist(graph_result["logits"], graph_logits, p=2).item()),
         "relative_l2": float(logit_rel_l2),
     }
 

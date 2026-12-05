@@ -1,0 +1,37 @@
+{
+  "seed": 20261204,
+  "do_graph_first": false,
+  "eager": {
+    "gpu_ms": 37.65964889526367,
+    "cpu_ms": 37.40719999768771,
+    "gpu_ms_mean": 38.754761695861816,
+    "cpu_ms_mean": 38.49620500004676,
+    "timed_iters": 20
+  },
+  "graph": {
+    "gpu_ms": 6.676479816436768,
+    "cpu_ms": 0.337799996486865,
+    "gpu_ms_mean": 6.679707145690918,
+    "cpu_ms_mean": 0.34317499994358514,
+    "timed_iters": 20,
+    "stability_steps": 200,
+    "stability_all_finite": true
+  },
+  "gates": {
+    "logit_rel_l2": 0.23722627736793384,
+    "logit_correctness_pass": false,
+    "state_finite": true,
+    "stability_steps": 200
+  },
+  "logits": {
+    "eager_norm": 548.0,
+    "graph_norm": 512.0,
+    "l2_distance": 130.0,
+    "relative_l2": 0.23722627736793384
+  },
+  "speedup": {
+    "gpu_speedup": 5.640644460955264,
+    "cpu_speedup": 110.73771576886992
+  },
+  "verdict": "FAIL"
+}
