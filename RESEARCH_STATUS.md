@@ -222,7 +222,7 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 |------|------|------|
 | **P1 Static-State 设计** | **DONE�?026-12-05�?* | CA CONDITIONAL PASS �?EA SIGN_OFF �?DA APPROVED�?/6 CPU tests PASS；`StaticStateArena` 设计完成 |
 | P2 Graph Capture Smoke | PENDING | 需新授权包（CA/EA/DA/RM/PS）；P1 完成后可启动 |
-| P3 Launch-Overhead | COMPLETE (honest negative) | E27 closure round: 50-seed fair-protocol re-run complete (geo 5.477×, CI [5.400, 5.559]); graph replay correctness FAIL on SM86 (rel_l2 0.22–0.63); disclosed as `GRAPH_REPLAY_CORRECTNESS_FAIL` in T9; no speedup claim made |
+| P3 Launch-Overhead | COMPLETE (honest negative) | E27 closure round v2: state alignment bug fixed; 5-seed fixed-alignment batch (20261202–20261206) shows graph replay correctness FAIL (rel_l2 0.19–1.63); disclosed as `GRAPH_REPLAY_CORRECTNESS_FAIL` in T9; no speedup claim made; root cause TBD |
 | P4 Small-Kernel Fusion | PENDING | 需 P3 结果 |
 | P5 Independent Validation | PENDING | 需 P3/P4 结果 |
 

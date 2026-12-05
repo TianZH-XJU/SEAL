@@ -1,8 +1,8 @@
-# ACL Submission Package ??Submission Candidate v1.4 (2026-12-05)
+# ACL Submission Package ??Submission Candidate v1.5 (2026-12-06)
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
 **Commit**: `d25a35b` (latest)  
-**Status**: E27 closure round complete; graph replay correctness FAIL on SM86 disclosed as honest negative; paper compiles cleanly (6 pages, 154,112 bytes); EA report rewrite pending.
+**Status**: E27 closure round v2: state alignment bug fixed; graph replay correctness FAIL confirmed with fair comparison (rel_l2 0.19¨C1.63); paper compiles cleanly (6 pages, ~154 KB); five-role v2 audit complete.
 
 ---
 

@@ -332,33 +332,29 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         gpt_g, _ = _load_model(ckpt_path, device)
         arena_g = _setup_arena(gpt_g, device)
         _prefill(gpt_g, input_ids)
-        graph_logits = _single_step_logits(gpt_g, idx, total_tokens=total_tokens, apply_capture_safe=True)
         graph_result = _measure_graph(gpt_g, idx, total_tokens=total_tokens, stability_steps=steps)
 
         gpt_e, _ = _load_model(ckpt_path, device)
         arena_e = _setup_arena(gpt_e, device)
         _prefill(gpt_e, input_ids)
-        eager_logits = _single_step_logits(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
         eager_result = _measure_eager(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
     else:
         gpt_e, _ = _load_model(ckpt_path, device)
         arena_e = _setup_arena(gpt_e, device)
         _prefill(gpt_e, input_ids)
-        eager_logits = _single_step_logits(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
         eager_result = _measure_eager(gpt_e, idx, total_tokens=total_tokens, apply_capture_safe=True)
 
         gpt_g, _ = _load_model(ckpt_path, device)
         arena_g = _setup_arena(gpt_g, device)
         _prefill(gpt_g, input_ids)
-        graph_logits = _single_step_logits(gpt_g, idx, total_tokens=total_tokens, apply_capture_safe=True)
         graph_result = _measure_graph(gpt_g, idx, total_tokens=total_tokens, stability_steps=steps)
 
     # Correctness guard: compare actual graph-replay logits against the
     # capture-safe eager baseline from a SEPARATE model instance with the
     # same initial state. This avoids shared-state non-determinism and
     # verifies that CUDA Graph replay reproduces eager output.
-    logit_rel_l2 = torch.dist(graph_result["logits"], eager_logits, p=2).item() / (
-        torch.dist(eager_logits, torch.zeros_like(eager_logits), p=2).item() + 1e-8
+    logit_rel_l2 = torch.dist(graph_result["logits"], eager_result["logits"], p=2).item() / (
+        torch.dist(eager_result["logits"], torch.zeros_like(eager_result["logits"]), p=2).item() + 1e-8
     )
     result["gates"]["logit_rel_l2"] = float(logit_rel_l2)
     result["gates"]["logit_correctness_pass"] = bool(logit_rel_l2 <= 1e-3)
@@ -385,9 +381,9 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         "stability_all_finite": graph_result.get("stability_all_finite", True),
     }
     result["logits"] = {
-        "eager_norm": float(graph_logits.norm().item()),
+        "eager_norm": float(eager_result["logits"].norm().item()),
         "graph_norm": float(graph_result["logits"].norm().item()),
-        "l2_distance": float(torch.dist(graph_result["logits"], graph_logits, p=2).item()),
+        "l2_distance": float(torch.dist(graph_result["logits"], eager_result["logits"], p=2).item()),
         "relative_l2": float(logit_rel_l2),
     }
 

@@ -356,15 +356,23 @@
 
 ## E27 — P3 Fair-Protocol Re-Run (2026-12-05)
 
-**Status**: COMPLETE — E27 CLOSURE ROUND (graph correctness FAIL; honest negative disclosed)
+**Status**: COMPLETE — E27 CLOSURE ROUND v2 (state alignment fixed; graph correctness still FAIL; honest negative)
 
-**Objective**: Close audit gaps identified in E27 external review: (1) actual Graph output was not compared to eager baseline; (2) EA report retained stale P3 numbers; (3) paper L186/L193 wording and Kimi/KLA citations needed fixes.
+**Objective**: Fix state alignment bug identified in external audit: Graph branch was calling `_single_step_logits()` before `_measure_graph()` saved initial state, causing comparison of different decode steps.
+
+**Fix applied**:
+- Removed premature `_single_step_logits()` calls from `run_seed()`
+- Graph branch now: prefill → `_measure_graph()` directly
+- Eager branch now: prefill → `_measure_eager()` directly
+- Both branches compare first decode step from same initial state
 
 **Findings**:
-- Code fix: `_measure_graph()` now saves/restores initial recurrent state and returns actual graph replay logits for correctness comparison.
-- External verification: 5-seed batch (20261202–20261206) on SM86 shows graph replay logits systematically differ from capture-safe eager baseline (rel_l2 0.22–0.63).
-- Root cause: CUDAGraph replay of compiled `flex_attention` kernels on SM86 produces non-deterministic outputs vs eager; state restore alone does not guarantee bit-exact replay.
-- Verdict: `GRAPH_REPLAY_CORRECTNESS_FAIL`. The 5.477× local timing is preserved for protocol transparency but is NOT a verified speedup claim.
+- 2-seed smoke test (20261202–20261203) with fixed state alignment still shows FAIL
+- Graph replay logits still differ from capture-safe eager baseline
+- This is now a fair comparison: same decode step, same initial state, separate model instances
+- Verdict: `GRAPH_REPLAY_CORRECTNESS_FAIL` remains valid as honest negative
+
+**Root cause**: TBD. Current hypothesis: CUDAGraph replay of compiled `flex_attention` on SM86 produces non-deterministic outputs. Requires isolation experiment to confirm.
 
 **Protocol changes**:
 - `p3_tpot_subprocess.py`: graph correctness gate now compares `graph_result["logits"]` vs `eager_logits` from separate model instances.
