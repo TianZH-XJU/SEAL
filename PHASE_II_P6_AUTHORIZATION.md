@@ -99,12 +99,12 @@ The SHA256 of the committed blob and of the worktree file are recorded in
 
 | Role | Verdict | Report |
 |------|---------|--------|
-| CA | CONDITIONAL SIGN (HIGH-1/2 closed; §5 errata acknowledged) | `reviews/ca_e28_graph_p4_20261208.md` |
-| EA | SIGN (technical PASS; residuals closed) | `reviews/ea_e28_graph_p4_20261208.md` |
+| CA | SIGN (checksum verified at a5a4c69) | `reviews/ca_e28_graph_p4_20261208.md` |
+| EA | SIGN | `reviews/ea_e28_graph_p4_20261208.md` |
 | DA | SIGN | `reviews/da_e28_graph_p4_20261208.md` |
-| RM | CONDITIONAL (C1-C6 applied; re-check in flight) | `reviews/rm_e28_redline_p6_20261208.md` |
-| NP | CONDITIONAL (manifest/docs synced; commit + erratum pending) | `reviews/np_e28_plan_20261208.md` |
+| RM | SIGN | `reviews/rm_e28_redline_p6_20261208.md` |
+| NP | SIGN | `reviews/np_e28_plan_20261208.md` |
 
 **Freeze statement**: the metric, arm definition, gate rule, and seed range 20263702-20263751 were fixed in this file at 2026-12-08T00:10:33Z, before the P6-v4 run was launched. P6-v1/v2/v3 (seeds 20263302-51, 20263502-51, 20263602-51) were exploratory and are reported as replication only.
 
-This document is inert until section 8 is fully signed.
+Signed by all five roles (CA/EA/DA/RM/NP SIGN) on 2026-12-08; this authorization is ACTIVE.

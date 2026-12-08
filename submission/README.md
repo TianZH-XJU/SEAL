@@ -116,7 +116,7 @@ Audit reports are stored in:
 
 ## Version History
 
-- **v1.6** (2026-12-08): P6-v4 confirmatory (graph runtime 4.838x decode TPOT [4.647, 5.024], `SYSTEM_GATE_SUPPORTED`, 50/50 graph-vs-eager correctness); P3 idle 5.395x; P5 v4/v5; manifest n=18; five-role P6 sign-off pending
+- **v1.6** (2026-12-08): P6-v4 confirmatory (graph runtime 4.838x decode TPOT [4.647, 5.024], `SYSTEM_GATE_SUPPORTED`, 50/50 graph-vs-eager correctness); P3 idle 5.395x; P5 v4/v5; manifest n=19; five-role P6 sign-off complete (DA/EA/RM/NP/CA SIGN); final PDF 6 pages, 156,842 B, SHA A8B7160B...
 - **v1.5** (2026-12-08): E28 correction (decode-step + arena dtype bugs fixed); P3 5.395x idle rerun; P4 conv 2.93x; P5 v4/v5
 - **v1.4** (2026-12-05): Commit `6034e08`; E27 closure round: graph replay correctness FAIL on SM86 disclosed as honest negative; P3 T9 updated to `GRAPH_REPLAY_CORRECTNESS_FAIL`; Kimi/KLA citations added; paper compiles cleanly (6 pages, 154,112 bytes); EA report rewrite pending
 - **v1.3** (2026-12-05): Commit `8639bc0`; P3 TPOT 5.47�� (CI [5.35, 5.59]) integrated; quality parity audit complete (CA/EA/DA PASS); 6-page PDF clean build; traceability report updated to 28 claims

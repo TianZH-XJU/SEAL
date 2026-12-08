@@ -330,8 +330,8 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 | P5 Three-way | DONE (v4/v5) | 1.035x/1.114x (v4), 1.044x/1.115x (v5); conv 1.068x |
 | P6 End-to-End | v4 CONFIRMATORY COMPLETE; five-role pending | p6_full_v4_20261208_081043.json, 4.838x [4.647, 5.024], gate SYSTEM_GATE_SUPPORTED, correctness 50/50 |
 
-**P6 details**: authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; seeds 20263702-51; graph vs fused-conv 4.5105x [4.3434, 4.6743]; v1/v2/v3 exploratory only; gate derivation `p6_gate_derivation_v4_20261208_081552.json`; manifest `e28_run_manifest.json` n=17.
+**P6 details**: authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; seeds 20263702-51; graph vs fused-conv 4.5105x [4.3434, 4.6743]; v1/v2/v3 exploratory only; gate derivation `p6_gate_derivation_v4b_20261208_082040.json`; manifest `e28_run_manifest.json` n=19.
 
-**Open**: five-role P6 signatures; section 5 seed-range erratum (body says 20263602-51, freeze/v4 use 20263702-51); paper P6 claim + PDF; commit v4/manifest.
+**Open**: none for P6; five-role signatures complete (DA/EA/RM/NP/CA SIGN), erratum applied, v4/manifest committed, paper claim activated.
 
 **Boundary**: Phase I operator 1.809x and model 1.026-1.033x remain paired; P6 ratio is not composed with them.

@@ -47,7 +47,7 @@ Artifact: `p5_full_v4_20261208_065122.json` (SHA256 `709B9C50...AD60F`)
 - Authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; gate derivation `p6_gate_derivation_v4_20261208_081552.json`; manifest `n_entries=17`
 - Graph vs baseline: **4.8377x [4.6468, 5.0241]**; graph vs fused-conv: **4.5105x [4.3434, 4.6743]**; conv: 1.0418x [1.0071, 1.0763]; fused vs baseline: 1.0295x [0.9987, 1.0586] (INCONCLUSIVE)
 - Correctness: graph vs fused-conv state chain/tokens/first-logit SHA 50/50; baseline 50/50 exact (min token agreement 1.0); total loop 3.8431x [3.7206, 3.9745] descriptive only
-- Gate: `SYSTEM_GATE_SUPPORTED` (CI lower 4.647 > 1.2); five-role signatures: DA and RM SIGN, CA/EA/NP final confirmation in flight; erratum applied
+- Gate: `SYSTEM_GATE_SUPPORTED` (CI lower 4.647 > 1.2); five-role signatures complete (DA/EA/RM/NP/CA SIGN); erratum applied; paper claim activated as SYSTEM_GATE_SUPPORTED
 - v1/v2/v3 are exploratory only (not gate-bearing)
 
 ### 7. Five-role E28 audits
