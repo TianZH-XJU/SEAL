@@ -1,7 +1,7 @@
 ﻿# Traceability Report �?`submission/paper/main.tex` Numeric Claims
 
 **Baseline commit**: `2c1bf77`  
-**Current HEAD**: `v2.2-phase3-paper` (E35 Phase III integrated; PDF 158,418 B, SHA256 `BAA7712A...`)  
+**Current HEAD**: E35 Phase III + ACL 2027 review formatting (PDF 173,502 B, SHA256 `6BEB560D...`; supplementary 83,329 B, SHA256 `4CD90815...`)  
 **Audit date**: 2026-12-09
 
 ---

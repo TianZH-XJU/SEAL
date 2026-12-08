@@ -78,3 +78,10 @@ submission/paper/*.synctex.gz
 triadic-gdn-inference/results/phase_ii/p3_tpot/p3_fair_smoke_*
 
 submission/paper/all.txt
+
+# Supplementary LaTeX build artifacts (keep PDF)
+submission/supplementary/*.aux
+submission/supplementary/*.log
+submission/supplementary/*.out
+submission/supplementary/c1.log
+submission/supplementary/c2.log

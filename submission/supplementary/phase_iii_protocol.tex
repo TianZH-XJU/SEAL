@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\title{Supplementary Material:\\Phase III Cross-Model Runtime Protocol and Artifact Index}
+\author{Anonymous ACL Submission}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Protocol Summary}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Item & GDN-340M v6 & Kestrel WP7 \\
+\midrule
+Checkpoint SHA & \texttt{57845cde...e41551} & \texttt{9a4ef958...65f52} \\
+Config SHA & -- & \texttt{69958e38...37f9} \\
+Tokenizer SHA & -- & \texttt{a2699839...9575} \\
+Geometry & 24L, H4, D256, E1, C3072 & 24L, H4, D256, E1, C3072 \\
+Embeddings & untied & tied (TIED\_COPY) \\
+WP5 seeds & 20266802--20266851 & 20266402--20266451 \\
+Full-state seeds & 20266902--20266906 & 20266502--20266506 \\
+Decode protocol & 127 prefill + 1 + 16 decode & same \\
+Warmup / input & 6 steps, static buffer & 6 steps, static buffer \\
+Gate & CI lower $>$1.2; A3/A2 50/50; full-state 5/5; health & identical frozen gate \\
+Manifest & \texttt{gdn340m\_manifest\_v4} & \texttt{kestrel\_manifest\_v1} \\
+\bottomrule
+\end{tabular}
+\caption{Frozen Phase III protocols. The two runs use disjoint seeds and state buffers.}
+\end{table*}
+
+\section{Confirmatory Results}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Checkpoint & Graph geo [95\% CI] & Median [95\% CI] & Conv & Fused & Correct & Full-state \\
+\midrule
+GDN-340M & 2.621 [2.594, 2.650] & 2.605 [2.564, 2.641] & 1.126 & 1.056 & 50/50 & 5/5 \\
+Kestrel & 2.782 [2.748, 2.817] & 2.745 [2.704, 2.806] & 1.127 & 1.059 & 50/50 & 5/5 \\
+\bottomrule
+\end{tabular}
+\caption{Decode-TPOT ratios vs the two-pass eager baseline. Graph-vs-fused-conv correctness is exact (tokens, state chain, first-logit SHA); full-state is exact at steps 1/2/4/8/16.}
+\end{table*}
+
+\section{WP6 Exploratory Request Scaling}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{GDN-340M} & \multicolumn{4}{c}{Kestrel} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+L & Decode & Prefill & Capture & Break-even & Decode & Prefill & Capture & Break-even \\
+\midrule
+128 & 2.49--2.66 & 4.3 s & 20 ms & 1.31 & 2.64--2.71 & 4.1 s & 24 ms & 1.46 \\
+512 & 2.53--2.61 & 16.3 s & 19 ms & 1.23 & 2.57--2.64 & 16.5 s & 21 ms & 1.30 \\
+1024 & 2.49--2.53 & 32.6 s & 23 ms & 1.52 & 2.48--2.55 & 32.7 s & 24 ms & 1.55 \\
+\bottomrule
+\end{tabular}
+\caption{WP6 exploratory (5 prompts/cell; N=16/64/128). Decode ratios are decode-only. Stepwise prefill dominates warm-request latency, so these are not request-level speedups.}
+\end{table*}
+
+\section{Artifact Index}
+
+\begin{itemize}
+\item GDN-340M manifest v4: 29 current entries, 16 quarantined, 12 superseded; SHA256 \texttt{213a75a4...6150}.
+\item Kestrel manifest v1: 21 current entries, 1 quarantined, 1 superseded; SHA256 \texttt{f8e84af0...ef71}.
+\item GDN-340M confirmatory v6: SHA256 \texttt{c8456d75...9ee9}; gate v6: \texttt{59309afb...8a53}.
+\item Kestrel confirmatory: SHA256 \texttt{cec00080...8fa2}; gate: \texttt{c5690a5a...73f8}.
+\item Full-state checks: GDN v6 seeds 20266902--06; Kestrel seeds 20266502--06; 24 layers, steps 1/2/4/8/16, rel-L2 0.
+\end{itemize}
+
+\paragraph{Reproduction commands.}
+The four-arm harness accepts \texttt{--ckpt}, \texttt{--seeds}, and \texttt{--out}. The full-state checker uses the same arguments. The gate script additionally accepts:
+\begin{itemize}
+\item \texttt{--confirmatory}, \texttt{--full-state}
+\item \texttt{--protocol}
+\item the two expected-seed lists
+\end{itemize}
+Exact invocations and artifact hashes are listed in the artifact declaration and the two manifests.
+
+\section{Five-Role Audit Chain}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Phase & Reports & Verdict \\
+\midrule
+GDN-340M v6 & \texttt{reviews/\{ca,ea,da,rm,np\}\_phase\_iii\_wp5\_v6\_20261209.md} & SIGN \\
+Kestrel WP7 & \texttt{reviews/\{ca,ea,da,rm,np\}\_phase\_iii\_wp7\_20261209.md} & SIGN \\
+Paper E35 & \texttt{reviews/\{ca,ea,da,rm,np\}\_phase\_iii\_e35\_20261209.md} & SIGN \\
+\bottomrule
+\end{tabular}
+\caption{Each phase is signed independently; the paper claim is limited to two same-family D=256 checkpoints and is never composed with E4 4.774$\times$ or Phase I 1.809$\times$.}
+\end{table*}
+
+\end{document}
