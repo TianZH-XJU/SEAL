@@ -1,4 +1,4 @@
-﻿"""Paired analysis for cross-model adapter session runs (E30).
+"""Paired analysis for cross-model adapter session runs (E30).
 
 Reads `p6x_session_*_n6_*.json`, computes per-seed two_pass/fused ratios,
 paired geometric mean, percentile bootstrap CI, t-CI on log ratios, and

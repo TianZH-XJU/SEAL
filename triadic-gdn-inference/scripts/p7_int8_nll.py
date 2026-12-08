@@ -1,4 +1,4 @@
-﻿"""Direction C corrected quality check: teacher-forced decode NLL with the
+"""Direction C corrected quality check: teacher-forced decode NLL with the
 E4 checkpoint's own tokenizer and correct target alignment.
 
 Protocol (pre-registered here before the run):

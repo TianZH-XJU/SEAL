@@ -1,4 +1,4 @@
-﻿"""Direction C model-level: INT8 weight-only decode on E4.
+"""Direction C model-level: INT8 weight-only decode on E4.
 
 Wraps selected nn.Linear layers (N*K >= threshold) with an INT8 GEMV path used
 only for T==1 decode; prefill/T>1 falls back to BF16. Compares decode latency,
