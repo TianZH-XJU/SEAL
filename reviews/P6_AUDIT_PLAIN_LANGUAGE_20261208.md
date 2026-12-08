@@ -181,3 +181,15 @@ E30 的跨模型 session 数据：
 
 现在可以正式把系统路线的主正向结果锚定在 **P6 v4**，但实验部分还不能封最终版：
 **先把 prompt 协议修对，再把多步 full-state 证据补齐，最后在第二个真实 checkpoint 上复现 runtime。**
+
+
+---
+
+## 后续修复结果（2026-12-08）
+
+- **P0 prompt 对齐已修**：v5 协议改为 prefill 127 token，第 128 个 prompt token 作为第一次 decode 输入，再跑 16 步；v4 保留未覆盖。
+- **v5 50-seed 结果**：graph_fused_conv **4.774× [4.603, 4.940]**；correctness 50/50；gate `SYSTEM_GATE_SUPPORTED`。
+- **P1 full-state 已补**：5 个新 seeds，step 1/2/4/8/16，full logits + 24 层完整 S/conv_hist，全部 SHA 相等、rel-L2/max-abs 0。
+- **P3 C5 已补**：3 个新 seeds，autoregressive isolation 3/3 PASS。
+- **v5 审计**：协议 PASS；统计 PASS（canonical LF v2 packaging）；full-state PASS；流程审计仅剩 CRLF/LF hash packaging，已在 v2 中改为 canonical LF 并验证 10/10 对应 Git blob，复检中。
+- **论文**：仍保留 v4 4.838×；v5 尚需五角色 sign 后才会替换为 4.774×。
