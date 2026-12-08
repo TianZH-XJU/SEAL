@@ -479,6 +479,13 @@ The rechecked §1.2 is **supported and materially stronger** than at the origina
 - The claim remains "preliminary/borderline"; nothing here upgrades it to a confirmed
   speedup.
 
-**Final line: PASS for the remediation** (LOW-only residuals: UTF-16 v1 remains
-unannotated; stale sidecar provenance hash; `prefill_impl` not instrumented; `n_tokens`
-null passthrough; BOM on `p6_cross_session.py`).
+**Post-snapshot update (HEAD 84731e3)**: the sidecar/provenance hash cascade was resolved
+after the snapshot by labelling the provenance entry `status: metadata_snapshot` and
+pointing to the manifest as authoritative (`e30_artifact_status_20261208.json:306-312`); the
+manifest re-verifies 24/24. **R4-1 is therefore closed at 84731e3.** The UTF-16 v1 remains
+open: the sidecar's v1 entry (`:222-229`) still has no encoding note, and the file is still
+`ff fe` UTF-16LE (1,944 B). R4-2/R4-3 and the `p6_cross_session.py` BOM are unchanged.
+
+**Final line: PASS for the remediation** (LOW-only residuals after 84731e3: UTF-16 v1
+remains unannotated; `prefill_impl` not instrumented; `n_tokens` null passthrough; BOM on
+`p6_cross_session.py`).

@@ -605,4 +605,6 @@ The note “at 5342990, the commit at which the v4 artifacts were generated” i
 
 **Update (HEAD `469d1f0`; current HEAD `232158d`):** The EA `scripts_at_generation` finding is **closed**. The field now records the actual generating worktree hashes (p4 `ca01fc64…`, p6 `bcce7efa…`, GEMV `88ab0eff…` pre-cleanup, NLL `561044a4…`, model `446d4e1b…`, graph `2f2d12fb…`, analyze v3 `904c360d…`; `analysis_scripts_at_generation` adds v2 `c6e4c609…`), and the note correctly says 5342990 is only the nearest base. EA **SIGN remains valid** at `469d1f0` and the later docs/hash-cascade commits through `232158d`. Two residual documentation nits: `gemv_generation_note` still ends with the old “scripts_at_generation records 5342990 blobs for the other scripts” clause, and the provenance `annotation_sidecar` hash `98d4152f…`/14,207 B is stale against the status sidecar at `469d1f0` (`d4d4e6b9…`/13,893 B) and current HEAD (`cf42198c…`/14,332 B); refresh both. No numeric or claim change; the permitted claim remains §8.4.
 
+**Closure (912f1f0; current HEAD 84731e3): EA residual nits closed at 912f1f0; EA SIGN remains valid; no numeric/claim change.**
+
 *End of §11 addendum. No source, data, or other report was modified; only this append was made.*

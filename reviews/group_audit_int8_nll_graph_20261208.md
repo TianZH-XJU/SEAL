@@ -299,3 +299,178 @@ report was written. `py_compile` output went to the gitignored `scripts/__pycach
 time the only untracked files were sibling group-audit reports (this one plus the GEMV,
 cross-model-conv and session-stats reports); HEAD is `d4d5ba6` (tag `v1.7`) and
 `e30_run_manifest.json` verifies 22/22 hashes.
+
+---
+
+## 8. Post-remediation recheck (assessed revision `945d487`)
+
+**Scope.** Recheck of the fixes landed for this report's MEDIUM-1/2 and LOW-1..5. Assessed
+revision: **`945d487`** as requested (`git show 945d487:<path>` for every citation below). The
+repository moved during the recheck; see 8.1. No GPU run. `py_compile` on the three scripts at
+`945d487`: **exit 0**.
+
+### 8.1 Revision pin and moving HEAD
+
+- At the start of the recheck the tree was clean at `945d487`. During the recheck a concurrent
+  remediation advanced HEAD through `873f6eb` -> `469d1f0` -> ... -> `232158d`, and the worktree
+  now carries uncommitted manifest/review edits by that process. I therefore read the assessed
+  content from the `945d487` blobs, not from the moving worktree. Post-`945d487` fixes are
+  marked explicitly and are **not** part of the verdict.
+- `git diff --name-only d4d5ba6 945d487 -- results/phase_ii/` = exactly one new file
+  (`p6x_paired_analysis_v3_20261208_212057.json`). **Every frozen INT8 artifact is
+  byte-identical to the pre-remediation revision**: NLL v4 `195f67be...` (28,732 B), model
+  `a6af3eb9...` (677 B), graph `f8c332fb...` (666 B). The remediation is additive, as claimed.
+- `e30_run_manifest.json` at `945d487`: 24 entries (was 22). 23 entries verify against the
+  worktree bytes; the one `scripts/` entry matches the canonical LF blob at `945d487`
+  (`analyze_cross_model_session.py` = `baef2518...`/4,710 B) under the provenance's documented
+  hash representation -> **24/24 consistent**.
+- `e30_artifact_status_20261208.json`: 22 entries (24 manifest entries minus the analysis
+  script and the sidecar itself). **21 of 22 hashes match the worktree**; the
+  `e30_provenance.json` entry is stale (R-3).
+- The sidecar is hash-certified by the provenance (`annotation_sidecar.sha256 =
+  98d4152f...`/14,207 B, matches), and `git_head_at_generation` `5342990` exists and is the v4
+  artifact-generation commit. `scripts_blob` at `945d487` verifies 7/7 against `git cat-file`.
+
+### 8.2 What the fixes actually say (verified)
+
+| Fix | Evidence at `945d487` | Verified |
+|---|---|---|
+| Model NLL invalidity annotated | `e30_artifact_status_20261208.json:151-152` (`nll_valid:false`; "duplicate re-fed prompt token; one-step target shift; GDN-340M tokenizer used for E4"), `:153-154` (`n_eval:16`, `timed_steps:17`), `:161-163` (`not_cited_for:["NLL delta"]`) | Yes; matches the v1 loop (17 steps, 16 CE terms) |
+| nll64 annotated | sidecar `:173-176` (`nll_valid:false`, `n_eval:64`, `timed_steps:65`), `:180-183` (`not_cited_for` includes "eager timing 0.91x") | Yes; matches the 65-step/64-CE loop |
+| Graph protocol annotated | sidecar `:137-141` (`valid:true`, `n_state_steps:6`, `prompt_kind:"uniform-random 128 token ids"`, sixth-repeat comparison, `claim_scope`) | Yes |
+| Invalid graph reasons | sidecar `:105-110`, `:121-126` (`valid:false`, same `n_state_steps`/`prompt_kind`, `invalid_reason`) | Yes; `_152953` is the only `valid:true` |
+| NLL v4 status | sidecar `:262-266` (`nll_valid:true`, `tokens_scored:1024`, `nll_margin_pass:true`, `direction_c_stop:true`, gate false) | Yes; matches the frozen artifact |
+| E30 §2.2 scope | `E30_DIRECTION_C_EVIDENCE.md:69` (test-split 1152-token chunk; contamination unknown; 10.786 validation/32-token not comparable; does not revisit floor) | Yes; matches `quality_full.json:24-25` and `run_quality_eval.py:151-158` |
+| E30 §2.2 drift wording | `:70` ("full-model single T=1 step after a re-fed last prompt token gives 0.005714") | Yes |
+| E30 §2.3 greedy note | `:76` ("autoregressive greedy-match check was not separately run; the criteria are disjunctive and the drift already fails") | Yes |
+| E30 §2.4 eager/graph | `:80` (0.91x second run disclosed, one run, 7.6% baseline drift, 0.91x "not used"); `:82` (uniform-random prompt, sixth executed repeat, capture does not execute, `n_state_steps=6`/`prompt_kind` in the sidecar) | Yes |
+| Model v2 alignment/tokenizer | `p7_int8_model.py:148-182` (prefill scores `decode_ids[0]`; loop feeds `decode_ids[i]`, scores `[i+1]`; no re-feed), `:196-218` (E4 `checkpoints/tokenizer` + SHA), `:240-246` (`n_eval`/`timed_steps`/`nll_valid`) | Yes (alignment correct; see R-1 for the drift field) |
+| Graph v2 fail-closed | `p7_int8_graph.py:91-94` (`prompt_kind`/`n_state_steps`/`comparison`/`claim_scope`), `:98` (`compared_logits_rel_l2`), `:104-107` (zero-norm/NaN/negative-timing -> `exit_code:1` + reason), `:111` returns it | Yes |
+| NLL v2 fields | `p7_int8_nll.py:119` (`nll_margin_pass`), `:121` (`quality_pass_meaning`), `:122` (`direction_c_stop`), `:123` (`exit_code`) | Yes (see R-2 for the computation) |
+| Only `_152953` valid / no P6 composition | Manifest graph statuses `invalid`/`invalid`/`exploratory_valid`; sidecar `:105,121,137`; E30 forbidden list `:100` unchanged; no paper change (`git diff --name-only d4d5ba6 945d487 -- submission/paper paper` = empty) | Yes |
+
+Note on `exit_code`: all 22 sidecar entries carry `exit_code: 0`, but as an explicit
+attestation ("historical run wrapper returned 0; validity is recorded by status above, not by
+exit status"). The frozen JSONs still lack the field; this is the best possible without a
+re-run and is disclosed.
+
+### 8.3 Closure of the original findings
+
+| Original finding | Status at `945d487` | Evidence |
+|---|---|---|
+| **MEDIUM-1** artifact not self-describing / uncitable NLL | **CLOSED** | sidecar `:151-154` + `:161-163` (model) and `:173-183` (nll64): `nll_valid:false`, all three reasons, exact `n_eval`/`timed_steps`, explicit `not_cited_for`; 22/22 `exit_code`. The frozen JSON is left untouched by design and the manifest status + sidecar carry the invalidity. |
+| **MEDIUM-2** graph random prompt / post-6-repeat | **CLOSED** | E30:82 + sidecar `:137-141`; future schema records `prompt_kind`, `n_state_steps`, `comparison`, `claim_scope` (`p7_int8_graph.py:91-94`) and adds `compared_logits_rel_l2` (`:98`). The frozen `first_logits_rel_l2` name survives but is explicitly decoded in E30:82. |
+| **LOW-1** `quality_pass` ambiguity | **CLOSED** | `p7_int8_nll.py:119-123`; sidecar `:264-266`; E30:68 names `nll_margin_pass`/`direction_c_stop`. |
+| **LOW-2** "first-step" wording | **CLOSED** | E30:70 now says "single T=1 step after a re-fed last prompt token". |
+| **LOW-3** eager 0.91/0.98 | **CLOSED** | E30:80 discloses the second 64/64 run (0.91x), one run per config, 7.6% baseline drift, and that 0.91x is not used. The CA constraint (do not cite 0.91x) is honored. |
+| **LOW-4** text scope / contamination / 10.786 | **CLOSED** | E30:69 states test split, first 1152 tokens, contamination unknown, and non-comparability with the 10.786 validation/32-token floor number. |
+| **LOW-5** +0.05 margin provenance | **CLOSED (as disclosed)** | E30:68 still says "prospectively specified in the script, no separate dated freeze"; sidecar `:264` records `nll_margin_pass:true`. No dated freeze exists, as accepted originally. |
+
+### 8.4 Residuals (none affects the frozen record or the STOP)
+
+**R-1 (LOW) — the future model schema no longer measures a first decode step, but still labels
+the number `first_step_logits_rel_l2`.**
+`p7_int8_model.py:153-156` takes `first_logits` from the **prefill** (`out_pre = gpt(prompt_ids)`);
+the decode loop `:162-176` never captures a step logit. During prefill the body is BF16 in both
+arms, so the v2 drift is **lm_head-only** (~0.00556), not the full-model 0.005714 that E30:70
+cites. The stop direction is unchanged (both exceed 1e-3), but a v2 artifact would mislabel the
+quantity. Fix: capture the logits of the first decode step, or rename to
+`prefill_logits_rel_l2`. Present at the current HEAD too (field now at `:248`).
+
+**R-2 (MEDIUM, future-schema) — the NLL gate still fails open on zero/degenerate logits.**
+`p7_int8_nll.py:108` computes `drift = ||d|| / max(||bf||, 1e-12)`; if both arms emit zeros,
+`drift = 0`. Then `:122` writes `direction_c_stop: false`, `:130` writes
+`logit_drift_gate_1e-3: true`, and `:123` exits 0 — a false pass on the only binding guardrail,
+with `nll_margin_pass` also true (CE of uniform logits is 10.37 in both arms). There is no
+norm/finite check on `bf_logits` anywhere in the file. The graph v2 script now guards exactly
+this failure mode (`p7_int8_graph.py:104`), so the omission is an inconsistency in the
+remediation's own fail-closed policy. The frozen v4 is unaffected (its BF16 NLL 7.3375 and 1024
+non-degenerate per-token deltas rule out a zero-logits run). Fix: require
+`norm(bf_logits) > 0` and `isfinite` on both logits before computing the gate; otherwise write
+`exit_code:1` + `invalid_reason`.
+
+**R-3 (LOW at `945d487`; already fixed after) — stale provenance hash in the new sidecar.**
+Sidecar `:204-211` records `e30_provenance.json` as `437718cc...`/1,746 B (v5), while at
+`945d487` the provenance is v6 (blob `7a088f60...`/3,632 B; the manifest records the worktree
+`ec006926...`/3,698 B). At current HEAD it is 5,484 B/`58c28461...`. Two sibling manifests thus
+carry different hashes for the same path. Fixed after `945d487` (sidecar refreshed with
+`status: current_at_generation` and an explicit note); at the assessed revision it remains.
+
+**R-4 (INFO; already fixed after) — "19 E30 run JSONs" count.**
+E30:106 says "The 19 E30 run JSONs lack per-artifact `exit_code`". At `945d487` the manifest
+lists 21 `phase_ii` JSONs, 20 of which lack it (only the P6 regression control carries
+`exit_code:0`); 19 matches the pre-remediation set before `paired_analysis_v3` was added.
+Reworded at `873f6eb` ("The E30 run JSONs ...").
+
+**R-5 (INFO) — "lower bound" wording.**
+E30:70 calls the lm_head-only drift a "lower bound". Body quantization error could in principle
+cancel, so "conservative proxy (omits the body's quantization error)" is exact; the STOP does
+not depend on the bound (the full-model 0.005714 is a separate measurement).
+
+**R-6 (INFO) — sidecar wording.**
+Sidecar `:177` sets `timing_valid:false` for the 64/64 run, which is stronger than the actual
+policy ("timing not cited"; the latency path is the same as the cited run). `not_cited_for`
+already expresses the intent. Sidecar `:159` uses the shorthand "first-step logits 0.005714"
+against E30:70's qualified wording.
+
+**R-7 (INFO) — NLL schema string not bumped.**
+`p7_int8_nll.py:110` still writes `"schema": "p7_int8_nll_v4"` despite the new fields, so a v4
+artifact may or may not carry `nll_margin_pass`/`direction_c_stop`. The model and graph scripts
+bumped to v2. Bump the NLL schema (or add `schema_revision`).
+
+### 8.5 E30 §2.2-2.4 and the STOP after remediation
+
+Still supported, with no numeric drift: sidecar `:262-266` records `nll_valid:true`,
+`tokens_scored:1024`, `nll_margin_pass:true`, `direction_c_stop:true`,
+`logit_drift_gate_1e-3:false`; E30:70/76 keep 0.005562/0.005714 as the two failures and the
+graph 5.9% as a third; E30:100 still forbids composing 1.45x with P6's 4.84x, and no paper file
+changed. The new scope paragraph (E30:69) is directionally correct: it prevents the 7.3375
+long-context number from being read as revisiting the E4 floor status, which is exactly what the
+original LOW-4 asked for.
+
+### 8.6 Verdict
+
+All six requested items (**MEDIUM-1, MEDIUM-2, LOW-1, LOW-2, LOW-3, LOW-4, LOW-5**) are
+**CLOSED at `945d487`** with the evidence above; nothing was left silently deferred. The frozen
+evidence and the STOP verdict are unchanged and correct.
+
+The remediation is nevertheless **CONDITIONAL**, not unconditional, because its own new code
+still contains the fail-open gate described in **R-2** (the NLL script can emit a false
+"drift gate pass / stop false" on zero logits — the exact failure class the graph v2 script now
+guards against) and the mislabeled drift in **R-1**. Both are future-schema-only and affect no
+cited number. R-3/R-4 were already fixed after `945d487`; R-5/R-6/R-7 are wording nits.
+
+Conditions for PASS: (1) add the zero/finite assertion to `p7_int8_nll.py` (R-2); (2) either
+capture a true first T=1 step in `p7_int8_model.py` or rename the field (R-1). If the team
+explicitly defers both to the next schema revision and does not run the scripts for this
+submission, the record-level remediation is **PASS**.
+
+*Integrity: read-only recheck; the only file written is this append. Citations are to the
+`945d487` blobs; the concurrently moving worktree (`232158d` at the time of writing) was not
+used as evidence for the assessed revision.*
+
+**Remediation verdict: CONDITIONAL**
+
+---
+
+## 9. Closure at freeze HEAD `ea51e00`
+
+Verified at `ea51e00` (HEAD now `7453500`, one doc-only commit later; scripts and manifests
+identical):
+
+- **R-2 / R-7 CLOSED** — `p7_int8_nll.py:108-112` computes `bf_norm`/`q_norm` and `isfinite`, sets
+  `drift=inf` when invalid; `:127-129` makes `direction_c_stop=true`, `logit_drift_gate=false`
+  and `exit_code=1` on invalid logits; `:114-115,131-133` bump the schema to `p7_int8_nll_v5`
+  and record `logits_valid`/`invalid_reason`/norms.
+- **R-1 CLOSED** — `p7_int8_model.py:157,171-172,185` capture `first_decode_logits` at the first
+  T=1 step (after feeding `decode[0]`); `:236-239,243-256` emit `prefill_logits_rel_l2`
+  (lm_head-only) and `first_decode_logits_rel_l2` (full-model) with `comparison_scope`, schema
+  `p7_int8_model_v3`, 16 CE/16 timed steps.
+- **No numeric or cited-artifact change** — the frozen NLL v4 / model / graph blobs still hash to
+  `195f67be...` / `a6af3eb9...` / `f8c332fb...` (worktree representation); manifest 24/24,
+  sidecar 22/22 (provenance entry is an explicit `metadata_snapshot`), `scripts_blob` 7/7,
+  `py_compile` exit 0.
+- Only non-blocking wording remains: E30:70 "lower bound" (R-5) and the nll64
+  `timing_valid:false`/`first-step` shorthand in the sidecar (R-6); neither affects a number.
+
+**Final remediation verdict: PASS.**

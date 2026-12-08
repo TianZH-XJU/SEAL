@@ -206,3 +206,33 @@ Ordered by priority. All are documentation/provenance edits; no re-run is requir
 - Historical audit reports (`reviews/*_direction_c_20261208.md`) contain superseded v2/v3 numbers in their narrative sections; their signed final sections supersede those passages, and the reports were not edited (immutable audit records). No live E30 claim doc carries those stale numbers.
 
 *End of report. No source, result, manifest, review, or doc was modified; only this report was written.*
+
+---
+
+## Post-remediation recheck — HEAD `84731e3` (2026-12-08)
+
+**Snapshot**: remediation frozen at `84731e30852491e3d7af06496a90681083714ae5`. The repository advanced during the recheck (`945d487 → aeb9b7e → … → 84731e3`); commits after `aeb9b7e` were provenance/docs/BOM/addenda and did not change an E30 result artifact or numeric claim. The requested `aeb9b7e` baseline and the frozen `84731e3` both verify; exact citations below are at `84731e3`.
+
+**MEDIUM-1..7: all PASS.**
+
+| Item | Status | Evidence |
+|---|---|---|
+| MEDIUM-1 provenance HEAD | **PASS** | `e30_provenance.json:2-3,24-26` records generation `5342990`, freeze `e5e832b`, base `88c1746`; `scripts_at_generation:67-97` now pins the actual producing worktree hashes (GEMV `88ab0eff…` pre-cleanup, NLL `561044a4…`, p4/p6/model/graph `5342990` blobs, analyze v3 `904c360d…`; v2 `c6e4c609…` separately). `gemv_generation_note` correctly says 5342990 is only the nearest base. |
+| MEDIUM-2 manifest hashes | **PASS** | `e30_run_manifest.json:4` `n_entries=24`; independent check: **24/24 worktree SHA/bytes**, **22/22 `blob_sha256`/`blob_bytes`**, 0 errors; `hash_policy` present at `:5-6`. |
+| MEDIUM-3 post-sign addenda | **PASS** | All five role reports contain one post-sign remediation addendum: `reviews/{ca,ea,da,rm,np}_direction_c_20261208.md`; they cover `155ae6c`/`4df796c`/`a4a972c` and the group-audit remediation. All five retain SIGN. |
+| MEDIUM-4 FINAL_STATUS/HEAD | **PASS** | `FINAL_STATUS.md:59-64` checklist is 5/5 `[x]` with evidence (`PHASE_II_P6_AUTHORIZATION.md:102-110`, `main.tex:186`, PDF 156,842 B/`A8B7160B…`); P6 section/claim present. |
+| MEDIUM-5 exit_code/validity | **PASS** | `e30_artifact_status_20261208.json:6-312` annotates 22 artifacts with `exit_code`, `run_id`, `status`, `nll_valid`/reason, `n_eval`, `timed_steps`, graph validity/scope, and `metadata_snapshot` provenance. No frozen result JSON was modified. |
+| MEDIUM-6 fail-closed analysis | **PASS** | `analyze_cross_model_session.py:41-52,92-96,124` refuses empty/mismatched input and existing `--out`; tested: success exit 0, repeat exit 1 (`refusing to overwrite`), empty base exit 1; v3 output reproduces 1.0794696/1.0385493 with t-CI and input SHA256s. |
+| MEDIUM-7 invalid NLL self-description | **PASS** | Sidecar `p7_int8_model_152734` and `p7_int8_nll64` entries have `nll_valid:false`, explicit reasons, `n_eval`/`timed_steps`, `timing_valid`; graph invalid entries have `valid:false` + reason. Frozen JSONs untouched. |
+
+**Other checks.** Provenance `annotation_sidecar` `cccb311a…`/14,374 B and `paired_analysis_v3` `a48ad571…`/2,694 B match the on-disk files; the manifest sidecar entry is current. `scripts`/`scripts_blob` verify 7/7 against worktree and committed blobs. The v3 paired analysis carries input SHA256s (`f06823f9…`, `a094e843…`) and t-CI. The status sidecar has 22 annotations, including the `metadata_snapshot` provenance entry. `FINAL_STATUS`, README, declaration, traceability, and E30 doc now consistently say exploratory, Direction C **STOPPED**, no paper claim.
+
+**Remaining items (LOW, non-blocking; no numeric/claim change).**
+
+1. **EA addendum residual text.** `reviews/ea_direction_c_20261208.md:606` still says to refresh `gemv_generation_note` and the `annotation_sidecar` hash; both are now fixed (`e30_provenance.json` sidecar `cccb311a…`/14,374 B; note corrected). Append a one-line EA closure at `84731e3`.
+2. **RM addendum residual text.** `reviews/rm_direction_c_20261208.md:185` still describes the old sidecar pointer (`98d4152f…`/14,207 vs `cf42198c…`/14,332); the current sidecar is `cccb311a…`/14,374 and matches provenance. Append a one-line RM closure.
+3. **LOW-4 reproducibility block.** `submission/artifacts/ARTIFACT_DECLARATION.md:225` uses placeholder `--seeds 1 2 3 4 5 6` instead of the cited `20264002–20264007`, and the Step 8 block omits `p7_int8_model.py`/`p7_int8_graph.py` commands and uses v5 output names. The env fingerprint and p4/p6 docstrings are fixed.
+4. **Freeze pointer label.** `submission/artifacts/TRACEABILITY_REPORT.md:4` says “Current HEAD: `1c7ba11`” and `FINAL_STATUS.md:4`/README/declaration cite `1c7ba11`; current HEAD is `84731e3`. They are content-freeze pointers; change “Current HEAD” to “content freeze `1c7ba11`; HEAD `84731e3`” or refresh to `84731e3`.
+5. **Sidecar snapshot.** `e30_artifact_status_20261208.json:306-312` `metadata_snapshot` records provenance `c268d0ce…`/5,519; current provenance is `5f433503…`/5,519. It is explicitly a historical snapshot (authoritative hash in the manifest), so no action is required unless the snapshot should be current.
+
+**Remediation verdict: PASS** for MEDIUM-1..7 and the claimed provenance/manifest/analysis/status fixes. The only remaining items are LOW documentation/pointer nits; no result artifact, numeric claim, status flag, or five-role SIGN changed during this recheck.
