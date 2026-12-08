@@ -170,8 +170,9 @@ def run_arm(gpt, prompt_ids, decode_ids, device):
             e_ev.record()
             torch.cuda.synchronize()
             t1 = time.perf_counter()
-            nlls.append(float(torch.nn.functional.cross_entropy(
-                logits.reshape(1, -1), torch.tensor([decode_ids[i + 1]], device=device))))
+            if i + 1 < len(decode_ids) - 1:
+                nlls.append(float(torch.nn.functional.cross_entropy(
+                    logits.reshape(1, -1), torch.tensor([decode_ids[i + 1]], device=device))))
             walls.append((t1 - t0) * 1000.0)
             gpus.append(s_ev.elapsed_time(e_ev))
         walls.sort(); gpus.sort()
