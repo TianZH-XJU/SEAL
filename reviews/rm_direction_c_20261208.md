@@ -93,21 +93,17 @@ At the audit snapshot `a1ab07c`, the record had several low-severity summary gap
 
 **Recommended edit**: "v1-v2 block_n=8/single-run numbers are superseded; v3 is block_n=16 but superseded by v4."
 
-### LOW-8 - Cross-model session checkpoints lack SHA256 in the provenance sidecar
+### LOW-8 (closed at `628264f`) - Cross-model checkpoint SHAs
 
-`E30:99` says `e30_provenance.json` supplies "checkpoint SHA256 `295ecd66...`". That is the E4 `original` checkpoint used by the INT8/Direction C artifacts. The cross-model session uses `checkpoints/gdn340m` and `checkpoints/gdn340m_kestrel`; their SHAs are not in the sidecar or the session JSONs. EA verified them independently (GDN-340M `57845cde...`, Kestrel `9A4EF958...`) but records that "None of these is recorded in the artifacts" (`reviews/ea_direction_c_20261208.md:78`).
-
-**Why it matters**: the 1.079x/1.039x session numbers are a cross-model claim; without the two checkpoint SHAs, the claim is path-pinned but not byte-pinned.
-
-**Recommended edit**: add the GDN-340M and Kestrel SHA256 values to `e30_provenance.json` (or scope the existing `ckpt_sha256` field to E4 and add a `cross_model_ckpts` block).
+`e30_provenance.json` v5 now has a `cross_model_checkpoints` block (`:19-21`) with `gdn340m 57845cdeb5f3...` and `gdn340m_kestrel 9a4ef95877a3...`. The E30 doc line 99 still cites only the E4 `295ecd66...` checkpoint, but the sidecar now carries the two cross-model SHAs, so the 1.079x/1.039x session numbers are byte-pinned. No action.
 
 ### LOW-9 (closed at `1435f3d`) - `quality_pass=true` wording
 
 `E30:62` now says "This `quality_pass=true` refers only to the NLL margin; the Direction C logit-drift gate still fails." `E30:70` says the guardrail is the binding verdict. The sample-scoped "does not measurably degrade this 1024-token sample" is immediately followed by that qualification. No action; keep the qualifier.
 
-### LOW-10 (open, status hygiene; not an RM finding) - DA/RM/NP pending label
+### LOW-10 (closed at `628264f`) - Five-role status label
 
-At `1435f3d`, the DA report is `CONDITIONAL (DA)` (`reviews/da_direction_c_20261208.md:15`), this RM report is SIGN, and NP is pending. `E30:4` and `FINAL_STATUS.md:67` still say "DA/RM/NP pending". The Plan role should update the status line to "DA CONDITIONAL, RM SIGN, NP pending" after the DA conditions are closed.
+`E30:4` now says "CA/EA/DA/RM/NP all SIGN", and `FINAL_STATUS.md:67` says "five-role SIGN: CA/EA/DA/RM/NP". The status line is current. No action.
 
 ---
 
