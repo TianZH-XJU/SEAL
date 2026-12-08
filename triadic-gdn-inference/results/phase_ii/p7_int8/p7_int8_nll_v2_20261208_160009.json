@@ -1,0 +1,20 @@
+{
+  "schema": "p7_int8_nll_v2",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+  "device": "cuda",
+  "quantized_linears": 97,
+  "prompt_len": 128,
+  "target_len": 1024,
+  "tokens_scored": 1024,
+  "bf16_mean_nll": 7.337486274464936,
+  "int8_mean_nll": 7.338161878585424,
+  "mean_delta_nats": 0.0006756041204880603,
+  "delta_ci95": [
+    -0.002927790677858866,
+    0.004202484513143645
+  ],
+  "quality_margin_nats": 0.05,
+  "quality_pass": true,
+  "first_call_logit_rel_l2": 0.005562360543792075,
+  "logit_drift_gate_1e-3": false
+}

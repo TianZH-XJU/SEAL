@@ -1,0 +1,351 @@
+# CA Direction C / Cross-Model Audit — INT8 Weight-Only GEMV, CUDA Graph, Head-Dim Port
+
+**Role**: Code/Artifact Auditor (CA)
+**Date**: 2026-12-08 (local, UTC+8)
+**HEAD at report time**: `f031504` (`E30 exploratory: cross-model checks + INT8 weight-only GEMV`)
+**Audit snapshot**: working tree at `88c1746` + uncommitted E30 files, 15:23–15:36 local; commit `f031504` landed at 15:37:01 during the audit.
+**Scope**: the eight named Direction C / cross-model files, the E30 artifacts under `results/phase_ii/{p7_int8,p6_cross_model,p4_fused_conv}`, the D=128 regression artifact, and `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`.
+**Verdict**: **CONDITIONAL** — the INT8 kernel/quantizer are numerically sound and the 1.45x graph+INT8 latency result is credible; but the model-level NLL protocol, the GEMV shape table, and the D=256 four-arm path have HIGH defects, and several graph/session claims need stronger controls before any paper use.
+
+> **Concurrent-edit note.** At audit start `triadic-gdn-inference/scripts/p6_cross_model.py` was an untracked 246-line file; I read it in full. It is **absent from commit `f031504` and from the working tree at report time**. Findings on that file cite the 246-line snapshot (its SHA could not be captured before removal). All other audited files are present in `f031504` and are hashed in §1.1. No source or artifact was modified by this audit; two read-only probes were run outside the repo (no files written).
+
+---
+
+## 1. Audit scope and method
+
+### 1.1 Files and snapshot hashes (SHA256)
+
+| File | SHA256 | Notes |
+|---|---|---|
+| `triadic-gdn-inference/src/kernels/int8_gemv.py` | `A075E643…2E9C6103` | new kernel + quantizer |
+| `triadic-gdn-inference/scripts/p7_int8_gemv.py` | `4BA9606C…463F42C3` | microbench |
+| `triadic-gdn-inference/scripts/p7_int8_model.py` | `446D4E1B…B99D12E7C` | wrapper/model/NLL |
+| `triadic-gdn-inference/scripts/p7_int8_graph.py` | `2F2D12FB…675B68B22` | graph capture |
+| `triadic-gdn-inference/scripts/p6_cross_session.py` | `BCCE7EFA…4FF677ACB` | adapter session |
+| `triadic-gdn-inference/scripts/p4_cross_model_conv.py` | `CA01FC64…C122AAFA` | conv at D=256/512 |
+| `triadic-gdn-inference/src/models/triadic_gdn_decode.py` | `405E25B1…851474E5` | `_head_dim()` port |
+| `triadic-gdn-inference/scripts/p6_cross_model.py` | **not hashed** | 246-line snapshot; removed before `f031504` |
+
+### 1.2 Method
+
+1. Read-only code review of all eight files and their dependencies (`gdn340m_adapter.py`, `gdn1300m_adapter.py`, `static_state_arena.py`, `p6_end_to_end_system.py`, the author `model.py`, the CuTe joint op, and `fused_conv_update.py`).
+2. Artifact reconciliation against the code and against `results/manifests/e30_run_manifest.json` (all 11 manifest SHA256 values match the files; verified).
+3. Two independent read-only probes:
+   - **Kernel/quantizer probe** (RTX 3050 Ti, `conda exp`): `N,K` = (130,300), (1,1), (7,1024), (32000,1024); all-zero weight row; FP32 input; 2-D single-token input.
+   - **Author-module identity probe** (meta device, no weight load): confirm whether the module built by `load_gdn340m` is the same class object that `install(author_model, …)` patches.
+
+Probe results are quoted in §2/Q1 and §2/Q5.
+
+---
+
+## 2. Answers to the review questions
+
+### Q1 — Is `int8_gemv` numerically correct (scale, accumulation dtype, masking), and is the quantizer symmetric/clamped correctly?
+
+**Answer: YES for the audited [N,K] × [K] path; the kernel and quantizer are correct. There is one latent API bug (missing K check) that can read out of bounds if a caller passes a batched `[B,K]` vector (MEDIUM-5).**
+
+Kernel (`src/kernels/int8_gemv.py`):
+
+- Per-output-channel scale is applied once after the accumulation: `acc * s` (`:40-41`). `s` is FP32 (`quantize_int8_per_channel` returns `w32`-derived `scale`, `:46-49`), so the dequant multiply is FP32.
+- Accumulation is FP32: `acc = tl.zeros((BLOCK_N,), dtype=tl.float32)` (`:30`), `w.to(tl.float32) * x[None,:]` (`:39`), `acc += tl.sum(..., axis=1)` (`:39`). The INT8 values are sign-extended by the signed int8→fp32 cast.
+- Masking is correct on all four accesses: X `koff < K` with `other=0.0` (`:33`), W `(noff < N) & (koff < K)` with `other=0` (`:34-38`), SCALE `noff < N` with `other=0.0` (`:40`), OUT `noff < N` (`:41`). A partial `N` block and a partial `K` block both reduce to the correct result because the masked lanes contribute zero.
+- Output is cast to the activation dtype at the store (`:41`); FP32 activations stay FP32 (verified).
+
+Quantizer (`:44-49`):
+
+- Symmetric per-output-channel: `scale = abs(amax(dim=1)).clamp_min(1e-12) / 127`, `q = round(w/scale).clamp(-127,127).to(int8)`. Range [-127,127] (not -128), which is the standard symmetric choice; the `clamp` is redundant after round but harmless.
+- Zero rows are safe: `scale = 1e-12/127`, `q = 0`; the probe returned an all-zero contribution for a zero row.
+- `round` is round-half-to-even; fine for this purpose.
+
+Probe (read-only, no artifacts):
+
+| Shape | out rel-L2 vs BF16 `F.linear` | Notes |
+|---|---|---|
+| 130×300 | 0.00800 | partial N and K blocks |
+| 1×1 | 0.00000 | degenerate |
+| 7×1024 | 0.01464 | small-N block |
+| 32000×1024 | 0.00829 | production lm_head |
+| zero row | row 0 = x[0]·1.0, rows 1–4 = 0 | correct |
+| FP32 x | output dtype FP32 | dtype preserved |
+| `[1,K]` x | output `[1,N]` | shape preserved |
+
+The weight-only quant error (~0.008) dominates the output error; the kernel's FP32 accumulation is not the limiting error. This is the correct design.
+
+**Latent bug** (`:52-58`): `K = x2.numel()` is not checked against `w_int8.shape[1]`. For a `[B,K]` input with `B>1`, the kernel uses `K=B*K0` and indexes `W + noff*K + koff`, which reads past the `[N,K0]` weight for the last output rows. The audited wrapper only passes `[1,K]` (`p7_int8_model.py:60-62`), so the reported numbers are safe, but the public function should assert `x2.numel() == w_int8.shape[1]` (and `x.numel()==K`). This is a MEDIUM latent bug, not a defect in the reported path.
+
+### Q2 — Does `Int8Linear` fall back to BF16 for T>1 and B>1, and does graph capture actually use the INT8 kernels? Is the earlier zero-logits bug fixed?
+
+**Answer: YES for the fallback and the capture branch; the zero-logits bug is fixed in the current code (replay-before-clone), but the after-replay comparison is not a first-step comparison and has no capture-time branch assertion.**
+
+Fallback (`p7_int8_model.py:59-64`):
+
+- Condition: `x.dim() >= 2 and x.shape[-2] == 1 and x.shape[0] == 1` → INT8; otherwise `self.linear(x)` → original BF16.
+- T>1: `x.shape[-2] > 1` → BF16. B>1: `x.shape[0] > 1` → BF16. Both verified by inspection.
+- Prefill (T=128 in `p7_int8_graph.py`, T=32/64 in `p7_int8_model.py`) therefore uses BF16, so the prefill state is identical between the BF16 and INT8 arms; the first decode comparison isolates the INT8 decode. This is a good design.
+
+Graph capture (`p7_int8_graph.py:31-59`):
+
+- During capture the hidden state is `[1,1,1024]`, so the wrapper branch is statically true and the Triton launch is recorded. CUDA stream capture records but does not execute the kernels (confirmed by the prior E28 CA probe, `reviews/ca_e28_graph_p4_20261208.md:35`); the replay executes them.
+- The current order is **capture → synchronize → `g.replay()` → synchronize → clone** (`:44-50`). This is the fix for the earlier zero-logits bug: the capture output `out` is uninitialized until a replay writes it. The `152921` artifact has `bf16_norm = 0.0`, `int8_norm = 0.0`, and identical SHAs — the pre-fix run; the `152953` artifact has `bf16_norm = 376.61`, `int8_norm = 384.25`, and distinct SHAs. The final run is non-zero and therefore did replay before cloning.
+- Residual weakness: there is no assertion/counter that all 97 `Int8Linear` wrappers took the INT8 branch during capture, and no graph-vs-eager-INT8 comparison from the same cloned state. The divergence from BF16 (0.059 rel-L2) and the 1.45x speedup corroborate that INT8 was captured, but a capture-time `torch.cuda.is_current_stream_capturing()` assertion or a per-wrapper counter would make it auditable.
+
+**The after-replay comparison is not a first-step comparison.** `run_graph` does 5 warmups (state S5), capture (no execution; state S5), one replay (S6), then clones. It does **not** re-prefill after capture, unlike `p6_end_to_end_system.py:186`. So the 0.059 is after 6 state updates, not the first decode step. The artifact field is named `first_logits_rel_l2` (`p7_int8_graph.py:94`), which is a mislabel. The E30 doc correctly qualifies it as "after multi-step state", but a JSON consumer will not.
+
+### Q3 — Is the 1.45x graph+INT8 speedup trustworthy, or could the graph have captured a BF16 fallback?
+
+**Answer: The 1.45x is credible as a latency result on this GPU/model; the graph did not capture a BF16 fallback. The logits SHA difference is expected, but the "top-1 preserved" support is weak because it is measured after six drifted state updates.**
+
+Evidence for INT8 in the graph:
+
+1. Wrapper condition is statically true for `[1,1,1024]` (`p7_int8_model.py:60`); the branch is Python-level and is decided at capture time, so the graph records the Triton kernel, not `self.linear`.
+2. The final artifact shows nonzero, distinct logits (`152953`: norms 376.61/384.25; SHAs `3b8317…` vs `d5ed9c…`; rel-L2 0.059). A BF16 fallback would produce identical SHAs and norms, as the pre-fix `152921` run did (both 0.0).
+3. The timing is stable and large: 6.3427 ms BF16 vs 4.3745 ms INT8 = 1.450x; the three graph runs are 6.341/6.335/6.343 and 4.368/4.369/4.375 ms. A spurious capture would not reproduce a 1.97 ms delta three times.
+
+Internal consistency with the eager result: eager BF16 30.996 ms (64/64 run) vs eager INT8 34.041 ms, while graph BF16 6.343 ms vs graph INT8 4.375 ms. If the GPU kernels were slower under INT8, the graph would not be 1.45x faster. The eager penalty is therefore most likely Python/launch overhead (Q4), and removing it exposes the weight-byte saving. The memory arithmetic is also consistent: ~686 MB BF16 linears + ~100 MB/step state at 6.34 ms ≈ 124 GB/s, vs ~343 MB INT8 linears + ~100 MB/step state at 4.37 ms ≈ 101 GB/s on a 3050 Ti Laptop (≈192 GB/s peak).
+
+Caveats:
+
+- The `g.replay()` happens once after 5 warmups and the clone is after that replay, so 0.059 is post-6-step drift, not first-step. "Top-1 agrees" after six steps is weak evidence of per-step numerical fidelity.
+- There is no graph-vs-eager-INT8 same-state check. The correct control is: clone the post-prefill arena, run one eager INT8 step, then replay the graph from the same cloned state; expect bit-identical logits (or a very small difference) for the capture to be considered correct.
+- The graph timing loop runs 50 replays from a drifted state; latency is state-independent, so the 1.45x is fine, but the correctness comparison is not first-step.
+
+**Verdict on Q3: latency number trustworthy; correctness support CONDITIONAL.**
+
+### Q4 — Is the eager INT8 slowdown (0.91–0.98x) explained by launch overhead? Any measurement bug?
+
+**Answer: Launch overhead is the most plausible explanation and is consistent with the graph result, but the experiment does not isolate it; the 0.91x figure is within the observed run-to-run drift and should not be quoted as a precise effect.**
+
+`p7_int8_model.py:148-184`:
+
+- The decode step is launch-gap dominated on this 4 GB laptop GPU: the P6 E4 graph step is 6.34 ms while eager is 32–37 ms (`p6_regression_headdim_20261208_152002.json`). The model has 97 wrapped linears; replacing each cuBLAS/ATen call with a Triton Python launch adds per-call overhead, and `Int8Linear.forward` adds a Python shape check and two `reshape` calls (`:59-64`). The 0.64–3.05 ms penalty is the right order for ~97 × ~10–30 µs.
+- `gpu_med` is measured between CUDA events around the whole iteration, so it includes **gaps caused by CPU launch delays**; it cannot distinguish "slower kernels" from "slower launches". A profiler trace (kernel durations vs gaps) or a wrapper-only microbench is needed.
+- Measurement hygiene is weak: the two arms are built and run **sequentially, once per config**, with no interleaving or repetition. The BF16 arm alone varies from 30.996 ms (64/64) to 33.343 ms (32/16) — ~7% cross-config drift, the same order as the INT8 penalty. The 0.91x (64/64) is therefore not distinguishable from thermal/order drift; the "neutral-to-slower" conclusion is safe, the precise 0.91x is not.
+- The two artifacts use different prompt/decode lengths (32/16 and 64/64), so 0.98x vs 0.91x is not a controlled comparison.
+- The NLL computation is outside the timed region (after `e.record()`), so it does not contaminate the latency; it does contaminate the quality interpretation (see HIGH-2).
+
+### Q5 — Does the `_head_dim()` port alter E4 behavior? Does it deliver D=256?
+
+**Answer: It does not alter E4 (D=128) behavior; the regression artifact supports that, but weakly. It does not deliver a working D=256 bridge: the port is coupled to a process-global module object and `install()` patches the wrong class in `p6_cross_model.py`.**
+
+E4 equivalence by inspection:
+
+- The diff replaces literal `128` with `_head_dim()` in `_gate_parts` (`triadic_gdn_decode.py:135`), `_project` (`:144`), `prefill_forward` (`:159`), and `decode_forward` (`:187`); `install` adds `_AUTHOR_MOD["mod"] = author_model_module` (`:266`).
+- For E4, `install` is called with the same public `model` module used to build the GPT (`p7_int8_model.py:86`), whose `HEAD_DIM` is 128. `_head_dim()` therefore returns 128, exactly the old constant. In `_gate_parts`, `D` was already unused, so that substitution is a no-op regardless. The code path is bit-identical for E4.
+- Regression artifact `p6_regression_headdim_20261208_152002.json` (E4, 1 seed, 4 tokens): all four arms generate the same 4 tokens, `vs_baseline_first_logits.rel_l2 = 0.0`, and TPOT 6.43 ms graph vs 32.4–37.0 ms eager, consistent with the P6 v4 aggregate (4.838x over 50 seeds). It is plausible and consistent with the code diff.
+
+Weaknesses of the regression evidence:
+
+- It is **not** a same-seed pre/post A/B: the artifact uses seed 20263802 and 4 tokens, while the P6 v4 run uses seeds 20263702–20263751 and 16 tokens. There is no artifact from the pre-patch code on seed 20263802 to compare.
+- `metadata.git_head = 88c1746` (pre-commit) and `metadata.code_sha256` hashes only `p6_end_to_end_system.py`, **not** `triadic_gdn_decode.py`. The artifact cannot prove which version of the changed file produced it.
+- `--state-evidence` was not passed: `first_logit_sha256` is `null` and `state_chain` is `[]` for every arm. `p6_end_to_end_system.py:360-373` compares `None == None` and `[] == []`, so `correctness_gate_graph_vs_eager: true` is partly vacuous. The real correctness evidence in this run is the direct `vs_baseline_first_logits.rel_l2 = 0.0` comparison (which is independent of `state_evidence`) plus token equality.
+- `gate_supported: true` is degenerate: a one-sample bootstrap gives `ci_lower = ci_upper = 5.7488` (`bootstrap_geo_ci`, `:293-305`), so the "gate" is just the point estimate. The E4 equivalence, not this flag, is the regression evidence.
+
+D=256 failure:
+
+- `load_gdn340m()` builds the GPT from the adapter's **private** module instance `g1_author_model` (`gdn340m_adapter.py:113-123`, `:505-524`, `:527-554`). `p6_cross_model.py:32` imports the **public** `model` module, and `:48` calls `install(author_model, gpt)`. Those are different module objects and different `TriadicGDN` classes. Probe output:
+  - `pub is priv` → `False`
+  - `pub.GPT is priv.GPT` → `False`
+  - after `install(pub, gpt)`: `type(gpt.transformer.h[0].attn).forward is dispatch_forward` → `False`
+- Consequently, `prefill()` runs the author's original `gdn_joint_call`, whose `_check` asserts `D == 128` (`third_party/cute-triadic-gdn/cute_triadic_gdn/ops/gdn_joint.py:239`). D=256 fails there, not in the FLA chunk. Even if prefill were worked around, `gpt(static)` in the decode would run the author's stateless forward, not `decode_forward`, so no `_STATE`/arena state would be used and the four-arm numbers would be invalid.
+- `install` also sets the global `_AUTHOR_MOD` to the public module (HEAD_DIM=128). If the class patch had applied, `_head_dim()` would return 128 for a D=256 model and the `reshape(B,1,H,D)` in `decode_forward` would fail or silently mis-shape.
+- The `_head_dim()` port is therefore **not exercised at D=256 at all**: `p6_cross_session.py` uses the adapter's `_attn_decode`, which computes `D = attn.qkv_sizes[0] // H` (`gdn340m_adapter.py:660`), not `_head_dim()`. The D=256 session result does not validate the port.
+
+Recommended fix: compute `D` per instance, `D = self.qkv_sizes[0] // self.n_head` (the adapter already does this), and eliminate the `_AUTHOR_MOD` global; and install into `sys.modules[type(gpt).__module__]` (or return the module from `load_gdn340m`). If the bridge prefill is to run at D=256 on SM86, it also needs the adapter's stepwise fallback (`gdn340m_adapter.py:724-766`), because the FLA chunk needs 132612 B > 101376 B shared memory at D=256.
+
+### Q6 — Any HIGH bug that invalidates the reported numbers?
+
+**Answer: Three HIGH defects, none of which invalidates the core kernel or graph latency numbers, but each invalidates an associated claim/artifact:**
+
+1. **HIGH-1** — `p6_cross_model.py` installs the bridge into the wrong author-module class; the D=256 four-arm path is not merely "blocked by prefill", it is structurally invalid as written. No four-arm number is reported, so no reported number is invalidated, but the stated blocker is wrong and the path must be fixed before any cross-model four-arm claim.
+2. **HIGH-2** — the model-level NLL is off by one token and re-feeds the last prompt token; the reported `nll_delta -0.005` is not a teacher-forced next-token NLL. It remains a same-task A/B, so the latency numbers are untouched, but the quality artifact must be regenerated before it is cited.
+3. **HIGH-3** — the GEMV microbench shape table is not the E4 geometry: `mlp_down` is benchmarked at `1024×5632` instead of `1024×2816`, and `gate` at `160×1024` instead of `168×1024`. The `mlp_down 1.40x` row is therefore not the E4 down projection and is likely optimistic. The model-level 0.91–0.98x measurement is direct and unaffected; the microbench table and the E30 §2.1 table are affected.
+
+The graph 1.45x and the conv 2.91x are **not** invalidated by these three; they have their own qualification issues (MEDIUM-1/2 and LOW-3).
+
+---
+
+## 3. Findings
+
+### HIGH-1 — `p6_cross_model.py` patches the wrong author class; D=256 four-arm is structurally invalid
+
+**Evidence**
+
+- `gdn340m_adapter.py:113-123` loads `third_party/TriadicLinearAttention/model.py` under the private name `g1_author_model`; `:505-524` builds the GPT with `mod = _configure_author_module(...)`; `:527-554` returns that GPT.
+- `p6_cross_model.py:32` imports the public `model` module; `:46` calls `load_gdn340m`; `:48` calls `install(author_model, gpt)`.
+- Probe: `pub is priv = False`, `pub.GPT is priv.GPT = False`; after `install(pub, gpt)`, the private `TriadicGDN.forward` is still the original (not `dispatch_forward`).
+- The author's original forward calls `gdn_joint_call` → `_check`, which asserts `D == 128` (`cute-triadic-gdn/.../gdn_joint.py:239`). D=256 therefore fails in prefill; if it did not, the decode would be a stateless T=1 author forward (no `_STATE`/arena), so the four arms would not be measuring the same stateful decode.
+- `install` also sets `_AUTHOR_MOD["mod"]` to the public module (`triadic_gdn_decode.py:266`), whose `HEAD_DIM` is 128; if the class patch had applied, `_head_dim()` would return 128 for a D=256 model.
+
+**Impact**: the script cannot produce valid cross-model four-arm numbers as written. The E30 doc's §1.3 says the bridge prefill "uses the FLA chunk kernel, which asserts `D == 128`"; this misattributes the failure. The FLA chunk is D-generic but SMEM-limited at D=256 (`gdn340m_adapter.py:724`); the `D == 128` assert is the CuTe `_check` in the author path. The adapter's stepwise fallback is not used by this script.
+
+**Fix**: install into `sys.modules[type(gpt).__module__]` (or have `load_gdn340m` return its module); then either add the adapter's stepwise prefill fallback to the bridge or state honestly that D=256 four-arm is blocked by SMEM + state management. The file is absent from `f031504`; if it is intentionally removed, record that in the E30 doc instead of claiming a D=128-only bridge.
+
+### HIGH-2 — Model-level NLL is off by one token and duplicates the last prompt token
+
+**Evidence** (`p7_int8_model.py`)
+
+- Prefill consumes `prompt_ids` (`:152-153`), then `idx = prompt_ids[:, -1:]` (`:156`) re-feeds the last prompt token. The prefill's last-position logits (the correct predictor of `decode_ids[0]`) are discarded.
+- Loop (`:161-179`): at step `i`, the input is `prompt_last` for `i=0`, then `decode_ids[i-1]` for `i>=1`; the CE target is `decode_ids[i+1]` (`:175`). The natural next token after `prompt_last` is `decode_ids[0]`, and after `decode_ids[i-1]` is `decode_ids[i]`. Every target is one step ahead; the context also contains a duplicated last prompt token.
+- The artifact's NLL 8.699 (BF16) / 8.693 (INT8) on 63 tokens is consistent with this misaligned task, not a standard next-token NLL. The delta -0.005 is a valid A/B on the same wrong task, but it is not quality evidence.
+- `first_logits` (`:171-172`) is also from the duplicated-context step; both arms share it, so the 0.0057/0.0065 rel-L2 A/B is valid but mislabeled "first step".
+
+**Impact**: the `nll_delta` claim is not the stated metric. The E30 doc already forbids a quality claim, which limits the damage, but the artifact should not be cited as a teacher-forced NLL.
+
+**Fix**: use the prefill's last logits for `decode_ids[0]`, then feed `decode_ids[i]` and score `decode_ids[i+1]` (or, equivalently, target `decode_ids[i]` at the current input); regenerate both artifacts; record `n_eval` and the tokenizer/source.
+
+### HIGH-3 — GEMV microbench shapes are not the E4 geometry
+
+**Evidence** (`p7_int8_gemv.py:3-4,49-50`)
+
+- E4 config: `checkpoints/original/config.json` → `ffn_intermediate_size = 2816`, `n_head = 8`, `second_key_dim = 4`, `gate_rank = 128`. The author's `MLP.down_proj` is `[n_embd, ffn_intermediate] = [1024, 2816]` (`model.py:180`); the microbench uses `mlp_down 1024×5632` (twice the real K).
+- The author's `gate_sizes = [H*E, H, gate_rank] = [32, 8, 128] = 168` (`model.py:149`); the microbench uses `gate 160×1024` (missing the `H=8` beta block).
+- The microbench also omits `o_proj` (`1024×1024`), which is quantized in the model (`quantized_linears = 97`).
+- The microbench calls `int8_gemv` with the default `block_n=8` (`:62`), while `Int8Linear` uses `block_n=16` (`p7_int8_model.py:62`); the benchmarked kernel is not the deployed kernel.
+- The E30 §2.1 table copies the same wrong shapes.
+
+**Impact**: the `mlp_down 1.40x` row is at `K=5632` (2× the real `K=2816`) and is likely optimistic; the `gate` row is at the wrong N; the "E4 shapes" claim is false for 2/5 rows; the deployed `block_n=16` is not characterized. The model-level 0.91–0.98x measurement is direct and unaffected.
+
+**Fix**: use `(lm_head 32000×1024, qkv 3136×1024, o_proj 1024×1024, gate_up 5632×1024, down 1024×2816, gate 168×1024)` with `block_n=16` (and optionally report both 8/16); regenerate or relabel the artifact.
+
+### MEDIUM-1 — Graph logits are post-6-step but labeled `first_logits_rel_l2`
+
+**Evidence** (`p7_int8_graph.py:41-50,94`)
+
+- 5 warmups advance the state to S5; capture records but does not execute (prior E28 probe); one `g.replay()` advances to S6; the clone is after that replay.
+- There is no `prefill()` after capture, unlike `p6_end_to_end_system.py:186`, so the comparison is not from S0.
+- The field name `first_logits_rel_l2` (`:94`) says first-step; the value 0.059 is post-6-step. The E30 doc qualifies it, but the JSON does not.
+
+**Fix**: add `p6.reset_states(); gpt(input_ids)` (or re-prefill) after capture and before the one comparison replay, or rename the field to `post_replay_logits_rel_l2` and document the step count. Also record `n_state_steps` in the JSON.
+
+### MEDIUM-2 — Graph correctness lacks a same-state eager control and a capture-time INT8 assertion
+
+**Evidence** (`p7_int8_graph.py:44-50`)
+
+- The INT8 branch is statically true under capture and the 1.45x/0.059 evidence corroborates it, but there is no per-wrapper counter and no graph-vs-eager-INT8 comparison from the same cloned state. The "top-1 preserved" claim is measured after six drifted steps.
+- The BF16 baseline is well controlled: both arms use `p6.set_mode("fused")`, `set_fused_conv(True)`, the same arena and the same prefill (`:32-37`).
+
+**Fix**: instrument `Int8Linear.forward` with `torch.cuda.is_current_stream_capturing()` and a counter; assert 97 captures; then clone the post-prefill arena, run one eager INT8 step, replay the graph from the same state, and compare logits bit-exactly.
+
+### MEDIUM-3 — Eager INT8 slowdown is not isolated from launch overhead/order drift
+
+**Evidence** (`p7_int8_model.py:148-184`)
+
+- Sequential arms, one run per config, no interleaving, no repetitions. BF16 GPU medians differ by ~2.3 ms (7%) between the 32/16 and 64/64 runs; the INT8 penalty is 0.64–3.05 ms.
+- `gpu_med` includes CPU launch-gap stalls, so it cannot separate kernel time from Python overhead.
+- The two artifacts use different lengths, so 0.98x vs 0.91x is not controlled.
+
+**Fix**: interleave BF16/INT8 per iteration (A/B/A/B) and repeat across seeds; report median paired ratios with CIs; add a `torch.profiler` trace or a wrapper-only overhead microbench.
+
+### MEDIUM-4 — `Int8Linear` API hazards (bias, buffers, state_dict)
+
+**Evidence** (`p7_int8_model.py:41-64`)
+
+- No `linear.bias is None` guard: the INT8 path has no bias term, so a ≥500k-element biased `nn.Linear` would silently drop the bias; the fallback keeps it. Not triggered in E4/GDN-340M (the only large biased layer, `gate_out`, is 131k and not wrapped), but the wrapper is generic.
+- `self.q`/`self.s` are plain attributes (`:45`), not buffers: a later `.to(device)`/`.half()` won't move them, and they are absent from `state_dict()`. The wrapper also changes parameter keys to `*.linear.weight`, so any later `load_state_dict`/`state_dict` round-trip is incompatible.
+- The `weight` property forwards to `self.linear.weight` (`:56-57`), so the bridge's `lm_head.weight` use is fine.
+
+**Fix**: assert `linear.bias is None` (or add a bias kernel), register `q`/`s` as buffers, and document that quantize must be last.
+
+### MEDIUM-5 — `int8_gemv` has no K check; public API can read out of bounds
+
+**Evidence** (`int8_gemv.py:52-58`)
+
+- `K = x2.numel()` with no equality check against `w_int8.shape[1]`. A `[B,K]` input gives `K=B*K0` and `W + noff*K + koff` reads past the `[N,K0]` allocation for high `noff`.
+- The audited wrapper passes only `[1,K]` (`p7_int8_model.py:60-62`), and the microbench passes `[K]` (`p7_int8_gemv.py:59`), so the reported numbers are safe. This is a latent public-API bug.
+
+**Fix**: `assert x2.numel() == w_int8.shape[1]` and `assert x2.is_cuda`/same device; or reshape internally from a documented `[1,K]`.
+
+### MEDIUM-6 — No tests and no exit gates for the new kernel/scripts
+
+**Evidence**
+
+- `tests/` has no reference to `int8_gemv`, `Int8Linear`, or `quantize_int8_per_channel` (grep: 0 matches).
+- `p7_int8_gemv.py:73-80` returns 0 unconditionally; `p7_int8_model.py:248-252` and `p7_int8_graph.py:102-106` return 0 unconditionally. `all_finite` (`p7_int8_gemv.py:73`) is a NaN-only check (`x == x`), not an inf check. This violates `scripts/AGENTS.md` "Exit codes matter".
+- The quantizer/kernel edge cases (partial N/K, zero row, FP16/FP32, `block_n` 8/16) are only covered by the one-off microbench, which uses good shapes only.
+
+**Fix**: add `tests/test_int8_gemv.py` (skip without CUDA) and a CPU quantizer test; gate the scripts on `rel_l2 <= 1e-2`, `top1`, and finite output; return 1 on failure.
+
+### MEDIUM-7 — `p6_cross_session` statistics are ratio-of-medians with no CI, and the regime is FP32 + stepwise prefill
+
+**Evidence** (`p6_cross_session.py:26-47,86,90,93-98`)
+
+- `median_ms_geomean_proxy` is a median (upper median for even counts), not a geomean. `speedup_fused_over_two_pass` is a ratio of those medians, not a paired median. Modes are run in a fixed order (`two_pass` → `fused` → `reference`), no randomization, n=2/6, no CI.
+- Per-seed paired ratios from the artifacts:
+  - GDN-340M n=6: `1.006, 1.110, 0.985, 1.092, 1.127, 1.169` → median 1.101, min 0.985.
+  - Kestrel n=6: `1.072, 1.106, 0.934, 1.058, 1.032, 1.039` → median 1.048, min 0.934.
+  - The headline 1.127/1.051 is the ratio of medians; one seed is below 1.0 in each. The E30 "preliminary, no CI" caveat is appropriate, but the JSON should compute paired ratios.
+- `gpt = gpt.to(args.device)` (`:86`) keeps FP32 weights; the linear layers are slower than BF16, which dilutes the recurrent-kernel ratio. This is a non-production regime.
+- The artifact does not record `prefill_impl`. On SM86, the D=256 FLA chunk needs 132612 B > 101376 B (`gdn340m_adapter.py:724-730`), so these runs used the stepwise FP32 prefill fallback; disclose it. The decode timing excludes prefill, so the speedup is unaffected, but the state/prefill path is not the production one.
+- `graph_feasibility` (`:50-71`) fails on the H2D copy in `decode_one` (`gdn340m_adapter.py:772`) and would also be invalid due to state rebinding (`:693`). The doc's diagnosis is correct. The test would return `feasible: true` without checking replay output, which is too weak.
+
+**Fix**: paired per-seed ratios + bootstrap CI; randomize/alternate mode order; run BF16 weights (or disclose FP32); record `prefill_impl`; make `graph_feasibility` verify replay correctness and state pointer stability.
+
+### MEDIUM-8 — Evidence/metadata gaps
+
+- `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md` §1.3 misattributes the D=256 failure to the FLA chunk (`D == 128` assert); the assert is the CuTe `_check`, and the FLA chunk is SMEM-limited. The adapter's stepwise fallback is not used by the deleted `p6_cross_model.py`.
+- `results/manifests/e30_run_manifest.json` gives equal standing to the zero-logits `p7_int8_graph_20261208_152921.json` (`bf16_norm=0.0`, `int8_norm=0.0`, identical SHA) and the pre-fix `152829`; both are in the commit. Add `status: superseded`/`retracted` or exclude failed runs.
+- The regression artifact's `git_head = 88c1746` predates `f031504`, and `code_sha256` covers only `p6_end_to_end_system.py`; `triadic_gdn_decode.py` is not hashed. Add a code hash for the changed file.
+- `p7_int8_model` artifacts lack `data_source`, `tokenizer`, and `n_eval`; the script can silently fall back to random token ids with only a stdout warning (`:213-216`), so the artifact cannot prove real WikiText-2 tokens. Add `used_wikitext2`, tokenizer SHA, and `n_eval`.
+- `p7_int8_gemv`/`model`/`graph` artifacts lack GPU/torch/triton metadata (graph has the seed; the others do not). Add for reproducibility.
+- The E4 checkpoint `checkpoints/original` has no tokenizer; the script hard-codes `checkpoints/gdn340m/tokenizer.json` (`:200`). Both vocabularies are 32000, but the match is unverified; the NLL absolute value depends on it (the A/B delta less so).
+
+### LOW
+
+1. `p7_int8_model.py:219` `dec` has `n_decode+1` tokens, so the loop times 65 steps for `decode_tokens=64`; the extra step is timed but unscored. Record `n_steps_timed` or trim.
+2. `p6_cross_session.py:31` `tokens_match` unused; `main` `cfg` unused; `p6_cross_model` `enable_stage_markers` unused.
+3. `p4_cross_model_conv.py` exact 0.0 is credible by construction: `fused_conv_update.py:39-55` rounds each product and the sum to the compute dtype before SiLU, matching the bridge's `(h*w).sum` reference. The reference is the bridge's torch chain, not the author's `CausalConv` or FLA. The 2.91x is launch-bound (C=3072 is ~24 KB), not bandwidth; the E30 "kernel-level only" caveat is correct. The benchmark mutates `h_ref`/`h_f` across iterations; fine for timing, not a correctness issue.
+4. `p6_cross_model` `metadata.model_sha256` calls `read_bytes()`; use a streaming hash for multi-GB checkpoints.
+5. `p7_int8_graph.py` imports `time` unused; `p7_int8_model.py` imports `math` unused; `p6_cross_session.py` imports `time` used. Low hygiene.
+6. `p7_int8_gemv.py:73` `all_finite` is NaN-only; rename `no_nan`.
+7. `p7_int8_model.py:60` uses `x.shape[0] == 1` rather than `all(s == 1 for s in x.shape[:-1])`; for a 4-D `[1,1,1,K]` it is fine, but the condition is harder to read than necessary.
+8. `p7_int8_model.py:67` threshold is a module default, not an argument; record the actual wrapped-layer list in the artifact so a reader can see the `gate` exclusion.
+
+---
+
+## 4. Artifact verification
+
+| Artifact | Check | Result |
+|---|---|---|
+| `p7_int8_gemv_20261208_152535.json` | 5 cases, rel-L2 0.0080–0.0096, top-1 all agree, shapes | Kernel numbers consistent; 2 of 5 shapes wrong (HIGH-3); `block_n=8` not the deployed 16 |
+| `p7_int8_model_20261208_152734.json` | 97 quantized, rel-L2 0.00571, top-1 agree, speedup 0.981, NLL delta -0.00687 | Latency A/B valid; NLL off-by-one (HIGH-2) |
+| `p7_int8_nll64_20261208_153031.json` | 97 quantized, rel-L2 0.00653, top-1 agree, speedup 0.9106, NLL delta -0.00523 | Same; 63 CE terms, 65 timed steps |
+| `p7_int8_graph_20261208_152953.json` | 6.3427 vs 4.3745 ms, 1.450x, norms 376.61/384.25, SHAs distinct, rel 0.05915 | Valid post-fix run; `first_logits_rel_l2` mislabeled (MEDIUM-1) |
+| `p7_int8_graph_20261208_152921.json` | norms 0.0, SHAs identical, rel 0.0 | **Pre-fix zero-logits run; do not cite** |
+| `p7_int8_graph_20261208_152829.json` | rel 0.0, no SHA/norm | Pre-fix/earlier run; do not cite |
+| `p4_cross_model_conv_20261208_152306.json` | 3 geometries, rel 0.0, 2.91–3.13x | Exact by construction; launch-bound; kernel-level only |
+| `p6x_session_gdn340m_20261208_152359.json` | 2 seeds, 8 tokens, 1.033x, tokens agree across modes | Underpowered; ratio-of-medians; FP32/stepwise |
+| `p6x_session_gdn340m_n6_20261208_153252.json` | 6 seeds, 12 tokens, 1.127x, tokens agree | Paired min 0.985; median paired 1.101; no CI |
+| `p6x_session_kestrel_20261208_153110.json` | 2 seeds, 8 tokens, 1.077x, tokens agree | Same caveats |
+| `p6x_session_kestrel_n6_20261208_153432.json` | 6 seeds, 12 tokens, 1.051x, tokens agree | Paired min 0.934; median paired 1.048; no CI |
+| `p6_regression_headdim_20261208_152002.json` | 1 seed, 4 tokens, all arms rel 0.0, graph 6.43 ms | E4-consistent; not a pre/post A/B; `gate_supported` degenerate; SHA/state null |
+
+Manifest reconciliation: all 11 `e30_run_manifest.json` SHA256 values match the on-disk artifacts. The manifest includes the two invalid graph runs above; this is a traceability problem, not a hash mismatch.
+
+---
+
+## 5. Conditions for PASS
+
+1. **p6_cross_model / D=256**: fix the install target (private module / `type(gpt).__module__`), make `_head_dim()` per-instance or delete the global, and either add the adapter's stepwise prefill fallback to the bridge or publish an honest "D=256 four-arm blocked by SMEM + state management" note. Remove or commit the script; do not claim a "D=128-only" bridge as the reason.
+2. **NLL**: fix the target alignment (use prefill logits for `decode_ids[0]`; score `decode_ids[i+1]` after feeding `decode_ids[i]`), regenerate both `p7_int8_model_*` artifacts, and record `n_eval`/tokenizer/source. Until then, cite only the latency delta, not the NLL.
+3. **GEMV shapes**: correct `mlp_down` to `1024×2816`, `gate` to `168×1024`, add `o_proj 1024×1024`, and run with `block_n=16` (match `Int8Linear`); regenerate or relabel the artifact and the E30 §2.1 table.
+4. **Graph correctness**: re-prefill before the one comparison replay (or rename the metric and record the step count); add a capture-time INT8 counter/assertion and a graph-vs-eager-INT8 same-state check; quarantine the zero-logits/pre-fix artifacts in the manifest.
+5. **E4 regression**: add a same-seed pre/post comparison and hash `triadic_gdn_decode.py` in the artifact; do not use `gate_supported` from n=1 as evidence.
+6. **Kernel API/tests**: add the `K` equality assertion and a `bias is None` guard; register `q`/`s` as buffers; add `tests/test_int8_gemv.py` covering partial N/K, zero rows, FP16/FP32, and block sizes; make the scripts return non-zero on accuracy/finite failure.
+7. **Session reporting**: compute paired per-seed ratios + bootstrap CI, randomize mode order, disclose FP32 weights and the stepwise prefill, and record `prefill_impl`; strengthen `graph_feasibility` to check replay correctness/state pointers.
+8. **Evidence/metadata**: correct the E30 §1.3 FLA-vs-CuTe attribution; add status fields for superseded runs; add GPU/torch/triton/seed/data-source metadata to the p7 artifacts.
+
+---
+
+## 6. Overall
+
+**CONDITIONAL.** The INT8 GEMV kernel is numerically correct for the audited path (per-channel symmetric quantization, FP32 accumulation, correct masking; probe rel-L2 0.008–0.015), the `Int8Linear` BF16 fallback for T>1/B>1 is correct, and the 1.45x graph+INT8 result is reproducible and internally consistent. However, the audit cannot sign off the Direction C evidence package as-is because:
+
+- the model-level NLL is not a teacher-forced next-token NLL (HIGH-2);
+- the GEMV microbench table does not describe the E4 geometry (HIGH-3);
+- the D=256 four-arm script is structurally broken by an author-module identity bug, and its stated blocker is inaccurate (HIGH-1);
+- the graph correctness comparison is post-6-step and lacks a capture-time INT8 assertion/same-state control (MEDIUM-1/2);
+- the session speedups are underpowered ratio-of-medians on FP32 weights with stepwise prefill (MEDIUM-7).
+
+The E4 D=128 behavior is preserved by the `_head_dim()` port by code inspection; the one-seed regression artifact is consistent but not a rigorous pre/post A/B, and its `gate_supported: true` is a degenerate n=1 bootstrap. No HIGH defect invalidates the 1.45x graph latency or the 2.91x exact conv kernel; the invalidations are confined to the NLL quality artifact, the GEMV shape table, and the (unreported) four-arm path.
+
+*End of report. No source or artifact was modified.*

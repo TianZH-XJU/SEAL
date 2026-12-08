@@ -66,6 +66,6 @@ Historical E27 v1/v2 reports remain untouched.
 
 ## E30 / Direction C (exploratory)
 
-- Cross-model: fused conv kernel exact 2.91x at D=256/512; session fused 1.03-1.13x (n=2/6, preliminary); graph replay infeasible in the adapter path (honest negative).
-- INT8 weight-only GEMV: 1.16-1.71x on main GEMV shapes; eager model-level 0.91-0.98x (launch-bound honest negative); under CUDA Graph 1.45x; NLL delta -0.005 on 63 tokens (no quality claim).
+- Cross-model: fused conv kernel exact 2.91x at D=256 and at a synthetic C=6144 width; session fused 1.079x [1.028,1.130] (340M) and 1.039x [0.990,1.077] (Kestrel), n=6; graph capture not implemented (unpinned token tensor; state rebind needs arena port).
+- INT8 weight-only GEMV: 1.04-1.63x on E4 GEMV shapes; corrected NLL delta +0.00068 [-0.00293,+0.00420] over 1024 tokens (quality margin PASS); first-call logit drift 0.00556 > 1e-3 -> Direction C STOPPED per PHASE_II_PLAN:76; graph+INT8 1.45x is exploratory only.
 - Evidence: submission/artifacts/E30_DIRECTION_C_EVIDENCE.md; artifacts in results/phase_ii/{p4_fused_conv,p6_cross_model,p7_int8}; manifest e30_run_manifest.json.

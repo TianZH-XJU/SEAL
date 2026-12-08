@@ -1,7 +1,7 @@
 ﻿{
     "schema":  "e30_run_manifest_v1",
-    "created_utc":  "2026-12-08T07:36:20.9069452Z",
-    "n_entries":  11,
+    "created_utc":  "2026-12-08T08:03:38.8399914Z",
+    "n_entries":  13,
     "entries":  [
                     {
                         "path":  "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_conv_20261208_152306.json",
@@ -57,6 +57,16 @@
                         "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll64_20261208_153031.json",
                         "sha256":  "f895a03200c1b41399943d736b87da583f764417658fd327299b869c46ce8e98",
                         "bytes":  672
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v2_20261208_160217.json",
+                        "sha256":  "a589558bfbb28b15cc54699ecde3d3395b085745eaf2b362659f7ae6e28f1b1a",
+                        "bytes":  1790
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v2_20261208_160009.json",
+                        "sha256":  "bcef72a8369b92f600b3c6f094107d2591c77ca40eaa2903728f065fab44aa8c",
+                        "bytes":  598
                     }
                 ]
 }

@@ -491,19 +491,19 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 
 ## E30 - Cross-Model Checks and Direction C (INT8 Weight-Only) (2026-12-08)
 
-**Status**: EXPLORATORY; CA/EA audits in flight; no paper claim yet.
+**Status**: EXPLORATORY; Direction C STOPPED at the pre-registered logit-drift gate (`PHASE_II_PLAN.md:76`).
 
-**Cross-model** (kernel/session level; the full four-arm bridge is D=128-only):
-- Fused short-conv kernel is exact and ~2.91x at D=256 (GDN-340M/Kestrel) and D=512 (1.3B geometry); E4 D=128 is 3.13x.
-- Adapter session fused-vs-two_pass decode: GDN-340M 1.033x (n=2) / 1.127x (n=6); Kestrel 1.077x (n=2) / 1.051x (n=6); 8-12 tokens. Preliminary, no CI.
-- CUDA Graph replay is INFEASIBLE in the adapter path (state rebinding + CPU-to-CUDA copies during capture). Honest negative; the E4 graph runtime is not portable without an arena port.
+**Cross-model**:
+- Fused short-conv kernel exact at C=3136/D=128 (3.13x), C=3072/D=256 (2.91x), and a synthetic C=6144/D=512 width (2.91x). The 1.3B conv width is C=3072, not 6144.
+- Adapter session fused-vs-two_pass (n=6 paired, 12 tokens): GDN-340M 1.079x [1.028, 1.130]; Kestrel 1.039x [0.990, 1.077] (not significant); 1/6 regressions each.
+- Graph capture on the adapter path was NOT implemented: the immediate error is an unpinned CPU-to-CUDA token tensor (fixable with a static buffer); state rebinding would additionally need an arena port. Do not call it infeasible.
 
-**Direction C (INT8 weight-only GEMV)**:
-- Kernel microbench: lm_head 1.71x, qkv 1.46x, mlp_down 1.40x, mlp_gate_up 1.16x, gate 0.64x; output rel-L2 0.8-1.0%; top-1 preserved.
-- Eager model-level: 0.91-0.98x (honest negative; launch-gap dominated).
-- Under CUDA Graph replay: 6.343 ms BF16 vs 4.375 ms INT8 = 1.45x; top-1 agrees; logits rel-L2 5.9% after multi-step state.
-- Quality: decode NLL delta -0.005 nats on 63 real WikiText-2 tokens; not statistically meaningful. No quality claim.
+**Direction C (INT8 weight-only)**
+- Kernel microbench (E4 shapes): lm_head 1.63x, mlp_gate_up 1.61x, gate 1.62x, mlp_down 1.06x, qkv 1.04x; output rel-L2 0.8-0.9%; top-1 preserved.
+- Corrected quality check (1024 tokens, E4 Llama-2 tokenizer, correct alignment): BF16 NLL 7.3375 vs INT8 7.3382; delta +0.00068 nats, paired CI [-0.00293, +0.00420]; quality margin PASS.
+- First-call logit drift 0.00556 > 1e-3 -> **STOP CONDITION TRIGGERED**; Direction C aborted as a pre-registered honest negative.
+- Exploratory timing: eager 0.91-0.98x (launch-bound); graph replay 6.343 -> 4.375 ms = 1.45x, but the drift gate still fails; only one of three graph JSONs is valid.
 
 **Artifacts**: `results/phase_ii/p4_fused_conv/p4_cross_model_conv_*.json`, `results/phase_ii/p6_cross_model/p6x_session_*.json`, `results/phase_ii/p7_int8/p7_int8_*.json`, `results/manifests/e30_run_manifest.json`.
 
-**Claim boundary**: kernel-level and graph-qualified runtime results only; no model-level INT8 speedup, no cross-model graph claim, no quality non-inferiority.
+**Claim boundary**: operator-level conv and GEMV results are permitted with disclosures; no model-level INT8 speedup, no quality-preserving claim, no cross-model graph claim. The 1.45x graph timing is exploratory and does not overturn the stop condition.
