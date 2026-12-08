@@ -68,7 +68,7 @@ All results are stored in `triadic-gdn-inference/results/end_to_end/`:
 | `phase_ii/p6_end_to_end/p6_full_v4_20261208_081043.json` | P6 v4 confirmatory | 4.8377x [4.6468, 5.0241] decode TPOT; SYSTEM_GATE_SUPPORTED; 50/50 correctness |
 | `submission/artifacts/E29_P6_END_TO_END.md` | E29 P6 evidence | Claim boundary + five-role sign-off record |
 | `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md` | E30 exploratory | Cross-model operator/session; INT8 Direction C STOPPED; no paper claim |
-| `results/manifests/e30_run_manifest.json` | E30 provenance | 24 entries with status flags; `e30_provenance.json` v5 + `e30_artifact_status_20261208.json` annotation sidecar |
+| `results/manifests/e30_run_manifest.json` | E30 provenance | 24 entries with status flags; `e30_provenance.json` v6 + `e30_artifact_status_20261208.json` annotation sidecar |
 
 **Phase II boundary**: the Phase I operator path remains `GATE_12X_NOT_SUPPORTED`; the P6 runtime claim is `SYSTEM_GATE_SUPPORTED` only for E4/RTX 3050 Ti/batch=1/16-token decode, and is never composed with the 1.809x operator or E7 1.026-1.033x. E30 is exploratory and not in the paper.
 

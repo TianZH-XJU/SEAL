@@ -176,4 +176,4 @@ The following items are fully documented with remediation paths and do not block
 
 ## Exploratory E30 (not a paper claim)
 
-E30 (cross-model operator/session checks and INT8 weight-only Direction C) is an exploratory, five-role-signed record. **No E30 number appears in `main.tex`.** Direction C is stopped at the pre-registered 1e-3 logit-drift gate (0.00556 > 1e-3). Evidence: `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`; manifest `results/manifests/e30_run_manifest.json` (22/22 hashes). Do not compose E30 timings with the P6 4.838x claim.
+E30 (cross-model operator/session checks and INT8 weight-only Direction C) is an exploratory, five-role-signed record. **No E30 number appears in `main.tex`.** Direction C is stopped at the pre-registered 1e-3 logit-drift gate (0.00556 > 1e-3). Evidence: `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`; manifest `results/manifests/e30_run_manifest.json` (24 entries), `e30_provenance.json` v6, and `e30_artifact_status_20261208.json`. Do not compose E30 timings with the P6 4.838x claim.
