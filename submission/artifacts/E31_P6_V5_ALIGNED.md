@@ -45,7 +45,7 @@ Artifact: `results/phase_ii/p6_end_to_end/p6_full_state_v5_20261208_224939.json`
 
 For steps **1, 2, 4, 8, 16**, compared graph_fused_conv vs fused_conv_eager:
 
-- full-vocabulary logits FP32: SHA equal on all 5 seeds × 5 steps;
+- full-vocabulary bf16 logits compared after an injective FP32 cast: SHA equal on all 5 seeds × 5 steps;
 - full per-layer recurrent state `S` and `conv_hist`: SHA equal on all layers and steps;
 - full-tensor rel-L2 and max-abs: **0.0** for logits, S, and conv_hist;
 - generated tokens match on all 5 seeds.
@@ -85,5 +85,5 @@ The table hashes are canonical LF Git-blob hashes; bytes are worktree sizes (CRL
 
 - v4 artifact is unchanged and still valid for its own protocol; v5 is a new aligned protocol.
 - v5 is still E4/3050 Ti/batch=1/16-token decode. It does not establish cross-model runtime, cold-start, or long-sequence behavior.
-- Do not compose v5 4.774× with Phase I 1.809× or E7 1.026–1.033×.
+- Phase I remains **1.809x** operator and **1.032653x/1.026383x** model (L128/L512), always reported together; the operator path remains `GATE_12X_NOT_SUPPORTED`. Do not compose v5 4.774x with Phase I or E7 1.026-1.033x.
 - Cross-model Graph+fused-conv runtime remains not implemented; see `reviews/P6_CROSS_MODEL_RUNTIME_BLOCKERS_20261208.md`.
