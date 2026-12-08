@@ -109,11 +109,11 @@
     },
     {
       "path": "triadic-gdn-inference/results/manifests/e30_provenance.json",
-      "sha256": "ec006926a1d73226135d70e8193ca67d81135c3284b6b3113956a631b8398302",
-      "bytes": 3698,
+      "sha256": "00f5dc3e5f39ff3749c388b45a4e79305ef6587f858d07318038ffcafaf9cfa0",
+      "bytes": 4966,
       "status": "current",
-      "blob_sha256": "7a088f607cc3dd809c6b14dad1195d35fe8afaabf777d9e695877311c7737450",
-      "blob_bytes": 3632
+      "blob_sha256": null,
+      "blob_bytes": null
     },
     {
       "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",

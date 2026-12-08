@@ -63,5 +63,36 @@
     "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_v3_20261208_212057.json",
     "sha256": "a48ad5714e1f0f7ba95d00bb8c724b22f02a13770b4e991a805688a9ca08d728",
     "bytes": 2694
-  }
+  },
+  "scripts_at_generation": {
+    "p7_int8_gemv.py": {
+      "sha256": "342656a18fad1d7656cdf2e81c9a9e2f44726e15f5a12cc551b31b229e860788",
+      "bytes": 3661
+    },
+    "p7_int8_nll.py": {
+      "sha256": "2d1282f28abd0d3b39aac9ffb0f3a19711b8ae0865551e6d81d028ea4ada616f",
+      "bytes": 5917
+    },
+    "p7_int8_model.py": {
+      "sha256": "446d4e1b8fe7e374d13006e61323e7c43b2e22066c7c5229ea24f7bd99d12e7c",
+      "bytes": 10540
+    },
+    "p7_int8_graph.py": {
+      "sha256": "2f2d12fba91462ba7ed1aa5ee9e470bf7693a45fc834ce2b8343c0f675b68b22",
+      "bytes": 4063
+    },
+    "p6_cross_session.py": {
+      "sha256": "bcce7efa830b12141ddc7287ad982a03dd578b4bfef60de9065c8c94ff677acb",
+      "bytes": 4303
+    },
+    "p4_cross_model_conv.py": {
+      "sha256": "ca01fc64a9ba9a51e47a4abb260a795ce40c47332c4b8f8b4bbfb2acc122aafa",
+      "bytes": 3438
+    },
+    "analyze_cross_model_session.py": {
+      "sha256": "7ceafe4c0ef2d1b23ca7eb601276b0e523dff913915d9e7c53b61990165c69ef",
+      "bytes": 1154
+    }
+  },
+  "scripts_at_generation_note": "Canonical Git blob hashes at 5342990, the commit at which the v4 artifacts were generated. Use these to reproduce the original runs; scripts/scripts_blob record the post-audit remediation."
 }
