@@ -209,7 +209,7 @@ un_id JSON field was updated. E13 run_ids remain unmodified.
 - 	riadic-gdn-inference/results/end_to_end/opt3_L512_two_pass_r1.json
 - 	riadic-gdn-inference/results/end_to_end/opt3_L512_two_pass_r2.json
 
-## Phase III Runtime Evidence (paper draft under E35)
+## Phase III Runtime Evidence (paper under E35, five-role SIGN)
 
 Branch `phase-iii-gdn340m`/`phase-iii-wp6-wp7` ports the four-arm runtime to two real same-family D=256 checkpoints:
 
@@ -218,7 +218,7 @@ Branch `phase-iii-gdn340m`/`phase-iii-wp6-wp7` ports the four-arm runtime to two
 | GDN-340M | 2.621x [2.594, 2.650] decode TPOT, 50/50 correctness, full-state 5/5, five-role SIGN | `E32_GDN340M_RUNTIME_EVIDENCE.md`, `phase_iii_gdn340m_manifest_v4.json` |
 | Kestrel (tied embeddings) | 2.782x [2.748, 2.817], 50/50, full-state 5/5, five-role SIGN (CA/EA/DA/RM/NP) | `E34_KESTREL_RUNTIME_EVIDENCE.md`, `phase_iii_kestrel_manifest_v1.json` |
 
-Phase III is in the `main.tex` draft under red-line amendment E35 (five-role review pending). Do not compose with E4 4.774x or Phase I 1.809x.
+Phase III is in the `main.tex` draft under red-line amendment E35 (five-role SIGN: CA/EA/DA/RM/NP). Do not compose with E4 4.774x or Phase I 1.809x.
 
 ## 7. License
 

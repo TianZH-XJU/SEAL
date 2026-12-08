@@ -167,7 +167,7 @@ Audit reports are stored in:
 ### E15 Run ID Collision Fix
 
 All 8 E15 result files had run_id values colliding with E13 canonical run IDs. Fixed by adding opt3_ prefix to all E15 run_id fields. E13 run_ids unchanged.
-## 7. Phase III Runtime Evidence (paper draft under E35)
+## 7. Phase III Runtime Evidence (paper under E35, five-role SIGN)
 
 Branch `phase-iii-gdn340m` ports the four-arm runtime to the real GDN-340M D=256 checkpoint.
 
@@ -179,7 +179,7 @@ Branch `phase-iii-gdn340m` ports the four-arm runtime to the real GDN-340M D=256
 | `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md` | Evidence summary | read-only |
 | `triadic-gdn-inference/results/manifests/phase_iii_gdn340m_manifest_v4.json` | 29 current + 16 quarantine + 12 superseded | read-only |
 
-WP5 v6: 2.621x [2.594, 2.650] decode TPOT, 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`, five-role SIGN (CA/EA/DA/RM/NP). Kestrel WP7 (tied embeddings, independent checkpoint): 2.782x [2.748, 2.817], 50/50, full-state 5/5, five-role SIGN (CA/EA/DA/RM/NP); see `E34_KESTREL_RUNTIME_EVIDENCE.md`. Phase III is in the `main.tex` draft under red-line amendment E35 (five-role review pending). Do not compose with E4 4.774x or Phase I 1.809x.
+WP5 v6: 2.621x [2.594, 2.650] decode TPOT, 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`, five-role SIGN (CA/EA/DA/RM/NP). Kestrel WP7 (tied embeddings, independent checkpoint): 2.782x [2.748, 2.817], 50/50, full-state 5/5, five-role SIGN (CA/EA/DA/RM/NP); see `E34_KESTREL_RUNTIME_EVIDENCE.md`. Phase III is in the `main.tex` draft under red-line amendment E35 (five-role SIGN: CA/EA/DA/RM/NP). Do not compose with E4 4.774x or Phase I 1.809x.
 
 ## 8. License
 

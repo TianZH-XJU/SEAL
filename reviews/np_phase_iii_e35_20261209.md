@@ -84,3 +84,17 @@ Apply 2.1–2.3 and §3, then recheck; no rerun or numeric/artifact change. §4 
 Optional same-pass (not blocking): `paper/ARTIFACT_DECLARATION.md:3` header is still `v1.2/66bbdb0`; label it `v1.9 + E35 draft` or align with the submission copy. The `v1.9` “Final PDF 6 pages/157,088 B/`14552EA4`” lines in `submission/README.md:5` and `FINAL_STATUS.md:8` are the submitted v1.9 metadata, distinct from the E35 draft; if the package PDF is now the E35 draft, label them `v1.9 submitted PDF` to avoid ambiguity.
 
 **Verdict: DOC FIX (one line).** After `paper/ARTIFACT_DECLARATION.md:170` is fixed, NP can sign at `25a0752`; no rerun or numeric/artifact change.
+
+---
+
+## 8. Final re-pin at `65d5d64` — NP SIGN
+
+**Pin**: `65d5d64`. PDF unchanged: **7 pages, 158,418 B, SHA256 `BAA7712AFCCEF703D92CC2ABC3204E49B0C01E03D13DB003EA0D608001CD5C3D`**. `paper/ARTIFACT_DECLARATION.md:170` now reads `## 7. Phase III Runtime Evidence (paper draft under E35)` and its header is `v1.9 + E35 draft (2026-12-09)`; `git diff 25a0752..65d5d64` is doc-only (artifact declaration plus review files), with no `paper/main.tex`, result, manifest, script, or protocol change.
+
+**Verified at this pin:** README/TRACEABILITY/both ARTIFACT headings say paper draft under E35; E35 parentheticals say five-role review pending; Kestrel WP7 five-role SIGN in E33/E32/E34 and the status docs; `PAPER_DRAFT.md:5/:115` have P6-v5 SIGN and E35 pending; PDF metadata is 158,418 B/`BAA7712A...` in README/FINAL; WP6 is qualified GDN-340M; Kestrel WP6 pending; Direction C stopped. No stale “not in paper” or false E35-SIGN text remains in the current status docs (only the historical E30 “not a paper claim” wording).
+
+**E35 chain:** CA/EA/DA/RM final SIGN at `25a0752`; NP signs here at `65d5d64`, a doc-only delta from the same paper/PDF. With this sign E35 has all five roles, and the E35 status parentheticals should now flip from “five-role review pending” to “five-role SIGN (CA/EA/DA/RM/NP)” in an administrative follow-up; this does not change the paper, PDF, or numbers.
+
+**Verdict: SIGN (NP) for E35 paper integration at `65d5d64`.** Scope: E35 paper integration only; GDN-340M and Kestrel results remain separate and unpooled; no composition with E4 4.774x, GDN-340M 2.621x, Kestrel 2.782x, or Phase I 1.809x; Kestrel WP6 remains exploratory; Direction C stopped. No rerun or numeric/artifact change.
+
+**Post-sign only (not a condition):** the v1.9 “Final PDF 6 pages/157,088 B/`14552EA4`” lines in `submission/README.md:5` and `FINAL_STATUS.md:8` are the submitted v1.9 metadata; if the package PDF is now the E35 draft, label them `v1.9 submitted PDF` and add the E35 version-history entry with 158,418 B/`BAA7712A...`.
