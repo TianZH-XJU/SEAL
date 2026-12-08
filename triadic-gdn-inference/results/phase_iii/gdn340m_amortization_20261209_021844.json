@@ -1,0 +1,92 @@
+{
+  "schema": "phase_iii_gdn340m_amortization_v1",
+  "run_id": "20261209_021919",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\gdn340m\\model.safetensors",
+  "ckpt_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
+  "seed": 20265001,
+  "prefill_ms": 11196.790900023188,
+  "capture_ms": 23.17059994675219,
+  "grid": [
+    {
+      "n_tokens": 1,
+      "tokens_match": true,
+      "eager_decode_ms": 27.751400019042194,
+      "graph_decode_ms": 11.545100016519427,
+      "eager_ms_per_token": 27.751400019042194,
+      "graph_ms_per_token": 11.545100016519427,
+      "warm_request_eager_ms": 11224.54230004223,
+      "warm_request_graph_ms": 11208.336000039708,
+      "cold_first_request_graph_ms": 11231.50659998646
+    },
+    {
+      "n_tokens": 4,
+      "tokens_match": true,
+      "eager_decode_ms": 151.4892999548465,
+      "graph_decode_ms": 45.19220005022362,
+      "eager_ms_per_token": 37.872324988711625,
+      "graph_ms_per_token": 11.298050012555905,
+      "warm_request_eager_ms": 11348.280199978035,
+      "warm_request_graph_ms": 11241.983100073412,
+      "cold_first_request_graph_ms": 11265.153700020164
+    },
+    {
+      "n_tokens": 8,
+      "tokens_match": true,
+      "eager_decode_ms": 275.4003000445664,
+      "graph_decode_ms": 85.75579995522276,
+      "eager_ms_per_token": 34.4250375055708,
+      "graph_ms_per_token": 10.719474994402844,
+      "warm_request_eager_ms": 11472.191200067755,
+      "warm_request_graph_ms": 11282.546699978411,
+      "cold_first_request_graph_ms": 11305.717299925163
+    },
+    {
+      "n_tokens": 16,
+      "tokens_match": true,
+      "eager_decode_ms": 604.5221000676975,
+      "graph_decode_ms": 161.9427000405267,
+      "eager_ms_per_token": 37.78263125423109,
+      "graph_ms_per_token": 10.121418752532918,
+      "warm_request_eager_ms": 11801.313000090886,
+      "warm_request_graph_ms": 11358.733600063715,
+      "cold_first_request_graph_ms": 11381.904200010467
+    },
+    {
+      "n_tokens": 32,
+      "tokens_match": true,
+      "eager_decode_ms": 1105.5433999863453,
+      "graph_decode_ms": 325.2777000889182,
+      "eager_ms_per_token": 34.54823124957329,
+      "graph_ms_per_token": 10.164928127778694,
+      "warm_request_eager_ms": 12302.334300009534,
+      "warm_request_graph_ms": 11522.068600112107,
+      "cold_first_request_graph_ms": 11545.239200058859
+    },
+    {
+      "n_tokens": 64,
+      "tokens_match": true,
+      "eager_decode_ms": 2012.5367001164705,
+      "graph_decode_ms": 648.8043998251669,
+      "eager_ms_per_token": 31.44588593931985,
+      "graph_ms_per_token": 10.137568747268233,
+      "warm_request_eager_ms": 13209.327600139659,
+      "warm_request_graph_ms": 11845.595299848355,
+      "cold_first_request_graph_ms": 11868.765899795108
+    },
+    {
+      "n_tokens": 128,
+      "tokens_match": true,
+      "eager_decode_ms": 3827.0696000545286,
+      "graph_decode_ms": 1298.117300204467,
+      "eager_ms_per_token": 29.898981250426004,
+      "graph_ms_per_token": 10.141541407847399,
+      "warm_request_eager_ms": 15023.860500077717,
+      "warm_request_graph_ms": 12494.908200227655,
+      "cold_first_request_graph_ms": 12518.078800174408
+    }
+  ],
+  "breakeven_tokens": 1.429727941797037,
+  "peak_memory_mib": 1681,
+  "note": "Exploratory WP6; prefill is synchronized canonical stepwise prefill; capture includes graph warmup/capture; no gate claim.",
+  "exit_code": 0
+}
