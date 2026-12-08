@@ -19,7 +19,7 @@ Artifact: `triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_c
 
 All three cases use `torch.randn` bf16 tensors with no checkpoint instantiated. `exact` means rel-L2 0 against the script's own `torch_chain` reference, not an independent numerical oracle. Timing is 30 warmups + 100 event-timed iterations, upper median, one run per width, reference arm always benched first; two significant digits only.
 
-Note: the 1.3B checkpoint has `use_short_conv=false`, q/k/v projections `[1024, 2048]` with `head_dim=256`, so its qkv width is **C=3072**; the adapter also installs a synthetic T8 identity conv (`[0,0,0,1]`), so this is a width match, not a 1.3B trained-conv measurement. The runtime `_head_dim()` port derives D per layer from `qkv_sizes[0] // n_head`; the arena drivers still allocate K=V=128 and the FLA chunk prefill is SMEM-limited at D=256, so this does **not** enable a 340M model-level runtime.
+Note: the 1.3B checkpoint has `use_short_conv=false`, q/k/v projections `[1024, 2048]` with `head_dim=256`, so its qkv width is **C=3072**; the adapter also installs a synthetic T8 identity conv (`[0,0,0,1]`), so this is a width match, not a 1.3B trained-conv measurement. The runtime `_head_dim()` port derives D per layer from `qkv_sizes[0] // n_head`; the arena drivers still allocate K=V=128 and the FLA chunk prefill is SMEM-limited at D=256, so this does **not** enable a 340M model-level runtime. The model-level fused-conv evidence (P4/P5/P6/E30 regression) uses the arena path; the dict-state fused branch has no separate artifact (same kernel call, different buffer source).
 
 ### 1.2 Session-level decode (adapter, D=256, E=1; n=6 paired)
 
