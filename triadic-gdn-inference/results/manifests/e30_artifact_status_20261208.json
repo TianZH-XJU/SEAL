@@ -202,12 +202,13 @@
     },
     {
       "path": "triadic-gdn-inference/results/manifests/e30_provenance.json",
-      "sha256": "437718cc5b87de945dc2ccd18a6f16fee6fcd8a37fd1d8790de9243787a7ae17",
-      "bytes": 1746,
-      "status": "current",
+      "sha256": "58c284618b168a9d55dc369566d9725e332afcfe692364f429069bc93fd39810",
+      "bytes": 5484,
+      "status": "current_at_generation",
       "run_id": null,
       "exit_code": 0,
-      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "note": "Snapshot of e30_provenance.json at sidecar generation; provenance may advance independently."
     },
     {
       "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",
