@@ -59,7 +59,7 @@ For steps **1, 2, 4, 8, 16**, compared graph_fused_conv vs fused_conv_eager:
 
 ## 4. Gate
 
-`p6_gate_derivation_v5_20261208_224416.json`:
+`p6_gate_derivation_v5_20261208_224416_pinned.json`:
 
 - primary CI lower **4.603 > 1.2**;
 - 50/50 correctness gate;
@@ -72,7 +72,7 @@ For steps **1, 2, 4, 8, 16**, compared graph_fused_conv vs fused_conv_eager:
 |---|---|---|
 | `p6_full_v5_20261208_224416.json` | `01a0997287b03020...` | 671,142 |
 | `p6_full_state_v5_20261208_224939.json` | `451a4458cda18245...` | 259,616 |
-| `p6_gate_derivation_v5_20261208_224416.json` | `72dbfe52ada4fa19...` | 1,693 |
+| `p6_gate_derivation_v5_20261208_224416_pinned.json` | `7035b74e2da33011...` | 2,331 |
 | `PHASE_II_P6_V5_PROTOCOL.md` | `ecf6b2ad859ec1ca...` | 2,919 |
 | `p6_end_to_end_system.py` | `2367a06acd5ec849...` | 20,187 |
 | `p6_full_state_correctness.py` | `ba8c89f3901c94ef...` | 9,183 |

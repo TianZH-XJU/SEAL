@@ -409,3 +409,5 @@ byte-reproducible from the committed builder and that the v5 gate generator is n
 ---
 
 *Read-only audit. This report is the only repository file written.*
+
+**Closure (HEAD `2f416e6`, 2026-12-08)**: M1/M2 **closed** — `p6_v5_manifest_v2.json` 10/10 worktree hashes verify, `p6_v5_provenance_v2.json` (self-hash `be791076…`) is exactly the committed `build_p6_v5_manifest_v2.py` (`5d92d3fa…`) output for the recorded build head/timestamps, and pinned `p6_gate_derivation.py` (`c33b4e0a…`) byte-identically reproduces `p6_gate_derivation_v5_20261208_224416_pinned.json` (`7035b74e…`); **final verdict PASS**.
