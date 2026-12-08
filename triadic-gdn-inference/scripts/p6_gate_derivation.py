@@ -43,6 +43,8 @@ def bootstrap_geo_ci(values, n_boot=10000, seed=20261205):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--artifact", type=Path, required=True)
+    ap.add_argument("--full-state", type=Path, default=None)
+    ap.add_argument("--protocol", type=Path, default=None)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     if args.out.exists():
@@ -64,6 +66,18 @@ def main() -> int:
     n = len(results)
     correctness = bool(chain_same == n and token_same == n and sha_same == n)
 
+    full_state = None
+    full_state_pass = True
+    if args.full_state is not None:
+        fs = json.loads(args.full_state.read_text(encoding="utf-8"))
+        full_state = {
+            "path": str(args.full_state),
+            "sha256": sha256(args.full_state),
+            "summary": fs.get("summary"),
+            "pass": bool(fs.get("summary", {}).get("all_pass")),
+        }
+        full_state_pass = full_state["pass"]
+
     # baseline-vs-fused disclosure
     rel_l2s = [r["graph_fused_conv"]["vs_baseline_first_logits"]["rel_l2"] for r in results]
     agreements = [r["graph_fused_conv"]["token_agreement"] for r in results]
@@ -75,8 +89,10 @@ def main() -> int:
         vals = [r[slow_arm]["decode_wall_ms_per_token"] / r[fast_arm]["decode_wall_ms_per_token"] for r in results]
         return bootstrap_geo_ci(vals)
 
+    schema = "p6_gate_derivation_v5" if args.full_state is not None else "p6_gate_derivation_v2"
     out = {
-        "schema": "p6_gate_derivation_v2",
+        "schema": schema,
+        "protocol_sha256": sha256(args.protocol) if args.protocol is not None else None,
         "source_artifact": str(args.artifact),
         "source_sha256": sha256(args.artifact),
         "rule": "PHASE_II_P6_AUTHORIZATION.md section 6 (frozen 2026-12-08T00:10:33Z)",
@@ -106,8 +122,9 @@ def main() -> int:
             "min_token_agreement": min(agreements),
             "n_token_divergent": sum(1 for a in agreements if a < 1.0),
         },
+        "full_state_gate": full_state,
         "total_loop_note": "descriptive only: prefill_ms is CPU-side unsynchronized; graph capture/restore setup is excluded from the timed decode loop.",
-        "verdict": "SYSTEM_GATE_SUPPORTED" if (numeric and correctness) else "GATE_12X_NOT_SUPPORTED",
+        "verdict": "SYSTEM_GATE_SUPPORTED" if (numeric and correctness and full_state_pass) else "GATE_12X_NOT_SUPPORTED",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2), encoding="utf-8")
