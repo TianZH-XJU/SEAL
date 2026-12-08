@@ -1,4 +1,4 @@
-> **NP UPDATE 2026-12-08 (P6-v4)**: Sections 7.5-15 are historical; see section 16 for current P2-P6 status. E27 graph-FAIL is retracted by E28.
+> **NP UPDATE 2026-12-08 (P6-v4/v5)**: Sections 7.5-15 are historical; see section 16 for current P2-P6 status. E27 graph-FAIL is retracted by E28.
 
 ﻿# SEAL 项目进展、研究思路、实验结果与潜在贡献（最新状态指导）
 
@@ -317,7 +317,7 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 
 
 
-## 16. P6-v4 status update (2026-12-08, NP)
+## 16. P6-v4/v5 status update (2026-12-08, NP)
 
 **Scope**: supersedes the Phase II rows in section 7.5; the body above is historical.
 
@@ -328,11 +328,11 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 | P3 Launch-Overhead | DONE (idle rerun) | p3_tpot_20261207_222007.json, 5.395x [5.313, 5.482], 50/50 exact |
 | P4 Small-Kernel Fusion | KERNEL DONE; n=50 pending | 18/18, 2.93x kernel, 1-seed smoke 1.088x |
 | P5 Three-way | DONE (v4/v5) | 1.035x/1.114x (v4), 1.044x/1.115x (v5); conv 1.068x |
-| P6 End-to-End | v4 CONFIRMATORY COMPLETE; five-role SIGN | p6_full_v4_20261208_081043.json, 4.838x [4.647, 5.024], gate SYSTEM_GATE_SUPPORTED, correctness 50/50 |
+| P6 End-to-End | **v5 ACTIVE; five-role SIGN** | p6_full_v5_20261208_224416.json, **4.774x [4.603, 4.940]**, full-state 5/5, gate SYSTEM_GATE_SUPPORTED, correctness 50/50; v4 4.838x historical for its legacy protocol |
 
-**P6 details**: authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; seeds 20263702-51; graph vs fused-conv 4.5105x [4.3434, 4.6743]; v1/v2/v3 exploratory only; gate derivation `p6_gate_derivation_v4b_20261208_082040.json`; manifest `e28_run_manifest.json` n=19.
+**P6 details**: v5 is the protocol-corrected active result (127-token prefill + 128th prompt token as first decode input; seeds 20264302-51; `p6_full_v5_20261208_224416.json`, `p6_full_state_v5_20261208_224939.json`, `p6_v5_manifest_v2.json`, `p6_v5_provenance_v2.json`; CA/EA/DA/RM/NP SIGN; paper updated). v4 authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; seeds 20263702-51; graph vs fused-conv 4.5105x [4.3434, 4.6743]; v1/v2/v3 exploratory only; gate derivation `p6_gate_derivation_v4b_20261208_082040.json`; manifest `e28_run_manifest.json` n=19.
 
-**Open**: none for P6; five-role signatures complete (DA/EA/RM/NP/CA SIGN), erratum applied, v4/manifest committed, paper claim activated.
+**Open**: v4/v5 closed; five-role v5 signatures complete; paper activated. Residual: cross-model runtime (blocked, not infeasible) and low-severity evidence-metadata hygiene.
 
 **Boundary**: Phase I operator 1.809x and model 1.026-1.033x remain paired; P6 ratio is not composed with them.
 
