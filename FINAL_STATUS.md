@@ -58,7 +58,7 @@ Historical E27 v1/v2 reports remain untouched.
 
 ## Closure checklist (all closed)
 - [x] P6 five-role sign-off (CA/EA/DA/RM red-line/NP) on the frozen authorization + adjudication (`PHASE_II_P6_AUTHORIZATION.md:102-110`)
-- [x] ��5 seed-range erratum: applied and documented in authorization ��9 with SHA sidecar (freeze statement and v4 use 20263702-51)
+- [x] §5 seed-range erratum: applied and documented in authorization §9 with SHA sidecar (freeze statement and v4 use 20263702-51)
 - [x] Paper: P6 claim activated as `SYSTEM_GATE_SUPPORTED`; T9 section added; claim boundary re-scoped (`main.tex:186`)
 - [x] Final PDF compile + page count + SHA256 (6 pages, 156,842 B, `A8B7160B...`)
 - [x] Commit + push E28/P6/E30 (artifacts, manifests, audits all tracked)
