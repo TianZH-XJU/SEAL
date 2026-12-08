@@ -24,5 +24,8 @@
     "PHASE_II_P6_V5_PROTOCOL.md": "ecf6b2ad859ec1ca316d85188bedd3ece0b5d09a574bec738d23b29db795e35e",
     "triadic-gdn-inference/scripts/p6_end_to_end_system.py": "2367a06acd5ec849e243583ec3ced735c208da06556e2181973df154a457535b",
     "triadic-gdn-inference/scripts/p6_full_state_correctness.py": "ba8c89f3901c94efb3447806f99d5b867f0e31bf5bce4e211ed77690c73d05e8"
-  }
+  },
+  "git_head_at_run": "ee1785517772cdc2f90554c92937cb269915f487",
+  "git_head_at_freeze": "464ea261bd220d61f29d6754a197c29816b63dbe",
+  "git_head_note": "v5 run used uncommitted v5 scripts; the artifact code_sha256 and manifest pin the exact script bytes. git_head_at_run is the nearest base commit; git_head_at_freeze is after committing the v5 files."
 }

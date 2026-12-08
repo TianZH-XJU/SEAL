@@ -1,7 +1,7 @@
 {
   "schema": "p6_v5_manifest_v1",
   "created_utc": "2026-12-08T14:50:29.316069+00:00",
-  "n_entries": 6,
+  "n_entries": 7,
   "entries": [
     {
       "path": "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v5_20261208_224416.json",
@@ -44,6 +44,13 @@
       "bytes": 9183,
       "status": "current",
       "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/p6_v5_provenance.json",
+      "sha256": "bb5e83f158ba4679a0105046a1602aea0a51a044b07a6d213bf636e011dac3ea",
+      "bytes": 2119,
+      "status": "current",
+      "kind": "provenance"
     }
   ]
 }
