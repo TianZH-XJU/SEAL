@@ -109,8 +109,8 @@
     },
     {
       "path": "triadic-gdn-inference/results/manifests/e30_provenance.json",
-      "sha256": "58c284618b168a9d55dc369566d9725e332afcfe692364f429069bc93fd39810",
-      "bytes": 5484,
+      "sha256": "78e84453e98cfb2e38d6ef942c9871ce9a67e53514cd385a9986f436cbaa3315",
+      "bytes": 5519,
       "status": "current",
       "blob_sha256": "9f8b8fe16bdebe4107c5f786c7ec1b20227540172a9eb135275fc3e5f283886b",
       "blob_bytes": 5403
@@ -186,8 +186,8 @@
     },
     {
       "path": "triadic-gdn-inference/results/manifests/e30_artifact_status_20261208.json",
-      "sha256": "cf42198cf0656aca3013fdd8d5f21f6adc168c7ad9f121145413855296d8f5c9",
-      "bytes": 14332,
+      "sha256": "cccb311acc4de7f3065817c31a77dc91e2b5402757a3feb1be434bfacef9c256",
+      "bytes": 14374,
       "status": "current",
       "kind": "annotation_sidecar",
       "blob_sha256": "095b5f3117b9c2460b70eb48d8549ca1dc49e37a9a749458dcea3b640f215e9c",

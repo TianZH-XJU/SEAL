@@ -201,16 +201,6 @@
       "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
     },
     {
-      "path": "triadic-gdn-inference/results/manifests/e30_provenance.json",
-      "sha256": "58c284618b168a9d55dc369566d9725e332afcfe692364f429069bc93fd39810",
-      "bytes": 5484,
-      "status": "current_at_generation",
-      "run_id": null,
-      "exit_code": 0,
-      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
-      "note": "Snapshot of e30_provenance.json at sidecar generation; provenance may advance independently."
-    },
-    {
       "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",
       "sha256": "a50ab93a40620999bd6d5467e0c86279a53e39303c8b8d51f7e97e192a01e6bc",
       "bytes": 5135,
@@ -311,6 +301,17 @@
       "cited_for": [
         "340M/Kestrel paired geomean and CIs"
       ]
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/e30_provenance.json",
+      "sha256": "c268d0ce0ff31e52ea9770f757ef66773bb1131c7e4a56d11e8f22cf9416ac4c",
+      "bytes": 5519,
+      "status": "metadata_snapshot",
+      "run_id": null,
+      "exit_code": null,
+      "note": "Snapshot of provenance at sidecar generation; authoritative current hash is in e30_run_manifest.json.",
+      "cited_for": []
     }
-  ]
+  ],
+  "scope_note": "Run/analysis artifacts only; e30_provenance.json and the manifest itself are hashed in e30_run_manifest.json."
 }

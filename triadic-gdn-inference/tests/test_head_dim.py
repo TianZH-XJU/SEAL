@@ -13,7 +13,7 @@ class _FakeAttn:
 
 
 def test_e4_head_dim_is_128():
-    assert _head_dim(_FakeAttn(512, 4)) == 128
+    assert _head_dim(_FakeAttn(1024, 8)) == 128
 
 
 def test_gdn340m_head_dim_is_256():
