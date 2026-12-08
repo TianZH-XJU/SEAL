@@ -1,8 +1,8 @@
 {
   "schema": "phase_iii_gdn340m_manifest_v2_provenance",
   "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 records CRLF where different",
-  "generated_utc": "2026-12-08T18:25:13.127126+00:00",
-  "git_head": "0ef0d6e46047f54b8cc71d5530772c702a599cbd",
+  "generated_utc": "2026-12-08T18:29:41.088461+00:00",
+  "git_head": "d3b39454a00ec012ea110d6667a7672cea18c6dc",
   "ckpt": "triadic-gdn-inference/checkpoints/gdn340m/model.safetensors",
   "ckpt_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
   "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",

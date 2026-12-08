@@ -61,11 +61,12 @@ def main() -> int:
     entries = []
     for p, kind in current + [(s, "script") for s in scripts]:
         rel = str(p.relative_to(ROOT)).replace("\\", "/")
-        e = {"path": rel, "sha256": sha(p), "bytes": p.stat().st_size,
+        e = {"path": rel, "sha256": sha(p), "bytes": len(_canon(p)),
              "status": "current", "kind": kind}
         w = wt(p)
         if w != e["sha256"]:
             e["worktree_sha256"] = w
+            e["worktree_bytes"] = p.stat().st_size
         entries.append(e)
     prov = {
         "schema": "phase_iii_gdn340m_manifest_v2_provenance",

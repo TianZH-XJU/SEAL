@@ -1,4 +1,4 @@
-"""Phase III WP5 gate derivation for GDN-340M."""
+﻿"""Phase III WP5 gate derivation for GDN-340M."""
 from __future__ import annotations
 
 import argparse
@@ -33,12 +33,25 @@ def main() -> int:
         raise SystemExit(f"full-state seed mismatch: {f_seeds}")
     if len(c_seeds) != 50 or len(f_seeds) != 5:
         raise SystemExit("expected 50 confirmatory and 5 full-state seeds")
+    if c.get("metadata", {}).get("n_tokens") != 16:
+        raise SystemExit("confirmatory n_tokens must be 16")
+    if c.get("metadata", {}).get("warmup_steps_per_arm") != 3:
+        raise SystemExit("confirmatory warmup_steps_per_arm must be 3")
+    if "aligned" not in str(c.get("metadata", {}).get("protocol", "")):
+        raise SystemExit("confirmatory protocol must be aligned")
+    if f.get("metadata", {}).get("capture_steps") != [1, 2, 4, 8, 16]:
+        raise SystemExit("full-state capture_steps must be [1,2,4,8,16]")
+    arms = ("baseline_two_pass", "fused_eager", "fused_conv_eager", "graph_fused_conv")
+    health = bool(c.get("pass") and all(
+        r[a].get("pointer_stable") and r[a].get("logits_finite")
+        for r in c.get("results", []) for a in arms
+    ))
     primary = c["aggregate"]["decode_tpot_ratio_vs_baseline"]["graph_fused_conv"]
     numeric = bool(primary["ci_lower"] > 1.2)
     correctness = bool(c["aggregate"].get("correctness_graph_vs_conv_all"))
     full = bool(f.get("summary", {}).get("all_pass"))
     out = {
-        "schema": "phase_iii_gdn340m_gate_v1",
+        "schema": "phase_iii_gdn340m_gate_v3",
         "protocol": {"path": str(args.protocol), "sha256": sha(args.protocol)},
         "confirmatory": {"path": str(args.confirmatory), "sha256": sha(args.confirmatory),
                          "run_id": c.get("metadata", {}).get("seeds")},
@@ -49,10 +62,15 @@ def main() -> int:
         "decode_tpot": primary,
         "correctness_gate": correctness,
         "full_state_gate": full,
-        "rule": "CI lower > 1.2 AND graph-vs-fused_conv correctness AND full-state 5/5",
-        "verdict": "SYSTEM_GATE_SUPPORTED" if (numeric and correctness and full) else "GATE_12X_NOT_SUPPORTED",
+        "health_gate": health,
+        "protocol_fields": {"n_tokens": c["metadata"].get("n_tokens"),
+                            "warmup_steps_per_arm": c["metadata"].get("warmup_steps_per_arm"),
+                            "aligned": "aligned" in str(c["metadata"].get("protocol", "")),
+                            "capture_steps": f["metadata"].get("capture_steps")},
+        "rule": "CI lower > 1.2 AND graph-vs-fused_conv correctness AND full-state 5/5 AND health/pointer/finite",
+        "verdict": "SYSTEM_GATE_SUPPORTED" if (numeric and correctness and full and health) else "GATE_12X_NOT_SUPPORTED",
     }
-    if not (numeric and correctness and full):
+    if not (numeric and correctness and full and health):
         # distinguish honest negative from inconclusive
         if primary["ci_upper"] < 1.2:
             out["verdict"] = "GATE_12X_NOT_SUPPORTED"
