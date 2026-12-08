@@ -2,7 +2,7 @@
 
 **Scope**: `submission/` at HEAD `bc81b96` (pre-tag v2.4); paper E35 + ACL 2027 review formatting; supplementary Phase III protocol.
 **Auditor**: package checklist (scripted + manual); no GPU rerun.
-**Verdict**: **CONDITIONAL PASS** — all repository/PDF/artifact checks pass; three external OpenReview actions remain user-side (Responsible NLP checklist, author profiles, service contributor).
+**Verdict**: **PASS (repository/PDF/artifact) + CONDITIONAL external** — all checks pass; five-role package sign complete (CA/EA/DA/RM at `5619e29`, NP at `2e35f25`); three OpenReview actions remain user-side (Responsible NLP checklist, author profiles, service contributor).
 
 ---
 
@@ -91,3 +91,15 @@ EA/RM package review found two precision issues; both were fixed and the PDFs re
 - Paper Limitations: “both studied checkpoints” clarified to “both quality-checked checkpoints (E4 and GDN-340M)”.
 
 Rebuilt hashes: main PDF 7 pages, 173,524 B, SHA256 `22ACA0E4...`; supplementary 2 pages, 83,328 B, SHA256 `1CF67CD6...`. Five-role re-sign at this final pin is required before tagging v2.4.
+
+## 9. Five-role package sign
+
+| Role | Report | Pin | Verdict |
+|---|---|---|---|
+| CA | `reviews/ca_acl_package_v2.4_20261209.md` | `5619e29` | SIGN |
+| EA | `reviews/ea_acl_package_v2.4_20261209.md` | `5619e29` | SIGN |
+| DA | `reviews/da_acl_package_v2.4_20261209.md` | `5619e29` | SIGN |
+| RM | `reviews/rm_acl_package_v2.4_20261209.md` | `5619e29` | SIGN |
+| NP | `reviews/np_acl_package_v2.4_20261209.md` | `2e35f25` | SIGN |
+
+The tag `v2.4` is created after this report update. External OpenReview actions are unchanged and listed in §6.

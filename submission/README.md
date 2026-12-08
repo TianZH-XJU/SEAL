@@ -4,6 +4,8 @@
 **Commit**: `5619e29` (PDF build; pre-tag v2.4)  
 **Status**: E28/E29/P6-v5 complete; E30 exploratory closed after a five-agent group audit (all five remediation rechecks PASS). P3 idle rerun 5.395x CI [5.313, 5.482]. P4 conv 2.93x kernel. P5 v4/v5 1.114x/1.115x. P6-v5 aligned confirmatory (five-role SIGN): **4.774x [4.603, 4.940]**, full-state 5/5, `SYSTEM_GATE_SUPPORTED`; P6-v4 4.838x remains historical for its legacy protocol. E30: cross-model operator/session evidence; INT8 Direction C stopped at the pre-registered logit-drift gate; no paper claim. v1.9 submitted PDF: 6 pages, 157,088 B, SHA256 `14552EA4...`.
 
+**ACL package audit v2.4 five-role SIGN** (CA/EA/DA/RM/NP; repository/PDF PASS; external OpenReview actions remain).
+
 **Phase III (E35, five-role SIGN)**: GDN-340M 2.621x [2.594, 2.650] and Kestrel 2.782x [2.748, 2.817] decode TPOT; PDF 7 pages, 173,524 B, SHA256 `22ACA0E4...` (ACL 2027 review mode, line numbers, Limitations section; supplementary `phase_iii_protocol.pdf` 2 pages, 83,328 B, SHA256 `1CF67CD6...`).
 
 ---

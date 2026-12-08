@@ -1,5 +1,7 @@
 ﻿# ACL Submission Package — Final Status Report
 
+> **ACL package audit v2.4 five-role SIGN** (CA/EA/DA/RM/NP; repository/PDF PASS; external OpenReview actions remain).
+
 > **Phase III branch update (2026-12-09)**: GDN-340M v6 real-checkpoint runtime is five-role SIGN at **2.621x decode TPOT [2.594, 2.650]** (median 2.605x), full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`; manifest v4 29/29 + 16 quarantine. **The paper draft now includes Phase III** (abstract, T9 transfer bullet, conclusion/limitations) under red-line amendment E35; E35 is five-role SIGN (CA/EA/DA/RM/NP); the Phase III claim is active. PDF: 7 pages, 173,524 B, SHA256 `22ACA0E4...` (ACL 2027 review mode, line numbers, Limitations; supplementary 2 pages, 83,328 B, SHA256 `1CF67CD6...`). GDN-340M WP6 v2 full matrix (L=128/512/1024, N=16/64/128) is complete (exploratory). Kestrel WP7 WP0–WP5 is a gate candidate at **2.782x [2.748, 2.817]** (median 2.745x), full-state 5/5, five-role SIGN (CA/EA/DA/RM/NP); Kestrel WP6 pending. See `E32_GDN340M_RUNTIME_EVIDENCE.md` and `E34_KESTREL_RUNTIME_EVIDENCE.md`.
 
 

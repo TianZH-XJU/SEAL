@@ -76,3 +76,25 @@ Re-verified at this pin: main PDF **7 pages / 173,524 B**; supplementary **2 pag
 Reason: 23,074 B is the `9609af5` source size; the `5619e29` Limitations edit adds 26 bytes, and both `paper/main.tex` and `submission/paper/main.tex` now measure **23,100 B** (SHA256 `03F14110682F3E0F0BA8509601124D46C7C3C179F3B0CBC4A2A6515D5309784F`, byte-identical). CA `:64`, EA `:45`, and DA `:91` already cite 23,100 B; §5’s other inventory rows reproduce.
 
 **Verdict: NP sign withheld on this one doc-only value.** No PDF rebuild, no result/manifest/checkpoint change; CA/EA/DA/RM are signed at `5619e29`. After `23,074` -> `23,100`, NP can append **SIGN** at the doc-stable pin.
+
+---
+
+## 7. Final sign at `2e35f25` — NP SIGN
+
+**Pin**: `2e35f250c012271f92b0463cd33aa3f804fa635b` (HEAD). Diff vs `0e45f58` is the one-line audit inventory fix (`reviews/package_audit_v2.4_20261209.md:58`: `23,074 B` -> `23,100 B`) plus the append-only DA §9 / NP §6 review sections; package files are unchanged. Working tree clean at audit start.
+
+| Check | Evidence | Result |
+|---|---|---|
+| Status metadata | `submission/README.md:7/:121/:127`, `FINAL_STATUS.md:3/:8/:68`, `submission/artifacts/TRACEABILITY_REPORT.md:4`, `submission/artifacts/ARTIFACT_DECLARATION.md:5` all cite main **7 pages / 173,524 B / `22ACA0E4...`** and supplementary **2 pages / 83,328 B / `1CF67CD6...`** (TRACE cites size/hash; page counts verified from `pdfinfo`) | PASS |
+| No stale values | No `173,502`, `6BEB560D`, `83,329`, or `4CD90815` in current non-review docs; `README.md:128` is the legitimate v2.2 `158,418` / `BAA7712A` history | PASS |
+| Commit pins | `submission/README.md:4` and `submission/artifacts/ARTIFACT_DECLARATION.md:4` = `5619e29` (PDF build) | PASS |
+| Package audit | `:32/:33` full hashes match the PDFs; `:58` now `23,100 B`; no stale inventory rows | PASS |
+| PDFs | `pdfinfo`: 7 pages, 173,524 B, A4; 2 pages, 83,328 B. SHA256 `22ACA0E4519F01BB78246EECC1FF83C1EF81F1BBD30A1A3B4C626BD9FCA075D5` / `1CF67CD652E105136973A319828F8FF35D81A34E95FD8EF598444CC987BE5A78`; `main.log:983` and `phase_iii_protocol.log:532` match | PASS |
+| Source sync | `paper/main.tex` ≡ `submission/paper/main.tex`, SHA256 `03F14110682F3E0F0BA8509601124D46C7C3C179F3B0CBC4A2A6515D5309784F`, 23,100 B | PASS |
+| Rendered content | PDF p.6 “both quality-checked checkpoints (E4 and GDN-340M)”; supplement p.2 Table 3 L128 `2.53–2.66`; stale `2.49–2.66` absent | PASS |
+| Tag | No `v2.4` tag; latest `v2.3-phase3-final` | PENDING (user-side) |
+| Responsible NLP checklist | `submission/artifacts/RESPONSIBLE_NLP_CHECKLIST.md` present (4,870 B), A1–E1 draft, closes with the OpenReview-transfer action | PASS |
+
+**Five-role status**: CA/EA/DA/RM are signed at `5619e29`; NP signs the doc-only delta at `2e35f25`. The v2.4 tag is now unblocked on the audit side and remains user-side; create it at `2e35f25` (or the final doc commit). No numeric, artifact, checkpoint, or PDF change.
+
+**Overall**: **NP SIGN (planning/status) for v2.4 at `2e35f25`.** All enumerated checks pass. Remaining actions are external: transfer the Responsible NLP checklist answers into OpenReview, complete all author profiles, and register the service contributor within 48 hours.
