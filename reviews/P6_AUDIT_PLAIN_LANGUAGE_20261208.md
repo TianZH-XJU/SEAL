@@ -192,4 +192,4 @@ E30 的跨模型 session 数据：
 - **P1 full-state 已补**：5 个新 seeds，step 1/2/4/8/16，full logits + 24 层完整 S/conv_hist，全部 SHA 相等、rel-L2/max-abs 0。
 - **P3 C5 已补**：3 个新 seeds，autoregressive isolation 3/3 PASS。
 - **v5 审计**：协议 PASS；统计 PASS（canonical LF v2 packaging）；full-state PASS；流程审计仅剩 CRLF/LF hash packaging，已在 v2 中改为 canonical LF 并验证 10/10 对应 Git blob，复检中。
-- **论文**：仍保留 v4 4.838×；v5 尚需五角色 sign 后才会替换为 4.774×。
+- **论文**：仍保留 v4 4.838×；v5 四项独立审计已 PASS，尚需五角色 sign 后才会替换为 4.774×。
