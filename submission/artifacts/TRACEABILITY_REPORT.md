@@ -1,8 +1,8 @@
 ﻿# Traceability Report �?`submission/paper/main.tex` Numeric Claims
 
 **Baseline commit**: `2c1bf77`  
-**Current HEAD**: `ccbac4e` (P6 v5 paper activated; PDF 157,088 B, SHA256 `14552EA4...`)  
-**Audit date**: 2026-12-08
+**Current HEAD**: `v2.2-phase3-paper` (E35 Phase III integrated; PDF 158,418 B, SHA256 `BAA7712A...`)  
+**Audit date**: 2026-12-09
 
 ---
 

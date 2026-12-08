@@ -67,6 +67,10 @@ Correctness: graph vs fused_conv_eager tokens, state-digest chain, first-logit S
 - protocol fields: n_tokens=16, warmup=6, static_input=true, aligned, capture_steps=[1,2,4,8,16];
 - verdict: **SYSTEM_GATE_SUPPORTED**.
 
+## 6b. WP6 exploratory (Kestrel)
+
+`kestrel_amortization_v2_20261209_043621.json`: L=128/512/1024 x N=16/64/128, 5 prompts/cell, tokens all match. Decode ratio 2.48-2.71; capture 20.6-23.8 ms; canonical stepwise prefill 4.05/16.50/32.66 s; warm-request graph saving only 0.25-0.32 s at N=16, so the request-level gain is prefill-bound. Breakeven 1.30-1.55 decode tokens. Exploratory, not gate-bearing.
+
 ## 7. Artifacts
 
 - `kestrel_confirmatory_50seed_20261209_034848.json` (+ `.log`)
@@ -80,6 +84,7 @@ Correctness: graph vs fused_conv_eager tokens, state-digest chain, first-logit S
 - `kestrel_isolation_20261209_034611.json`
 - `kestrel_full_state_wp3_20261209_034726.json`
 - `phase_iii_kestrel_manifest_v1.json` (21 entries, canonical LF; 1 quarantined, 1 superseded)
+- `kestrel_amortization_v2_20261209_043621.json` (WP6 exploratory)
 - `phase_iii_kestrel_manifest_v1_provenance.json`
 
 ## 8. Boundary
