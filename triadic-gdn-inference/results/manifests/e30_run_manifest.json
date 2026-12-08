@@ -112,8 +112,8 @@
       "sha256": "00f5dc3e5f39ff3749c388b45a4e79305ef6587f858d07318038ffcafaf9cfa0",
       "bytes": 4966,
       "status": "current",
-      "blob_sha256": null,
-      "blob_bytes": null
+      "blob_sha256": "23b6f20814ceb3969ad0b7cfa72de85674248a2612876f990f6a7565e47dae44",
+      "blob_bytes": 4869
     },
     {
       "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",
