@@ -44,7 +44,7 @@ The capture fails because the adapter builds the per-step token tensor with an u
 
 Artifact: `results/phase_ii/p7_int8/p7_int8_gemv_v4_*.json`
 
-| Layer | Shape | output rel-L2 | top-1 | speedup median | range (3 runs) |
+| Layer | Shape | output rel-L2 | top-1 | speedup median | range (3 in-process reps) |
 |---|---|---|---|---|---|
 | lm_head | 32000x1024 | 0.0083 | agree | **1.75x** | [1.71, 1.88] |
 | mlp_gate_up | 5632x1024 | 0.0083 | agree | 1.17x | [1.14, 1.18] |
