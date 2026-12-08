@@ -2,7 +2,7 @@
 
 **日期**: 2026-12-09  
 **基准**: `TianZH-XJU/SEAL` main / `v1.9` at `ba7ef977…`  
-**状态**: GDN-340M WP0–WP5 已完成（v6，五角色 SIGN），WP6 v2 全矩阵已完成（探索性）；Kestrel WP7 WP0–WP5 是 gate candidate（2.782× [2.748, 2.817]），五角色评审待完成；Kestrel WP6 待做；未改 v1.9 论文。
+**状态**: GDN-340M WP0–WP5 已完成（v6，五角色 SIGN），WP6 v2 全矩阵已完成（探索性）；Kestrel WP7 WP0–WP5 五角色 SIGN（2.782× [2.748, 2.817]）；E35 论文草稿评审待完成；Kestrel WP6 待做。
 
 ---
 
@@ -217,4 +217,4 @@ FLA/reference 只做语义 oracle，不混进四臂 speedup 分母。
 
 ## 下一步
 
-Kestrel WP6（L=128/512/1024）探索性；Kestrel 五角色评审通过后，再做 Phase III red-line amendment 与论文整合。GDN-340M / Kestrel 的 WP0–WP5 不再重跑。
+完成 E35 五角色评审；然后 Kestrel WP6（L=128/512/1024）探索性与 camera-ready 检查。GDN-340M / Kestrel 的 WP0–WP5 不再重跑。

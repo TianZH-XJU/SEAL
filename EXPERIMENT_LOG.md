@@ -508,7 +508,7 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 **Artifacts**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; `submission/artifacts/E34_KESTREL_RUNTIME_EVIDENCE.md`; `results/manifests/phase_iii_gdn340m_manifest_v4.json` (29 entries; 16 quarantined, 12 superseded); `results/manifests/phase_iii_kestrel_manifest_v1.json` (21 entries; 1 quarantined, 1 superseded); `gdn340m_gate_v6_20261209_031444.json`; `kestrel_gate_20261209_035626.json`; full-state v6/WP5; confirmatory v6/Kestrel; isolation/stress/amortization.
 
-**Boundary**: Two same-family D=256 checkpoints (GDN-340M, Kestrel); no "all linear-attention models" claim; no paper change; no composition with E4 4.774x, GDN-340M 2.621x, or Phase I 1.809x. Next: Kestrel WP6 (L=128/512/1024) exploratory; Phase III red-line amendment + paper integration only after the Kestrel five-role review. Direction C STOPPED.
+**Boundary**: Two same-family D=256 checkpoints (GDN-340M, Kestrel); no "all linear-attention models" claim; no paper change; no composition with E4 4.774x, GDN-340M 2.621x, or Phase I 1.809x. Next: E35 paper-draft five-role review; Kestrel WP6 (L=128/512/1024) exploratory; camera-ready checks. Direction C STOPPED.
 
 ## E31 - P6 v5 Aligned Prompt + Full-State Correctness (2026-12-08)
 

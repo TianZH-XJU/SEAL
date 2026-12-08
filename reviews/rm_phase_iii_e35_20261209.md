@@ -38,3 +38,13 @@ If the abstract/conclusion are intended to carry the scope, add `batch=1` and `F
 ## Sign-Off
 
 **No RM sign at `1976c44`.** E35 remains inert. Exact red-line issue: E35 (iv) scope is not stated in the Phase III paper text. Apply the text fix above and re-audit; if only this scope wording changes, no numeric/artifact re-audit or GPU run is required.
+
+## Recheck at `4a7f699` — scope PASS; E35 sign claim remains the blocker
+
+**Scope fix verified.** `paper/main.tex:187` now states `batch=1, FP32 adapter contract` in the Phase III T9 bullet; the post-T9 paragraph (`:192`) says “exploratory GDN-340M WP6 measurements show …”, satisfying E35 (iv) and (viii). `paper/main.tex` and `submission/paper/main.tex` are byte-identical (`70723d38…`, 22,136 B); the PDF is 7 pages, 158,712 B, SHA256 `2018cddd…` — all match the stated final state. Condition (iv) is therefore **PASS**.
+
+**Remaining exact red-line issue — E35 is claimed signed but is not.** `paper/ARTIFACT_DECLARATION.md:182` and `submission/artifacts/ARTIFACT_DECLARATION.md:221` say “E35 (five-role SIGN (CA/EA/DA/RM/NP))”. At the pinned HEAD the committed E35 reports are CA **WITHHOLD**, EA **BLOCKED**, NP **DOC FIX**, and this RM report **WITHHOLD**; there is no `da_phase_iii_e35` report. Concurrent working-tree re-audits add CA/EA/DA signs at `4a7f699`, but NP is still DOC FIX and this RM report withholds, so no five-role E35 sign exists; NP's re-pin independently flags the same label as HIGH. `submission/README.md:119`, `FINAL_STATUS.md:3`, and `RESEARCH_STATUS.md:1` still say the E35 review is pending. E35 is inert until all five sign (`PAPER_DRAFT.md:7`), so the artifact declarations falsely claim an E35 five-role sign and contradict the status docs.
+
+**Fix:** replace the E35 parenthetical in both artifact declarations with “five-role review pending” (as in `submission/README.md`), and re-audit only after CA/EA/DA/RM/NP E35 signatures exist at a common pin. The scope/text is otherwise ready; no rerun or numeric change.
+
+**No RM sign at `4a7f699`.** The scope blocker is closed; the false E35 five-role-sign claim is the remaining red-line issue. Once corrected, RM can sign the paper text without a rerun.

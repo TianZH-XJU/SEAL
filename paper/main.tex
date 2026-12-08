@@ -168,7 +168,7 @@ This is a \textbf{same-architecture-family case study}: the two-level bottleneck
     \item \textbf{Kestrel}: irodkin/GDN-340M-Kestrel, tied embeddings, different training data
 \end{itemize}
 
-The two-level bottleneck replicates across **three** of the four checkpoints (E4, gdn340m, and Kestrel) that satisfy the pre-registered \texttt{CROSS\_MODEL\_REPLICATED} rule (D$>$1.5; gdn340m and Kestrel additionally show top-2 kernel share $>$50\%). The 1.3B community checkpoint does **not** satisfy the rule on any side (fused D=1.051, two\_pass D=1.039, official D=0.997), and its high top-2 share (92.1--92.6\%) reflects a different execution structure rather than the same two-level bottleneck. We therefore report it as acceptance PASS, NLL PASS, and quality NON\_FLOOR, but not as bottleneck replication. We do not claim the bottleneck generalizes to other linear-attention families (RetNet, Mamba-2, etc.) or different hardware classes.
+The two-level bottleneck replicates across \textbf{three} of the four checkpoints (E4, gdn340m, and Kestrel) that satisfy the pre-registered \texttt{CROSS\_MODEL\_REPLICATED} rule (D$>$1.5; gdn340m and Kestrel additionally show top-2 kernel share $>$50\%). The 1.3B community checkpoint does \textbf{not} satisfy the rule on any side (fused D=1.051, two\_pass D=1.039, official D=0.997), and its high top-2 share (92.1--92.6\%) reflects a different execution structure rather than the same two-level bottleneck. We therefore report it as acceptance PASS, NLL PASS, and quality NON\_FLOOR, but not as bottleneck replication. We do not claim the bottleneck generalizes to other linear-attention families (RetNet, Mamba-2, etc.) or different hardware classes.
 
 \subsection{Quality Evaluation (T8)}
 

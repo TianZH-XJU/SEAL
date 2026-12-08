@@ -114,9 +114,9 @@ Audit reports are stored in:
 
 ---
 
-## Phase III Branch (not in paper yet)
+## Phase III (paper draft under E35)
 
-Branch `phase-iii-gdn340m` ports the four-arm runtime to a real D=256 GDN-340M checkpoint. WP5 v6 quiet confirmatory: **2.621x decode TPOT [2.594, 2.650]**, median 2.605x [2.564, 2.641], 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`; five-role SIGN (CA/EA/DA/RM/NP). Evidence: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; manifest `phase_iii_gdn340m_manifest_v4.json` (29 current, 16 quarantined, 12 superseded). Kestrel WP7: **2.782x [2.748, 2.817]**, 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`, five-role SIGN (CA/EA/DA/RM/NP); evidence `E34_KESTREL_RUNTIME_EVIDENCE.md`, manifest `phase_iii_kestrel_manifest_v1.json`. Phase III is now in the paper draft (abstract, T9 transfer bullet, conclusion/limitations) under red-line amendment E35; the E35 five-role review is pending, so the claim is not yet active. PDF draft: 7 pages, 158,674 B, SHA256 `5A860D0C...`.
+Branch `phase-iii-gdn340m` ports the four-arm runtime to a real D=256 GDN-340M checkpoint. WP5 v6 quiet confirmatory: **2.621x decode TPOT [2.594, 2.650]**, median 2.605x [2.564, 2.641], 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`; five-role SIGN (CA/EA/DA/RM/NP). Evidence: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; manifest `phase_iii_gdn340m_manifest_v4.json` (29 current, 16 quarantined, 12 superseded). Kestrel WP7: **2.782x [2.748, 2.817]**, 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`, five-role SIGN (CA/EA/DA/RM/NP); evidence `E34_KESTREL_RUNTIME_EVIDENCE.md`, manifest `phase_iii_kestrel_manifest_v1.json`. Phase III is now in the paper draft (abstract, T9 transfer bullet, conclusion/limitations) under red-line amendment E35; the E35 five-role review is pending, so the claim is not yet active. PDF draft: 7 pages, 158,418 B, SHA256 `BAA7712A...`.
 
 ---
 

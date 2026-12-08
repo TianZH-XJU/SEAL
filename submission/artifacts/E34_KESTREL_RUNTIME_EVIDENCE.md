@@ -86,6 +86,6 @@ Correctness: graph vs fused_conv_eager tokens, state-digest chain, first-logit S
 
 - Two same-family D=256 checkpoints only (GDN-340M and Kestrel); no "all linear-attention models" claim.
 - Do not compose 2.782× with E4 4.774×, GDN-340M 2.621×, or Phase I 1.809×.
-- No paper claim before the Kestrel five-role review and a Phase III red-line amendment.
+- Kestrel five-role SIGN complete; paper draft under E35 (E35 review pending).
 - Kestrel WP6 (L=128/512/1024) is exploratory and pending.
 - Direction C / INT8 remains STOPPED.

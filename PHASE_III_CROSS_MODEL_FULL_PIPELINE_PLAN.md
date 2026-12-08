@@ -1,6 +1,6 @@
 # Phase III — Cross-Model Full-Pipeline Runtime Validation
 
-**Status**: GDN-340M WP0–WP5 complete (v6, five-role SIGN), WP6 v2 full matrix complete (exploratory); Kestrel WP7 WP0–WP5 gate candidate 2.782x [2.748, 2.817], five-role review pending, Kestrel WP6 pending.  
+**Status**: GDN-340M WP0–WP5 complete (v6, five-role SIGN), WP6 v2 full matrix complete (exploratory); Kestrel WP7 WP0–WP5 five-role SIGN at 2.782x [2.748, 2.817]; E35 paper draft review pending; Kestrel WP6 pending.  
 **Baseline**: `TianZH-XJU/SEAL` main / `v1.9` at `ba7ef977240872fb49882d55ab48106b2dae6850`  
 **Scope**: real-checkpoint D=256 runtime port and four-arm full-pipeline comparison, starting with GDN-340M, then Kestrel.  
 **Non-goal**: making the E4 number larger, or claiming cross-model generality before a real checkpoint passes the same protocol.
@@ -327,7 +327,7 @@ After review and audit, commit without changing v1.9:
 - `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`
 - if GDN-340M passes: `PHASE_III_KESTREL_PROTOCOL.md` and E33 evidence
 
-**Immediate next action**: Kestrel WP6 (L=128/512/1024) exploratory; then Phase III red-line amendment and paper integration only after the Kestrel five-role review. Do not rerun WP0–WP5.
+**Immediate next action**: complete E35 five-role review, then Kestrel WP6 (L=128/512/1024) exploratory and camera-ready checks. Do not rerun WP0–WP5.
 
 ---
 

@@ -55,3 +55,20 @@ Numeric consistency across E33/E32/E34 is PASS; the status text above is the fai
 ## 5. Sign condition
 
 Apply 2.1–2.3 and §3, then recheck; no rerun or numeric/artifact change. §4 is a paper-text/PDF condition — confirm with RM/DA and recompile if applied. E35 remains pending, Kestrel WP6 exploratory, Direction C stopped.
+
+---
+
+## 6. Re-pin at `4a7f699` — paper fix closed; DOC FIX remains
+
+**Pin**: `4a7f699`. Current PDF: **7 pages, 158,712 B, SHA256 `2018CDDD9FDC52700C33B5631B61B6D4FA8A9C185EEB0530EACC4F12C7238655`**; this supersedes §1's 158,674 B/`5A860D0C...`. `paper/main.tex` and `submission/paper/main.tex` are identical. T9 now states `batch=1, FP32 adapter contract`; post-T9 says `exploratory GDN-340M WP6`; E35 conditions (iv)/(viii) are closed. Kestrel WP7 five-role SIGN now appears in the README/FINAL/ARTIFACT/TRACEABILITY/E33/E32/E34 status lines; `RESEARCH_STATUS.md:1` was already correct.
+
+**Remaining exact fixes**:
+
+1. **HIGH — false E35 sign label (regression).** `paper/ARTIFACT_DECLARATION.md:182` and `submission/artifacts/ARTIFACT_DECLARATION.md:221` say `E35 (five-role SIGN (CA/EA/DA/RM/NP))`. E35 is pending; this labels the Phase III paper claim active before E35 sign. Replace with `E35 (five-role review pending)`. Leave the preceding Kestrel WP7 `five-role SIGN` clause/row unchanged.
+2. **“Not in paper” headings still stale.** `submission/README.md:117`, `submission/artifacts/TRACEABILITY_REPORT.md:178`, `paper/ARTIFACT_DECLARATION.md:170`, `submission/artifacts/ARTIFACT_DECLARATION.md:212` — apply the §2.1 replacements. The `TRACEABILITY_REPORT.md:180` body is now correct (“active only after E35 five-role sign”); its heading is not.
+3. **WP7 still pending in two status docs.** `PHASE_III_CROSS_MODEL_FULL_PIPELINE_PLAN.md:3` and `PHASE_III_CROSS_MODEL_PLAIN_LANGUAGE.md:5` still say five-role review pending; change to `five-role SIGN (CA/EA/DA/RM/NP)` per §2.2. The other WP7 status lines are now SIGN.
+4. **Paper-integration/next-step text still stale.** `EXPERIMENT_LOG.md:511`, `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md:4`, `submission/artifacts/E34_KESTREL_RUNTIME_EVIDENCE.md:89`, `PHASE_III_CROSS_MODEL_FULL_PIPELINE_PLAN.md:330`, `PHASE_III_CROSS_MODEL_PLAIN_LANGUAGE.md:220` — apply the §2.3 replacements. The Kestrel review is done; E35 is the pending review.
+5. **PDF metadata still old.** `submission/README.md:119` and `FINAL_STATUS.md:3` say `158,674 B / 5A860D0C...`; change to `158,712 B / 2018CDDD...`. The §3 v1.9-vs-E35 labels and version-history entry still need the new numbers; the artifact/traceability headers still need the E35 addendum label.
+6. **P6 stale text remains.** `PAPER_DRAFT.md:5` (`P6 gate pending sign-off`) and `:115` (`pending five-role sign-off and not asserted in this draft`); apply §4 bullet 2.
+
+**Verdict: DOC FIX remains — no NP sign at `4a7f699`.** Fix 1–4 (and 5–6 for exact metadata/version consistency), then recheck. No rerun or numeric/artifact change.

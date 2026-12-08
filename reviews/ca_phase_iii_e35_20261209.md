@@ -20,3 +20,21 @@
 **Secondary text fix:** `paper/main.tex:171` uses Markdown bold (`**three**`, `**not**`), which renders literally in the PDF (page 3). Use `\textbf{three}` / `\textbf{not}`. This is a presentation defect, not the red-line blocker, but should be fixed before submission.
 
 **Status:** no five-role E35 sign set exists at this pin; E35 remains inert and no CA sign is given for paper integration at `1976c44`.
+
+---
+
+## Re-audit at `4a7f699` — **SIGN (CA)**
+
+**Pin**: `4a7f69978da6cd7998ee4d11905e46b46fe04092` (`main`); working tree clean at audit start (concurrent role re-audits are outside this verdict). **Verdict: SIGN (CA) for E35 paper integration.** The `1976c44` WITHHOLD above is superseded by the E35 (iv) text fix in `6f10cc1`/`dfe3fd0`/`4a7f699`; no numeric, gate, manifest, or artifact change occurred.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Copies, abstract, sections | **PASS** — both `main.tex` are 22,136 B, SHA256 `70723d383886d222…` (byte-identical). Abstract remains **230** words (224 whitespace tokens; six `---` breaks). T9 P6 D=256 bullet `:187` now includes `batch=1, FP32 adapter contract`; post-T9 `:192` says “exploratory GDN-340M WP6 measurements”; Discussion `:194`, limitations `:197`, Conclusion `:219` all present; LaTeX structure compiles cleanly. |
+| 2 | Numbers vs E32/E34/E31 | **PASS** — GDN-340M `2.621092 [2.593837, 2.650437]`, median `2.604731 [2.564496, 2.641127]`; Kestrel `2.781564 [2.748161, 2.817290]`, median `2.744660 [2.703641, 2.806248]`; E4 `4.774115 [4.602606, 4.939554]`, decomposition `4.336/1.058/1.041`, total-loop `3.824`; `1.809`, `1.032653`, `1.026383` unchanged. GDN v6, Kestrel WP5, and P6 v5 gates remain `SYSTEM_GATE_SUPPORTED`; both full-state summaries are 5/5 with rel-L2 0.0. |
+| 3 | E35 (i)–(viii) scope | **PASS** — two same-family D=256 checkpoints, reported separately and never pooled; no composition with E4 4.774 or Phase I 1.809; Kestrel tied embeddings + independent checkpoint disclosed; 50/50 correctness and 5/5 full-state at steps 1/2/4/8/16; batch=1, 16-token greedy, aligned 127+1, 6 pre-timed steps + static input, RTX 3050 Ti, FP32 adapter contract now stated; E4 BF16 remains clearly separate; prefill caveat retained. |
+| 4 | E35 amendment / red line #8 | **PASS** — `PAPER_DRAFT.md:7` values match the gates and all eight conditions are now met by the paper text; the amendment remains correctly marked inert until CA/EA/DA/RM/NP sign. Red line #8 (`PAPER_DRAFT.md:9`) admits the E35 Phase III results with their own pre-registration/five-role chain. This is a CA sign only; E35 remains inert until EA/DA/RM/NP also sign at this pin. |
+| 5 | PDF, logs, evidence docs | **PASS** — `submission/paper/main.pdf` is **7 pages, 158,712 B**, SHA256 `2018cddd9fdc52700c33b5631b61b6d4fa8a9c185eeb0530eacc4f12c7238655` (matches `2018CDDD…`); `main.log:976` says “Output written … (7 pages, 158712 bytes)”; no LaTeX errors. `E34_KESTREL_RUNTIME_EVIDENCE.md:4` now says five-role SIGN, `E32_GDN340M_RUNTIME_EVIDENCE.md:107` matches, and `TRACEABILITY_REPORT.md:180` no longer says “No Phase III number appears in `main.tex`”. |
+
+**Non-blocking copyedit (unchanged):** `paper/main.tex:171` still contains literal Markdown bold (`**three**`, `**not**`), visible on PDF page 3. It affects presentation only, not any E35 condition or numeric claim; replace with `\textbf{three}` / `\textbf{not}` before camera-ready.
+
+**Sign-off:** CA signs the E35 paper integration at `4a7f699`. No rerun, GPU, or artifact change is required. E35 remains inert until the remaining E35 roles re-audit and sign.

@@ -1,7 +1,7 @@
 ﻿# E32 — GDN-340M Full-Pipeline Runtime Evidence (Phase III)
 
 **Date**: 2026-12-09  
-**Status**: WP5 v6 gate candidate; five-role SIGN (CA/EA/DA/RM/NP); paper integration pending red-line amendment; v1–v5 quarantined.  
+**Status**: WP5 v6 gate candidate; five-role SIGN (CA/EA/DA/RM/NP); paper draft under E35 (E35 review pending); v1–v5 quarantined.  
 **Branch**: `phase-iii-gdn340m`  
 **Checkpoint**: `gdn340m/model.safetensors`, SHA256 `57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551` (1,598,174,184 B)  
 **Scope**: GDN-340M H=4, D=256, E=1, C=3072, 24 layers, conv_size=4, batch=1, FP32 adapter contract, RTX 3050 Ti Laptop 4GB.
