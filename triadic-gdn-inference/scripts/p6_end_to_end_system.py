@@ -353,7 +353,7 @@ def write_summary(out: Path, args, results, elapsed, status):
             "cross_arm_top1_agree_step0": all(
                 all(r[a]["vs_baseline_first_logits"]["top1_agree"] for a in ARMS) for r in results
             ),
-            "total_loop_note": "approximate: prefill_ms is CPU-side unsynchronized and the restore-prefill tail is included; use decode TPOT as the primary gate metric",
+            "total_loop_note": "approximate: prefill_ms is CPU-side unsynchronized; graph capture/restore setup is excluded from the timed decode loop; use decode TPOT as the primary gate metric",
             "cross_arm_decode_tpot": cross,
             "gate_primary_arm": "graph_fused_conv",
             "gate_primary_ci_lower": arms["graph_fused_conv"]["ci_lower"],
@@ -368,6 +368,7 @@ def write_summary(out: Path, args, results, elapsed, status):
                 and all(
                     r["graph_fused_conv"]["state_chain"] == r["fused_conv_eager"]["state_chain"]
                     and r["graph_fused_conv"]["generated"] == r["fused_conv_eager"]["generated"]
+                    and r["graph_fused_conv"]["first_logit_sha256"] == r["fused_conv_eager"]["first_logit_sha256"]
                     for r in results
                 )
             ),
