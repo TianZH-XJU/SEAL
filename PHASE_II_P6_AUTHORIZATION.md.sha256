@@ -1,1 +1,4 @@
-bce9e48cb9b0f4055c6ae04887ea6a351351d8a2d9a4a56e3c98fe3bc38c3be5  PHASE_II_P6_AUTHORIZATION.md
+# SHA256 of the frozen P6 authorization (canonical LF-normalized content)
+# Verify with: python -c "import hashlib,pathlib; b=pathlib.Path('PHASE_II_P6_AUTHORIZATION.md').read_bytes().replace(b'\r\n',b'\n'); print(hashlib.sha256(b).hexdigest())"
+fd6cd6448cd184320ab842b3ecb41956f43505d7caceeda7ef70277d1ba46728  canonical-lf
+fd6cd6448cd184320ab842b3ecb41956f43505d7caceeda7ef70277d1ba46728  worktree-file-as-is

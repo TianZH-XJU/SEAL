@@ -92,15 +92,15 @@ edited after the v4 run to correct §5's seed range from 20263602-20263651
 (a copy error) to 20263702-20263751. The freeze statement at 00:10:33Z already
 named 20263702-20263751 and the v4 artifact uses 20263702-20263751, so the
 substantive rule did not change; only the inconsistent §5 line was corrected.
-The current file SHA256 is recorded below. Roles are asked to acknowledge this
-erratum in section 8.
+The SHA256 of the committed blob and of the worktree file are recorded in
+`PHASE_II_P6_AUTHORIZATION.md.sha256`. Roles are asked to acknowledge this erratum in section 8.
 
 ## 8. Sign-off
 
 | Role | Verdict | Report |
 |------|---------|--------|
 | CA | CONDITIONAL SIGN (HIGH-1/2 closed; §5 errata acknowledged) | `reviews/ca_e28_graph_p4_20261208.md` |
-| EA | CONDITIONAL (technical PASS; aggregation fixes closed in derivation v2) | `reviews/ea_e28_graph_p4_20261208.md` |
+| EA | SIGN (technical PASS; residuals closed) | `reviews/ea_e28_graph_p4_20261208.md` |
 | DA | SIGN | `reviews/da_e28_graph_p4_20261208.md` |
 | RM | CONDITIONAL (C1-C6 applied; re-check in flight) | `reviews/rm_e28_redline_p6_20261208.md` |
 | NP | CONDITIONAL (manifest/docs synced; commit + erratum pending) | `reviews/np_e28_plan_20261208.md` |

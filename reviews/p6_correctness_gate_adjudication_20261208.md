@@ -60,7 +60,7 @@ disclosures printed in the paper.
 | Role | Verdict | Date |
 |------|---------|------|
 | CA | CONDITIONAL SIGN (HIGH-1/2 closed) | 2026-12-08 |
-| EA | CONDITIONAL (technical PASS; aggregation fixes closed in derivation v2) | 2026-12-08 |
+| EA | SIGN | 2026-12-08 |
 | DA | SIGN | 2026-12-08 |
 | RM | CONDITIONAL (C1-C6 applied) | 2026-12-08 |
 | NP | CONDITIONAL (manifest/docs synced) | 2026-12-08 |
