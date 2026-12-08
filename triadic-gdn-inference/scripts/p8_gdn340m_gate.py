@@ -42,10 +42,13 @@ def main() -> int:
     if f.get("metadata", {}).get("capture_steps") != [1, 2, 4, 8, 16]:
         raise SystemExit("full-state capture_steps must be [1,2,4,8,16]")
     arms = ("baseline_two_pass", "fused_eager", "fused_conv_eager", "graph_fused_conv")
-    health = bool(c.get("pass") and all(
-        r[a].get("pointer_stable") and r[a].get("logits_finite")
-        for r in c.get("results", []) for a in arms
-    ))
+    ckpt_ok = c.get("metadata", {}).get("ckpt_sha256") == f.get("metadata", {}).get("ckpt_sha256")
+    health = bool(c.get("pass") and c.get("exit_code") == 0 and f.get("exit_code") == 0
+                  and c.get("n_seeds_completed") == 50
+                  and all(r[a].get("pointer_stable") and r[a].get("logits_finite")
+                          and r[a].get("all_steps_finite")
+                          for r in c.get("results", []) for a in arms)
+                  and ckpt_ok)
     primary = c["aggregate"]["decode_tpot_ratio_vs_baseline"]["graph_fused_conv"]
     numeric = bool(primary["ci_lower"] > 1.2)
     correctness = bool(c["aggregate"].get("correctness_graph_vs_conv_all"))
@@ -66,7 +69,11 @@ def main() -> int:
         "protocol_fields": {"n_tokens": c["metadata"].get("n_tokens"),
                             "warmup_steps_per_arm": c["metadata"].get("warmup_steps_per_arm"),
                             "aligned": "aligned" in str(c["metadata"].get("protocol", "")),
-                            "capture_steps": f["metadata"].get("capture_steps")},
+                            "capture_steps": f["metadata"].get("capture_steps"),
+                            "confirmatory_exit_code": c.get("exit_code"),
+                            "full_state_exit_code": f.get("exit_code"),
+                            "n_seeds": c.get("n_seeds_completed"),
+                            "ckpt_sha_match": ckpt_ok},
         "rule": "CI lower > 1.2 AND graph-vs-fused_conv correctness AND full-state 5/5 AND health/pointer/finite",
         "verdict": "SYSTEM_GATE_SUPPORTED" if (numeric and correctness and full and health) else "GATE_12X_NOT_SUPPORTED",
     }

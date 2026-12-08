@@ -51,15 +51,17 @@ def sha_tensor(t: torch.Tensor) -> str:
     return hashlib.sha256(a.numpy().tobytes()).hexdigest()
 
 
-def state_digest(sess: GDN340MArenaSession) -> str:
+def state_digest(sess: GDN340MArenaSession) -> tuple[str, bool]:
     parts = []
+    finite = True
     for i in range(len(sess.gpt.transformer.h)):
         buf = sess.arena.get_layer(i)
         S = buf.S.detach().float()
         C = buf.conv_hist.detach().float()
+        finite = finite and bool(torch.isfinite(S).all().item() and torch.isfinite(C).all().item())
         parts.append(torch.stack([S.norm(), S.mean(), S.max(), S.min(),
                                   C.norm(), C.mean(), C.max(), C.min()]))
-    return sha_tensor(torch.cat(parts))
+    return sha_tensor(torch.cat(parts)), finite
 
 
 def capture(sess, cache, token):
@@ -98,7 +100,8 @@ def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
     wall, gpu, gen = [], [], []
     first_logits = None
     first_sha = None
-    chain = [state_digest(sess)]
+    chain = [state_digest(sess)[0]]
+    all_steps_finite = True
     with torch.no_grad():
         for step in range(n_tokens):
             t0 = time.perf_counter()
@@ -115,6 +118,7 @@ def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
             e_ev.record()
             torch.cuda.synchronize()
             t1 = time.perf_counter()
+            all_steps_finite = all_steps_finite and bool(torch.isfinite(logits).all().item())
             cur = int(nxt.item())
             gen.append(cur)
             wall.append((t1 - t0) * 1000.0)
@@ -122,7 +126,9 @@ def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
             if first_logits is None:
                 first_logits = logits.detach().clone()
                 first_sha = sha_tensor(first_logits)
-            chain.append(state_digest(sess))
+            sd, sf = state_digest(sess)
+            all_steps_finite = all_steps_finite and sf
+            chain.append(sd)
     wall.sort(); gpu.sort()
     out = {
         "arm": arm,
@@ -135,6 +141,7 @@ def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
         "state_chain": chain,
         "pointer_stable": sess.arena.pointer_stable(),
         "logits_finite": bool(torch.isfinite(first_logits).all().item()),
+        "all_steps_finite": bool(all_steps_finite),
         "graph_capture": bool(use_graph),
     }
     del sess
@@ -159,7 +166,7 @@ def bootstrap_geo_ci(vals, n_boot=10000, seed=20261205):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=Path, default=ROOT / "triadic-gdn-inference/checkpoints/gdn340m/model.safetensors")
-    ap.add_argument("--seeds", type=int, nargs="+", default=list(range(20265002, 20265007)))
+    ap.add_argument("--seeds", type=int, nargs="+", default=list(range(20265602, 20265652)))
     ap.add_argument("--n-tokens", type=int, default=16)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
@@ -223,7 +230,7 @@ def main() -> int:
     }
     out["pass"] = bool(
         out["aggregate"]["correctness_graph_vs_conv_all"]
-        and all(r[a]["pointer_stable"] and r[a]["logits_finite"]
+        and all(r[a]["pointer_stable"] and r[a]["logits_finite"] and r[a]["all_steps_finite"]
                 for r in results for a in ARMS)
     )
     if not out["pass"]:
