@@ -490,6 +490,24 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 **Red lines**: no paper gate-flip claim until the five-role chain signs; Phase I operator (1.809x) and model (1.026-1.033x) numbers remain paired; v1/v2/v3 are exploratory only.
 
+## E33 - Phase III GDN-340M Full-Pipeline Runtime (2026-12-09)
+
+**Status**: WP0-WP6 evidence complete; GDN-340M gate `SYSTEM_GATE_SUPPORTED`; five-role review in progress. Branch `phase-iii-gdn340m`.
+
+**Checkpoint**: GDN-340M `57845cde...e41551`, H=4/D=256/E=1/C=3072/24 layers/conv4, real checkpoint.
+
+**WP0/WP1**: geometry/mapping pass; 20/20 pytest; canonical stepwise FP32 prefill deterministic; four named arms initial state hashes equal; official FLA `fused_recurrent` parity max logits rel-L2 1.83e-6, 24-state 9.46e-7, conv 5.85e-7, top-1 100%.
+
+**WP2/WP3**: aligned arena smoke graph vs eager exact; 200-step stress finite/pointer-stable; C0/C2 isolation pass; full-state v2 5/5 seeds at steps 1/2/4/8/16, full logits/S/conv rel-L2 0.
+
+**WP5 v2**: 50 new seeds 20265402-51; graph **2.929x [2.875,2.989]**; fused_conv 1.137x [1.107,1.168]; fused 1.063x [1.038,1.087]; correctness 50/50; gate `SYSTEM_GATE_SUPPORTED` (CI lower 2.875 > 1.2 + full-state 5/5). v1 pre-fix artifacts quarantined.
+
+**WP6 exploratory**: capture 23.2 ms; prefill 11.2 s (stepwise); graph warm request N=16 11.36 s vs eager 11.80 s; breakeven 1.43 tokens.
+
+**Artifacts**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; `results/manifests/phase_iii_gdn340m_manifest_v2.json` (25 entries, canonical LF); `gdn340m_gate_v2_20261209_020847.json`; full-state v2; confirmatory v2; isolation/stress/amortization.
+
+**Boundary**: GDN-340M only; no Kestrel/cross-model claim; no paper change; no composition with E4 4.774x or Phase I 1.809x. Direction C STOPPED.
+
 ## E31 - P6 v5 Aligned Prompt + Full-State Correctness (2026-12-08)
 
 **Status**: confirmatory run complete; `SYSTEM_GATE_SUPPORTED`; protocol/stats/full-state/process audits PASS; five-role SIGN (CA/EA/DA/RM/NP).
