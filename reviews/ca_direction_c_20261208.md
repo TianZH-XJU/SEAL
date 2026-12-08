@@ -506,3 +506,41 @@ The remaining blockers are documentary, not experimental: E30 §3 line 86 still 
 The two HIGH document blockers are fixed: E30 now cites the self-describing NLL v3, the Permitted GEMV claim matches the stable v3 table, the 1.3B caveat is correct, and the manifest has status flags. The v3 GEMV/NLL/paired/graph evidence and the Direction C stop are sound. The package is **not yet SIGN-clean** for two artifact-integrity reasons: the provenance sidecar still hashes the pre-v3 scripts and the old `c158feb` head, and the manifest labels the invalid 64-token NLL `current` while leaving the 16-token model artifact only partially represented. Fix the provenance sidecar and the two status entries (plus the EA `5342990` addendum), and the CA sign becomes unconditional. Until then: **CONDITIONAL**.
 
 *Final CA verdict appended; no source or artifact was modified.*
+
+---
+
+# FINAL CA VERDICT — post-`9dab064` (v4)
+
+**Date**: 2026-12-08 (after the v4 fixes, local UTC+8)
+**Commit**: `9dab064` (`E30 v4: corrected schemas, v4 GEMV/NLL + paired v2 analysis, refreshed provenance (current hashes), manifest 21 entries`)
+**Verdict**: **CONDITIONAL** — the v4 artifacts and provenance are clean and the stop evidence is sound, but the v4 GEMV numbers have not been carried into the E30 claim boundary/status/log, and the manifest hash for the analysis script is stale. Both are documentation/integrity fixes; no re-runs are required.
+
+## 1. Verified clean in `9dab064`
+
+- **Provenance**: `e30_provenance.json` schema `e30_provenance_v3`; `git_head_at_generation=5342990`; `ckpt_sha256=295ecd66…`; current script hashes match the files: `p7_int8_gemv.py 88ab0eff…`, `p7_int8_nll.py 561044a4…`, `analyze_cross_model_session.py c6e4c609…`.
+- **Manifest statuses**: `p7_int8_nll64 → invalid_off_by_one`; `p7_int8_model_152734 → timing_valid_nll_invalid`; v3 GEMV/NLL `superseded_by_v4`; v4 GEMV/NLL, paired v2, provenance, analysis script `current`; nll16 absent; graph `_152829`/`_152921` invalid; `_152953` exploratory_valid; n=2 sessions superseded_by_n6.
+- **v4 GEMV** (`p7_int8_gemv_v4_20261208_162904.json`, schema `p7_int8_gemv_v4`): lm_head **1.7467x [1.7129,1.8806]**; gate_up 1.1667x [1.1396,1.1847]; down 1.2157x [1.1961,1.6154]; qkv 0.9259x [0.9259,0.9265]; o_proj 0.7959x [0.6670,0.8817]; gate 0.7451x [0.7072,0.7600]. E30 §2.1 matches.
+- **v4 NLL** (`p7_int8_nll_v4_20261208_162910.json`, schema `p7_int8_nll_v4`): 1024 tokens; delta +0.0006756; CI [−0.0029278,+0.0042025]; tokenizer SHA `8eea70c4…`; 1024 per-token deltas; bootstrap seed/method; margin provenance; first-call drift 0.005562; gate false. E30 §2.2 matches.
+- **Paired v2** (`p6x_paired_analysis_v2_20261208_163140.json`, ASCII, relative path in `analyze_cross_model_session.py`): 340M 1.07947 [1.02757,1.12992]; Kestrel 1.03855 [0.98997,1.07711]; 1/6 regressions each. E30 §1.2 matches.
+- **E30 caveats**: §1.2 upper-median/FP32-stepwise note; §1.1 1.3B `use_short_conv=false` caveat; §2.2 token-level CI caveat and lm_head-only drift provenance. Good.
+
+## 2. Exact remaining blockers
+
+1. **E30 §3 Permitted line 87 still carries the superseded v3 GEMV numbers (HIGH, claim boundary).** It says "stable **1.73x [1.70,1.82]** on lm_head only; the other E4 shapes are **0.60-1.04x**." The v4 table immediately above (and `p7_int8_gemv_v4_20261208_162904.json`) says lm_head **1.75x [1.71,1.88]** and the other shapes **0.75-1.22x** (unstable). The Permitted section is the claim boundary; it must be updated to the v4 numbers before any citation.
+2. **`EXPERIMENT_LOG.md:502` and `FINAL_STATUS.md:70` still carry the v3 numbers (HIGH, status consistency).** Both say lm_head 1.73x [1.70,1.82] and other shapes 0.60-1.04x. Update them to the v4 stable/honest range (lm_head 1.75x [1.71,1.88]; other shapes 0.75-1.22x unstable), or explicitly mark the v3 lines superseded. A reader using `FINAL_STATUS.md` currently gets a range that contradicts the v4 artifact.
+3. **Manifest hash for `analyze_cross_model_session.py` is stale (HIGH, artifact integrity).** The manifest entry is `sha256=7ceafe4c…`, `bytes=1154`, `status=current`; the committed v2 script is `c6e4c609…`, `1356` bytes (the provenance has the correct hash). Update the manifest hash/bytes and re-verify 21/21 entries. This is the only hash mismatch among the 21 entries.
+4. **EA review refresh (governance, MEDIUM).** `reviews/ea_direction_c_20261208.md` §7 is still the pre-`9dab064` text (stale provenance, `nll64` current, v3 schemas). The v4 commit closes those; add a `9dab064` addendum before the five-role chain is complete. This is not a CA evidence blocker but the EA sign-off is not yet for the v4 package.
+
+## 3. Lower-priority disclosures (not blockers once §2 is fixed)
+
+- E30 §4 line 99 still says the artifacts have no ckpt/git SHA; `e30_provenance.json` now has them. The individual artifacts still lack `exit_code`; state that precisely.
+- The v1/v2/v3 superseded artifacts remain in the manifest with correct statuses; that is fine, but a reader should use only the `current` v4 entries.
+- `p7_int8_nll64` is `invalid_off_by_one`; E30 §2.4's 0.91x and §2.2's 0.0065 are taken from it. If those timing/logits values are retained, give them a `timing_valid_nll_invalid`/logits-valid scope or cite a timing-only extraction; otherwise use only the 0.98x/0.0057 from the model artifact. This is a provenance-scope issue, not a numerical one.
+- The v4 GEMV table's `mlp_gate_up`/`mlp_down` gains (1.17x/1.22x) are numerically present but the same-run ranges are narrow only for gate_up and wide for down; keep the "unstable" qualifier and do not turn them into a general model-level claim. Only lm_head is a stable sizable operator gain.
+- The obsolete `p7_int8_gemv.py` duplicate `deq_err` line and the `p7_int8_nll.py` "pre-registered" wording are cleanup; the v4 artifacts/schemas are correct.
+
+## 4. Final statement
+
+**CONDITIONAL (not SIGN).** The v4 evidence, schemas, provenance, paired analysis, and stop verdict are clean, and the two prior HIGH document blockers are fixed in the v4 table/NLL citation. The package is not yet SIGN-clean because the **v4 GEMV numbers are not propagated to the claim boundary/status/log** (`E30:87`, `EXPERIMENT_LOG:502`, `FINAL_STATUS:70` still say 1.73x/0.60-1.04x), and the **manifest hash for `analyze_cross_model_session.py` is stale** (`7ceafe4c…/1154` vs `c6e4c609…/1356`). Fix those three v3 references and the one manifest hash, add the EA `9dab064` addendum, and the CA sign becomes unconditional. Until then: **CONDITIONAL**.
+
+*Final CA verdict appended; no source or artifact was modified.*

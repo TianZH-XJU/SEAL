@@ -65,7 +65,6 @@ def main():
             t_int8 = bench(lambda: int8_gemv(x, q, s, block_n=16, block_k=256))
             reps.append({"bf16_ms": t_bf16, "int8_ms": t_int8, "speedup": t_bf16 / t_int8 if t_int8 > 0 else 0.0})
         deq_err = cmp(w_deq, w_bf16)
-        deq_err = cmp(w_deq, w_bf16)
         speeds = sorted(r["speedup"] for r in reps)
         case = {"name": name, "N": N, "K": K,
                 "out_rel_l2": c["rel_l2"], "out_max_abs": c["max_abs"],

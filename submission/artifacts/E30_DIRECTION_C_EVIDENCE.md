@@ -49,7 +49,7 @@ Artifact: `results/phase_ii/p7_int8/p7_int8_gemv_v4_*.json`
 | o_proj | 1024x1024 | 0.0084 | agree | 0.80x | [0.67, 0.88] |
 | gate (below model threshold) | 168x1024 | 0.0083 | agree | 0.75x | [0.71, 0.76] |
 
-Per-output-channel symmetric INT8; FP32 accumulation; on-the-fly dequant. **Only `lm_head` is a stable, sizable gain (~1.7x); the other shapes are unstable across runs and range 0.75-1.22x.** v1-v3 block_n=8 or single-run numbers are superseded and not used.
+Per-output-channel symmetric INT8; FP32 accumulation; on-the-fly dequant. **lm_head is the largest and most run-stable gain (~1.75x).** gate_up/down were >1 in v4 (1.17x/1.22x) but 0.90x/1.04x in v3, so the non-lm_head results are run-sensitive; qkv/o_proj/gate are slower (0.75-0.93x). v1-v3 block_n=8 or single-run numbers are superseded.
 
 ### 2.2 Corrected quality check (1024 tokens, E4 tokenizer, correct alignment)
 
@@ -61,7 +61,7 @@ Artifact: `results/phase_ii/p7_int8/p7_int8_nll_v4_*.json` (earlier versions are
 - Mean delta **+0.00068 nats**, paired bootstrap 95% CI **[−0.00293, +0.00420]**.
 - Quality margin (+0.05 nats; **prospectively specified in the script**, no separate dated freeze): **PASS**.
 - Caveat: the CI is token-level over one contiguous WikiText-2 chunk, not document-clustered; cross-document variance is not represented.
-- **First-call logit drift 0.00556 > 1e-3: FAIL.** This is lm_head-only prefill drift; the earlier full-model first-step drift (0.0057/0.0065) is an independent second failure.
+- **First-call logit drift 0.00556 > 1e-3: FAIL.** This is lm_head-only prefill drift; the independent full-model first-step drift 0.0057 (from the timing_valid_nll_invalid model artifact) is an independent second failure.
 
 ### 2.3 Pre-registered stop condition
 
@@ -71,7 +71,7 @@ The logit-drift gate fails (0.56% vs 0.1%). **Direction C is therefore STOPPED**
 
 ### 2.4 Model-level timing (exploratory only)
 
-- Eager INT8: 0.91-0.98x (launch-gap dominated; "neutral-to-slower").
+- Eager INT8: 0.98x in the timing_valid_nll_invalid model artifact (launch-gap dominated; "neutral-to-slower"). The 0.91x figure came from the invalid 64-token NLL run and is not cited.
 - Under CUDA Graph replay: 6.343 ms BF16 vs 4.375 ms INT8 = **1.45x**, top-1 agrees, logits rel-L2 5.9% after multi-step state.
 - The 1.45x is a within-graph timing observation; it does **not** overturn the stop condition and is not a model-level or quality-preserving claim. The valid run repeats the same final prompt token for five warmups and the capture, so its 5.9% drift is constant-token repeat drift, not an autoregressive decode.
 
@@ -84,7 +84,7 @@ Only one of the three graph JSONs is valid (`_152953`); the other two are marked
 Permitted:
 - "The fused short-conv kernel is exact and ~2.9x faster at D=256 (and at a synthetic C=6144 width)."
 - "On GDN-340M, fused-vs-two-pass session decode is 1.08x [1.03, 1.13], n=6; Kestrel 1.04x [0.99, 1.08], not significant; graph capture on this adapter path was not implemented."
-- "INT8 weight-only GEMV is a stable 1.73x [1.70,1.82] on lm_head only; the other E4 shapes are 0.60-1.04x; the NLL delta is +0.0007 [-0.0029, +0.0042] nats over 1024 tokens; the first-call logit drift is 0.56%, which triggers the pre-registered stop condition, so Direction C is stopped."
+- "INT8 weight-only GEMV is a stable 1.75x [1.71,1.88] on lm_head only; the other E4 shapes are 0.75-1.22x; the NLL delta is +0.0007 [-0.0029, +0.0042] nats over 1024 tokens; the first-call logit drift is 0.56%, which triggers the pre-registered stop condition, so Direction C is stopped."
 - "Under graph replay INT8 is 1.45x faster on the captured step, but this is exploratory and not quality-preserving under the protocol."
 
 Forbidden:
