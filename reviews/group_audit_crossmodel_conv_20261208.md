@@ -559,3 +559,12 @@ sigmoid gate note) is still accurate. Documentation-only; no re-run or artifact 
 **Remediation verdict: CONDITIONAL** — MEDIUM-1, MEDIUM-2, LOW-1 and LOW-5 are closed and the
 supporting provenance/schema changes check out; LOW-2 remains open at
 `triadic-gdn-inference/src/models/gdn340m_adapter.py:33-34`. **Final: CONDITIONAL (remediation).**
+
+---
+
+**Closure addendum (HEAD `232158d`)**: LOW-2 closed at `469d1f0`; all remediation conditions
+closed; final remediation verdict **PASS**. Verified at current HEAD: `gdn340m_adapter.py:33-35`
+now reads "derives D per layer from qkv_sizes[0] // n_head but remains E4-only (arena K/V and FLA
+prefill are not ported to D=256)"; `EXPERIMENT_LOG.md:497` says "three synthetic width probes (no
+checkpoint instantiated)"; `tests/test_head_dim.py` passes 2/2 on CPU. This supersedes the §9
+LOW-2 OPEN / CONDITIONAL status, which recorded the tree before `469d1f0`.

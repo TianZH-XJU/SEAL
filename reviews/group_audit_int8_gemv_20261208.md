@@ -398,3 +398,94 @@ pre-quantized weights, JIT outside timing, 3 repetitions with medians and ranges
 reproduce exactly and support E30 §2.1 row-for-row, including lm_head 1.75x [1.71,1.88] and the
 0.67-1.62x run range. The eight LOW findings are wording, disclosure, coverage, and robustness
 items; none changes a number or the Direction C stop decision.
+
+---
+
+## Post-remediation recheck (requested HEAD 945d487; audited snapshot 232158d)
+
+**Scope note.** The repository moved during this recheck: the requested `945d487` is an
+ancestor, and the tree as read is `232158d` (concurrent provenance/manifest commits). The two
+GEMV files are byte-identical between `945d487` and `232158d` (`git diff --quiet 945d487..HEAD --
+src/kernels/int8_gemv.py scripts/p7_int8_gemv.py` is clean), and E30 §2.1/§3 text is unchanged;
+only §1.1/§4 and provenance/manifest files moved. All line numbers below are for the audited
+snapshot. `git_head_at_generation` in provenance remains `5342990`, so the v4 kernel used is
+`a075e643...` (`git show 5342990:...int8_gemv.py`); the current kernel after the asserts is
+`d849d156...`.
+
+### 1. Status of the six LOW findings
+
+| ID | Finding | Status | Evidence |
+|---|---|---|---|
+| F1a | "most run-stable" unsupported within-run | **CLOSED** | E30 `:56` now says "largest gain and the only shape that reproduces at ~1.75x across v3 and v4 (all reps >1.70x)" - the cross-version reading the data supports, no within-run superlative. |
+| F1b | lower bound 0.745 rounded to 0.75 | **CLOSED** | E30 `:56` "0.745-1.216x" and "0.667-1.615x"; E30 `:94` repeats "0.745-1.216x (0.667-1.615)". |
+| F2 | in-process reps / timer quantization / duplicate qkv reps undisclosed | **CLOSED in prose** | E30 `:58`: "3 in-process repetitions, each the median of 20 warmups + 100 event-timed iterations, 32 ns CUDA-event resolution; call-level timing includes launch ... qkv reps 0/1 are byte-identical due to timer quantization." Script docstring `:6-9` repeats it. Residual label only: E30 `:47` still says "range (3 runs)"; see R1. |
+| F3 | small shapes are launch-floor-bound, not bandwidth ratios | **CLOSED** | E30 `:58`: "Small shapes (qkv/o_proj/gate) are launch-floor-bound (~45-50 us fixed call overhead), not bandwidth ratios." I independently measured ~50 us floor for gate (52.1 us total for a ~1.1 us transfer) and ~44 us for o_proj. |
+| F4 | K-tail not exercised by the six shapes | **EXPLICITLY DEFERRED (disclosed)** | E30 `:58`: "The six shapes all have K a multiple of 256, so the K-tail is not exercised by this artifact (out-of-band tests pass)." No odd-K case was added (shapes unchanged at script `:57-59`); my out-of-band K=1000/K=300 tests still pass. |
+| F5 | synthetic N(0,1) understates real lm_head error | **CLOSED** | E30 `:58`: "real-checkpoint lm_head rel-L2 is ~0.0119 (+48% vs ~0.0081 synthetic)"; script docstring `:9` and `weight_distribution` metadata `:70` disclose the synthetic distribution. |
+| F6 | artifact self-description / kernel hash | **CLOSED for scripts/schema; kernel SHA explicitly deferred** | Script v5 metadata `:64-74` (`dtype` :67, `block_n/block_k` :68, `warmup/iters/reps` :69, `kernel_sha256` :72, `run_id` :66); provenance `:70` now pins the actual v4 generation script `88ab0eff...` (with the `scripts_at_generation_note` at `:76`), replacing the earlier 5342990-snapshot value; status sidecar v4 entry `:241-251` records `current`, `quality_ok: true`, `exit_code: 0`; manifest v4 entry `:147-150` is `current`, v3 `:119-122` is `superseded_by_v4`. The v4 *kernel* hash is not in provenance; v5 records it at runtime (`:72`) - see R3. |
+| F7 | `all_finite` NaN-only; no wrapper asserts | **CLOSED** | Kernel asserts at `int8_gemv.py:55-68` reject 3-D/batch>1/wrong-K/wrong-scale/non-contiguous inputs (tested; all raise `ValueError`, valid 1-D/2-D/model-style calls still pass). Script `:100` adds `no_nan_outputs`, `:101-105` adds the `quality_ok` gate (`top1_agree and rel_l2 < 0.02 and not NaN`) and writes/returns `exit_code`; E30 `:58` still labels the legacy `all_finite` as NaN-only. |
+| F8 | `Int8Linear` retains the BF16 weight | **CLOSED via disclosure / code deferred** | E30 `:58`: "`Int8Linear` retains the BF16 weight, so no model-memory saving is claimed." Code still keeps the fallback weight (`p7_int8_model.py:44`); no memory claim remains. |
+
+### 2. Verification performed (read-only; no full benchmark run)
+
+* `python -m py_compile` on `src/kernels/int8_gemv.py` and `scripts/p7_int8_gemv.py`: exit 0.
+* Reproduced the v4 seed-20261208 numerics through the **new** wrapper: all six
+  `weight_quant_rel_l2`/`out_rel_l2` values match the artifact to <1e-9 (lm_head
+  0.0080681/0.0082634; down 0.0087407/0.0091316; gate 0.0081204/0.0082665). The asserts do not
+  change any number.
+* Contract tests on the new wrapper: valid 1-D -> `[N]`, `[1,K]` -> `[1,N]`, `[1,1,K]` after the
+  `Int8Linear` reshape -> `[1,N]`; 3-D, batch-2, K=999, scale length 39, and a strided W slice
+  all raise `ValueError`. Zero rows and 3e38 magnitudes still produce finite int8 weights.
+* Manifest/status integrity at `232158d`: **24/24** manifest entries and **22/22** sidecar
+  entries match file SHA256 and byte counts. The v4 artifact is unchanged
+  (`458e211d...`, 5123 B); v3 is unchanged (`a50ab93a...`, 5135 B). (During the concurrent
+  commits I observed transient 1-entry mismatches as the sidecar/provenance/manifest were being
+  refreshed; the tree converged at `232158d`. The sidecar's provenance entry is now
+  `current_at_generation` with an explicit snapshot note at `:207`/`:211`, which is the correct
+  semantics.)
+* Confirmed the GEMV evidence itself was not regenerated: the v4 JSON hash is still the one in
+  the manifest, and its schema remains `p7_int8_gemv_v4` (the v5 schema exists only in the
+  script, as "future schema"; no v5 artifact was produced).
+
+### 3. E30 §2.1 recheck
+
+All six table rows still match the v4 artifact (lm_head 1.75x [1.71,1.88]; gate_up 1.17x
+[1.14,1.18]; down 1.22x [1.20,1.62]; qkv 0.93x; o_proj 0.80x; gate 0.75x), and each new prose
+claim in `:58` was independently confirmed: 3 in-process reps, 20 warmups + 100 event iterations,
+32 ns grid, launch-inclusive call-level timing, ~45-50 us small-shape floor, real lm_head rel-L2
+0.0119 vs 0.0081 synthetic, K-tail not exercised, `all_finite` NaN-only, BF16 weight retained.
+`§3` (`:94`) now carries the corrected 0.745-1.216x / 0.667-1.615x bounds. E30 §2.1 is
+**supported**; the only remaining divergence is the legacy table label R1.
+
+### 4. Remaining items (non-blocking)
+
+* **R1 - LOW (editorial)**: `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md:47` still has the
+  column header "range (3 runs)" while `:58` correctly says "3 in-process repetitions". Change
+  to "range (3 in-process reps)" or "range (3 reps)" so the table does not imply three process
+  runs. No numeric effect.
+* **R2 - LOW (new v5 code, default path unaffected)**: `p7_int8_gemv.py:50-52` exposes
+  `--warmup/--iters/--reps` without validation. `--reps 1` raises `IndexError` at `:94`
+  (`speeds[1]` on a one-element list); `--iters 0` raises `IndexError` at `:44`
+  (`ts[len(ts)//2]` on an empty list); `--reps 2` labels the upper value as "median" at `:94`.
+  Default `3/100/20` is fine. Suggest `if args.reps < 2 or args.iters < 1: raise SystemExit(...)`
+  and a true median for even counts.
+* **R3 - deferred**: the v4 artifact's kernel SHA (`a075e643...`) is not in
+  `e30_provenance.json` (the file lists scripts only; no `int8_gemv.py` entry). Future runs
+  record it at `p7_int8_gemv.py:72`; for v4 it is recoverable from
+  `git_head_at_generation=5342990` (kernel blob `a075e643...`). Acceptable as an explicit
+  deferral, worth adding to the sidecar if v4 is ever re-cited.
+* **O1 - out of scope observation**: `scripts/p7_int8_gemv.py` still starts with a UTF-8 BOM
+  (`ef bb bf`), as does the E30 markdown; the "BOM hygiene" commit touched
+  model/nll/analysis scripts but not this one. Python accepts it and the provenance hash matches
+  the BOM'd worktree bytes, so nothing is broken; it is only inconsistent with the hygiene
+  commit's stated scope.
+
+### 5. Disposition
+
+F1a/F1b, F3, F5, F7 and F8 are closed; F4 is explicitly deferred/disclosed; F6 is closed for
+the script/schema/sidecar with the kernel SHA deferred to v5. The GEMV kernel, the v4
+artifact, and every number in E30 §2.1/§3 are unchanged and still reproduce. R1 and R2 are
+non-blocking editorial/robustness items; R3 is an accepted deferral. No further re-run is
+required for this remediation.
+
+**Final: PASS for the remediation** - all six LOW findings are closed or explicitly deferred; R1/R2 are non-blocking polish/robustness items and R3 is deferred to the v5 kernel hash; no audited number, claim, or code path changed.
