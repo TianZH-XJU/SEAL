@@ -1,3 +1,4 @@
-protocol_sha256=3e974a92ad44e14a108b99640420b765fc6d736886903020fa122786647c5a8d
-canonical_prefill_sha256=bdec8f5248759e1750d78c8d8b9d66fcff5e87aae9827ed18977aa1820d32078
-frozen_utc=2026-12-08T17:45:50.7216801Z
+protocol_sha256=9cc707bf93b2a4a27053c303d0d2631e21c9d6f42338c6b662a9f85f471c3522
+canonical_prefill_sha256=1d4408866e82aa76a8a19a544a2baae27b1b451013f4b2086c223851b8226e78
+frozen_utc=2026-12-08T18:12:54.7652579Z
+amendment=post-WP1 audit: four arms, FLA oracle state/conv, logits finite, canonical-LF manifest
