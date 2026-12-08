@@ -53,7 +53,6 @@
 41. **[Cai24b]** Tianle Cai et al. *Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads*. ICML, 2024. DOI: https://doi.org/10.48550/arXiv.2401.10774. Multi-token decoding proposal。建议：Related Work。
 42. **[Li24l]** Yuhui Li et al. *EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty*. ICML, 2024. DOI: https://doi.org/10.48550/arXiv.2401.15077. Feature-level speculative decoding。建议：Related Work。
 43. **[Li24m]** Yuhui Li et al. *EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees*. EMNLP, 2024. DOI: https://doi.org/10.48550/arXiv.2406.16858. Dynamic draft-tree decoding。建议：Related Work。
-44. **[Qin24]** Zhen Qin et al. *Lightning Attention-2: A Free Lunch for Handling Unlimited Sequence Lengths in Large Language Models*. 2024. DOI: https://doi.org/10.48550/arXiv.2401.04658. 用于 sequence-length scaling；此项同时属于 architecture/kernel 交叉类，可按叙事选择引用。
 
 ## D. CUDA Graph、runtime、mega-kernel 与 recurrent state lifecycle（10 篇，novelty 重点）
 
@@ -75,7 +74,7 @@
 57. **[Jia19b]** Zhihao Jia et al. *TASO: Optimizing Deep Learning Computation with Automatic Generation of Graph Substitutions*. SOSP, 2019. DOI: https://doi.org/10.1145/3341301.3359630. Graph-level optimization 与 equivalence。建议：Related Work。
 58. **[Ulm22]** Dennis Ulmer et al. *Experimental Standards for Deep Learning in Natural Language Processing Research*. Findings of EMNLP, 2022. DOI: https://doi.org/10.18653/v1/2022.findings-emnlp.196. 实验报告、统计与 NLP reproducibility。建议：Experiment。
 59. **[Dod19]** Jesse Dodge et al. *Show Your Work: Improved Reporting of Experimental Results*. EMNLP, 2019, pp. 2185–2194. DOI: https://doi.org/10.18653/v1/D19-1224. 透明报告和实验可核验性。建议：Experiment。
-60. **[Bid24]** Stella Biderman et al. *Lessons from the Trenches on Reproducible Evaluation of Language Models*. 2024. DOI: https://doi.org/10.48550/arXiv.2405.14782. LLM evaluation reproducibility。建议：Experiment。
+60. **[Deh21]** Mostafa Dehghani et al. *The Efficiency Misnomer*. 2021. DOI: https://doi.org/10.48550/arXiv.2110.12894. 提醒不能混用 FLOPs、吞吐和实际 wall-clock efficiency。建议：Experiment / Analysis。
 
 ## 使用建议
 
