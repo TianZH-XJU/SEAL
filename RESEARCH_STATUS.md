@@ -350,6 +350,6 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 | Corrected NLL, 1024 tokens | +0.00068 nats [-0.00293, +0.00420] (supporting only) |
 | Pre-registered logit-drift gate | 0.00556 > 1e-3 -> **Direction C STOPPED** (`PHASE_II_PLAN.md:76`) |
 
-**Evidence**: `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`; `results/manifests/e30_run_manifest.json` (22/22 hashes) + `e30_provenance.json` v5; reviews `{ca,ea,da,rm,np}_direction_c_20261208.md`.
+**Evidence**: `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`; `results/manifests/e30_run_manifest.json` (24 entries) + `e30_provenance.json` v6 + `e30_artifact_status_20261208.json`; five group audits `reviews/group_audit_*_20261208.md`; role reviews `{ca,ea,da,rm,np}_direction_c_20261208.md`.
 
 **Boundary**: Direction C is closed as an honest negative; the arena port is deferred/not authorized. No model-level INT8, quality-preserving, cross-model graph, or 1.45x x 4.84x composition claim.
