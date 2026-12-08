@@ -1,0 +1,77 @@
+number of parameters: 383.05M
+[P5] 1/50 seed=20263102 fused=1.0440x fused_conv=1.0992x conv_iso=0.00e+00 top1=True
+[P5] 2/50 seed=20263103 fused=1.0944x fused_conv=1.1820x conv_iso=0.00e+00 top1=True
+[P5] 3/50 seed=20263104 fused=0.9870x fused_conv=1.0988x conv_iso=0.00e+00 top1=True
+[P5] 4/50 seed=20263105 fused=1.0246x fused_conv=1.1056x conv_iso=0.00e+00 top1=True
+[P5] 5/50 seed=20263106 fused=1.0154x fused_conv=1.0619x conv_iso=0.00e+00 top1=True
+[P5] 6/50 seed=20263107 fused=1.0956x fused_conv=1.1525x conv_iso=0.00e+00 top1=True
+[P5] 7/50 seed=20263108 fused=1.1064x fused_conv=1.0965x conv_iso=0.00e+00 top1=True
+[P5] 8/50 seed=20263109 fused=1.0601x fused_conv=1.0898x conv_iso=0.00e+00 top1=True
+[P5] 9/50 seed=20263110 fused=1.0019x fused_conv=1.0842x conv_iso=0.00e+00 top1=True
+[P5] 10/50 seed=20263111 fused=1.0943x fused_conv=1.1170x conv_iso=0.00e+00 top1=True
+[P5] 11/50 seed=20263112 fused=1.0815x fused_conv=1.1255x conv_iso=0.00e+00 top1=True
+[P5] 12/50 seed=20263113 fused=1.0404x fused_conv=1.1039x conv_iso=0.00e+00 top1=True
+[P5] 13/50 seed=20263114 fused=0.9532x fused_conv=1.0387x conv_iso=0.00e+00 top1=True
+[P5] 14/50 seed=20263115 fused=1.0237x fused_conv=1.1252x conv_iso=0.00e+00 top1=True
+[P5] 15/50 seed=20263116 fused=0.9863x fused_conv=1.1318x conv_iso=0.00e+00 top1=True
+[P5] 16/50 seed=20263117 fused=1.0131x fused_conv=1.0850x conv_iso=0.00e+00 top1=True
+[P5] 17/50 seed=20263118 fused=1.0775x fused_conv=1.1474x conv_iso=0.00e+00 top1=True
+[P5] 18/50 seed=20263119 fused=1.0592x fused_conv=1.1318x conv_iso=0.00e+00 top1=True
+[P5] 19/50 seed=20263120 fused=1.0492x fused_conv=1.1016x conv_iso=0.00e+00 top1=True
+[P5] 20/50 seed=20263121 fused=1.0736x fused_conv=1.1318x conv_iso=0.00e+00 top1=True
+[P5] 21/50 seed=20263122 fused=1.0617x fused_conv=1.1601x conv_iso=0.00e+00 top1=True
+[P5] 22/50 seed=20263123 fused=1.0344x fused_conv=1.1290x conv_iso=0.00e+00 top1=True
+[P5] 23/50 seed=20263124 fused=1.0319x fused_conv=1.0939x conv_iso=0.00e+00 top1=True
+[P5] 24/50 seed=20263125 fused=0.9925x fused_conv=1.1067x conv_iso=0.00e+00 top1=True
+[P5] 25/50 seed=20263126 fused=0.9623x fused_conv=1.1085x conv_iso=0.00e+00 top1=True
+[P5] 26/50 seed=20263127 fused=1.0776x fused_conv=1.1425x conv_iso=0.00e+00 top1=True
+[P5] 27/50 seed=20263128 fused=1.0234x fused_conv=1.1309x conv_iso=0.00e+00 top1=True
+[P5] 28/50 seed=20263129 fused=1.0013x fused_conv=1.0992x conv_iso=0.00e+00 top1=True
+[P5] 29/50 seed=20263130 fused=1.0490x fused_conv=1.1182x conv_iso=0.00e+00 top1=True
+[P5] 30/50 seed=20263131 fused=1.0788x fused_conv=1.1835x conv_iso=0.00e+00 top1=True
+[P5] 31/50 seed=20263132 fused=1.0431x fused_conv=1.0779x conv_iso=0.00e+00 top1=True
+[P5] 32/50 seed=20263133 fused=0.9976x fused_conv=1.1379x conv_iso=0.00e+00 top1=True
+[P5] 33/50 seed=20263134 fused=0.9675x fused_conv=1.1555x conv_iso=0.00e+00 top1=True
+[P5] 34/50 seed=20263135 fused=1.0596x fused_conv=1.0904x conv_iso=0.00e+00 top1=True
+[P5] 35/50 seed=20263136 fused=1.0213x fused_conv=1.1510x conv_iso=0.00e+00 top1=True
+[P5] 36/50 seed=20263137 fused=1.0365x fused_conv=1.1172x conv_iso=0.00e+00 top1=True
+[P5] 37/50 seed=20263138 fused=1.0665x fused_conv=1.1006x conv_iso=0.00e+00 top1=True
+[P5] 38/50 seed=20263139 fused=1.0363x fused_conv=1.1386x conv_iso=0.00e+00 top1=True
+[P5] 39/50 seed=20263140 fused=1.0268x fused_conv=1.1251x conv_iso=0.00e+00 top1=True
+[P5] 40/50 seed=20263141 fused=1.0566x fused_conv=1.1404x conv_iso=0.00e+00 top1=True
+[P5] 41/50 seed=20263142 fused=1.0379x fused_conv=1.1175x conv_iso=0.00e+00 top1=True
+[P5] 42/50 seed=20263143 fused=1.0201x fused_conv=1.0598x conv_iso=0.00e+00 top1=True
+[P5] 43/50 seed=20263144 fused=1.0617x fused_conv=1.1246x conv_iso=0.00e+00 top1=True
+[P5] 44/50 seed=20263145 fused=0.9965x fused_conv=1.0809x conv_iso=0.00e+00 top1=True
+[P5] 45/50 seed=20263146 fused=1.0049x fused_conv=1.0636x conv_iso=0.00e+00 top1=True
+[P5] 46/50 seed=20263147 fused=1.0069x fused_conv=1.0818x conv_iso=0.00e+00 top1=True
+[P5] 47/50 seed=20263148 fused=1.0194x fused_conv=1.1269x conv_iso=0.00e+00 top1=True
+[P5] 48/50 seed=20263149 fused=1.0184x fused_conv=1.0948x conv_iso=0.00e+00 top1=True
+[P5] 49/50 seed=20263150 fused=1.0653x fused_conv=1.1063x conv_iso=0.00e+00 top1=True
+[P5] 50/50 seed=20263151 fused=1.0558x fused_conv=1.1279x conv_iso=0.00e+00 top1=True
+{
+  "fused_vs_two_pass": {
+    "geometric_mean": 1.0352381322773008,
+    "ci_lower": 1.025180685120359,
+    "ci_upper": 1.04499590907217,
+    "n_bootstrap": 10000,
+    "n_samples": 50
+  },
+  "fused_conv_vs_two_pass": {
+    "geometric_mean": 1.113622940096013,
+    "ci_lower": 1.105205227724368,
+    "ci_upper": 1.1218833594975215,
+    "n_bootstrap": 10000,
+    "n_samples": 50
+  },
+  "conv_only_fused_over_fused_conv": {
+    "geometric_mean": 1.0757166929760231,
+    "ci_lower": 1.0659499401113808,
+    "ci_upper": 1.0860596864562346,
+    "n_bootstrap": 10000,
+    "n_samples": 50
+  },
+  "cross_kernel_top1_agree_all": true,
+  "conv_fusion_exact_all": true,
+  "worst_conv_fusion_rel_l2": 0.0
+}

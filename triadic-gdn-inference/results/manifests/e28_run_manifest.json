@@ -1,0 +1,110 @@
+﻿{
+    "schema":  "e28_run_manifest_v1",
+    "created_utc":  "2026-12-08T00:20:50.6068828Z",
+    "previous_created_utc":  "2026-12-07T23:39:46.6343668Z",
+    "n_entries":  18,
+    "p6_run_status":  {
+                          "confirmatory":  "p6_full_v4_20261208_081043.json",
+                          "exploratory":  [
+                                              "p6_full_20261208_072716.json",
+                                              "p6_full_v2_20261208_075406.json",
+                                              "p6_full_v3_20261208_075952.json"
+                                          ],
+                          "gate_derivation":  "p6_gate_derivation_v4b_20261208_082040.json",
+        "superseded_gate_derivations":  [
+            "p6_gate_derivation_v4_20261208_081552.json"
+        ]
+                      },
+    "entries":  [
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p3_tpot/p3_tpot_20261207_222007.json",
+                        "sha256":  "b07e3c0fb20c3732994457280ad98040a8b974126f21fe3281b9b4fce388b891",
+                        "bytes":  67050
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p3_tpot/p3_tpot_20261207_222007_rm.json",
+                        "sha256":  "452498ca3b4de6cf66038a95b0c00f9f46059d7fd3be70c89b1cae387a6d5bbf",
+                        "bytes":  135355
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261202.json",
+                        "sha256":  "557607f7bdcf722f627a8d8cff6a40e07c24c420254e3036487de50657dbbe07",
+                        "bytes":  2984
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p3_isolation/isolation_v2_20261208_064323_seed20261203.json",
+                        "sha256":  "8e87b7c93db9cb63306b403ff20c83135e9444133a5815a79c4cef93811c28d8",
+                        "bytes":  3004
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p3_isolation/isolation_v2_20261208_064509_seed20261204.json",
+                        "sha256":  "cf30628301751fdef7bc8fb66829f01da6e766110ad95fb5f6eec01585736c59",
+                        "bytes":  3003
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_kernel_correctness_20261208_054520_v3.json",
+                        "sha256":  "eb552014283780235976846e573ae0e979f980ed9def9708becbd3478957b626",
+                        "bytes":  5806
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_model_smoke_20261208_054917.json",
+                        "sha256":  "1e886e54e5613f203c76ea148b053e0a4ab0083eb9aac68edb14933bdcca9778",
+                        "bytes":  690
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p5_three_way/p5_full_v4_20261208_065122.json",
+                        "sha256":  "709b9c50212662085f0d043e8b614c0596dc325d39fb69608cab913fdaaad60f",
+                        "bytes":  42031
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p5_three_way/p5_full_v5_20261208_070742.json",
+                        "sha256":  "3df1a7279e33918212ce33827419760b1b72c6b63a2e97200dee325c781fdc87",
+                        "bytes":  48436
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p5_three_way/p5_census_v5_20261208_071703.json",
+                        "sha256":  "d773551f8a8e58886583a3eb464d9cfbc8f9c2a69fdb27a63e471fa8f1526ef1",
+                        "bytes":  20902
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_20261208_072716.json",
+                        "sha256":  "1b5cafd8c1a2ad95eb93eca79bced0ae99672a69983c9702984c6b9d28087710",
+                        "bytes":  166690
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_state_evidence_20261208_073752.json",
+                        "sha256":  "78673003ca08af6ba5009d718c7cca40fc8372ccb28c073d85438a4803202eca",
+                        "bytes":  48607
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v2_20261208_075406.json",
+                        "sha256":  "370fd0013503ae302beeaeac384b9a7b2c278eca2c0106846ff06fcdcf9073f1",
+                        "bytes":  179330
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v3_20261208_075952.json",
+                        "sha256":  "09038bdd6813c3e4b47c1f6d60c8d05d92063295c047323058f47eeef78aa408",
+                        "bytes":  670936
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_gate_derivation_20261208_080825.json",
+                        "sha256":  "8590a22e4d94a65d66ae8710ca77407af174b12b4c9be5d32f48b3192e5ea351",
+                        "bytes":  955
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v4_20261208_081043.json",
+                        "sha256":  "e583fa56767a3ead3c1172b8d8f6023ca733e5e718298a6220f90bf590962b86",
+                        "bytes":  671090
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_gate_derivation_v4_20261208_081552.json",
+                        "sha256":  "b7b7e87fe8d5f8b35011e523de873ee14525fe57dbf3ab54cb70f3a61079aba2",
+                        "bytes":  1512
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_gate_derivation_v4b_20261208_082040.json",
+                        "sha256":  "1d6605d1f1602f7a1b2c10fcdbfa8a36b2e459b6c0e668ea184267ca57a2c4f1",
+                        "bytes":  1819
+                    }
+                ]
+}

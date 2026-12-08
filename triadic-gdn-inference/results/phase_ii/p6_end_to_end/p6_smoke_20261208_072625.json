@@ -1,0 +1,198 @@
+{
+  "schema": "p6_end_to_end_v1",
+  "metadata": {
+    "hostname": "DESKTOP-MFC102C",
+    "pid": 25676,
+    "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+    "ckpt_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "torch_version": "2.14.1+cu130",
+    "n_tokens": 8,
+    "seeds": [
+      20263302
+    ],
+    "metric": "decode TPOT = token-to-token wall latency, prefill excluded; total loop includes prefill"
+  },
+  "status": "complete",
+  "n_seeds_completed": 1,
+  "results": [
+    {
+      "fused_conv_eager": {
+        "prefill_ms": 49.8974000220187,
+        "decode_wall_ms_per_token": 32.958799973130226,
+        "decode_gpu_ms_per_token": 32.91980743408203,
+        "decode_wall_total_ms": 265.1085000252351,
+        "total_loop_ms": 315.0059000472538,
+        "generated": [
+          6794,
+          7817,
+          6794,
+          7817,
+          6794,
+          7817,
+          6794,
+          7817
+        ],
+        "vs_baseline_first_logits": {
+          "rel_l2": 0.0,
+          "max_abs": 0.0,
+          "top1_agree": true
+        },
+        "token_agreement": 1.0
+      },
+      "baseline_two_pass": {
+        "prefill_ms": 53.30959998536855,
+        "decode_wall_ms_per_token": 35.82689998438582,
+        "decode_gpu_ms_per_token": 35.760414123535156,
+        "decode_wall_total_ms": 292.78190003242344,
+        "total_loop_ms": 346.091500017792,
+        "generated": [
+          6794,
+          7817,
+          6794,
+          7817,
+          6794,
+          7817,
+          6794,
+          7817
+        ],
+        "vs_baseline_first_logits": {
+          "rel_l2": 0.0,
+          "max_abs": 0.0,
+          "top1_agree": true
+        },
+        "token_agreement": 1.0
+      },
+      "fused_eager": {
+        "prefill_ms": 44.19599997345358,
+        "decode_wall_ms_per_token": 37.41950000403449,
+        "decode_gpu_ms_per_token": 37.368736267089844,
+        "decode_wall_total_ms": 299.67540001962334,
+        "total_loop_ms": 343.8713999930769,
+        "generated": [
+          6794,
+          7817,
+          6794,
+          7817,
+          6794,
+          7817,
+          6794,
+          7817
+        ],
+        "vs_baseline_first_logits": {
+          "rel_l2": 0.0,
+          "max_abs": 0.0,
+          "top1_agree": true
+        },
+        "token_agreement": 1.0
+      },
+      "graph_fused_conv": {
+        "prefill_ms": 48.22870000498369,
+        "decode_wall_ms_per_token": 6.9970000186003745,
+        "decode_gpu_ms_per_token": 6.94371223449707,
+        "decode_wall_total_ms": 56.45299993921071,
+        "total_loop_ms": 104.6816999441944,
+        "generated": [
+          6794,
+          7817,
+          6794,
+          7817,
+          6794,
+          7817,
+          6794,
+          7817
+        ],
+        "vs_baseline_first_logits": {
+          "rel_l2": 0.0,
+          "max_abs": 0.0,
+          "top1_agree": true
+        },
+        "token_agreement": 1.0
+      },
+      "seed": 20263302,
+      "arm_order": [
+        "fused_conv_eager",
+        "baseline_two_pass",
+        "fused_eager",
+        "graph_fused_conv"
+      ]
+    }
+  ],
+  "aggregate": {
+    "decode_tpot_ratio_vs_baseline": {
+      "baseline_two_pass": {
+        "geometric_mean": 1.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_eager": {
+        "geometric_mean": 0.9574393025166835,
+        "ci_lower": 0.9574393025166835,
+        "ci_upper": 0.9574393025166835,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_conv_eager": {
+        "geometric_mean": 1.0870207657315747,
+        "ci_lower": 1.0870207657315747,
+        "ci_upper": 1.0870207657315747,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "graph_fused_conv": {
+        "geometric_mean": 5.120322979726439,
+        "ci_lower": 5.120322979726439,
+        "ci_upper": 5.120322979726439,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      }
+    },
+    "total_loop_ratio_vs_baseline": {
+      "baseline_two_pass": {
+        "geometric_mean": 1.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_eager": {
+        "geometric_mean": 1.0064561927068076,
+        "ci_lower": 1.0064561927068076,
+        "ci_upper": 1.0064561927068076,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_conv_eager": {
+        "geometric_mean": 1.0986825959954243,
+        "ci_lower": 1.0986825959954243,
+        "ci_upper": 1.0986825959954243,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "graph_fused_conv": {
+        "geometric_mean": 3.3061318282210985,
+        "ci_lower": 3.3061318282210985,
+        "ci_upper": 3.3061318282210985,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      }
+    },
+    "cross_arm_top1_agree": true,
+    "system_gate_1_2x": {
+      "arms_with_ci_lower_above_1_2": [
+        "graph_fused_conv"
+      ],
+      "arms_with_ci_upper_below_1_2": [
+        "baseline_two_pass",
+        "fused_eager",
+        "fused_conv_eager"
+      ]
+    }
+  },
+  "elapsed_s": 6.076904058456421,
+  "run_id": "p6_smoke_20261208_072625",
+  "exit_code": 0
+}

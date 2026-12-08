@@ -1,117 +1,64 @@
-# ACL Submission Package — Final Status Report
+﻿# ACL Submission Package — Final Status Report
 
-**Date**: 2026-12-05  
-**Commit**: `8639bc0` (latest)  
-**Status**: PDF compilation complete (5 pages, 149,696 bytes; clean build)
-
----
-
-## Completed Fixes This Session
-
-### 1. 5-Sub-Agent Audit Loop
-- **Code Audit**: Fixed E4 d_model (2048→1024), removed duplicate xcolor, fixed T8 attribution
-- **Experiment Monitoring**: Verified 6/7 numeric claims against JSON; 1.809× now traced to source files
-- **Result Analysis**: C4 claim consistent across all sections as "same-architecture-family case study"
-- **Topic Deviation**: All red lines preserved; no new unsubstantiated claims
-- **Next-Step Planning**: Identified LaTeX compilation as blocker; installed MiKTeX via winget
-
-### 2. Critical Fixes
-| Issue | Fix | File |
-|-------|-----|------|
-| E4 d_model error | Changed 2048→1024 | `submission/paper/main.tex` |
-| T8 misattribution | "E4 (1.3B checkpoint)" → "the 1.3B community checkpoint" | `submission/paper/main.tex` |
-| 1.809× traceability | Added explicit source files: `fused_bv16_w8.json` vs `two_pass_rerun.json` | `submission/paper/main.tex` |
-| Missing CUPTI bounds | Added "census values are never treated as TPOT" + lower bound | `submission/paper/main.tex` |
-| Placeholder authors | Filled 14 bib entries with real authors from arXiv | `submission/paper/acl.bib` |
-| yang2025gated | Fixed placeholder arXiv ID: 2501.XXXXX → 2412.06464 | `submission/paper/acl.bib` |
-| flashqla2025 | Added arXiv ID: 2611.32039 + authors | `submission/paper/acl.bib` |
-| Cross-Model headings | Renamed to "Same-Architecture-Family Generalization" | `submission/paper/main.tex` |
-| Red-line #7 stale | Updated "two models" → "four distinct checkpoints" | `PAPER_DRAFT.md` |
-
-### 3. E6 Evidence Documentation
-Created `submission/artifacts/E6_EVIDENCE.md`:
-- Source: `fused_bv16_w8.json` (p50=56.320 us) vs `two_pass_rerun.json` (p50=101.888 us)
-- Speedup: 101.888 / 56.320 = 1.809×
-- DA review: `reviews/data_analyst_e6.md` confirms PASS
-- Scope: operator-level only, NOT model-level
+**Date**: 2026-12-08  
+**Commit**: `pending-e28` (E28 worktree)  
+**Status**: E28/E29 complete; P6-v4 confirmatory complete pending five-role sign-off. E27 GRAPH_REPLAY_CORRECTNESS_FAIL retracted as two protocol bugs. P3 exact 5.395x. P4 fused short-conv 2.93x kernel. P5 three-arm 1.044/1.115x. P6-v4 end-to-end runtime: **4.838x decode TPOT [4.647, 5.024]**, numeric gate met under the frozen P6 authorization + correctness adjudication; 50/50 graph-vs-eager correctness. PDF recompile pending.
 
 ---
 
-## Current Git Status
+## E28 Summary
 
-```
-8639bc0 Cleanup: remove large files from git history (~1.4 GB reclaimed)
-62746ab (parent of baseline)
-2c1bf77 Fix LaTeX issues per 5-sub-agent audit
-196921a Fix G1B_STATUS_SUMMARY irodkin two_pass value
-7948437 ACL submission package v1.2: LaTeX template, refined C4 claim
-66bbdb0 E23 follow-up: fix numeric labels and version tag
-50b053c E23: G1B 1.3B acceptance + NLL gate + quality NON_FLOOR
-```
+### 1. Graph correctness retraction
+Two protocol bugs, not hardware:
+- Decode-step misalignment: v1 compared graph step 2 vs eager step 1; v2 compared graph step 1 vs eager step 25.
+- Arena `conv_hist` was FP32 while the dict-state reference stores BF16.
 
----
+Fixes: first-step logits/state captured before warmup in both branches; graph restores the prefill state before its correctness replay; `conv_dtype=torch.bfloat16`; FP32 reductions.
 
-## Compilation Status
+### 2. Isolation suite C0-C5
+Artifacts: `triadic-gdn-inference/results/phase_ii/p3_isolation/`
+- C0 eager-eager, C1 patch parity, C2 arena parity, C3 graph single-step, C4 multi-step 1/2/8/32, C5 autoregressive multi-token: all exact (`rel_l2=0`, per-layer state 0) at 3 seeds.
 
-**MiKTeX 25.12 installed via winget**  
-**Location**: `C:\Users\zyc\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdflatex.exe`
+### 3. P3 confirmation (idle GPU)
+Artifact: `p3_tpot_20261207_222007.json` (SHA256 `B07E3C0F...388B891`)
+- 50/50 seeds, AB/BA 22/28, exit 0
+- GPU geo **5.395x**, 95% CI [5.313, 5.482]; CPU 103.67x
+- `logit_rel_l2=0`, state_match 50/50, top-1 50/50, 200-step stability
+- Supersedes the contended 5.638x run and the retired E27 5.477x (eager-vs-eager gate)
 
-**ACL style files**:
-- `acl.sty` (11,615 bytes) - downloaded from GitHub
-- `acl_natbib.bst` (45,442 bytes) - downloaded from GitHub, copied to `acl.bst`
+### 4. P4 fused short-convolution
+- Kernel: `src/kernels/fused_conv_update.py`; integration `triadic_gdn_decode.py` (`set_fused_conv`)
+- Correctness: 18/18 cases, worst `rel_l2=2.58e-08`
+- Microbench: 0.141 ms -> 0.048 ms (**2.93x**), C=3136, CONV=4, BF16
+- Launch reduction: 144 fewer kernels/step
 
-**Compilation**: ✅ COMPLETE — `submission/paper/main.pdf` generated (5 pages, 149,696 bytes)
-- Full cycle: pdflatex → bibtex → pdflatex → pdflatex
-- Clean build: no undefined citations, no undefined references, no fatal errors
-- Minor underfull-hbox warnings only (normal for ACL two-column layout)
+### 5. P5 three-way validation
+Artifact: `p5_full_v4_20261208_065122.json` (SHA256 `709B9C50...AD60F`)
+- 50/50 seeds (20263102-20263151, disjoint), 343 s, no OOM
+- `fused` vs `two_pass`: **1.0352x** CI [1.0252, 1.0450]
+- `fused_conv` vs `two_pass`: **1.1136x** CI [1.1052, 1.1219]
+- conv-only: **1.0757x** CI [1.0659, 1.0861]
+- Cross-kernel top-1 50/50; conv-fusion exact (`rel_l2=0`, state 0)
+- Census: two_pass 1454 kernels/step, fused 1430, fused_conv 1286; kernel time flat (~6.7-7.2 ms), so the gain is launch-gap elimination
+- Metric boundary: pure single-step decode latency, prefill excluded; E7 amortized 1.026-1.033x remains a separate metric
 
-> **Git history cleanup (2026-12-05)**: Large files (~1.4 GB) were removed from the repository history. The current HEAD `8639bc0` is a clean root commit representing the post-cleanup state.
+### 6. P6-v4 confirmatory end-to-end validation
+- Artifact: `p6_full_v4_20261208_081043.json` (SHA256 `E583FA56...962B86`), 50/50 seeds 20263702-51, exit 0, `.err` 0 bytes
+- Authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; gate derivation `p6_gate_derivation_v4_20261208_081552.json`; manifest `n_entries=17`
+- Graph vs baseline: **4.8377x [4.6468, 5.0241]**; graph vs fused-conv: **4.5105x [4.3434, 4.6743]**; conv: 1.0418x [1.0071, 1.0763]; fused vs baseline: 1.0295x [0.9987, 1.0586] (INCONCLUSIVE)
+- Correctness: graph vs fused-conv state chain/tokens/first-logit SHA 50/50; baseline 50/50 exact (min token agreement 1.0); total loop 3.8431x [3.7206, 3.9745] descriptive only
+- Gate: `SYSTEM_GATE_SUPPORTED` (CI lower 4.647 > 1.2); pending CA/EA/DA/RM/NP signatures and a signed erratum for the post-freeze §5 correction
+- v1/v2/v3 are exploratory only (not gate-bearing)
 
-> **Fix applied (2026-12-05)**: Removed duplicate `\bibliographystyle{acl}` from `main.tex` line 219 that conflicted with `acl.sty`'s built-in `\bibliographystyle{acl_natbib}`. Also fixed `\footnotetext` inside table caption (line 130) and missing `\_` escape in `two_pass` (line 177).
-
----
-
-## Verification Checklist
-
-- [x] All 20 citations resolve in acl.bib (27 entries)
-- [x] No "cross-model" occurrences in main.tex (0 found)
-- [x] C4 claim: "same-architecture-family case study" present in all sections
-- [x] E4 d_model corrected to 1024
-- [x] T8 attribution corrected to 1.3B checkpoint
-- [x] 1.809× claim traceable to microbench JSON files
-- [x] Red lines preserved in PAPER_DRAFT.md
-- [x] MiKTeX installed and pdflatex available
-- [x] ACL style files (acl.sty, acl.bst) in submission/paper/
-- [x] PDF compilation complete (5 pages, 149,696 bytes, clean build)
-- [x] Final visual inspection of PDF (no fatal errors; minor underfull-hbox warnings only)
-
-**Pending**:
-- [ ] Supplementary materials created (optional)
-- [ ] Overleaf upload for final verification
+### 7. Five-role E28 audits
+`reviews/{ca,ea,da,rm,np}_e28_*_20261208.md` plus `rm_p5_v4_monitor_20261208.md`.
+Historical E27 v1/v2 reports remain untouched.
 
 ---
 
-## Next Steps
-
-1. **✅ PDF compilation complete** — `submission/paper/main.pdf` generated (5 pages, 149,696 bytes)
-2. **Final visual inspection** — PDF reviewed; no fatal errors; minor underfull-hbox warnings only (normal for ACL layout)
-3. **Create final zip** — Package `submission/` directory for ACL submission system
-4. **Overleaf upload** — Upload `submission/` to Overleaf for cloud compilation verification as final cross-check
-
----
-
-## Blocker Resolution
-
-| Blocker | Status | Resolution |
-|---------|--------|------------|
-| pdflatex unavailable | ✅ RESOLVED | Installed MiKTeX 25.12 via winget; pdflatex available; `main.pdf` generated (5 pages, 149,696 bytes, clean build) |
-| Background task tracking | ℹ️ REMOVED | Old task ID `sh_233f2af50001xW6JcCVR59mk3I` removed; compilation status tracked directly in this file |
-| LaTeX style conflicts | ✅ RESOLVED | Removed duplicate `\bibliographystyle{acl}` that conflicted with `acl.sty`'s built-in `acl_natbib`; fixed `\footnotetext` in caption and `two_pass` underscore escape |
-| Large-file git history | ✅ RESOLVED | Cleaned ~1.4 GB of large files; HEAD `8639bc0` is clean post-cleanup root |
-| acl.sty missing | ✅ RESOLVED | Downloaded from acl-org/acl-style-files |
-| acl.bst missing | ✅ RESOLVED | Downloaded acl_natbib.bst, copied to acl.bst |
-| 1.809× traceability | ✅ RESOLVED | Traced to fused_bv16_w8.json vs two_pass_rerun.json |
-| E4 d_model error | ✅ FIXED | Corrected 2048→1024 in main.tex |
-| T8 attribution error | ✅ FIXED | Corrected to 1.3B checkpoint |
-
-**All known blockers resolved.**
+## Remaining to close
+- [ ] P6 five-role sign-off (CA/EA/DA/RM red-line/NP) on the frozen authorization + adjudication
+- [ ] §5 seed-range erratum: frozen authorization body says 20263602-51; freeze statement and v4 use 20263702-51
+- [ ] Paper: activate the P6 claim only after sign-off; add P6 section and re-scope `main.tex:197`
+- [ ] Final PDF compile + page count + SHA256
+- [ ] Commit + push E28/P6 (v4 artifact + manifest currently untracked)

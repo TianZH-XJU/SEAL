@@ -107,7 +107,8 @@ def _setup_arena(gpt, device: str):
     C = gpt.transformer.h[0].attn.qkv_proj.out_features
     arena = StaticStateArena(
         n_layers=n_layers, B=B, H=H, E=E, K=K, V=V,
-        C=C, conv_size=3, device=torch.device(device), dtype=torch.float32,
+        C=C, conv_size=3, device=torch.device(device),
+        dtype=torch.float32, conv_dtype=torch.bfloat16,
     )
     set_arena(arena)
     for i, block in enumerate(gpt.transformer.h):
@@ -140,6 +141,48 @@ def _single_step_logits(gpt, idx: torch.Tensor, total_tokens: int | None = None,
             _uninstall_capture_safe_patch(gpt, _orig_prepare, _orig_forward)
 
 
+def _capture_state(gpt) -> dict:
+    """Snapshot per-layer recurrent state buffers (S and conv_hist)."""
+    arena = get_arena()
+    state = {}
+    if arena is None:
+        return state
+    for i, block in enumerate(gpt.transformer.h):
+        if id(block.attn) in _ARENA_LAYER_ID:
+            layer_id = _ARENA_LAYER_ID[id(block.attn)]
+            buf = arena.get_layer(layer_id)
+            state[layer_id] = {
+                "S": buf.S.detach().clone(),
+                "conv_hist": buf.conv_hist.detach().clone(),
+            }
+    return state
+
+
+def _compare_states(state_a: dict, state_b: dict) -> dict:
+    """Compare two state snapshots; return max abs/rel errors per buffer."""
+    out = {"max_abs_S": 0.0, "max_rel_S": 0.0, "max_abs_conv": 0.0, "max_rel_conv": 0.0, "layers": 0}
+    for layer_id in state_a:
+        if layer_id not in state_b:
+            continue
+        sa = state_a[layer_id]["S"].float()
+        sb = state_b[layer_id]["S"].float()
+        ca = state_a[layer_id]["conv_hist"].float()
+        cb = state_b[layer_id]["conv_hist"].float()
+        dS = (sa - sb).abs().max().item()
+        dC = (ca - cb).abs().max().item()
+        rS = dS / max(sa.abs().max().item(), 1e-12)
+        rC = dC / max(ca.abs().max().item(), 1e-12)
+        out["max_abs_S"] = max(out["max_abs_S"], dS)
+        out["max_rel_S"] = max(out["max_rel_S"], rS)
+        out["max_abs_conv"] = max(out["max_abs_conv"], dC)
+        out["max_rel_conv"] = max(out["max_rel_conv"], rC)
+        out["layers"] = layer_id + 1
+    out["state_match"] = bool(
+        out["max_rel_S"] <= 1e-3 and out["max_rel_conv"] <= 1e-3
+    )
+    return out
+
+
 def _measure_eager(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: int = 20,
                    total_tokens: int | None = None, apply_capture_safe: bool = False) -> dict:
     """Measure eager decode TPOT.
@@ -155,31 +198,37 @@ def _measure_eager(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
 
     try:
         with torch.no_grad():
+            # Capture first decode-step logits and state BEFORE any warmup so
+            # the correctness gate compares the same decode step as the graph
+            # branch (which restores initial state before its final replay).
+            first_out = gpt(idx)
+            first_logits = first_out[0].detach().clone() if isinstance(first_out, tuple) else first_out.logits.detach().clone()
+            first_state = _capture_state(gpt)
+
             for _ in range(warmup_iters):
                 _ = gpt(idx)
         torch.cuda.synchronize()
 
         gpu_times = []
         cpu_times = []
-        out = None
         for _ in range(timed_iters):
             start_gpu = torch.cuda.Event(enable_timing=True)
             end_gpu = torch.cuda.Event(enable_timing=True)
             start_cpu = time.perf_counter()
             with torch.no_grad():
                 start_gpu.record()
-                out = gpt(idx)
+                gpt(idx)
                 end_gpu.record()
             end_cpu = time.perf_counter()
             torch.cuda.synchronize()
             gpu_times.append(float(start_gpu.elapsed_time(end_gpu)))
             cpu_times.append(float((end_cpu - start_cpu) * 1000.0))
 
-        logits = out[0].detach().clone() if isinstance(out, tuple) else out.logits.detach().clone()
         gpu_sorted = sorted(gpu_times)
         cpu_sorted = sorted(cpu_times)
         return {
-            "logits": logits,
+            "logits": first_logits,
+            "state": first_state,
             "gpu_ms": float(gpu_sorted[len(gpu_sorted) // 2]),
             "cpu_ms": float(cpu_sorted[len(cpu_sorted) // 2]),
             "gpu_ms_mean": float(sum(gpu_sorted) / len(gpu_sorted)),
@@ -273,6 +322,7 @@ def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
         g.replay()
     torch.cuda.synchronize()
     first_logits = graph_out[0].detach().clone() if isinstance(graph_out, tuple) else graph_out.logits.detach().clone()
+    first_state = _capture_state(gpt)
 
     # Warm-up replays after correctness check (restores steady-state cache
     # for timing measurements).
@@ -300,6 +350,7 @@ def _measure_graph(gpt, idx: torch.Tensor, warmup_iters: int = 5, timed_iters: i
     cpu_sorted = sorted(cpu_times)
     return {
         "logits": first_logits,
+        "state": first_state,
         "gpu_ms": float(gpu_sorted[len(gpu_sorted) // 2]),
         "cpu_ms": float(cpu_sorted[len(cpu_sorted) // 2]),
         "gpu_ms_mean": float(sum(gpu_sorted) / len(gpu_sorted)),
@@ -353,11 +404,26 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
     # capture-safe eager baseline from a SEPARATE model instance with the
     # same initial state. This avoids shared-state non-determinism and
     # verifies that CUDA Graph replay reproduces eager output.
-    logit_rel_l2 = torch.dist(graph_result["logits"], eager_result["logits"], p=2).item() / (
-        torch.dist(eager_result["logits"], torch.zeros_like(eager_result["logits"]), p=2).item() + 1e-8
-    )
+    # Cast to FP32 before reduction: BF16 reductions return BF16 scalars,
+    # which is not precise enough for a 1e-3 relative-L2 gate.
+    g32 = graph_result["logits"].float()
+    e32 = eager_result["logits"].float()
+    diff_norm = torch.linalg.vector_norm(g32 - e32).item()
+    ref_norm = torch.linalg.vector_norm(e32).clamp_min(1e-12).item()
+    logit_rel_l2 = diff_norm / ref_norm
+    max_abs_err = (g32 - e32).abs().max().item()
+    top1_agree = bool(torch.equal(g32.argmax(dim=-1), e32.argmax(dim=-1)))
     result["gates"]["logit_rel_l2"] = float(logit_rel_l2)
+    result["gates"]["logit_max_abs_err"] = float(max_abs_err)
+    result["gates"]["logit_top1_agree"] = top1_agree
     result["gates"]["logit_correctness_pass"] = bool(logit_rel_l2 <= 1e-3)
+
+    # Per-layer recurrent state comparison after the first decode step.
+    state_diff = _compare_states(eager_result.get("state", {}), graph_result.get("state", {}))
+    result["gates"]["state_match"] = state_diff["state_match"]
+    result["gates"]["state_max_rel_S"] = state_diff["max_rel_S"]
+    result["gates"]["state_max_rel_conv"] = state_diff["max_rel_conv"]
+    result["gates"]["state_layers"] = state_diff["layers"]
 
     # State continuity from graph stability replay
     all_finite = graph_result.get("stability_all_finite", True)
@@ -381,10 +447,12 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         "stability_all_finite": graph_result.get("stability_all_finite", True),
     }
     result["logits"] = {
-        "eager_norm": float(eager_result["logits"].norm().item()),
-        "graph_norm": float(graph_result["logits"].norm().item()),
-        "l2_distance": float(torch.dist(graph_result["logits"], eager_result["logits"], p=2).item()),
+        "eager_norm": float(torch.linalg.vector_norm(eager_result["logits"].float()).item()),
+        "graph_norm": float(torch.linalg.vector_norm(graph_result["logits"].float()).item()),
+        "l2_distance": float(torch.linalg.vector_norm(g32 - e32).item()),
         "relative_l2": float(logit_rel_l2),
+        "max_abs_err": float(max_abs_err),
+        "top1_agree": top1_agree,
     }
 
     result["speedup"] = {
@@ -392,7 +460,11 @@ def run_seed(ckpt_path: Path, seed: int, device: str, steps: int, do_graph_first
         "cpu_speedup": eager_result["cpu_ms"] / graph_result["cpu_ms"] if graph_result["cpu_ms"] > 0 else 0.0,
     }
 
-    result["verdict"] = "PASS" if result["gates"]["logit_correctness_pass"] and all_finite else "FAIL"
+    result["verdict"] = "PASS" if (
+        result["gates"]["logit_correctness_pass"]
+        and all_finite
+        and result["gates"]["state_match"]
+    ) else "FAIL"
 
     # Write result immediately so parent process can collect it
     out_path.parent.mkdir(parents=True, exist_ok=True)

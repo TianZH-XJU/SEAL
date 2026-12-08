@@ -1,0 +1,95 @@
+{
+  "schema": "p5_three_way_v2",
+  "status": "complete",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+  "device": "cuda",
+  "n_seeds_requested": 2,
+  "n_seeds_completed": 2,
+  "seeds": [
+    20261202,
+    20261203
+  ],
+  "results": [
+    {
+      "seed": 20261202,
+      "two_pass_ms": 40.8985595703125,
+      "fused": {
+        "median_ms": 34.66214370727539,
+        "speedup_vs_two_pass": 1.1799200856041723
+      },
+      "fused_conv": {
+        "median_ms": 37.819393157958984,
+        "speedup_vs_two_pass": 1.0814176578532835
+      },
+      "fused_vs_eager_cmp": {
+        "rel_l2": 0.020074957354489262,
+        "max_abs": 0.16015625,
+        "top1_agree": true
+      },
+      "fused_conv_vs_eager_cmp": {
+        "rel_l2": 0.020074957354489262,
+        "max_abs": 0.16015625,
+        "top1_agree": true
+      },
+      "fused_conv_vs_fused_cmp": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0,
+        "top1_agree": true
+      }
+    },
+    {
+      "seed": 20261203,
+      "two_pass_ms": 41.17174530029297,
+      "fused": {
+        "median_ms": 36.77366256713867,
+        "speedup_vs_two_pass": 1.11959871348481
+      },
+      "fused_conv": {
+        "median_ms": 32.15052795410156,
+        "speedup_vs_two_pass": 1.2805931323762456
+      },
+      "fused_vs_eager_cmp": {
+        "rel_l2": 0.006205794176587301,
+        "max_abs": 0.0784912109375,
+        "top1_agree": true
+      },
+      "fused_conv_vs_eager_cmp": {
+        "rel_l2": 0.006205794176587301,
+        "max_abs": 0.0784912109375,
+        "top1_agree": true
+      },
+      "fused_conv_vs_fused_cmp": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0,
+        "top1_agree": true
+      }
+    }
+  ],
+  "aggregate": {
+    "fused_vs_two_pass": {
+      "geometric_mean": 1.1493637413183513,
+      "ci_lower": 1.11959871348481,
+      "ci_upper": 1.1799200856041723,
+      "n_bootstrap": 10000,
+      "n_samples": 2
+    },
+    "fused_conv_vs_two_pass": {
+      "geometric_mean": 1.1767990592608915,
+      "ci_lower": 1.0814176578532835,
+      "ci_upper": 1.2805931323762456,
+      "n_bootstrap": 10000,
+      "n_samples": 2
+    },
+    "fused_vs_fused_conv_conv_only": {
+      "geometric_mean": 1.0238700047306792,
+      "ci_lower": 0.9165177125530064,
+      "ci_upper": 1.143796537949148,
+      "n_bootstrap": 10000,
+      "n_samples": 2
+    },
+    "cross_kernel_top1_agree_all": true,
+    "conv_fusion_exact_all": true,
+    "worst_conv_fusion_rel_l2": 0.0
+  },
+  "elapsed_s": 22.26019549369812
+}

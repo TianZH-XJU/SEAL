@@ -89,7 +89,8 @@ def run_smoke_for_seed(ckpt_path: Path, seed: int, device: str, steps: int) -> d
     C = gpt.transformer.h[0].attn.qkv_proj.out_features
     arena = StaticStateArena(
         n_layers=n_layers, B=B, H=H, E=E, K=K, V=V,
-        C=C, conv_size=3, device=torch.device(device), dtype=torch.float32,
+        C=C, conv_size=3, device=torch.device(device),
+        dtype=torch.float32, conv_dtype=torch.bfloat16,
     )
     set_arena(arena)
     for i, block in enumerate(gpt.transformer.h):

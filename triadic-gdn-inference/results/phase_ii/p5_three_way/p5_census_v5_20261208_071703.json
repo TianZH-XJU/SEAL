@@ -1,0 +1,479 @@
+{
+  "schema": "p5_census_v1",
+  "seed": 20263202,
+  "steps": 3,
+  "arms": [
+    {
+      "arm": "two_pass",
+      "steps": 3,
+      "total_kernel_us_per_step": 6882.310333333166,
+      "total_kernel_count_per_step": 1454.0,
+      "recurrent_us_per_step": 616.746999999959,
+      "recurrent_share_of_kernel_time": 0.0896133667516941,
+      "families": {
+        "elementwise_copy": {
+          "count_per_step": 967.0,
+          "us_per_step": 1388.4173333332492
+        },
+        "gemv_gemm": {
+          "count_per_step": 145.0,
+          "us_per_step": 4280.731333333308
+        },
+        "norm": {
+          "count_per_step": 49.0,
+          "us_per_step": 105.68766666667382
+        },
+        "other": {
+          "count_per_step": 77.0,
+          "us_per_step": 89.44933333333081
+        },
+        "recurrent_two_pass": {
+          "count_per_step": 48.0,
+          "us_per_step": 616.746999999959
+        },
+        "reduce": {
+          "count_per_step": 168.0,
+          "us_per_step": 401.2776666666451
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+          "count": 147,
+          "us": 8497.523000000017,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 2541.06800000002,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I66cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 1221.9379999999555,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+          "count": 648,
+          "us": 994.4300000000549,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_pass1_delta",
+          "count": 72,
+          "us": 983.4759999999565,
+          "family": "recurrent_two_pass"
+        },
+        {
+          "name": "_pass2_update",
+          "count": 72,
+          "us": 866.7649999999207,
+          "family": "recurrent_two_pass"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIN3c108BFloat16ENS0_10NormTwoOpsIS4_fS4_Lb1EEEjS4_Li4ELi4EEEEEvT1_",
+          "count": 144,
+          "us": 323.43200000010347,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+          "count": 147,
+          "us": 317.0630000000215,
+          "family": "norm"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_10NormTwoOpsIfffLb1EEEjfLi4ELi4EEEEEvT1_",
+          "count": 144,
+          "us": 314.30999999988944,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 297.7609999999804,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10DivFunctorIS5_EEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 297.14800000009245,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN8internal5gemvx6kernelIii13__nv_bfloat16S2_S2_fLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+          "count": 72,
+          "us": 283.90399999994725,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__a30504db_23_ActivationSiluKernel_cu_40bf2255_699211silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE4_clEvEUlN3c108BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 267.41999999998393,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi128ELi4ENS0_8ReduceOpIN3c108BFloat16ENS0_14func_wrapper_tIS4_ZNS0_11sum_functorIS4_fS4_EclERNS_14TensorIteratorEEUlffE_EEjS4_Li4ELi8EEEEEvT1_",
+          "count": 72,
+          "us": 245.12499999996658,
+          "family": "reduce"
+        },
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "count": 216,
+          "us": 244.02799999999115,
+          "family": "other"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_66_GLOBAL__N__8ab8160e_27_ActivationSoftplusKernel_cu_40bf2255_1000815softplus_kernelERNS_18TensorIteratorBaseERKN3c106ScalarES8_ENKUlvE_clEvENKUlvE2_clEvEUlNS5_8BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 213.72500000006676,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 203.52599999987524,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+          "count": 72,
+          "us": 191.1060000000516,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 72,
+          "us": 185.41399999997088,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10DivFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 182.07899999990104,
+          "family": "elementwise_copy"
+        }
+      ]
+    },
+    {
+      "arm": "fused",
+      "steps": 3,
+      "total_kernel_us_per_step": 6715.942000000065,
+      "total_kernel_count_per_step": 1430.0,
+      "recurrent_us_per_step": 456.745333333341,
+      "recurrent_share_of_kernel_time": 0.06800912416059231,
+      "families": {
+        "elementwise_copy": {
+          "count_per_step": 967.0,
+          "us_per_step": 1388.3010000000565
+        },
+        "gemv_gemm": {
+          "count_per_step": 145.0,
+          "us_per_step": 4278.989333333344
+        },
+        "norm": {
+          "count_per_step": 49.0,
+          "us_per_step": 105.79399999998434
+        },
+        "other": {
+          "count_per_step": 77.0,
+          "us_per_step": 89.37733333329054
+        },
+        "recurrent_fused": {
+          "count_per_step": 24.0,
+          "us_per_step": 456.745333333341
+        },
+        "reduce": {
+          "count_per_step": 168.0,
+          "us_per_step": 396.7350000000483
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+          "count": 147,
+          "us": 8491.316000000039,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 2538.541999999943,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_fused_recurrent_decode",
+          "count": 72,
+          "us": 1370.236000000023,
+          "family": "recurrent_fused"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I66cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 1222.876000000093,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+          "count": 648,
+          "us": 998.7649999999319,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIN3c108BFloat16ENS0_10NormTwoOpsIS4_fS4_Lb1EEEjS4_Li4ELi4EEEEEvT1_",
+          "count": 144,
+          "us": 323.30700000007255,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+          "count": 147,
+          "us": 317.381999999953,
+          "family": "norm"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_10NormTwoOpsIfffLb1EEEjfLi4ELi4EEEEEvT1_",
+          "count": 144,
+          "us": 313.95800000006216,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 299.39699999998857,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10DivFunctorIS5_EEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 292.9940000000147,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN8internal5gemvx6kernelIii13__nv_bfloat16S2_S2_fLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+          "count": 72,
+          "us": 284.83699999996907,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__a30504db_23_ActivationSiluKernel_cu_40bf2255_699211silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE4_clEvEUlN3c108BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 267.78000000006205,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "count": 216,
+          "us": 244.54799999987904,
+          "family": "other"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi128ELi4ENS0_8ReduceOpIN3c108BFloat16ENS0_14func_wrapper_tIS4_ZNS0_11sum_functorIS4_fS4_EclERNS_14TensorIteratorEEUlffE_EEjS4_Li4ELi8EEEEEvT1_",
+          "count": 72,
+          "us": 232.1340000000714,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_66_GLOBAL__N__8ab8160e_27_ActivationSoftplusKernel_cu_40bf2255_1000815softplus_kernelERNS_18TensorIteratorBaseERKN3c106ScalarES8_ENKUlvE_clEvENKUlvE2_clEvEUlNS5_8BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 213.82199999999602,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 203.93700000004856,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+          "count": 72,
+          "us": 190.88299999996798,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 72,
+          "us": 184.2249999999999,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10DivFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 182.56300000005604,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 180.42000000004464,
+          "family": "elementwise_copy"
+        }
+      ]
+    },
+    {
+      "arm": "fused_conv",
+      "steps": 3,
+      "total_kernel_us_per_step": 7166.22866666668,
+      "total_kernel_count_per_step": 1286.0,
+      "recurrent_us_per_step": 469.07433333333955,
+      "recurrent_share_of_kernel_time": 0.06545623299954315,
+      "families": {
+        "conv_fused": {
+          "count_per_step": 24.0,
+          "us_per_step": 61.46300000000451
+        },
+        "elementwise_copy": {
+          "count_per_step": 895.0,
+          "us_per_step": 1640.3316666665949
+        },
+        "gemv_gemm": {
+          "count_per_step": 145.0,
+          "us_per_step": 4422.400333333339
+        },
+        "norm": {
+          "count_per_step": 49.0,
+          "us_per_step": 135.36233333333976
+        },
+        "other": {
+          "count_per_step": 5.0,
+          "us_per_step": 10.250666666678322
+        },
+        "recurrent_fused": {
+          "count_per_step": 24.0,
+          "us_per_step": 469.07433333333955
+        },
+        "reduce": {
+          "count_per_step": 144.0,
+          "us_per_step": 427.3463333333826
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "_Z17gemv2T_kernel_valIii13__nv_bfloat16S0_S0_fLi128ELi16ELi4ELi4ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS0_ES4_S2_IS0_EfEEvT11_T4_S8_",
+          "count": 147,
+          "us": 8599.67000000006,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 2669.0699999999474,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_fused_recurrent_decode",
+          "count": 72,
+          "us": 1407.2230000000186,
+          "family": "recurrent_fused"
+        },
+        {
+          "name": "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+          "count": 648,
+          "us": 1321.0210000000043,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I66cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 1317.1390000000088,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_10NormTwoOpsIfffLb1EEEjfLi4ELi4EEEEEvT1_",
+          "count": 144,
+          "us": 432.77600000002644,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIN3c108BFloat16ENS0_10NormTwoOpsIS4_fS4_Lb1EEEjS4_Li4ELi4EEEEEvT1_",
+          "count": 144,
+          "us": 430.824000000006,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIN3c108BFloat16EfLb1EEEviT0_PKT_S8_S8_PS5_S9_PS6_",
+          "count": 147,
+          "us": 406.0870000000193,
+          "family": "norm"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10DivFunctorIS5_EEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 391.9429999998888,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8EEvNT_6ParamsE",
+          "count": 72,
+          "us": 353.0919999999978,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN8internal5gemvx6kernelIii13__nv_bfloat16S2_S2_fLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKS2_ES6_S4_IS2_EfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+          "count": 72,
+          "us": 328.23000000000707,
+          "family": "gemv_gemm"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_66_GLOBAL__N__8ab8160e_27_ActivationSoftplusKernel_cu_40bf2255_1000815softplus_kernelERNS_18TensorIteratorBaseERKN3c106ScalarES8_ENKUlvE_clEvENKUlvE2_clEvEUlNS5_8BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 293.4469999999935,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 269.76199999994105,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+          "count": 72,
+          "us": 253.44500000004928,
+          "family": "reduce"
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10DivFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "count": 144,
+          "us": 242.2450000000481,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_49_GLOBAL__N__a62a4dcd_16_TensorCompare_cu_71e06f4e19launch_clamp_scalarERNS_18TensorIteratorBaseEN3c106ScalarES6_NS0_6detail11ClampLimitsEENKUlvE_clEvENKUlvE7_clEvEUlNS5_8BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 236.48599999996986,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 232.5439999999944,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_49_GLOBAL__N__a62a4dcd_16_TensorCompare_cu_71e06f4e19launch_clamp_scalarERNS_18TensorIteratorBaseEN3c106ScalarES6_NS0_6detail11ClampLimitsEENKUlvE_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 218.50199999992492,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+          "count": 144,
+          "us": 214.20799999988822,
+          "family": "elementwise_copy"
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_61_GLOBAL__N__a30504db_23_ActivationSiluKernel_cu_40bf2255_699211silu_kernelERNS_18TensorIteratorBaseEENKUlvE_clEvENKUlvE4_clEvEUlN3c108BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "count": 72,
+          "us": 197.31299999997964,
+          "family": "elementwise_copy"
+        }
+      ]
+    }
+  ]
+}

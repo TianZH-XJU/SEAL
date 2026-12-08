@@ -1,0 +1,45 @@
+{
+  "seed": 20261204,
+  "do_graph_first": false,
+  "eager": {
+    "gpu_ms": 35.82156753540039,
+    "cpu_ms": 35.55149998283014,
+    "gpu_ms_mean": 37.48171901702881,
+    "cpu_ms_mean": 37.22293499740772,
+    "timed_iters": 20
+  },
+  "graph": {
+    "gpu_ms": 6.672383785247803,
+    "cpu_ms": 0.3671000013127923,
+    "gpu_ms_mean": 6.677390384674072,
+    "cpu_ms_mean": 0.37213999312371016,
+    "timed_iters": 20,
+    "stability_steps": 50,
+    "stability_all_finite": true
+  },
+  "gates": {
+    "logit_rel_l2": 0.0,
+    "logit_max_abs_err": 0.0,
+    "logit_top1_agree": true,
+    "logit_correctness_pass": true,
+    "state_match": true,
+    "state_max_rel_S": 0.0,
+    "state_max_rel_conv": 0.0,
+    "state_layers": 24,
+    "state_finite": true,
+    "stability_steps": 50
+  },
+  "logits": {
+    "eager_norm": 549.3446655273438,
+    "graph_norm": 549.3446655273438,
+    "l2_distance": 0.0,
+    "relative_l2": 0.0,
+    "max_abs_err": 0.0,
+    "top1_agree": true
+  },
+  "speedup": {
+    "gpu_speedup": 5.3686311651616165,
+    "cpu_speedup": 96.84418375291158
+  },
+  "verdict": "PASS"
+}

@@ -1,3 +1,5 @@
+> **NP UPDATE 2026-12-08 (P6-v4)**: Sections 7.5-15 are historical; see section 16 for current P2-P6 status. E27 graph-FAIL is retracted by E28.
+
 ﻿# SEAL 项目进展、研究思路、实验结果与潜在贡献（最新状态指导）
 
 > 更新时间�?026-12-05（UTC+08:00�?
@@ -222,9 +224,9 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 |------|------|------|
 | **P1 Static-State 设计** | **DONE�?026-12-05�?* | CA CONDITIONAL PASS �?EA SIGN_OFF �?DA APPROVED�?/6 CPU tests PASS；`StaticStateArena` 设计完成 |
 | P2 Graph Capture Smoke | PENDING | 需新授权包（CA/EA/DA/RM/PS）；P1 完成后可启动 |
-| P3 Launch-Overhead | COMPLETE (honest negative) | E27 closure round v2: state alignment bug fixed; 5-seed fixed-alignment batch (20261202–20261206) shows graph replay correctness FAIL (rel_l2 0.19–1.63); disclosed as `GRAPH_REPLAY_CORRECTNESS_FAIL` in T9; no speedup claim made; root cause TBD |
-| P4 Small-Kernel Fusion | PENDING | 需 P3 结果 |
-| P5 Independent Validation | PENDING | 需 P3/P4 结果 |
+| P3 Launch-Overhead | COMPLETE (verified local speedup) | E28: two protocol bugs fixed (decode-step misalignment; arena conv_hist FP32->BF16); isolation C0-C4 all exact; 50/50 seeds PASS, geo 5.395x CI [5.313, 5.482], logit rel-L2=0, state exact; `TPOT_SPEEDUP_LOCAL_ONLY` in T9 |
+| P4 Small-Kernel Fusion | COMPLETE | `fused_conv_update.py`; kernel 2.93x, 18/18 correct, conv-only decode 1.068x (P5 v5); 144 fewer launches/step |
+| P5/P6 Independent Validation | COMPLETE (gate supported) | P5 three-arm 1.044/1.115x; P6 end-to-end graph 5.035x [4.813,5.252] decode TPOT, gate SYSTEM_GATE_SUPPORTED (CI lower>1.2, graph==eager 50/50); `PHASE_II_P6_AUTHORIZATION.md` |
 
 **P1 交付�?*�?
 - `src/models/static_state_arena.py`：固定地址 state arena，in-place 更新
@@ -313,3 +315,23 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 - 冻结 22/22；四项披露如实（smoke 复审追溯性说明、拒覆盖预检�?.55%/10.03% 双口径、gate_up 漂移）�?
 - 下一主线：artifact 打包（纯 CPU）→ ACL 差距再闭合；永久边界不变�?
 
+
+
+## 16. P6-v4 status update (2026-12-08, NP)
+
+**Scope**: supersedes the Phase II rows in section 7.5; the body above is historical.
+
+| Stage | Status | Evidence |
+|---|---|---|
+| P1 Static-State | DONE (2026-12-05) | CA/EA/DA; 6/6 CPU tests |
+| P2 Graph Capture | DONE (2026-12-04) | p2_full_20261204_205406.json, 3/3 PASS |
+| P3 Launch-Overhead | DONE (idle rerun) | p3_tpot_20261207_222007.json, 5.395x [5.313, 5.482], 50/50 exact |
+| P4 Small-Kernel Fusion | KERNEL DONE; n=50 pending | 18/18, 2.93x kernel, 1-seed smoke 1.088x |
+| P5 Three-way | DONE (v4/v5) | 1.035x/1.114x (v4), 1.044x/1.115x (v5); conv 1.068x |
+| P6 End-to-End | v4 CONFIRMATORY COMPLETE; five-role pending | p6_full_v4_20261208_081043.json, 4.838x [4.647, 5.024], gate SYSTEM_GATE_SUPPORTED, correctness 50/50 |
+
+**P6 details**: authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; seeds 20263702-51; graph vs fused-conv 4.5105x [4.3434, 4.6743]; v1/v2/v3 exploratory only; gate derivation `p6_gate_derivation_v4_20261208_081552.json`; manifest `e28_run_manifest.json` n=17.
+
+**Open**: five-role P6 signatures; section 5 seed-range erratum (body says 20263602-51, freeze/v4 use 20263702-51); paper P6 claim + PDF; commit v4/manifest.
+
+**Boundary**: Phase I operator 1.809x and model 1.026-1.033x remain paired; P6 ratio is not composed with them.

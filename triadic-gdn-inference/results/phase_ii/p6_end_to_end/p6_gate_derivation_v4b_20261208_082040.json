@@ -1,0 +1,52 @@
+{
+  "schema": "p6_gate_derivation_v2",
+  "source_artifact": "triadic-gdn-inference\\results\\phase_ii\\p6_end_to_end\\p6_full_v4_20261208_081043.json",
+  "source_sha256": "e583fa56767a3ead3c1172b8d8f6023ca733e5e718298a6220f90bf590962b86",
+  "rule": "PHASE_II_P6_AUTHORIZATION.md section 6 (frozen 2026-12-08T00:10:33Z)",
+  "numeric_gate": {
+    "metric": "graph_fused_conv vs baseline_two_pass decode TPOT",
+    "ci_lower": 4.646801362626224,
+    "threshold": 1.2,
+    "pass": true
+  },
+  "correctness_gate": {
+    "graph_vs_fused_conv_state_chain_identical": 50,
+    "graph_vs_fused_conv_tokens_identical": 50,
+    "graph_vs_fused_conv_first_logit_sha_identical": 50,
+    "n_seeds": 50,
+    "pass": true
+  },
+  "cross_arm_speedups": {
+    "H_P6_2_graph_vs_fused_conv": {
+      "geometric_mean": 4.510532988427427,
+      "ci_lower": 4.343418931722813,
+      "ci_upper": 4.6747241278206895,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "H_P6_3_fused_conv_vs_fused": {
+      "geometric_mean": 1.0417903413932887,
+      "ci_lower": 1.0071012864394733,
+      "ci_upper": 1.0764062337910698,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "graph_vs_fused": {
+      "geometric_mean": 4.699029701879499,
+      "ci_lower": 4.520375402216173,
+      "ci_upper": 4.876813600037706,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    }
+  },
+  "baseline_vs_fused_disclosure": {
+    "first_step_top1_agree": 50,
+    "n_seeds": 50,
+    "n_nonzero_rel_l2": 9,
+    "max_rel_l2": 0.013111907991116962,
+    "min_token_agreement": 1.0,
+    "n_token_divergent": 0
+  },
+  "total_loop_note": "descriptive only: prefill_ms is CPU-side unsynchronized; graph capture/restore setup is excluded from the timed decode loop.",
+  "verdict": "SYSTEM_GATE_SUPPORTED"
+}

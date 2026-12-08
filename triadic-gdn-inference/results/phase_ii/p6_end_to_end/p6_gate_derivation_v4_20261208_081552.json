@@ -1,0 +1,41 @@
+{
+  "schema": "p6_gate_derivation_v1",
+  "source_artifact": "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v4_20261208_081043.json",
+  "source_sha256": "e583fa56767a3ead3c1172b8d8f6023ca733e5e718298a6220f90bf590962b86",
+  "rule": "PHASE_II_P6_AUTHORIZATION.md section 6 (frozen 2026-12-08T00:10:33Z); reviews/p6_correctness_gate_adjudication_20261208.md",
+  "seed_range": "20263702-20263751",
+  "pre_registration": {
+    "authorization_frozen_utc": "2026-12-08T00:10:33Z",
+    "v4_launch_local": "2026-12-08T08:10:43+08:00",
+    "freeze_precedes_launch_seconds": 10
+  },
+  "numeric_gate": {
+    "metric": "graph_fused_conv vs baseline_two_pass decode TPOT",
+    "ci_lower": 4.646801362626224,
+    "threshold": 1.2,
+    "pass": true
+  },
+  "runtime_isolation_gate": {
+    "metric": "graph_fused_conv vs fused_conv_eager decode TPOT",
+    "speedup": 4.510532988427427,
+    "ci_lower": 4.343407414032799,
+    "ci_upper": 4.674282024524314,
+    "threshold": 1.2,
+    "pass": true
+  },
+  "correctness_gate": {
+    "graph_vs_fused_conv_state_chain_identical": 50,
+    "graph_vs_fused_conv_tokens_identical": 50,
+    "graph_vs_fused_conv_first_logit_sha_identical": 50,
+    "n_seeds": 50,
+    "pass": true
+  },
+  "baseline_vs_fused_descriptive": {
+    "first_step_top1_agree": 50,
+    "n_seeds": 50,
+    "token_agreement_exact_seeds": 50,
+    "min_token_agreement": 1.0,
+    "note": "v4 produced no cross-kernel greedy divergence; descriptive only, not gated"
+  },
+  "verdict": "SYSTEM_GATE_SUPPORTED"
+}

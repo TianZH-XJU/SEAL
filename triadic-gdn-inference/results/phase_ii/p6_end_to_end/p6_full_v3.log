@@ -1,0 +1,151 @@
+number of parameters: 383.05M
+[P6] 1/50 seed=20263602 fused=36.91ms fc=36.90ms graph=6.68ms base=43.52ms
+[P6] 2/50 seed=20263603 fused=37.65ms fc=35.40ms graph=6.98ms base=45.31ms
+[P6] 3/50 seed=20263604 fused=35.64ms fc=37.54ms graph=8.09ms base=36.76ms
+[P6] 4/50 seed=20263605 fused=50.06ms fc=32.48ms graph=7.58ms base=40.35ms
+[P6] 5/50 seed=20263606 fused=39.03ms fc=35.26ms graph=8.06ms base=45.74ms
+[P6] 6/50 seed=20263607 fused=46.58ms fc=35.66ms graph=7.95ms base=50.28ms
+[P6] 7/50 seed=20263608 fused=66.59ms fc=53.86ms graph=8.36ms base=53.06ms
+[P6] 8/50 seed=20263609 fused=59.97ms fc=40.01ms graph=7.10ms base=43.78ms
+[P6] 9/50 seed=20263610 fused=36.65ms fc=34.50ms graph=9.41ms base=41.06ms
+[P6] 10/50 seed=20263611 fused=61.88ms fc=33.63ms graph=8.94ms base=46.39ms
+[P6] 11/50 seed=20263612 fused=39.15ms fc=34.15ms graph=7.87ms base=36.70ms
+[P6] 12/50 seed=20263613 fused=39.22ms fc=35.07ms graph=7.82ms base=40.24ms
+[P6] 13/50 seed=20263614 fused=35.11ms fc=35.76ms graph=7.92ms base=35.18ms
+[P6] 14/50 seed=20263615 fused=38.26ms fc=34.18ms graph=10.24ms base=45.08ms
+[P6] 15/50 seed=20263616 fused=37.69ms fc=34.81ms graph=7.86ms base=46.77ms
+[P6] 16/50 seed=20263617 fused=35.73ms fc=54.18ms graph=8.42ms base=35.98ms
+[P6] 17/50 seed=20263618 fused=34.30ms fc=31.87ms graph=7.63ms base=39.92ms
+[P6] 18/50 seed=20263619 fused=37.29ms fc=34.24ms graph=8.16ms base=41.52ms
+[P6] 19/50 seed=20263620 fused=35.42ms fc=34.18ms graph=8.08ms base=38.30ms
+[P6] 20/50 seed=20263621 fused=36.57ms fc=35.13ms graph=7.81ms base=38.07ms
+[P6] 21/50 seed=20263622 fused=36.27ms fc=34.14ms graph=7.02ms base=49.18ms
+[P6] 22/50 seed=20263623 fused=40.42ms fc=31.93ms graph=7.76ms base=38.22ms
+[P6] 23/50 seed=20263624 fused=41.52ms fc=34.21ms graph=8.76ms base=37.42ms
+[P6] 24/50 seed=20263625 fused=45.44ms fc=32.86ms graph=9.37ms base=38.39ms
+[P6] 25/50 seed=20263626 fused=35.36ms fc=32.81ms graph=7.84ms base=38.87ms
+[P6] 26/50 seed=20263627 fused=37.53ms fc=32.88ms graph=8.30ms base=42.57ms
+[P6] 27/50 seed=20263628 fused=38.22ms fc=43.36ms graph=9.62ms base=38.83ms
+[P6] 28/50 seed=20263629 fused=41.87ms fc=33.74ms graph=11.83ms base=37.05ms
+[P6] 29/50 seed=20263630 fused=35.13ms fc=36.50ms graph=10.06ms base=41.10ms
+[P6] 30/50 seed=20263631 fused=41.72ms fc=35.58ms graph=7.06ms base=36.80ms
+[P6] 31/50 seed=20263632 fused=38.84ms fc=34.28ms graph=7.27ms base=38.78ms
+[P6] 32/50 seed=20263633 fused=41.33ms fc=33.27ms graph=7.48ms base=36.84ms
+[P6] 33/50 seed=20263634 fused=35.01ms fc=36.14ms graph=10.03ms base=40.69ms
+[P6] 34/50 seed=20263635 fused=34.81ms fc=35.38ms graph=7.78ms base=47.06ms
+[P6] 35/50 seed=20263636 fused=36.23ms fc=34.34ms graph=8.32ms base=41.60ms
+[P6] 36/50 seed=20263637 fused=36.08ms fc=34.27ms graph=7.02ms base=42.59ms
+[P6] 37/50 seed=20263638 fused=39.28ms fc=35.59ms graph=7.70ms base=41.53ms
+[P6] 38/50 seed=20263639 fused=41.31ms fc=32.40ms graph=8.59ms base=36.79ms
+[P6] 39/50 seed=20263640 fused=37.74ms fc=32.92ms graph=7.01ms base=38.08ms
+[P6] 40/50 seed=20263641 fused=38.31ms fc=34.43ms graph=7.88ms base=38.73ms
+[P6] 41/50 seed=20263642 fused=38.19ms fc=33.10ms graph=7.97ms base=36.57ms
+[P6] 42/50 seed=20263643 fused=34.41ms fc=35.23ms graph=10.32ms base=38.43ms
+[P6] 43/50 seed=20263644 fused=37.67ms fc=33.56ms graph=7.02ms base=36.25ms
+[P6] 44/50 seed=20263645 fused=35.94ms fc=33.71ms graph=6.93ms base=38.36ms
+[P6] 45/50 seed=20263646 fused=38.62ms fc=32.55ms graph=7.38ms base=37.07ms
+[P6] 46/50 seed=20263647 fused=35.69ms fc=33.85ms graph=7.78ms base=37.22ms
+[P6] 47/50 seed=20263648 fused=36.92ms fc=33.99ms graph=8.33ms base=40.79ms
+[P6] 48/50 seed=20263649 fused=39.03ms fc=33.17ms graph=8.34ms base=45.63ms
+[P6] 49/50 seed=20263650 fused=37.52ms fc=33.11ms graph=7.73ms base=42.13ms
+[P6] 50/50 seed=20263651 fused=34.19ms fc=34.67ms graph=7.42ms base=45.62ms
+{
+  "decode_tpot_ratio_vs_baseline": {
+    "baseline_two_pass": {
+      "geometric_mean": 1.0,
+      "ci_lower": 1.0,
+      "ci_upper": 1.0,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "fused_eager": {
+      "geometric_mean": 1.0384315021348363,
+      "ci_lower": 0.9978953025201048,
+      "ci_upper": 1.0795453592391355,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "fused_conv_eager": {
+      "geometric_mean": 1.1577049720271317,
+      "ci_lower": 1.11554349862356,
+      "ci_upper": 1.1966039067402372,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "graph_fused_conv": {
+      "geometric_mean": 5.03461040022411,
+      "ci_lower": 4.813113461970728,
+      "ci_upper": 5.252206415564788,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    }
+  },
+  "total_loop_ratio_vs_baseline": {
+    "baseline_two_pass": {
+      "geometric_mean": 1.0,
+      "ci_lower": 1.0,
+      "ci_upper": 1.0,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "fused_eager": {
+      "geometric_mean": 1.048417452262125,
+      "ci_lower": 1.0110173541388017,
+      "ci_upper": 1.0860323723200838,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "fused_conv_eager": {
+      "geometric_mean": 1.156706026431575,
+      "ci_lower": 1.1198045797662817,
+      "ci_upper": 1.194525733468926,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "graph_fused_conv": {
+      "geometric_mean": 4.046736969536156,
+      "ci_lower": 3.899411963536963,
+      "ci_upper": 4.198862096775217,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    }
+  },
+  "cross_arm_top1_agree_step0": false,
+  "total_loop_note": "approximate: prefill_ms is CPU-side unsynchronized and the restore-prefill tail is included; use decode TPOT as the primary gate metric",
+  "cross_arm_decode_tpot": {
+    "graph_vs_fused_conv": {
+      "geometric_mean": 0.2299492671718149,
+      "ci_lower": 0.22073808789251664,
+      "ci_upper": 0.23981858572529244,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "graph_vs_fused": {
+      "geometric_mean": 0.2062585621498362,
+      "ci_lower": 0.19619855857802737,
+      "ci_upper": 0.21687492394233113,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    },
+    "fused_conv_vs_fused": {
+      "geometric_mean": 0.8969742095143215,
+      "ci_lower": 0.8611167207281125,
+      "ci_upper": 0.9345977355262777,
+      "n_bootstrap": 10000,
+      "n_samples": 50
+    }
+  },
+  "gate_primary_arm": "graph_fused_conv",
+  "gate_primary_ci_lower": 4.813113461970728,
+  "gate_supported": true,
+  "system_gate_1_2x": {
+    "arms_with_ci_lower_above_1_2": [
+      "graph_fused_conv"
+    ],
+    "arms_with_ci_upper_below_1_2": [
+      "baseline_two_pass",
+      "fused_eager",
+      "fused_conv_eager"
+    ]
+  }
+}

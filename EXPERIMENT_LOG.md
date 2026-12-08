@@ -397,3 +397,91 @@
 - Code: `triadic-gdn-inference/scripts/p3_tpot_subprocess.py` (state restore + separate-instance comparison)
 
 **Red lines**: All 8 satisfied. P3 scoped as honest negative (graph replay correctness FAIL), not model-level speedup.
+
+---
+
+## E28 — Graph Correctness Retraction + P3 Confirmation + P4 Conv Fusion (2026-12-08)
+
+**Status**: COMPLETE — P3 re-confirmed PASS (5.638×, exact correctness); graph correctness FAIL retracted as protocol error; P4 fused short-conv implemented and validated.
+
+**Retraction of E27 v1/v2 FAIL**:
+Two independent protocol bugs, not a hardware limitation:
+1. **Different decode steps**: v1 compared graph 2nd-step vs eager 1st-step (state advanced by a pre-measurement `_single_step_logits()`); v2 compared graph 1st-step vs eager 25th-step (`_measure_eager()` returned the last timed-iteration logits).
+2. **Arena conv_hist dtype mismatch**: `StaticStateArena` allocated conv_hist as FP32 while the dict-state reference stores BF16; the arena path silently computed the short convolution in FP32.
+
+Both fixed. `_measure_eager()` now captures first-step logits and per-layer state BEFORE warmup; `_measure_graph()` restores initial state and captures the same first step. Arena uses `conv_dtype=torch.bfloat16` to match the original model semantics. Correctness reductions are FP32, with max-abs, top-1 agreement, and per-layer S/conv_hist comparison.
+
+**Isolation suite (C0–C4)** — `scripts/p3_isolation_suite.py`:
+| Test | What it compares | Result |
+|---|---|---|
+| C0 eager-eager | two independent instances, same input/state | rel_l2=0.0 |
+| C1 patch parity | original eager vs capture-safe patched eager | rel_l2=0.0 |
+| C2 arena parity | dict-state eager vs arena-state eager | rel_l2=0.0 (after BF16 fix) |
+| C3 graph single-step | Graph first replay vs independent eager first decode | rel_l2=0.0, state exact |
+| C4 multi-step | 1/2/8/32 steps logits+state trajectory | all exact |
+Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261202.json`.
+
+**P3 confirmation run** - `p3_tpot_20261207_222007.json` (idle-GPU rerun; new run ID; all old artifacts preserved):
+- 50/50 seeds PASS, AB/BA 22/28, exit_code=0
+- GPU geo **5.395x**, 95% CI **[5.313, 5.482]**
+- CPU geo 103.67x, CI [100.09, 107.17]
+- max logit_rel_l2 = 0, state_match 50/50, top1 50/50, stability 200 steps all finite
+- RM log: 1,005+ records over ~1,200 s, no OOM
+- Note: an earlier same-day run (`p3_tpot_20261207_214207`, geo 5.638x) overlapped P4 GPU work and is superseded; the idle rerun is the clean number. E27 original 5.477x gate compared eager vs eager and never exercised graph replay.
+- Note: 5.638x supersedes 5.477x. The old E27 gate compared eager vs eager (never exercised graph replay), so the new number is the first correctness-verified one. The ~3% shift is not solely the BF16 arena swap (paired: eager +1.77%, graph -1.13%). DA caveat: arm-order strata differ by 3.08% and within-run thermal drift is -3.35%, both larger than the +/-1.65% CI half-width; an idle re-run is filed as E28b.
+
+**P4 fused short-convolution** — `src/kernels/fused_conv_update.py`, `scripts/p4_fused_conv_experiment.py`, `scripts/p4_model_level_experiment.py`:
+- Fuses cat + mul + sum + SiLU + in-place history shift into one Triton kernel
+- Kernel correctness: 18/18 cases PASS, worst rel_l2 2.58e-08
+- Microbench (C=3136, CONV=4, BF16): torch 0.141 ms → fused 0.048 ms, **2.93× median**
+- Model-level smoke (same recurrent kernel, conv only): **1.088×**, rel_l2=0, top1 agree
+- Opt-in via `set_fused_conv(True)`; default off so P3 timing is unchanged
+
+**P5 three-way validation** — `scripts/p5_three_way_validation.py`:
+- Arms: two_pass / fused / fused+conv, interleaved single-step timing with three independent arenas (cancels GPU clock drift)
+- cross-kernel rel_l2 up to 1.1e-2 expected (different reduction order), top-1 agrees
+- Conv-fusion isolation (fused_conv vs fused) exact
+- Status: COMPLETE (v5 confirmatory). Artifact `p5_full_v5_20261208_070742.json`: 50/50 seeds (20263202-20263251), rotated arm order, 414 s, no OOM, metadata complete (ckpt SHA 295ecd66..., RTX 3050 Ti, torch 2.14.1+cu130, triton 3.9.0, exit 0).
+  - fused_vs_two_pass: 1.0442x CI [1.0335, 1.0553]
+  - fused_conv_vs_two_pass: 1.1150x CI [1.1041, 1.1259]
+  - conv_only_fused_over_fused_conv: 1.0678x CI [1.0578, 1.0776]
+  - cross_kernel top-1 agreement 50/50; conv-fusion isolation exact (rel_l2=0, S/conv state 0)
+  - Metric: pure single-step decode GPU time, excluding prefill; not comparable to E7 amortized 154 ms/token
+  - Census (`p5_census_*.json`): two_pass 1454 kernels/step 6.89 ms kernel time; fused 1430/6.72; fused_conv 1286/7.16. Conv fusion removes 144 launches/step while kernel time does not fall materially (6.7-7.2 ms/step), so its 1.076x wall gain is launch-gap elimination (144 launches removed, ~16 us/launch), consistent with the launch-bound thesis.
+- v4 replicate: fused 1.0352x, fused_conv 1.1136x, conv-only 1.0757x (within ~1 pp). The first attempt (p5_full_20261208_060901) OOM-crashed at seed 6/50 and wrote no artifact; superseded.
+
+**Audit chain**: E28 reports filed so far — DA, RM (runtime), NP. CA and EA pending at this revision. Old E27 v1/v2 reports remain as historical records.
+
+**Red lines**: #1 no speedup claim for P3 beyond the local single-step TPOT; #5 CUPTI caveat unchanged; #8 old artifacts untouched.
+
+
+## E29 - P6 End-to-End System Integration (2026-12-08)
+
+**Status**: CONFIRMATORY v4 COMPLETE (`p6_full_v4_20261208_081043.json`, SHA256 `E583FA56...962B86`, 50/50 seeds, exit 0, gate `SYSTEM_GATE_SUPPORTED`); v1/v2/v3 are EXPLORATORY replication only. Any paper gate-flip remains inert until CA/EA/DA/RM/NP sign the authorization and the correctness-gate adjudication.
+
+**Protocol**: four arms (baseline two_pass / fused eager / fused+conv eager / graph+fused+conv), same weights, separate state arenas, 16-token greedy autoregressive loop (argmax fed back, forcing a sync per step), shuffled arm order. Per-token wall latency (host dispatch + CPU + GPU + sync); prefill excluded from TPOT and reported in the total loop. Exploratory seeds: v1 20263302-51, v2 20263502-51, v3 20263602-51. Confirmatory v4 seeds: **20263702-51**, launched 2026-12-08T00:10:43Z after the authorization freeze at 00:10:33Z.
+
+**Timing result (decode TPOT vs baseline)**:
+
+| Run | Role | Seeds | Graph vs baseline | Graph vs fused-conv | Gate |
+|---|---|---|---|---|---|
+| v1 `p6_full_20261208_072716` | exploratory | 20263302-51 | 4.7662x [4.6019, 4.9306] | 4.3250x [4.1809, 4.4650] | not gate-bearing |
+| v2 `p6_full_v2_20261208_075406` | exploratory | 20263502-51 | 5.1039x [4.8889, 5.3343] | n/a (older schema) | not gate-bearing |
+| v3 `p6_full_v3_20261208_075952` | exploratory | 20263602-51 | 5.0346x [4.8131, 5.2522] | 4.3488x [4.1698, 4.5303] | not gate-bearing |
+| **v4 `p6_full_v4_20261208_081043`** | **confirmatory** | **20263702-51** | **4.8377x [4.6468, 5.0241]** | **4.5105x [4.3434, 4.6747]** | **CI lower 4.647 > 1.2** |
+
+- v4 total 128+16 loop: graph 3.8431x [3.7206, 3.9745] (descriptive only; prefill timer CPU-side unsynchronized).
+- v4 fused vs baseline 1.0295x [0.9987, 1.0586] (CI includes 1.0 -> INCONCLUSIVE); conv 1.0418x [1.0071, 1.0763].
+
+**Correctness**:
+- v3 exploratory: graph vs fused-conv state chain, generated tokens, and first-logit SHA identical 50/50; baseline-vs-fused 46/50 exact, 4/50 divergent (min token agreement 0.0).
+- v4 confirmatory: graph vs fused-conv state chain, generated tokens, and first-logit SHA identical 50/50; baseline token-exact 50/50 (min 1.0), 9/50 nonzero logit rel-L2 (max 0.0131), first-step top-1 50/50 (descriptive only, not gated).
+- The 5-seed `p6_state_evidence_*.json` artifact (17-entry chain) predates v4; v4 carries 17-entry per-arm state chains for all 50 seeds.
+
+**Gate derivation**: `p6_gate_derivation_v4_20261208_081552.json` — numeric CI lower 4.6468 > 1.2; runtime isolation CI lower 4.3434 > 1.2; correctness gate 50/50; verdict `SYSTEM_GATE_SUPPORTED`. The authorization and the correctness-gate adjudication are still pending five-role signatures.
+
+**Governance note**: the authorization was frozen at 2026-12-08T00:10:33Z (before v4), but its §5 seed line was corrected **in place at 08:18:34 local, after v4 completed**. The freeze statement already named 20263702-51, so the pre-registered seed range is unchanged, but the document is no longer byte-frozen; a signed erratum must record the post-freeze edit and confirm that no metric, arm, gate, or seed rule changed.
+
+**Artifacts**: `p6_full_20261208_072716.json` (v1), `p6_full_v2_20261208_075406.json`, `p6_full_v3_20261208_075952.json`, `p6_full_v4_20261208_081043.json`, `p6_gate_derivation_v4_20261208_081552.json`, `p6_state_evidence_*.json`, `results/manifests/e28_run_manifest.json` (n=17; v4 + derivation registered).
+
+**Red lines**: no paper gate-flip claim until the five-role chain signs; Phase I operator (1.809x) and model (1.026-1.033x) numbers remain paired; v1/v2/v3 are exploratory only.

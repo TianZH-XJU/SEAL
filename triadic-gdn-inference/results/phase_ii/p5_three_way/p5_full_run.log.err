@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "D:\experiment-tzh\triadic-gdn-inference\scripts\p5_three_way_validation.py", line 257, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\experiment-tzh\triadic-gdn-inference\scripts\p5_three_way_validation.py", line 206, in main
+    r["fused"] = run_arm(args.ckpt, args.device, seed, "fused", args.timed_iters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experiment-tzh\triadic-gdn-inference\scripts\p5_three_way_validation.py", line 128, in run_arm
+    gpt, _ = load_model(ckpt, device, mode, fused_conv)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\experiment-tzh\triadic-gdn-inference\scripts\p5_three_way_validation.py", line 94, in load_model
+    gpt = gpt.to(torch.bfloat16).to(device).eval()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\torch\nn\modules\module.py", line 1388, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\torch\nn\modules\module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\torch\nn\modules\module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "C:\Users\zyc\miniconda3\envs\exp\Lib\site-packages\torch\nn\modules\module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuMemcpyHtoDAsync_v2
+
+
+ERROR conda.cli.main_run:execute(149): `conda run python triadic-gdn-inference/scripts/p5_three_way_validation.py --seeds 20261202 20261203 20261204 20261205 20261206 20261207 20261208 20261209 20261210 20261211 20261212 20261213 20261214 20261215 20261216 20261217 20261218 20261219 20261220 20261221 20261222 20261223 20261224 20261225 20261226 20261227 20261228 20261229 20261230 20261231 20261232 20261233 20261234 20261235 20261236 20261237 20261238 20261239 20261240 20261241 20261242 20261243 20261244 20261245 20261246 20261247 20261248 20261249 20261250 20261251 --timed-iters 50 --out triadic-gdn-inference/results/phase_ii/p5_three_way/p5_full_20261208_060901.json` failed. (See above for error)

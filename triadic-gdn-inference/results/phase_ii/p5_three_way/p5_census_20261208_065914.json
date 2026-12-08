@@ -1,0 +1,109 @@
+{
+  "schema": "p5_census_v1",
+  "seed": 20263102,
+  "steps": 5,
+  "arms": [
+    {
+      "arm": "two_pass",
+      "steps": 5,
+      "total_kernel_us_per_step": 6890.390600000073,
+      "total_kernel_count_per_step": 1454.0,
+      "recurrent_us_per_step": 0.0,
+      "recurrent_share_of_kernel_time": 0.0,
+      "families": {
+        "elementwise_copy": {
+          "count_per_step": 967.0,
+          "us_per_step": 1391.3656000001292
+        },
+        "gemv_gemm": {
+          "count_per_step": 145.0,
+          "us_per_step": 4282.618399999987
+        },
+        "norm": {
+          "count_per_step": 49.0,
+          "us_per_step": 106.10779999999367
+        },
+        "other": {
+          "count_per_step": 125.0,
+          "us_per_step": 707.9947999999991
+        },
+        "reduce": {
+          "count_per_step": 168.0,
+          "us_per_step": 402.30399999996416
+        }
+      }
+    },
+    {
+      "arm": "fused",
+      "steps": 5,
+      "total_kernel_us_per_step": 6717.8524000001535,
+      "total_kernel_count_per_step": 1430.0,
+      "recurrent_us_per_step": 454.20880000001,
+      "recurrent_share_of_kernel_time": 0.06761220297129476,
+      "families": {
+        "elementwise_copy": {
+          "count_per_step": 967.0,
+          "us_per_step": 1391.540600000119
+        },
+        "gemv_gemm": {
+          "count_per_step": 145.0,
+          "us_per_step": 4278.998800000072
+        },
+        "norm": {
+          "count_per_step": 49.0,
+          "us_per_step": 106.07580000005274
+        },
+        "other": {
+          "count_per_step": 77.0,
+          "us_per_step": 89.55839999995369
+        },
+        "recurrent_fused": {
+          "count_per_step": 24.0,
+          "us_per_step": 454.20880000001
+        },
+        "reduce": {
+          "count_per_step": 168.0,
+          "us_per_step": 397.46999999994614
+        }
+      }
+    },
+    {
+      "arm": "fused_conv",
+      "steps": 5,
+      "total_kernel_us_per_step": 7159.492000000134,
+      "total_kernel_count_per_step": 1286.0,
+      "recurrent_us_per_step": 469.18400000002174,
+      "recurrent_share_of_kernel_time": 0.0655331411781748,
+      "families": {
+        "conv_fused": {
+          "count_per_step": 24.0,
+          "us_per_step": 61.59520000001062
+        },
+        "elementwise_copy": {
+          "count_per_step": 895.0,
+          "us_per_step": 1635.5696000000478
+        },
+        "gemv_gemm": {
+          "count_per_step": 145.0,
+          "us_per_step": 4421.24340000005
+        },
+        "norm": {
+          "count_per_step": 49.0,
+          "us_per_step": 135.197000000002
+        },
+        "other": {
+          "count_per_step": 5.0,
+          "us_per_step": 10.201999999999725
+        },
+        "recurrent_fused": {
+          "count_per_step": 24.0,
+          "us_per_step": 469.18400000002174
+        },
+        "reduce": {
+          "count_per_step": 144.0,
+          "us_per_step": 426.5008000000022
+        }
+      }
+    }
+  ]
+}

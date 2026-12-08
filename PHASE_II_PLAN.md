@@ -1143,3 +1143,34 @@ This route is also easier to produce a credible paper than pursuing three breakt
 ---
 
 *End of Appendix A. This appendix is frozen as planning documentation and does not authorize any GPU run.*
+
+---
+
+## Addendum A1 — P5/P6/P7 numbering reconciliation (2026-12-08)
+
+**Status**: dated addendum, documentation only. It does not rewrite §4 or Appendix A and does not authorize any GPU run.
+
+Two numbering schemes coexist in this plan:
+
+1. **§4 execution line**: P1–P5, where **P5 = Independent System Validation** (§4, "P5 — Independent System Validation").
+2. **Appendix A stage table**: P0–P7, where **P5 = GEMV characterization**, **P6 = GEMV redesign**, **P7 = Independent system validation**.
+
+Effective 2026-12-08 the end-to-end system validation is executed under the identifier **P6**, per `PHASE_II_P6_AUTHORIZATION.md`. Reconciliation:
+
+| Label in this plan | Meaning | Disposition |
+|---|---|---|
+| §4 P5 | Independent system validation (original line item; "new runtime" undefined) | Superseded in naming by P6; §4 text remains as history |
+| Appendix A P5 | GEMV characterization | Not executed under this ID; GEMV work is tracked separately (OPT-4 / Direction C) |
+| Appendix A P6 | GEMV redesign | Not executed under this ID; GEMV work is tracked separately (OPT-4 / Direction C) |
+| Appendix A P7 | Independent system validation | Same activity as the effective P6 |
+| **P6 (effective)** | Four-arm end-to-end validation; new runtime = `graph_fused_conv` | Governed by `PHASE_II_P6_AUTHORIZATION.md`; five-role sign-off pending |
+
+Rules:
+
+- From this date, artifacts, audit reports, and the paper use **P6** for the end-to-end validation and cite the authorization. "P5" remains the historical label for the §4 line item; when a P5-era artifact is cited, label it "P5 (pre-P6)".
+- P6 is not a re-execution of P5 and does not inherit P5's undefined "new runtime". The authorization's arm definitions and hypotheses govern, including the primary comparison (H-P6.1 graph vs baseline; H-P6.2 graph vs fused-conv), which replaces §P5's "new runtime vs original fused" primary.
+- This addendum does not relax §8. In particular, plan line 250 still requires a raw timing file, an exit-code record, a full-vocab logit sidecar at step 0 and step 200, a state-hash chain, and an audit report. The authorization's §7 list is narrower (step-0 logit SHA256; 16-token loop, no step 200); any such reduction requires an explicit five-role waiver filed with the P6 audit chain.
+- Sign-off status is tracked in `PHASE_II_P6_AUTHORIZATION.md` §8.
+- NP plan-consistency sign-off: **CONDITIONAL** (2026-12-08); see `reviews/np_e28_plan_20261208.md`, section "NP sign-off: P6 plan consistency".
+
+*End of Addendum A1.*

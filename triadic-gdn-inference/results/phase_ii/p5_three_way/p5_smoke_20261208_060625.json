@@ -1,0 +1,74 @@
+{
+  "schema": "p5_three_way_v1",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+  "device": "cuda",
+  "n_seeds": 2,
+  "seeds": [
+    20261202,
+    20261203
+  ],
+  "results": [
+    {
+      "seed": 20261202,
+      "two_pass_ms": 36.973567962646484,
+      "fused": {
+        "median_ms": 36.86604690551758,
+        "speedup_vs_two_pass": 1.0029165334000814
+      },
+      "fused_conv": {
+        "median_ms": 33.85753631591797,
+        "speedup_vs_two_pass": 1.0920336204516903
+      },
+      "fused_vs_eager_cmp": {
+        "rel_l2": 0.020074957354489262,
+        "max_abs": 0.16015625,
+        "top1_agree": true
+      },
+      "fused_conv_vs_eager_cmp": {
+        "rel_l2": 0.020074957354489262,
+        "max_abs": 0.16015625,
+        "top1_agree": true
+      }
+    },
+    {
+      "seed": 20261203,
+      "two_pass_ms": 40.12748718261719,
+      "fused": {
+        "median_ms": 49.8974723815918,
+        "speedup_vs_two_pass": 0.8041987953967191
+      },
+      "fused_conv": {
+        "median_ms": 48.029502868652344,
+        "speedup_vs_two_pass": 0.8354757968733296
+      },
+      "fused_vs_eager_cmp": {
+        "rel_l2": 0.006205794176587301,
+        "max_abs": 0.0784912109375,
+        "top1_agree": true
+      },
+      "fused_conv_vs_eager_cmp": {
+        "rel_l2": 0.006205794176587301,
+        "max_abs": 0.0784912109375,
+        "top1_agree": true
+      }
+    }
+  ],
+  "aggregate": {
+    "fused_vs_two_pass": {
+      "geometric_mean": 0.8980780968511585,
+      "ci_lower": 0.8041987953967191,
+      "ci_upper": 1.0029165334000814,
+      "n_bootstrap": 10000,
+      "n_samples": 2
+    },
+    "fused_conv_vs_two_pass": {
+      "geometric_mean": 0.9551793859057801,
+      "ci_lower": 0.8354757968733296,
+      "ci_upper": 1.0920336204516903,
+      "n_bootstrap": 10000,
+      "n_samples": 2
+    },
+    "all_correctness_pass": false
+  },
+  "elapsed_s": 37.346895694732666
+}

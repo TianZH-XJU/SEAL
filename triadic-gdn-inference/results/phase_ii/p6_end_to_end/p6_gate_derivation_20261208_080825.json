@@ -1,0 +1,26 @@
+{
+  "schema": "p6_gate_derivation_v1",
+  "source_artifact": "triadic-gdn-inference\\results\\phase_ii\\p6_end_to_end\\p6_full_v3_20261208_075952.json",
+  "source_sha256": "09038bdd6813c3e4b47c1f6d60c8d05d92063295c047323058f47eeef78aa408",
+  "rule": "PHASE_II_P6_AUTHORIZATION.md section 6 (clarified 2026-12-08)",
+  "numeric_gate": {
+    "metric": "graph_fused_conv vs baseline_two_pass decode TPOT",
+    "ci_lower": 4.813113461970728,
+    "threshold": 1.2,
+    "pass": true
+  },
+  "correctness_gate": {
+    "graph_vs_fused_conv_state_chain_identical": 50,
+    "graph_vs_fused_conv_tokens_identical": 50,
+    "n_seeds": 50,
+    "pass": true
+  },
+  "baseline_vs_fused_descriptive": {
+    "first_step_top1_agree": 49,
+    "n_seeds": 50,
+    "token_agreement_exact_seeds": 46,
+    "min_token_agreement": 0.0,
+    "note": "cross-kernel BF16 arithmetic difference; not a graph-runtime error"
+  },
+  "verdict": "SYSTEM_GATE_SUPPORTED"
+}

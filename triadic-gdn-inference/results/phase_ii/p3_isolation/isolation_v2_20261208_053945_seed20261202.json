@@ -1,0 +1,131 @@
+{
+  "seed": 20261202,
+  "checkpoint": "triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+  "elapsed_s": 89.36208057403564,
+  "tests": {
+    "C0": {
+      "test": "C0_eager_eager",
+      "logits": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0,
+        "top1_agree": true
+      },
+      "state": {
+        "max_rel_S": 0.0,
+        "max_rel_conv": 0.0,
+        "max_abs_S": 0.0,
+        "max_abs_conv": 0.0,
+        "layers": 24
+      },
+      "pass": true
+    },
+    "C1": {
+      "test": "C1_patch_parity",
+      "logits": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0,
+        "top1_agree": true
+      },
+      "state": {
+        "max_rel_S": 0.0,
+        "max_rel_conv": 0.0,
+        "max_abs_S": 0.0,
+        "max_abs_conv": 0.0,
+        "layers": 24
+      },
+      "pass": true
+    },
+    "C2": {
+      "test": "C2_arena_parity",
+      "logits": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0,
+        "top1_agree": true
+      },
+      "pass": true
+    },
+    "C3": {
+      "test": "C3_graph_single_step",
+      "logits": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0,
+        "top1_agree": true
+      },
+      "state": {
+        "max_rel_S": 0.0,
+        "max_rel_conv": 0.0,
+        "max_abs_S": 0.0,
+        "max_abs_conv": 0.0,
+        "layers": 24
+      },
+      "pass": true
+    },
+    "C4": {
+      "test": "C4_multi_step",
+      "steps": {
+        "1": {
+          "logits": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "top1_agree": true
+          },
+          "state": {
+            "max_rel_S": 0.0,
+            "max_rel_conv": 0.0,
+            "max_abs_S": 0.0,
+            "max_abs_conv": 0.0,
+            "layers": 24
+          },
+          "pass": true
+        },
+        "2": {
+          "logits": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "top1_agree": true
+          },
+          "state": {
+            "max_rel_S": 0.0,
+            "max_rel_conv": 0.0,
+            "max_abs_S": 0.0,
+            "max_abs_conv": 0.0,
+            "layers": 24
+          },
+          "pass": true
+        },
+        "8": {
+          "logits": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "top1_agree": true
+          },
+          "state": {
+            "max_rel_S": 0.0,
+            "max_rel_conv": 0.0,
+            "max_abs_S": 0.0,
+            "max_abs_conv": 0.0,
+            "layers": 24
+          },
+          "pass": true
+        },
+        "32": {
+          "logits": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "top1_agree": true
+          },
+          "state": {
+            "max_rel_S": 0.0,
+            "max_rel_conv": 0.0,
+            "max_abs_S": 0.0,
+            "max_abs_conv": 0.0,
+            "layers": 24
+          },
+          "pass": true
+        }
+      },
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

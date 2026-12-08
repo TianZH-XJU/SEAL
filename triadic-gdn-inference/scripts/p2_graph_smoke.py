@@ -42,6 +42,7 @@ from triadic_gdn_decode import (  # noqa: E402
     get_state_snapshot,
     install,
     register_layer_in_arena,
+    _ARENA_LAYER_ID,
     reset_states,
     set_arena,
     set_mode,
@@ -161,6 +162,7 @@ def main() -> int:
         C=C, conv_size=conv_size,
         device=torch.device(args.device),
         dtype=torch.float32,
+        conv_dtype=torch.bfloat16,
     )
     set_arena(arena)
 
@@ -233,8 +235,8 @@ def main() -> int:
                     if step % 50 == 0:
                         snap = {}
                         for i, block in enumerate(gpt.transformer.h):
-                            if hasattr(block.attn, '_ARENA_LAYER_ID') and id(block.attn) in block.attn._ARENA_LAYER_ID:
-                                layer_id = block.attn._ARENA_LAYER_ID[id(block.attn)]
+                            if id(block.attn) in _ARENA_LAYER_ID:
+                                layer_id = _ARENA_LAYER_ID[id(block.attn)]
                                 buf = arena.get_layer(layer_id)
                                 snap[i] = {
                                     "S_shape": list(buf.S.shape),

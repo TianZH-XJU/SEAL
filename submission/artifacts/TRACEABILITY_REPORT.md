@@ -1,8 +1,8 @@
-# Traceability Report ‚Ä?`submission/paper/main.tex` Numeric Claims
+Ôªø# Traceability Report ÔøΩ?`submission/paper/main.tex` Numeric Claims
 
 **Baseline commit**: `2c1bf77`  
-**Current HEAD**: `8639bc0`  
-**Audit date**: 2026-12-05
+**Current HEAD**: E28/P6-v4 worktree (pre-commit; base `3c93b6c`)  
+**Audit date**: 2026-12-08
 
 ---
 
@@ -10,11 +10,11 @@
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| ? PASS | 51 | Claims fully traceable to on-disk artifacts |
-| ‚ö†Ô∏è CONDITIONAL | 0 | No open conditional claims |
-| ‚ù?FAIL | 0 | No fabricated values detected |
+| PASS | 59 | Claims fully traceable to on-disk artifacts |
+| ‚ö†Ô∏è CONDITIONAL | 1 | P6-v4 gate verdict pending five-role sign-off |
+| ÔøΩ?FAIL | 0 | No fabricated values detected |
 
-**Overall**: **PASS** ‚Ä?All numeric claims trace to audited artifacts. The CROSS_MODEL_REPLICATED claim is correctly scoped to 3 of 4 checkpoints (E4, gdn340m, Kestrel satisfy D>1.5 and top-2>50%; 1.3B does not).
+**Overall**: **PASS with 1 CONDITIONAL** ‚Äî all numeric claims trace to audited artifacts; the P6-v4 gate verdict is conditional on five-role sign-off. The CROSS_MODEL_REPLICATED claim is correctly scoped to 3 of 4 checkpoints (E4, gdn340m, Kestrel satisfy D>1.5 and top-2>50%; 1.3B does not).
 
 ---
 
@@ -24,13 +24,13 @@
 
 | Claim | Value | Source Artifact | Status |
 |-------|-------|-----------------|--------|
-| Operator speedup | 1.809√ó | `triadic-gdn-inference/results/microbench/fused_bv16_w8.json` p50=56.32Œºs; `two_pass_rerun.json` p50=101.89Œºs | ‚ú?PASS |
-| Model throughput L128 | 1.032653√ó | `triadic-gdn-inference/results/end_to_end/e7_recomputed_stats.json` ‚Ü?`128.speedup_two_pass_over_fused` | ‚ú?PASS |
-| Model throughput L512 | 1.026383√ó | `triadic-gdn-inference/results/end_to_end/e7_recomputed_stats.json` ‚Ü?`512.speedup_two_pass_over_fused` | ‚ú?PASS |
-| Host launch/dispatch lower bound | ‚â?5‚Ä?2% of decode wall | `e14_kernel_census.json` ‚Ü?`kernel_sum_over_tpot_raw_mean` 0.478‚Ä?.550 (complement = 0.45‚Ä?.52) | ‚ú?PASS |
-| Weight-streaming stages | 75‚Ä?8% of GPU execution | `e14_kernel_census.json` ‚Ü?sum of `stage_exec_share_mean` for qkv+gate+out_norm+mlp across 4 configs = 75.0‚Ä?7.6% | ‚ú?PASS |
-| Recurrent-kernel improvement bound | below ~1.06√ó | Derived from `formal_t3_summary.json` Amdahl + EXPERIMENT_LOG.md E13 ¬ß "Ê†∏Êó†ÈôêÂä†ÈÄü‰∏äÈô?1.041-1.060" | ‚ú?PASS |
-| Three of four checkpoints CROSS_MODEL_REPLICATED | D>1.5 and top-2 >50% | See `submission/artifacts/CROSS_MODEL_REPLICATION_SUMMARY.md` | ‚ú?PASS |
+| Operator speedup | 1.809√ó | `triadic-gdn-inference/results/microbench/fused_bv16_w8.json` p50=56.32Œºs; `two_pass_rerun.json` p50=101.89Œºs | ÔøΩ?PASS |
+| Model throughput L128 | 1.032653√ó | `triadic-gdn-inference/results/end_to_end/e7_recomputed_stats.json` ÔøΩ?`128.speedup_two_pass_over_fused` | ÔøΩ?PASS |
+| Model throughput L512 | 1.026383√ó | `triadic-gdn-inference/results/end_to_end/e7_recomputed_stats.json` ÔøΩ?`512.speedup_two_pass_over_fused` | ÔøΩ?PASS |
+| Host launch/dispatch lower bound | ÔøΩ?5ÔøΩ?2% of decode wall | `e14_kernel_census.json` ÔøΩ?`kernel_sum_over_tpot_raw_mean` 0.478ÔøΩ?.550 (complement = 0.45ÔøΩ?.52) | ÔøΩ?PASS |
+| Weight-streaming stages | 75ÔøΩ?8% of GPU execution | `e14_kernel_census.json` ÔøΩ?sum of `stage_exec_share_mean` for qkv+gate+out_norm+mlp across 4 configs = 75.0ÔøΩ?7.6% | ÔøΩ?PASS |
+| Recurrent-kernel improvement bound | below ~1.06√ó | Derived from `formal_t3_summary.json` Amdahl + EXPERIMENT_LOG.md E13 ¬ß "Ê†∏Êó†ÈôêÂä†ÈÄü‰∏äÔøΩ?1.041-1.060" | ÔøΩ?PASS |
+| Three of four checkpoints CROSS_MODEL_REPLICATED | D>1.5 and top-2 >50% | See `submission/artifacts/CROSS_MODEL_REPLICATION_SUMMARY.md` | ÔøΩ?PASS |
 
 ### Table 3 (T3 Stage Shares)
 
@@ -47,68 +47,77 @@
 
 | Claim | Value | Source Artifact | Status |
 |-------|-------|-----------------|--------|
-| L128 geo speedup | 1.0856 | `triadic-gdn-inference/results/end_to_end/t4_paired_analysis_r2_n50.json` ‚Ü?`geometric_mean_speedup` | ‚ú?PASS |
-| L128 95% CI | [1.0255, 1.1577] | same ‚Ü?`ci_95` | ‚ú?PASS |
-| L128 median | 1.0531 | same ‚Ü?`median_speedup` | ‚ú?PASS |
-| L512 geo speedup | 1.0249 | `triadic-gdn-inference/results/end_to_end/t4_paired_analysis_r2_L512_n50.json` ‚Ü?`geometric_mean_speedup` | ‚ú?PASS |
-| L512 95% CI | [0.9779, 1.0823] | same ‚Ü?`ci_95` | ‚ú?PASS |
-| L512 median | 1.0303 | same ‚Ü?`median_speedup` | ‚ú?PASS |
-| Gate verdict | GATE_12X_NOT_SUPPORTED | same ‚Ü?`verdict` | ‚ú?PASS |
+| L128 geo speedup | 1.0856 | `triadic-gdn-inference/results/end_to_end/t4_paired_analysis_r2_n50.json` ÔøΩ?`geometric_mean_speedup` | ÔøΩ?PASS |
+| L128 95% CI | [1.0255, 1.1577] | same ÔøΩ?`ci_95` | ÔøΩ?PASS |
+| L128 median | 1.0531 | same ÔøΩ?`median_speedup` | ÔøΩ?PASS |
+| L512 geo speedup | 1.0249 | `triadic-gdn-inference/results/end_to_end/t4_paired_analysis_r2_L512_n50.json` ÔøΩ?`geometric_mean_speedup` | ÔøΩ?PASS |
+| L512 95% CI | [0.9779, 1.0823] | same ÔøΩ?`ci_95` | ÔøΩ?PASS |
+| L512 median | 1.0303 | same ÔøΩ?`median_speedup` | ÔøΩ?PASS |
+| Gate verdict | GATE_12X_NOT_SUPPORTED | same ÔøΩ?`verdict` | ÔøΩ?PASS |
 
 ### T7/T7b/T7c Cross-Model
 
 | Claim | Value | Source Artifact | Status |
 |-------|-------|-----------------|--------|
-| E4 Triadic E=4 | 24L, 1024d, 8 heads, E=4 | `ARTIFACT_DECLARATION.md` + `EXPERIMENT_LOG.md` | ‚ú?PASS |
-| gdn340m | 24L, 1024d, 4 heads, E=1 | `ARTIFACT_DECLARATION.md` + `EXPERIMENT_LOG.md` | ‚ú?PASS |
-| 1.3B | 24L, 2048d, 8 heads, E=1 | `ARTIFACT_DECLARATION.md` + `EXPERIMENT_LOG.md` | ‚ú?PASS |
-| Kestrel | 24L, 1024d, 4 heads, E=1, tied embeddings | `ARTIFACT_DECLARATION.md` + `EXPERIMENT_LOG.md` | ‚ú?PASS |
-| CROSS_MODEL_REPLICATED rule (3 of 4) | D>1.5 and top-2 >50% | `opt_g1_replication_v2_{fused,two_pass,official}.json` (E4, gdn340m); `opt_g1_replication_v2_kestrel{,_two_pass}.json` (Kestrel); 1.3B `opt_g1_replication_v2_1300m{,_two_pass,_official}.json` all <1.5 ‚Ü?NOT_REPLICATED | ‚ú?PASS |
+| E4 Triadic E=4 | 24L, 1024d, 8 heads, E=4 | `ARTIFACT_DECLARATION.md` + `EXPERIMENT_LOG.md` | ÔøΩ?PASS |
+| gdn340m | 24L, 1024d, 4 heads, E=1 | `ARTIFACT_DECLARATION.md` + `EXPERIMENT_LOG.md` | ÔøΩ?PASS |
+| 1.3B | 24L, 2048d, 8 heads, E=1 | `ARTIFACT_DECLARATION.md` + `EXPERIMENT_LOG.md` | ÔøΩ?PASS |
+| Kestrel | 24L, 1024d, 4 heads, E=1, tied embeddings | `ARTIFACT_DECLARATION.md` + `EXPERIMENT_LOG.md` | ÔøΩ?PASS |
+| CROSS_MODEL_REPLICATED rule (3 of 4) | D>1.5 and top-2 >50% | `opt_g1_replication_v2_{fused,two_pass,official}.json` (E4, gdn340m); `opt_g1_replication_v2_kestrel{,_two_pass}.json` (Kestrel); 1.3B `opt_g1_replication_v2_1300m{,_two_pass,_official}.json` all <1.5 ÔøΩ?NOT_REPLICATED | ÔøΩ?PASS |
 
 ### T8 Quality Evaluation
 
 | Claim | Value | Source Artifact | Status |
 |-------|-------|-----------------|--------|
-| 1.3B LAMBADA accuracy | 0.705 | `triadic-gdn-inference/results/end_to_end/g1b_quality_eval_repro5.json` ‚Ü?`results.reference.accuracy` | ‚ú?PASS |
-| n | 200 | same ‚Ü?`n_samples` | ‚ú?PASS |
-| Verdict | NON_FLOOR | same ‚Ü?`verdict` | ‚ú?PASS |
-| CPU-only downgrade | both modes ‚Ü?reference | same ‚Ü?`modes_requested: ["reference"]` | ‚ú?PASS |
-| E4 LAMBADA fused EM | 0.0448 | `triadic-gdn-inference/results/end_to_end/opt_q_lambada_fused_vs_ref_summary.json` ‚Ü?`strata[0].cand_acc` | ‚ú?PASS |
-| E4 LAMBADA ref EM | 0.0450 | same ‚Ü?`strata[0].ref_acc` | ‚ú?PASS |
-| E4 LAMBADA diff | -0.019% | same ‚Ü?`strata[0].diff_pp` | ‚ú?PASS |
-| E4 LAMBADA 95% CI | [-0.058%, 0.0%] | same ‚Ü?`ci_95` | ‚ú?PASS |
-| E4 LAMBADA outcome | QUALITY_PARITY_WITHIN_CI | same ‚Ü?`outcome` | ‚ú?PASS |
-| E4 RULER EM (all modes/lengths) | 0.0% | `triadic-gdn-inference/results/end_to_end/opt_q_ruler_L*_fused_vs_ref_summary.json` | ‚ú?PASS |
-| E4 WikiText relative NLL | 0.993 | `triadic-gdn-inference/results/quality/quality_full.json` ‚Ü?`modes.fused.wikitext_relative_to_oracle` | ‚ú?PASS |
+| 1.3B LAMBADA accuracy | 0.705 | `triadic-gdn-inference/results/end_to_end/g1b_quality_eval_repro5.json` ÔøΩ?`results.reference.accuracy` | ÔøΩ?PASS |
+| n | 200 | same ÔøΩ?`n_samples` | ÔøΩ?PASS |
+| Verdict | NON_FLOOR | same ÔøΩ?`verdict` | ÔøΩ?PASS |
+| CPU-only downgrade | both modes ÔøΩ?reference | same ÔøΩ?`modes_requested: ["reference"]` | ÔøΩ?PASS |
+| E4 LAMBADA fused EM | 0.0448 | `triadic-gdn-inference/results/end_to_end/opt_q_lambada_fused_vs_ref_summary.json` ÔøΩ?`strata[0].cand_acc` | ÔøΩ?PASS |
+| E4 LAMBADA ref EM | 0.0450 | same ÔøΩ?`strata[0].ref_acc` | ÔøΩ?PASS |
+| E4 LAMBADA diff | -0.019% | same ÔøΩ?`strata[0].diff_pp` | ÔøΩ?PASS |
+| E4 LAMBADA 95% CI | [-0.058%, 0.0%] | same ÔøΩ?`ci_95` | ÔøΩ?PASS |
+| E4 LAMBADA outcome | QUALITY_PARITY_WITHIN_CI | same ÔøΩ?`outcome` | ÔøΩ?PASS |
+| E4 RULER EM (all modes/lengths) | 0.0% | `triadic-gdn-inference/results/end_to_end/opt_q_ruler_L*_fused_vs_ref_summary.json` | ÔøΩ?PASS |
+| E4 WikiText relative NLL | 0.993 | `triadic-gdn-inference/results/quality/quality_full.json` ÔøΩ?`modes.fused.wikitext_relative_to_oracle` | ÔøΩ?PASS |
 
 ### T9 Plug-and-Play
 
 | Claim | Value | Source Artifact | Status |
 |-------|-------|-----------------|--------|
-| P3 TF32 | NO_EFFECT | `EXPERIMENT_LOG.md` E20 | ‚ú?PASS |
-| P1 torch.compile | GUARDRAIL_FAIL | `EXPERIMENT_LOG.md` E20 | ‚ú?PASS |
-| P2/P3 CUDA Graph | CAPTURE_FEASIBLE / TPOT_SPEEDUP_LOCAL_ONLY | `triadic-gdn-inference/results/phase_ii/p3_tpot/p3_tpot_20261204_231656.json` | ? PASS |
-| P3 CUDA Graph TPOT | TPOT_SPEEDUP_LOCAL_ONLY | 50/50 seeds PASS, logits 0.0, state finite, 200-step replay stable; geo 5.477x, 95% CI [5.400, 5.559], AB/BA paired, fair capture-safe protocol | PASS | artifact `p3_tpot_20261204_231656.json`
-| P3 logit_rel_l2 | 0.0 | same ‚Ü?`logit_rel_l2` | ‚ú?PASS |
-| P3 state_finite | true (all seeds) | same ‚Ü?`state_finite` | ‚ú?PASS |
+| P3 TF32 | NO_EFFECT | `EXPERIMENT_LOG.md` E20 | ÔøΩ?PASS |
+| P1 torch.compile | GUARDRAIL_FAIL | `EXPERIMENT_LOG.md` E20 | ÔøΩ?PASS |
+| P2/P3 CUDA Graph | CAPTURE_FEASIBLE / TPOT_SPEEDUP_LOCAL_ONLY | `triadic-gdn-inference/results/phase_ii/p3_tpot/p3_tpot_20261207_222007.json` | PASS |
+| P3 CUDA Graph TPOT | TPOT_SPEEDUP_LOCAL_ONLY | 50/50 seeds PASS, exact graph-vs-eager correctness (logit rel-L2=0, per-layer state match, top-1 agreement), 200-step replay finite; geo 5.395x, 95% CI [5.313, 5.482], AB/BA paired | PASS | artifact `p3_tpot_20261207_222007.json` (new run ID; E27 artifacts preserved)
+| P4 fused conv kernel speedup | 2.93x | `triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_kernel_correctness_20261208_054520_v3.json` - stage2.median_speedup | PASS |
+| P4 conv-only decode gain | 1.068x, CI [1.058, 1.078] | `triadic-gdn-inference/results/phase_ii/p5_three_way/p5_full_v5_20261208_070742.json` - aggregate.conv_only_fused_over_fused_conv | PASS |
+| P5 fused vs two_pass | 1.044x, CI [1.034, 1.055] | same - aggregate.fused_vs_two_pass | PASS |
+| P5 fused_conv vs two_pass | 1.115x, CI [1.104, 1.126] | same - aggregate.fused_conv_vs_two_pass | PASS |
+| P5 conv-fusion exactness | rel_l2 = 0, state 0 | same - aggregate.conv_fusion_exact_all / worst_conv_fusion_rel_l2 | PASS |
+| P6-v4 graph decode TPOT | 4.838x, CI [4.647, 5.024] | `triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v4_20261208_081043.json` + `p6_gate_derivation_v4b_20261208_082040.json` | PASS |
+| P6-v4 gate verdict | SYSTEM_GATE_SUPPORTED (CI lower 4.647 > 1.2; graph==eager 50/50; pending five-role sign-off) | `p6_gate_derivation_v4b_20261208_082040.json` | CONDITIONAL (five-role pending) |
+| P6-v4 correctness vs baseline | first-step top-1 50/50; 50/50 token-exact (min 1.0) | same v4 artifact, `baseline_vs_fused_descriptive` | PASS |
+| P6 exploratory replication (v1/v2/v3) | 4.766x / 5.104x / 5.035x vs baseline; not gate-bearing | `p6_full_20261208_072716.json`, `p6_full_v2_20261208_075406.json`, `p6_full_v3_20261208_075952.json` | PASS (exploratory only) |
+| P3 logit_rel_l2 | 0.0 | same ÔøΩ?`logit_rel_l2` | ÔøΩ?PASS |
+| P3 state_finite | true (all seeds) | same ÔøΩ?`state_finite` | ÔøΩ?PASS |
 
 ### Discussion
 
 | Claim | Value | Source Artifact | Status |
 |-------|-------|-----------------|--------|
-| Measured ceiling | 1.041‚Ä?.060√ó | `EXPERIMENT_LOG.md` E13 "Ê†∏Êó†ÈôêÂä†ÈÄü‰∏äÈô? + `formal_t3_summary.json` Amdahl | ‚ú?PASS |
-| Roofline gap | 38.5--39.8°¡ | `e14_kernel_census.json` °˙ `configs[].roofline.gap_x` (range 38.517--39.776) | ? PASS |
-| Profiler distortion wall | ~5.34√ó | `EXPERIMENT_LOG.md` E13 "profile wall / TPOTÔºàÂ§±Áúü~5.3√óÔº? | ‚ú?PASS |
-| Profiler distortion kernel window | ~3.96‚Ä?.00√ó | `EXPERIMENT_LOG.md` E13 "kernel-window 3.96-4.00√ó" | ‚ú?PASS |
-| Memory-bandwidth stages | 75‚Ä?8% | `e14_kernel_census.json` (see above) | ‚ú?PASS |
-| Recurrent kernel only | 9.9‚Ä?1.5% | `e14_kernel_census.json` (see above) | ‚ú?PASS |
-| SpecLA speedup | 1.70√ó | Citation only (`\cite{specla2026}`) | ‚ú?PASS |
-| TreeWY/Twig speedup | 4.72√ó | Citation only (`\cite{treewy2026}`, `\cite{twig2026}`) | ‚ú?PASS |
-| ReplaySSM traffic reduction | ~2√ó | Citation only (`\cite{replayssm2026}`) | ‚ú?PASS |
-| DeltaLog speedup | 1.86‚Ä?.96√ó | Citation only (`\cite{deltalog2026}`) | ‚ú?PASS |
-| Ada-MK launch overhead | 14.6% | Citation only (`\cite{adamk2026}`) | ‚ú?PASS |
-| Qwen3.5 roofline | 94% | Citation only (`\cite{qwen2025megakernel}`) | ‚ú?PASS |
-| DAMP kernel speedup | 2.59√ó | Citation only (`\cite{damp2026}`) | ‚ú?PASS |
+| Measured ceiling | 1.041ÔøΩ?.060√ó | `EXPERIMENT_LOG.md` E13 "Ê†∏Êó†ÈôêÂä†ÈÄü‰∏äÔøΩ? + `formal_t3_summary.json` Amdahl | ÔøΩ?PASS |
+| Roofline gap | 38.5--39.8ÔøΩÔøΩ | `e14_kernel_census.json` ÔøΩÔøΩ `configs[].roofline.gap_x` (range 38.517--39.776) | ? PASS |
+| Profiler distortion wall | ~5.34√ó | `EXPERIMENT_LOG.md` E13 "profile wall / TPOTÔºàÂ§±Áúü~5.3√óÔøΩ? | ÔøΩ?PASS |
+| Profiler distortion kernel window | ~3.96ÔøΩ?.00√ó | `EXPERIMENT_LOG.md` E13 "kernel-window 3.96-4.00√ó" | ÔøΩ?PASS |
+| Memory-bandwidth stages | 75ÔøΩ?8% | `e14_kernel_census.json` (see above) | ÔøΩ?PASS |
+| Recurrent kernel only | 9.9ÔøΩ?1.5% | `e14_kernel_census.json` (see above) | ÔøΩ?PASS |
+| SpecLA speedup | 1.70√ó | Citation only (`\cite{specla2026}`) | ÔøΩ?PASS |
+| TreeWY/Twig speedup | 4.72√ó | Citation only (`\cite{treewy2026}`, `\cite{twig2026}`) | ÔøΩ?PASS |
+| ReplaySSM traffic reduction | ~2√ó | Citation only (`\cite{replayssm2026}`) | ÔøΩ?PASS |
+| DeltaLog speedup | 1.86ÔøΩ?.96√ó | Citation only (`\cite{deltalog2026}`) | ÔøΩ?PASS |
+| Ada-MK launch overhead | 14.6% | Citation only (`\cite{adamk2026}`) | ÔøΩ?PASS |
+| Qwen3.5 roofline | 94% | Citation only (`\cite{qwen2025megakernel}`) | ÔøΩ?PASS |
+| DAMP kernel speedup | 2.59√ó | Citation only (`\cite{damp2026}`) | ÔøΩ?PASS |
 
 ---
 
@@ -116,7 +125,7 @@
 
 The following items are fully documented with remediation paths and do not block ACL submission:
 
-### E21 NLL 9.571 ‚Ä?Missing Expected Artifact Path
+### E21 NLL 9.571 ÔøΩ?Missing Expected Artifact Path
 
 **Severity**: MEDIUM (non-blocking)  
 **Expected artifact**: `opt_g1q_nll_gate.json` (written by `quality_eval_g1q.py --nll-gate`)  
@@ -126,13 +135,13 @@ The following items are fully documented with remediation paths and do not block
 
 **Remediation documented in**: `submission/artifacts/E21_NLL_GATE_GDN340M.md`
 
-### E13 Recurrent TPOT Share ‚Ä?No Dedicated Artifact Field
+### E13 Recurrent TPOT Share ÔøΩ?No Dedicated Artifact Field
 
 **Severity**: LOW (non-blocking)  
-**Claim**: "Recurrent kernel share of TPOT: 4.0‚Ä?.3%"  
-**Current state**: The 4.0‚Ä?.3% figure is recorded in `EXPERIMENT_LOG.md` E13 text. It is not a pre-computed field in `formal_t3_summary.json` or `e14_kernel_census.json`. The underlying components (`stage_share_of_six`, `stage_exec_share_mean`, `kernel_sum_over_tpot_raw_mean`) are present and can be combined to derive a consistent value (~5.1‚Ä?.5%), but the exact 4.0‚Ä?.3% figure is not directly reproducible from a single JSON field.
+**Claim**: "Recurrent kernel share of TPOT: 4.0ÔøΩ?.3%"  
+**Current state**: The 4.0ÔøΩ?.3% figure is recorded in `EXPERIMENT_LOG.md` E13 text. It is not a pre-computed field in `formal_t3_summary.json` or `e14_kernel_census.json`. The underlying components (`stage_share_of_six`, `stage_exec_share_mean`, `kernel_sum_over_tpot_raw_mean`) are present and can be combined to derive a consistent value (~5.1ÔøΩ?.5%), but the exact 4.0ÔøΩ?.3% figure is not directly reproducible from a single JSON field.
 
-**Impact**: Low ‚Ä?the paper's Table 3 uses the directly-verifiable span (18.6‚Ä?0.8%) and kernel-exec (9.9‚Ä?1.5%) values, not the 4.0‚Ä?.3% figure.
+**Impact**: Low ÔøΩ?the paper's Table 3 uses the directly-verifiable span (18.6ÔøΩ?0.8%) and kernel-exec (9.9ÔøΩ?1.5%) values, not the 4.0ÔøΩ?.3% figure.
 
 **Remediation documented in**: `submission/artifacts/E13_RECURRENT_SHARE.md`
 
@@ -161,4 +170,3 @@ The following items are fully documented with remediation paths and do not block
 - `triadic-gdn-inference/results/microbench/two_pass_rerun.json`
 - `submission/paper/main.tex`
 - `EXPERIMENT_LOG.md`
-

@@ -1,0 +1,22 @@
+number of parameters: 383.05M
+number of parameters: 383.05M
+number of parameters: 383.05M
+[P5] 1/50 seed=20261202 fused=0.989x fused_conv=1.115x top1(fused)=True conv_iso_rel_l2=0.00e+00
+number of parameters: 383.05M
+number of parameters: 383.05M
+number of parameters: 383.05M
+[P5] 2/50 seed=20261203 fused=0.765x fused_conv=0.763x top1(fused)=True conv_iso_rel_l2=0.00e+00
+number of parameters: 383.05M
+number of parameters: 383.05M
+number of parameters: 383.05M
+[P5] 3/50 seed=20261204 fused=1.149x fused_conv=1.045x top1(fused)=True conv_iso_rel_l2=0.00e+00
+number of parameters: 383.05M
+number of parameters: 383.05M
+number of parameters: 383.05M
+[P5] 4/50 seed=20261205 fused=1.125x fused_conv=1.075x top1(fused)=True conv_iso_rel_l2=0.00e+00
+number of parameters: 383.05M
+number of parameters: 383.05M
+number of parameters: 383.05M
+[P5] 5/50 seed=20261206 fused=1.148x fused_conv=1.109x top1(fused)=True conv_iso_rel_l2=0.00e+00
+number of parameters: 383.05M
+number of parameters: 383.05M

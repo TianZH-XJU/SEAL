@@ -1,0 +1,26 @@
+{
+  "schema": "p4_model_level_v1",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+  "device": "cuda",
+  "n_seeds": 1,
+  "results": [
+    {
+      "seed": 20261202,
+      "baseline_median_ms": 37.5807991027832,
+      "fused_median_ms": 34.54771041870117,
+      "speedup": 1.0877942024904834,
+      "logits_rel_l2": 0.0,
+      "logits_max_abs": 0.0,
+      "top1_agree": true,
+      "state_rel_S": 0.0,
+      "state_rel_conv": 0.0,
+      "correctness_pass": true
+    }
+  ],
+  "aggregate": {
+    "all_pass": true,
+    "n_pass": 1,
+    "geometric_mean_speedup": 1.0877942024904834
+  },
+  "elapsed_s": 14.616776704788208
+}

@@ -30,6 +30,7 @@ from triadic_decode_two_pass import triadic_decode_two_pass  # noqa: E402
 CONV_SIZE = 4
 _STATE: dict = {}
 _MODE = {"value": "fused"}
+_FUSED_CONV = {"enabled": False}  # P4 opt-in fused short-convolution kernel
 
 # P1 Static-State Arena support
 _ARENA = None  # StaticStateArena | None
@@ -69,6 +70,15 @@ def set_mode(mode: str) -> None:
 
 def get_mode() -> str:
     return _MODE["value"]
+
+
+def set_fused_conv(enabled: bool = True) -> None:
+    """Enable P4 fused short-convolution kernel (opt-in; default off)."""
+    _FUSED_CONV["enabled"] = bool(enabled)
+
+
+def get_fused_conv() -> bool:
+    return _FUSED_CONV["enabled"]
 
 
 def reset_states() -> None:
@@ -175,32 +185,28 @@ def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
             buf = _ARENA.get_layer(layer_id)
             conv_hist = buf.conv_hist
             S = buf.S
-            # In-place update: reuse conv_hist buffer
+        else:
+            conv_hist = st["conv_hist"]
+        if _FUSED_CONV["enabled"]:
+            # P4: one Triton kernel for conv + SiLU + in-place history shift.
+            from fused_conv_update import fused_conv_update
+            conv = fused_conv_update(
+                proj.squeeze(1), conv_hist, self.qkv_conv1d.weight,
+                self.qkv_conv1d.act_channels,
+            ).unsqueeze(1)
+        else:
             hist = torch.cat([conv_hist, proj], dim=1)
             w = self.qkv_conv1d.weight.T.to(proj.dtype)
             conv = (hist * w[None, :, :]).sum(dim=1)
             act = self.qkv_conv1d.act_channels
             conv[:, :act] = F.silu(conv[:, :act])
-            q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
-            q, k, v = (t.reshape(B, 1, H, D) for t in (q, k, v))
-            if self.E > 1:
-                k2, q2 = (torch.nn.functional.normalize(F.softplus(t).reshape(B, 1, H, self.E).float(), dim=-1)
-                          for t in second)
-            else:
-                k2 = q2 = torch.ones(B, 1, H, 1, device=x.device, dtype=torch.float32)
+        q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
+        q, k, v = (t.reshape(B, 1, H, D) for t in (q, k, v))
+        if self.E > 1:
+            k2, q2 = (torch.nn.functional.normalize(F.softplus(t).reshape(B, 1, H, self.E).float(), dim=-1)
+                      for t in second)
         else:
-            hist = torch.cat([st["conv_hist"], proj], dim=1)
-            w = self.qkv_conv1d.weight.T.to(proj.dtype)
-            conv = (hist * w[None, :, :]).sum(dim=1)
-            act = self.qkv_conv1d.act_channels
-            conv[:, :act] = F.silu(conv[:, :act])
-            q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
-            q, k, v = (t.reshape(B, 1, H, D) for t in (q, k, v))
-            if self.E > 1:
-                k2, q2 = (torch.nn.functional.normalize(F.softplus(t).reshape(B, 1, H, self.E).float(), dim=-1)
-                          for t in second)
-            else:
-                k2 = q2 = torch.ones(B, 1, H, 1, device=x.device, dtype=torch.float32)
+            k2 = q2 = torch.ones(B, 1, H, 1, device=x.device, dtype=torch.float32)
     with _mark("gate_projection"):
         log_alpha, beta, gate_in = _gate_parts(self, x, B, 1)
     with _mark("recurrent_kernel"):
@@ -229,10 +235,12 @@ def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
             o = o[:, 0].to(torch.bfloat16)
         if _ARENA is not None and id(self) in _ARENA_LAYER_ID:
             _ARENA.get_layer(_ARENA_LAYER_ID[id(self)]).S[:] = S.detach()
-            _ARENA.get_layer(_ARENA_LAYER_ID[id(self)]).conv_hist[:] = hist[:, 1:, :].detach().clone()
+            if not _FUSED_CONV["enabled"]:
+                _ARENA.get_layer(_ARENA_LAYER_ID[id(self)]).conv_hist[:] = hist[:, 1:, :].detach().clone()
         else:
             st["S"] = S.detach()
-            st["conv_hist"] = hist[:, 1:, :].detach().clone()
+            if not _FUSED_CONV["enabled"]:
+                st["conv_hist"] = hist[:, 1:, :].detach().clone()
     with _mark("output_norm_projection"):
         o = o.unsqueeze(1)
         o = self.o_norm(o, self.gate_out(gate_in).view(B, 1, H, D))

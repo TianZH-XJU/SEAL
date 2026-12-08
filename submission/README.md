@@ -1,8 +1,8 @@
-# ACL Submission Package ??Submission Candidate v1.5 (2026-12-06)
+ï»¿# ACL Submission Package ??Submission Candidate v1.6 (2026-12-08)
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
-**Commit**: `d25a35b` (latest)  
-**Status**: E27 closure round v2: state alignment bug fixed; graph replay correctness FAIL confirmed with fair comparison (rel_l2 0.19¨C1.63); paper compiles cleanly (6 pages, ~154 KB); five-role v2 audit complete.
+**Commit**: `pending-e28` (latest)  
+**Status**: E28 + P6-v4. E28 protocol bugs fixed; P3 idle rerun 5.395x CI [5.313, 5.482]. P4 conv 2.93x kernel. P5 v4/v5 1.114x/1.115x. P6-v4 confirmatory: graph runtime 4.838x decode TPOT [4.647, 5.024], `SYSTEM_GATE_SUPPORTED`, correctness 50/50; authorization frozen 2026-12-08T00:10:33Z; five-role P6 sign-off pending (NP conditional).
 
 ---
 
@@ -10,18 +10,18 @@
 
 ```
 submission/
-©À©¤©¤ paper/
-??  ©À©¤©¤ main.tex          # ACL LaTeX template (anonymous)
-??  ©¸©¤©¤ acl.bib           # Bibliography with all citations
-©À©¤©¤ artifacts/
-??  ©À©¤©¤ ARTIFACT_DECLARATION.md  # File-to-script mapping, reproducibility commands
-??  ©À©¤©¤ ADDITIONAL_RESEARCH_20261202.md  # Additional bottlenecks and plug-and-play research
-??  ©À©¤©¤ TRACEABILITY_REPORT.md  # Claim-by-claim traceability to audited artifacts
-??  ©À©¤©¤ CROSS_MODEL_REPLICATION_SUMMARY.md  # Three-of-Four checkpoint generalization evidence
-??  ©À©¤©¤ E6_EVIDENCE.md    # 1.809¡Á operator speedup traceability
-??  ©À©¤©¤ E13_RECURRENT_SHARE.md  # Recurrent TPOT share documentation
-??  ©¸©¤©¤ E21_NLL_GATE_GDN340M.md  # GDN 340M NLL floor gate documentation
-©¸©¤©¤ README.md             # This file
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ paper/
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ main.tex          # ACL LaTeX template (anonymous)
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ acl.bib           # Bibliography with all citations
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ artifacts/
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ARTIFACT_DECLARATION.md  # File-to-script mapping, reproducibility commands
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ADDITIONAL_RESEARCH_20261202.md  # Additional bottlenecks and plug-and-play research
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ TRACEABILITY_REPORT.md  # Claim-by-claim traceability to audited artifacts
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ CROSS_MODEL_REPLICATION_SUMMARY.md  # Three-of-Four checkpoint generalization evidence
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ E6_EVIDENCE.md    # 1.809ï¿½ï¿½ operator speedup traceability
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ E13_RECURRENT_SHARE.md  # Recurrent TPOT share documentation
+??  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ E21_NLL_GATE_GDN340M.md  # GDN 340M NLL floor gate documentation
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ README.md             # This file
 ```
 
 ---
@@ -56,7 +56,7 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 2. **Background and Related Work** ??Efficiency Misnomer, plug-and-play methods, reproducibility
 3. **Protocol Overview** ??Four pre-registered gates (Operator, Stage, Model, System)
 4. **Experimental Setup** ??Hardware (RTX 3050 Ti), software stack, three of four checkpoints
-5. **Results** ??Operator speedup (1.809¡Á), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED), same-architecture-family case study (3 of 4 checkpoints, CROSS_MODEL_REPLICATED), quality (statistical parity at model floor), CUDA Graph capture (graph replay correctness FAIL on SM86; 5.477¡Á local timing preserved as honest negative), plug-and-play (all honest negatives)
+5. **Results** - Operator speedup (1.809x), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED for kernel-only), same-architecture-family case study (3 of 4 checkpoints, CROSS_MODEL_REPLICATED), CUDA Graph P3 (5.395x local), P4 conv fusion (2.93x kernel), P6-v4 runtime stack (4.838x decode TPOT, SYSTEM_GATE_SUPPORTED pending five-role sign-off)
 6. **Discussion** ??What this does not show (same-architecture-family case study), measurement honesty, additional bottlenecks and future directions
 7. **Conclusion** ??Protocol as reusable method for linear-attention efficiency literature
 
@@ -66,15 +66,15 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 
 | Claim | Evidence | Location |
 |-------|----------|----------|
-| Operator speedup 1.809¡Á | E6 GPU acceptance, fused vs two_pass | main.tex ¡ìResults |
-| Model speedup 1.03¡Á | E7/E8 census, L128/L512 | main.tex ¡ìResults |
-| Two-level bottleneck | T3 CUPTI + uninstrumented timing | main.tex ¡ìResults, Table 1 |
-| System gate NOT_SUPPORTED | T4 n=50 paired statistics, CI [1.0255, 1.1577] | main.tex ¡ìResults |
-| Same-architecture-family generalization ¡Á3 of 4 | T7/T7b/T7c, D>1.5, top-2 kernel share >50% | main.tex ¡ìResults |
-| Quality parity (E4) | T8 LAMBADA n=5153, fused vs ref QUALITY_PARITY_WITHIN_CI | main.tex ¡ìResults |
-| CUDA Graph TPOT reduction | P3 n=50, 5.47¡Á geo mean, CI [5.35, 5.59], local only | main.tex ¡ìResults |
-| Plug-and-play honest negatives | T9 P3 NO_EFFECT, P1 GUARDRAIL_FAIL, P2 CAPTURE_FEASIBLE but P3 GRAPH_REPLAY_CORRECTNESS_FAIL (honest negative) | main.tex ¡ìResults |
-| Same-architecture-family case study | Three of four GDN checkpoints, one GPU class | main.tex ¡ìDiscussion |
+| Operator speedup 1.809ï¿½ï¿½ | E6 GPU acceptance, fused vs two_pass | main.tex ï¿½ï¿½Results |
+| Model speedup 1.03ï¿½ï¿½ | E7/E8 census, L128/L512 | main.tex ï¿½ï¿½Results |
+| Two-level bottleneck | T3 CUPTI + uninstrumented timing | main.tex ï¿½ï¿½Results, Table 1 |
+| System gate NOT_SUPPORTED | T4 n=50 paired statistics, CI [1.0255, 1.1577] | main.tex ï¿½ï¿½Results |
+| Same-architecture-family generalization ï¿½ï¿½3 of 4 | T7/T7b/T7c, D>1.5, top-2 kernel share >50% | main.tex ï¿½ï¿½Results |
+| Quality parity (E4) | T8 LAMBADA n=5153, fused vs ref QUALITY_PARITY_WITHIN_CI | main.tex ï¿½ï¿½Results |
+| CUDA Graph TPOT reduction | P3 n=50, 5.395x geo mean, CI [5.313, 5.482], local only | main.tex Results |
+| Plug-and-play / runtime | T9 P3 NO_EFFECT, P1 GUARDRAIL_FAIL, P2 CAPTURE_FEASIBLE, P3 TPOT_SPEEDUP_LOCAL_ONLY, P4 conv fusion, P6-v4 SYSTEM_GATE_SUPPORTED (pending five-role sign-off) | main.tex Results |
+| Same-architecture-family case study | Three of four GDN checkpoints, one GPU class | main.tex ï¿½ï¿½Discussion |
 
 ---
 
@@ -109,19 +109,20 @@ Audit reports are stored in:
 1. **Quality non-inferiority unproven**: Cross-mode quality comparison on E4 demonstrates statistical parity, but model sits at floor (LAMBADA 4.5% EM, RULER 0.0% EM); non-inferiority explicitly not claimed
 2. **Single GPU class**: All results on RTX 3050 Ti (4GB); generalization to other hardware unvalidated
 3. **Same-architecture family**: Three of four checkpoints, but all GatedDeltaNet/Triadic GDN; no cross-architecture validation
-4. **CUDA Graph local gain only**: 5.47¡Á single-step TPOT reduction does not translate to system-level speedup due to replicated two-level bottleneck
-5. **No system-level speedup claim**: Model-level gain is 1.03¡Á; the fused kernel does not deliver user-visible improvement
+4. **CUDA Graph**: P3 local 5.395x single-step; the P6-v4 runtime stack reaches 4.838x end-to-end decode TPOT [4.647, 5.024] and meets the pre-registered 1.2x gate (scoped to E4/RTX 3050 Ti/batch=1); pending five-role sign-off; P4 conv fusion is 1.07x
+5. **No kernel-only system speedup claim**: the Phase I fused-kernel path is 1.03x; the P6 graph-runtime stack is a separate Phase II result and is never composed with the 1.809x/1.03x Phase I numbers
 
 ---
 
 ## Version History
 
+- **v1.6** (2026-12-08): P6-v4 confirmatory (graph runtime 4.838x decode TPOT [4.647, 5.024], `SYSTEM_GATE_SUPPORTED`, 50/50 graph-vs-eager correctness); P3 idle 5.395x; P5 v4/v5; manifest n=18; five-role P6 sign-off pending
+- **v1.5** (2026-12-08): E28 correction (decode-step + arena dtype bugs fixed); P3 5.395x idle rerun; P4 conv 2.93x; P5 v4/v5
 - **v1.4** (2026-12-05): Commit `6034e08`; E27 closure round: graph replay correctness FAIL on SM86 disclosed as honest negative; P3 T9 updated to `GRAPH_REPLAY_CORRECTNESS_FAIL`; Kimi/KLA citations added; paper compiles cleanly (6 pages, 154,112 bytes); EA report rewrite pending
-- **v1.3** (2026-12-05): Commit `8639bc0`; P3 TPOT 5.47¡Á (CI [5.35, 5.59]) integrated; quality parity audit complete (CA/EA/DA PASS); 6-page PDF clean build; traceability report updated to 28 claims
+- **v1.3** (2026-12-05): Commit `8639bc0`; P3 TPOT 5.47ï¿½ï¿½ (CI [5.35, 5.59]) integrated; quality parity audit complete (CA/EA/DA PASS); 6-page PDF clean build; traceability report updated to 28 claims
 - **v1.1** (2026-12-01): Added T6 paired statistics, same-architecture-family case study, T8 quality check, T9 plug-and-play negatives
 - **v1.0** (2026-11-30): Initial submission candidate with core protocol and attribution study
 
 ---
 
 *Anonymous ACL Submission ??Do not include author names or affiliations in review version*
-
