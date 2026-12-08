@@ -422,7 +422,8 @@ Both fixed. `_measure_eager()` now captures first-step logits and per-layer stat
 | C2 arena parity | dict-state eager vs arena-state eager | rel_l2=0.0 (after BF16 fix) |
 | C3 graph single-step | Graph first replay vs independent eager first decode | rel_l2=0.0, state exact |
 | C4 multi-step | 1/2/8/32 steps logits+state trajectory | all exact |
-Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261202.json`.
+| C5 autoregressive | 8 distinct tokens fed one-by-one, graph vs eager | all exact (3 seeds 20264502–04) |
+Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261202.json` (C0–C4); `isolation_c5_20261208_2253*_seed2026450*.json` (C5).
 
 **P3 confirmation run** - `p3_tpot_20261207_222007.json` (idle-GPU rerun; new run ID; all old artifacts preserved):
 - 50/50 seeds PASS, AB/BA 22/28, exit_code=0
