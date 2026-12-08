@@ -13,7 +13,18 @@ RES = ROOT / "triadic-gdn-inference/results/phase_iii"
 MAN = ROOT / "triadic-gdn-inference/results/manifests"
 
 
+def _canon(p: Path) -> bytes:
+    b = p.read_bytes()
+    if p.suffix.lower() in {".py", ".json", ".md", ".txt", ".sha256", ".log"}:
+        b = b.replace(b"\r\n", b"\n")
+    return b
+
+
 def sha(p: Path) -> str:
+    return hashlib.sha256(_canon(p)).hexdigest()
+
+
+def wt_sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -41,11 +52,16 @@ def main() -> int:
                     (oracle, "wp1_oracle_parity"), (pytest_log, "wp0_pytest"),
                     (protocol, "protocol"), (protocol_sha, "protocol_freeze"),
                     *[(v, "script") for v in scripts.values()]]:
-        entries.append({"path": str(p.relative_to(ROOT)).replace("\\", "/"),
-                        "sha256": sha(p), "bytes": p.stat().st_size,
-                        "status": "current", "kind": kind})
+        rel = str(p.relative_to(ROOT)).replace("\\", "/")
+        e = {"path": rel, "sha256": sha(p), "bytes": p.stat().st_size,
+             "status": "current", "kind": kind}
+        w = wt_sha(p)
+        if w != e["sha256"]:
+            e["worktree_sha256"] = w
+        entries.append(e)
     prov = {
-        "schema": "phase_iii_gdn340m_wp01_provenance_v2",
+        "schema": "phase_iii_gdn340m_wp01_provenance_v3",
+        "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 records CRLF where different",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "ckpt": "triadic-gdn-inference/checkpoints/gdn340m/model.safetensors",
@@ -57,15 +73,16 @@ def main() -> int:
         "scripts": {k: sha(v) for k, v in scripts.items()},
         "artifacts": {e["path"]: e["sha256"] for e in entries},
     }
-    pp = MAN / "phase_iii_gdn340m_wp01_provenance_v2.json"
+    pp = MAN / "phase_iii_gdn340m_wp01_provenance_v3.json"
     pp.write_text(json.dumps(prov, indent=2), encoding="utf-8")
     entries.append({"path": str(pp.relative_to(ROOT)).replace("\\", "/"),
                     "sha256": sha(pp), "bytes": pp.stat().st_size,
                     "status": "current", "kind": "provenance"})
-    man = {"schema": "phase_iii_gdn340m_wp01_manifest_v2",
+    man = {"schema": "phase_iii_gdn340m_wp01_manifest_v3",
+           "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 is CRLF where different",
            "created_utc": datetime.now(timezone.utc).isoformat(),
            "n_entries": len(entries), "entries": entries}
-    mp = MAN / "phase_iii_gdn340m_wp01_manifest_v2.json"
+    mp = MAN / "phase_iii_gdn340m_wp01_manifest_v3.json"
     mp.write_text(json.dumps(man, indent=2), encoding="utf-8")
     print(json.dumps({"wp1": wp1.name, "oracle": oracle.name, "n_entries": len(entries)}, indent=2))
     return 0

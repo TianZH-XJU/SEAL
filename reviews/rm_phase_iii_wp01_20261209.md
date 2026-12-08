@@ -209,3 +209,63 @@ The six red-line/topic-drift checks pass: the work is confined to WP0/WP1, uses 
 I nevertheless sign **CONDITIONALLY** because WP1’s own gate is not met as written: the artifact initializes **three** sessions, not the four named arms, while the commit claims “four arm initial states identical”; and the plan/plain-language requirement to compare the canonical prefill against the official FLA oracle (with pre-registered tolerances) was removed from the protocol gate and never executed. Those are fixable without a new scientific direction: a ~22 s fourth-arm re-run and one oracle-parity prompt (plus a tolerance pre-registration) would close the substantive gaps; the remaining items are provenance/test-log hygiene.
 
 **RM sign-off: Phase III WP0/WP1 red-line + topic-drift — CONDITIONAL.**
+
+---
+
+## 9. RM re-check — closure at `972b811` (2026-12-09, ~01:52 local)
+
+**Closure verdict: CONDITIONAL** — C1 and C3 are closed; C4 is content-closed but its sidecar timestamp is post-run; C2 is closed for logits but still open for the 24 recurrent states and conv histories. No committed system-gate claim or paper/status performance claim is made in HEAD; the only new performance figure is the WP4 10-seed pilot, which is kept exploratory in R6.
+
+### 9.1 Condition-by-condition
+
+| Condition | Status | Exact evidence |
+|---|---|---|
+| **C1** four named arms | **CLOSED** | `gdn340m_canonical_prefill_20261209_014428.json` has exactly `baseline_two_pass`, `fused_eager`, `fused_conv_eager`, `graph_fused_conv`; all four `combined_state_sha256` = `9e40d162920b38f15ff64c34ac67821998cc1818c3f515875d2ac493c49403ee` = canonical; all four `layer_hashes` equal canonical (verified field-by-field); `arm_initial_state_match: true` (`:2498`), `pass: true` (`:2503`), `all_finite: true`, peak 1713 MiB, exit 0. The script now builds each arm through `GDN340MArenaSession` (`p8_gdn340m_canonical_prefill.py`, diff cc309e7→972b811). |
+| **C2** oracle parity | **PARTIAL — logits closed; S/conv open** | `gdn340m_oracle_parity_20261209_014502.json`: 32-token prompt, tolerance `max_positional_rel_l2=1e-2`, `top1_agree=true`; measured max positional rel-L2 **1.8317202830075985e-06**, mean 5.3745e-07, top-1 true, `pass=true`, exit 0. However `ours` contains only `logits_sha256` + shape; `fla` contains `n_states:24` and `state_shapes` but **no state values or hashes**; there is no 24-layer S or conv_hist comparison. |
+| **C3** WP0 pytest | **CLOSED** | `gdn340m_wp0_pytest.log`: `20 passed in 9.12s`; `tests/test_gdn340m_adapter.py` contains exactly 20 `def test_` functions, including the real-checkpoint mapping and meta-shape tests. Manifest v2 pins the log at SHA256 `6c7fed4c61c0c772bad2c216725dfaa6d6e0cdcda68105ffd86981a722e3cda5`. |
+| **C4** protocol freeze | **CONTENT-CLOSED; TIMESTAMP CAVEAT** | `PHASE_III_GDN340M_PROTOCOL.md.sha256`: protocol SHA `3e974a92ad44e14a108b99640420b765fc6d736886903020fa122786647c5a8d` matches the current protocol; `canonical_prefill_sha256=bdec8f5248759e1750d78c8d8b9d66fcff5e87aae9827ed18977aa1820d32078` matches the script; `frozen_utc=2026-12-08T17:45:50Z`. Protocol mtime is 01:44:21, **7 s before** the canonical run start 01:44:28, so the gate content was in place pre-run. But the sidecar timestamp 17:45:50Z is **after** the canonical artifact (`generated_utc=17:44:54Z`) and the oracle run (`run_id=20261209_014522`, 17:45:22Z), so it is a post-run attestation, not a pre-run freeze; it also has no `parent_commit` field. |
+| **Manifest v2** | **CLOSED** | 10/10 entries independently re-hashed; all SHA256 and byte counts match. |
+| **No paper / v1.9 change** | **PASS** | `git diff v1.9^{} 972b811` contains only Phase III additions; no `paper/`, `submission/`, `PAPER_DRAFT.md`, `RESEARCH_STATUS.md`, `EXPERIMENT_LOG.md`, or `FINAL_STATUS.md` path. 28/28 golden tensor hashes still match; checkpoint SHA remains `57845cde…e41551`. |
+| **No system-gate claim; pilot is descriptive** | **PASS in HEAD** | No `SYSTEM_GATE_SUPPORTED`, `4.774`, `4.838`, or `1.809` in the committed Phase III JSON/manifests; commit messages for `ebbd1af` and `972b811` make no gate claim. The WP4 pilot’s 3.044x ratio is data (R6), not a gate. |
+
+### 9.2 Residual findings
+
+**R1 (HIGH) — C2 state/conv parity is still missing; the protocol gate was narrowed to logits.**
+
+- Plan `PHASE_III_CROSS_MODEL_FULL_PIPELINE_PLAN.md:203` still requires “Compare final full logits, 24 recurrent states and conv histories against official/reference on 1–3 prompts”; `:206` requires “logits/state within pre-registered tolerances.”
+- The amended protocol gate `PHASE_III_GDN340M_PROTOCOL.md:72` requires only “max positional logits rel-L2 <= 1e-2 and top-1 agreement 100%.” It does not require state or conv parity and gives no waiver rationale.
+- The oracle artifact records FLA state **shapes** (`n_states:24`, `[1,4,256,256]`) but no `ours` state hashes, no FLA state hashes, no per-layer rel-L2, and no conv_hist at all. `p8_gdn340m_oracle_parity.py:60-71` only extracts `fla_out["states"]` for shape metadata.
+- `gdn340m_full_state_20261209_013804.json` shows graph-vs-fused-conv `max_S_rel_l2=0.0`, `max_C_rel_l2=0.0` on 5/5 seeds, but both arms start from the same canonical state; this is arm consistency, not oracle correctness.
+- The older `g1b_cross_model_340m_cpu.json` (2026-12-01) reports `prefill_rel_l2_max=2.7594e-6` and `state_verdict=PASS` for the adapter prefill path on CPU, but it is not linked from the WP1 artifact and does not cover conv_hist. It can support an S-parity waiver only if explicitly cited and adjudicated.
+- The oracle parity is also on a **32-token** prompt, while the WP1 canonical state is **128 tokens**. It is a valid pre-registered smoke, not a parity check of the exact 128-token state used by the four arms.
+
+**R2 (MEDIUM) — The freeze sidecar is a post-run attestation, not a pre-run freeze.**
+
+- Protocol mtime 01:44:21 is 7 s before the canonical run start 01:44:28, so the gate text was in place before the run; that is the strongest pre-registration evidence.
+- `PHASE_III_GDN340M_PROTOCOL.md.sha256` says `frozen_utc=2026-12-08T17:45:50Z`, which is after the canonical artifact (`17:44:54Z`) and the oracle run (`17:45:22Z`). It cannot independently prove the protocol was not edited after seeing results; it is an attestation written before the manifest/commit.
+- For WP5, write the freeze sidecar **before** launching the 50-seed run, and include `parent_commit`.
+
+**R3 (LOW) — Oracle artifact provenance.** It has no `generated_utc` (only `run_id`), no `argv`, and no command/log path; manifest v2 pins its SHA. Add `generated_utc`, `argv`, and the FLA mode/device (`cpu`, `attn_mode="chunk"`) as explicit fields.
+
+**R4 (LOW) — Pytest log lacks command/node IDs.** The 20-test count matches `tests/test_gdn340m_adapter.py` exactly, and the manifest pins the log, but the log itself only contains dots and `20 passed`; add the exact `pytest` command and test file to the log/provenance.
+
+**R5 (INFO/WATCH) — Untracked WP5 work appeared during the re-audit.** At snapshot: `scripts/p8_gdn340m_gate.py` (WP5 gate derivation, 2,539 B, 01:50:14), `scripts/build_phase_iii_wp5_manifest.py`, and a **0-byte** `results/phase_iii/gdn340m_confirmatory_50seed_20261209_014959.log` (01:49:59). These are not in `972b811` and are not evidence for this closure. The gate script can emit `SYSTEM_GATE_SUPPORTED`; no gate artifact exists. If a 50-seed run has started before C2 state/conv closure, it conflicts with the stop rule `PHASE_III_GDN340M_PROTOCOL.md:88` (“Do not start 50-seed timing until WP1, WP2, WP3 gates pass”). Hold WP5 until C2a is closed and a WP5 pre-registration/freeze exists.
+
+**R6 (INFO) — WP4 pilot is 10-seed exploratory data, not a gate.** `gdn340m_pilot_10seed_20261209_014028.json` reports `graph_fused_conv` 3.0437309902420027x, CI [2.9286351870086653, 3.179926219882053], seeds 20265102–20265111, `n_seeds=10`, `correctness_graph_vs_conv_all=true`. It has no `SYSTEM_GATE_SUPPORTED`/gate field. It is allowed WP4 pilot reporting, but must remain labeled exploratory and must not be composed with E4 4.774x/4.838x or Phase I 1.809x.
+
+### 9.3 Updated exact permitted wording
+
+> WP0 remains as previously signed: real GDN-340M checkpoint (`57845cde…e41551`, 1,598,174,184 B), geometry H=4/E=1/D=256/C=3072/24 layers/conv_size=4 with zero mismatches, mapping 459 source tensors (435 mapped, 24 DROP, 24 BRIDGE, 72 target-only). WP1’s fairness gate is now satisfied for all four named arms: `baseline_two_pass`, `fused_eager`, `fused_conv_eager`, and `graph_fused_conv` all report combined state SHA `9e40d162…403ee` and identical per-layer S/hist hashes to the canonical cache; 24 layers are finite; peak 1713 MiB. On a 32-token prompt, the canonical prefill’s logits match the official FLA reference with max positional rel-L2 **1.83e-6** (tolerance 1e-2) and **100%** top-1 agreement; the 28/28 v1.9 golden tensor hashes, checkpoint SHA, and paper/submission files are unchanged. This is a fairness and logits-parity smoke: the 24-layer recurrent state and conv-history parity against the oracle is **not yet evidenced**, the protocol freeze sidecar is post-run, and no decode timing, 50-seed confirmation, speedup, cross-model, or `SYSTEM_GATE_SUPPORTED` claim is made.
+
+### 9.4 Conditions for final SIGN
+
+| ID | Condition |
+|---|---|
+| **C2a (blocking)** | Compare all 24 S `[1,4,256,256]` and all 24 conv_hist against `FLAReferenceSession`/official FLA with a pre-registered tolerance, or add a written waiver that explicitly links `g1b_cross_model_340m_cpu.json` for S and addresses conv_hist. Record the comparison in a new immutable artifact + manifest entry. |
+| **C2b (blocking WP5)** | Do not start or claim the 50-seed confirmatory run until C2a is closed and a WP5 protocol/seed-list/freeze exists. The 10-seed pilot is not a substitute. |
+| **C4b (process)** | For WP5 and later, write the freeze sidecar before launch, with `frozen_utc` preceding the run start and a `parent_commit`; keep the current post-run attestation as historical evidence only. |
+| **R3/R4 (same-pass)** | Add `generated_utc`/`argv`/FLA mode to the oracle artifact and the exact pytest command/test path to the WP0 log/provenance. |
+
+**Closure sign-off: CONDITIONAL.** C1 and C3 are closed; C4’s content is in place but its sidecar is post-run; C2 is logits-closed and state/conv-open. Upgrade to **SIGN** when C2a is closed or formally waived, with C4b applied to WP5. If a `SYSTEM_GATE_SUPPORTED` claim, paper text, or WP5 confirmation is issued on the basis of the 10-seed pilot or before C2a, the correct verdict is **WITHHOLD**.
+
+**RM closure sign-off: Phase III WP0/WP1 — CONDITIONAL (C1/C3 closed; C2 logits closed, S/conv open; C4 post-run sidecar).**

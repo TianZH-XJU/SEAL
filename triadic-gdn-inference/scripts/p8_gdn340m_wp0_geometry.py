@@ -39,6 +39,7 @@ def main() -> int:
         raise SystemExit(f"refusing to overwrite {args.out}")
 
     gpt, cfg = load_gdn340m(args.model_dir)
+    hf_cfg = json.loads((args.model_dir / "config.json").read_text(encoding="utf-8"))
     attn = gpt.transformer.h[0].attn
     geom = {
         "n_layers": len(gpt.transformer.h),
@@ -71,8 +72,9 @@ def main() -> int:
         "geometry": geom,
         "expected_geometry": expected,
         "geometry_mismatches": mismatches,
-        "use_short_conv": bool(getattr(cfg, "use_short_conv", True)),
-        "tie_word_embeddings": bool(getattr(cfg, "tie_word_embeddings", False)),
+        "config_source": str(args.model_dir / "config.json"),
+        "use_short_conv": bool(hf_cfg.get("use_short_conv", False)),
+        "tie_word_embeddings": bool(hf_cfg.get("tie_word_embeddings", True)),
         "mapping_report": report,
         "environment": {
             "platform": platform.platform(),
@@ -84,7 +86,8 @@ def main() -> int:
             "gpu_total_mib": torch.cuda.get_device_properties(0).total_memory // (1024 ** 2),
             "git_head": __import__("subprocess").check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         },
-        "pass": bool(not mismatches and getattr(cfg, "use_short_conv", True) and not getattr(cfg, "tie_word_embeddings", False)),
+        "pass": bool(not mismatches and hf_cfg.get("use_short_conv", False)
+                     and not hf_cfg.get("tie_word_embeddings", True)),
         "exit_code": 0,
     }
     if not out["pass"]:

@@ -23,6 +23,12 @@ for p in (ROOT / "triadic-gdn-inference" / "src" / "models",
         __import__("sys").path.insert(0, str(p))
 
 from gdn340m_adapter import load_gdn340m, load_fla_reference, mean_positional_rel_l2, max_positional_rel_l2  # noqa: E402
+
+def cmp_tensor(a,b):
+    a32,b32=a.float(),b.float(); d=a32-b32
+    return {"rel_l2": torch.linalg.vector_norm(d).item()/torch.linalg.vector_norm(b32).clamp_min(1e-12).item(),
+            "max_abs": d.abs().max().item(),
+            "sha_equal": sha_tensor(a32)==sha_tensor(b32)}
 from p8_gdn340m_canonical_prefill import canonical_prefill  # noqa: E402
 
 
@@ -49,7 +55,7 @@ def main() -> int:
     gpt = gpt.to(args.device).eval()
     ours, cache = canonical_prefill(gpt, prompt, torch.device(args.device))
 
-    fla = load_fla_reference(args.ckpt.parent, device="cpu", attn_mode="chunk")
+    fla = load_fla_reference(args.ckpt.parent, device="cpu", attn_mode="fused_recurrent")
     fla_out = fla.prefill(prompt.cpu())
     ref = fla_out["logits"].float().cpu()
     ours_cpu = ours.float().cpu()
@@ -58,13 +64,29 @@ def main() -> int:
     mean_rel = mean_positional_rel_l2(ours_cpu, ref)
     top1 = bool(torch.equal(ours_cpu.argmax(-1), ref.argmax(-1)))
     states = fla_out.get("states", [])
+    pkv = fla._pkv
+    state_rows = []
+    for i in range(len(cache)):
+        buf = cache[i]
+        layer = pkv.layers[i].state
+        ref_S = layer["recurrent_state"]
+        ref_C = torch.cat(layer["conv_state"], dim=1).transpose(-1, -2)
+        S = buf["S"].squeeze(2).transpose(-1, -2).detach().cpu()
+        C = buf["hist"].detach().cpu()
+        state_rows.append({"layer": i, "S": cmp_tensor(S, ref_S), "C": cmp_tensor(C, ref_C),
+                           "S_shape": list(S.shape), "C_shape": list(C.shape)})
+    state_max = max(r["S"]["rel_l2"] for r in state_rows)
+    conv_max = max(r["C"]["rel_l2"] for r in state_rows)
     out = {
         "schema": "phase_iii_gdn340m_oracle_parity_v1",
         "run_id": time.strftime("%Y%m%d_%H%M%S"),
         "ckpt": str(args.ckpt),
         "ckpt_sha256": hashlib.sha256(args.ckpt.read_bytes()).hexdigest(),
         "prompt": {"seed": args.seed, "len": args.prompt_len,
-                   "token_sha256": hashlib.sha256(prompt.cpu().numpy().tobytes()).hexdigest()},
+                   "token_sha256": hashlib.sha256(prompt.cpu().numpy().tobytes()).hexdigest(),
+                   "token_ids": prompt[0].tolist()},
+        "cuda_seed": args.seed,
+        "attn_mode": "fused_recurrent",
         "tolerance": {"max_positional_rel_l2": 1e-2, "top1_agree": True},
         "ours": {"logits_sha256": sha_tensor(ours_cpu), "shape": list(ours_cpu.shape)},
         "fla": {"logits_sha256": sha_tensor(ref), "shape": list(ref.shape),
@@ -72,7 +94,9 @@ def main() -> int:
         "max_positional_rel_l2": max_rel,
         "mean_positional_rel_l2": mean_rel,
         "top1_agree": top1,
-        "pass": bool(max_rel <= 1e-2 and top1),
+        "state_parity": {"n_layers": len(state_rows), "max_rel_l2": state_max,
+                         "max_conv_rel_l2": conv_max, "layers": state_rows},
+        "pass": bool(max_rel <= 1e-2 and top1 and state_max <= 1e-2 and conv_max <= 1e-2),
         "elapsed_s": time.time() - t0,
         "exit_code": 0,
     }

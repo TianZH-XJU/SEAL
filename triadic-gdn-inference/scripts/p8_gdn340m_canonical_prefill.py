@@ -129,6 +129,7 @@ def main() -> int:
     torch.cuda.reset_peak_memory_stats()
 
     gpt, cfg = load_gdn340m(args.ckpt.parent)
+    hf_cfg = json.loads((args.ckpt.parent / "config.json").read_text(encoding="utf-8"))
     gpt = gpt.to(args.device).eval()
     geom = geometry(gpt)
     expected = {"n_layers": 24, "H": 4, "E": 1, "D": 256, "C": 3072, "conv_size": 4,
@@ -136,9 +137,9 @@ def main() -> int:
     for k, v in expected.items():
         if geom[k] != v:
             raise SystemExit(f"geometry mismatch {k}: {geom[k]} != {v}")
-    if not bool(getattr(cfg, "use_short_conv", True)):
+    if not bool(hf_cfg.get("use_short_conv", False)):
         raise SystemExit("use_short_conv must be true for GDN-340M WP1")
-    if bool(getattr(cfg, "tie_word_embeddings", False)):
+    if bool(hf_cfg.get("tie_word_embeddings", True)):
         raise SystemExit("GDN-340M is expected to be untied")
 
     prompt = torch.randint(0, 32000, (1, args.prompt_len), device=args.device)
@@ -185,9 +186,13 @@ def main() -> int:
         "ckpt": str(args.ckpt),
         "ckpt_sha256": hashlib.sha256(args.ckpt.read_bytes()).hexdigest(),
         "config": {
-            "hidden_size": 1024, "num_heads": 4, "head_dim": 256,
-            "num_hidden_layers": 24, "E": 1, "conv_size": 4,
-            "qkv_width": 3072, "use_short_conv": True, "tie_word_embeddings": False,
+            "source": str(args.ckpt.parent / "config.json"),
+            "hidden_size": hf_cfg.get("hidden_size"), "num_heads": hf_cfg.get("num_heads"),
+            "head_dim": hf_cfg.get("head_dim"), "num_hidden_layers": hf_cfg.get("num_hidden_layers"),
+            "E": hf_cfg.get("second_key_dim", 1), "conv_size": hf_cfg.get("conv_size"),
+            "qkv_width": 3 * hf_cfg.get("num_heads") * hf_cfg.get("head_dim"),
+            "use_short_conv": hf_cfg.get("use_short_conv"),
+            "tie_word_embeddings": hf_cfg.get("tie_word_embeddings"),
         },
         "geometry": geom,
         "prompt": {"seed": args.seed, "len": args.prompt_len, "token_sha256": token_sha,
@@ -199,6 +204,7 @@ def main() -> int:
             "elapsed_s": t_pre1 - t_pre0,
             "logits_shape": list(logits1.shape),
             "logits_sha256": sha_tensor(logits1),
+            "logits_finite": bool(torch.isfinite(logits1).all().item()),
             "state_sha256": state_sha1,
             "layer_hashes": hashes1,
         },
@@ -209,7 +215,8 @@ def main() -> int:
         },
         "arm_initial_states": arm_states,
         "arm_initial_state_match": arm_match,
-        "all_finite": all(x["S_finite"] and x["hist_finite"] for x in hashes1),
+        "all_finite": bool(all(x["S_finite"] and x["hist_finite"] for x in hashes1)
+                           and torch.isfinite(logits1).all().item()),
         "peak_memory_mib": peak_mib,
         "elapsed_s": time.time() - t0,
         "exit_code": 0,

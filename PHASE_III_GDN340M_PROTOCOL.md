@@ -1,6 +1,6 @@
 # Phase III — GDN-340M WP0/WP1 Protocol
 
-**Status**: pre-registered before code smoke  
+**Status**: pre-registered before code smoke; amended 2026-12-09 after WP1 v1 audit (four named arms, FLA oracle state/conv parity, logits finiteness, canonical-LF manifest). v1 artifacts are historical.  
 **Date**: 2026-12-09  
 **Baseline**: `v1.9` / `ba7ef977…`; branch `phase-iii-gdn340m`  
 **Scope**: WP0 geometry/mapping freeze and WP1 canonical D=256 prefill. No 50-seed timing yet.
@@ -80,7 +80,7 @@ If any arm starts from a different state, WP1 fails; do not run WP2/WP3 timing.
 - `results/phase_iii/gdn340m_wp0_geometry_<run>.json`
 - `results/phase_iii/gdn340m_canonical_prefill_<run>.json`
 - `results/phase_iii/gdn340m_oracle_parity_<run>.json`
-- `results/manifests/phase_iii_gdn340m_wp01_manifest.json`
+- `results/manifests/phase_iii_gdn340m_wp01_manifest_v3.json`
 - provenance sidecar.
 
 ## 5. Stop rules

@@ -1,0 +1,32 @@
+{
+  "schema": "phase_iii_gdn340m_wp01_provenance_v3",
+  "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 records CRLF where different",
+  "generated_utc": "2026-12-08T18:05:06.190070+00:00",
+  "git_head": "cad1710bf4efb2c7cc0e62c0d17c564964acc9fa",
+  "ckpt": "triadic-gdn-inference/checkpoints/gdn340m/model.safetensors",
+  "ckpt_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_total_mib": 4095,
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "protocol": {
+    "path": "PHASE_III_GDN340M_PROTOCOL.md",
+    "sha256": "5af98c29f22c81f596e1241a03cd2a8e67a818eda3ce5fde7019def74de170f6"
+  },
+  "scripts": {
+    "p8_gdn340m_wp0_geometry.py": "30b1b71c333471f0634f400627804687de42d482326178b7fe2d676d0d0b2efe",
+    "p8_gdn340m_canonical_prefill.py": "3bd82992c643e99586acbbee370199bbc33b5379acbda9873b529289c206c05e",
+    "p8_gdn340m_oracle_parity.py": "5e74547fd0c1e9336ac4ab6ce912fe35a30f4a66372d8218065f1c15d62e4382"
+  },
+  "artifacts": {
+    "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_geometry_20261209_012936.json": "7a354a1cffbe6e6cd378c4b1dd1d5f91587c0a535456a5bced4166b347fc8a0d",
+    "triadic-gdn-inference/results/phase_iii/gdn340m_canonical_prefill_20261209_014428.json": "fd0e43fafaec436998eebea8ff21a004feadba8a45a1b0facc4650a430d19df4",
+    "triadic-gdn-inference/results/phase_iii/gdn340m_oracle_parity_20261209_014502.json": "1b6d6e78fd1bab0379cb22e5be41173ca816653c6be0ec0788a830e62f622d95",
+    "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_pytest.log": "6c7fed4c61c0c772bad2c216725dfaa6d6e0cdcda68105ffd86981a722e3cda5",
+    "PHASE_III_GDN340M_PROTOCOL.md": "5af98c29f22c81f596e1241a03cd2a8e67a818eda3ce5fde7019def74de170f6",
+    "PHASE_III_GDN340M_PROTOCOL.md.sha256": "d837a6f6031c315412028d05c07afefd77e4201d6208d582e450aeb6ea6962ea",
+    "triadic-gdn-inference/scripts/p8_gdn340m_wp0_geometry.py": "30b1b71c333471f0634f400627804687de42d482326178b7fe2d676d0d0b2efe",
+    "triadic-gdn-inference/scripts/p8_gdn340m_canonical_prefill.py": "3bd82992c643e99586acbbee370199bbc33b5379acbda9873b529289c206c05e",
+    "triadic-gdn-inference/scripts/p8_gdn340m_oracle_parity.py": "5e74547fd0c1e9336ac4ab6ce912fe35a30f4a66372d8218065f1c15d62e4382"
+  }
+}
