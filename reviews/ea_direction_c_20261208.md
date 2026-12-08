@@ -570,4 +570,20 @@ The exact v4 claim in **§8.4** remains the permitted wording. Do not use the v3
 
 **SIGN (EA).** The four P0 items are closed: the E30 claim boundary and status docs now match the v4 artifacts, the manifest is 21/21, the analysis-script hash is current, and the provenance sidecar pins the current scripts. The v4 evidence is honest: only lm_head is the largest and most run-stable GEMV gain; gate_up/down are run-sensitive; the NLL is a valid paired 1024-token supporting check on one contiguous chunk; and the binding verdict remains **Direction C STOPPED** at the pre-registered 1e-3 logit-drift gate, with the full-model 0.0057 as an independent second failure. This signs the exploratory E30 record only; it does not authorize a model-level INT8, quality-preserving, or cross-model graph claim.
 
-*End of final EA verdict (post-6fb6b23). No source, data, or other report was modified; only this append was made.*
+*End of §9 (post-6fb6b23 verdict).*
+
+---
+
+## 10. Addendum to §8.4 — eager timing citation (post-0af48e9, 2026-12-08)
+
+**Purpose.** NP identified one inconsistency in the signed EA report: §8.4 still contains the phrase “Eager model-level is 0.91–0.98x,” while §9.3 and E30 §2.4 forbid citing the invalid 0.91x from `p7_int8_nll64_20261208_153031.json` (status `invalid_off_by_one`). This addendum supersedes that phrase; **§8.4 itself is not edited**.
+
+**Correction.** The permitted eager timing citation is **0.98x only**, from `p7_int8_model_20261208_152734.json` (status `timing_valid_nll_invalid`: timing valid; its off-by-one NLL is invalid and is not used). The 0.91x from the 64-token NLL run is **not** part of the permitted claim and must not be cited. Use this sentence in place of the §8.4 phrase:
+
+> “Eager model-level is **0.98x** (the valid timing in the `timing_valid_nll_invalid` model artifact `p7_int8_model_20261208_152734.json`; its NLL is invalid and not used). The 0.91x from `p7_int8_nll64_20261208_153031.json` (status `invalid_off_by_one`) is not part of the permitted claim.”
+
+**Verification at HEAD `0af48e9`.** E30 header: “CA SIGN, EA SIGN; DA/RM/NP E30 reviews pending”; disposition section: Direction C closed, arena port deferred, no paper claim; manifest 22/22 hashes verified. E30 §2.4 already cites only the 0.98x/0.0057; the 0.91x/0.0065 is not used.
+
+**Re-affirmation.** The final EA verdict remains **SIGN (EA)** for the exploratory E30 record. This addendum changes only the eager timing citation in §8.4; it does not reopen the Direction C stop (first-call lm_head-only drift 0.00556 > 1e-3; full-model 0.0057 as an independent second failure), the v4 GEMV result, the NLL supporting check, or the cross-model session result. No paper-level INT8, quality-preserving, or cross-model graph claim is authorized.
+
+*End of §10 addendum. No source, data, or other report was modified; only this append was made.*
