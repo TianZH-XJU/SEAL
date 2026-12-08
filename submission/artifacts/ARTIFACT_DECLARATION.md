@@ -1,7 +1,7 @@
 ﻿# Artifact Declaration — Submission Candidate
 
 **Version**: v1.8 (2026-12-08)  
-**Commit**: `1c7ba11`  
+**Commit**: content freeze `912f1f0`  
 **License**: Research-use only; no redistribution of model weights  
 **URL**: https://github.com/your-org/triadic-gdn-inference (anonymous URL for review)
 
@@ -222,11 +222,14 @@ $env:TRITON_DEFAULT_FP_FUSION='0'
 # synthetic width probes (no checkpoint)
 python triadic-gdn-inference/scripts/p4_cross_model_conv.py --out results/phase_ii/p4_fused_conv/p4_cross_model_conv_<run>.json
 # adapter session (12 tokens, n=6; FP32/stepwise)
-python triadic-gdn-inference/scripts/p6_cross_session.py --model-dir triadic-gdn-inference/checkpoints/gdn340m --seeds 1 2 3 4 5 6 --n-tokens 12 --out results/phase_ii/p6_cross_model/p6x_session_gdn340m_n6_<run>.json
+python triadic-gdn-inference/scripts/p6_cross_session.py --model-dir triadic-gdn-inference/checkpoints/gdn340m --seeds 20264002 20264003 20264004 20264005 20264006 20264007 --n-tokens 12 --warmup 0 --prefill-impl stepwise --out results/phase_ii/p6_cross_model/p6x_session_gdn340m_n6_<run>.json
 python triadic-gdn-inference/scripts/analyze_cross_model_session.py --out results/phase_ii/p6_cross_model/p6x_paired_analysis_v3_<run>.json
 # INT8 GEMV / NLL (Direction C; stopped at the logit-drift gate)
 python triadic-gdn-inference/scripts/p7_int8_gemv.py --out results/phase_ii/p7_int8/p7_int8_gemv_v5_<run>.json
 python triadic-gdn-inference/scripts/p7_int8_nll.py --prompt-len 128 --target-len 1024 --out results/phase_ii/p7_int8/p7_int8_nll_v5_<run>.json
+# model-level eager timing / graph+INT8 (exploratory; v5/v3/v2 scripts are future-schema)
+python triadic-gdn-inference/scripts/p7_int8_model.py --n-prompt 32 --n-decode 16 --out results/phase_ii/p7_int8/p7_int8_model_v3_<run>.json
+python triadic-gdn-inference/scripts/p7_int8_graph.py --out results/phase_ii/p7_int8/p7_int8_graph_v2_<run>.json
 ```
 
 E30 is exploratory and is not a paper claim. Direction C is stopped at `PHASE_II_PLAN.md:76`; do not compose the exploratory 1.45x graph timing with P6's 4.838x.
