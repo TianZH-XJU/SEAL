@@ -504,6 +504,8 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 **WP6 exploratory**: v2 full matrix L=128/512/1024 x N=16/64/128, 5 prompts/cell: tokens all match; decode ratio ~2.49-2.66; capture 19-23 ms; stepwise prefill 4.3/16.3/32.6 s dominates warm request (graph saves only 0.2-0.4 s at N=16). The 2.6x is decode-only; request-level gain needs long decode. Kestrel WP6 v2: same pattern, decode ratio 2.48-2.71, prefill 4.05/16.50/32.66 s, warm-request saving 0.25-0.32 s at N=16.
 
+**Real-request exploratory (E36)**: real text L=128/512/1024, N=16/128; whole-request speedup 1.007-1.059x at N=16 and 1.056-1.386x at N=128; cold 1.006-1.199x; prefill 4.2-34.1 s, model load ~5 s. Confirms decode-only 2.6x is not request-level; next step is prefill optimization.
+
 **WP7 Kestrel**: checkpoint `9a4ef958...` (tied embeddings); WP0 434/434 + TIED_COPY; WP1 four-arm state SHA equal + oracle 6.26e-7; WP2/WP3 pass; WP5 50 seeds 20266402-51; graph **2.782x [2.748,2.817]**, median 2.745x [2.704,2.806]; fused_conv 1.127x; fused 1.059x; correctness 50/50; full-state 5/5; gate candidate `SYSTEM_GATE_SUPPORTED`; manifest v1 21 entries (1 quarantined, 1 superseded). Five-role SIGN (CA/EA/DA/RM/NP); no paper claim.
 
 **Artifacts**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; `submission/artifacts/E34_KESTREL_RUNTIME_EVIDENCE.md`; `results/manifests/phase_iii_gdn340m_manifest_v4.json` (29 entries; 16 quarantined, 12 superseded); `results/manifests/phase_iii_kestrel_manifest_v1.json` (21 entries; 1 quarantined, 1 superseded); `gdn340m_gate_v6_20261209_031444.json`; `kestrel_gate_20261209_035626.json`; full-state v6/WP5; confirmatory v6/Kestrel; isolation/stress/amortization.

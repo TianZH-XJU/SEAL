@@ -1,0 +1,45 @@
+{
+  "schema": "phase_iii_gdn340m_real_request_v1",
+  "run_id": "20261209_052656",
+  "ckpt": "triadic-gdn-inference\\checkpoints\\gdn340m_kestrel\\model.safetensors",
+  "ckpt_sha256": "9a4ef95877a3c2bfbc67e8deedb85cc8d519b4ac24d3f2d756afab6b28c65f52",
+  "text_file": "PAPER_DRAFT.md",
+  "text_sha256": "dcc3acac111415a90b8707fddd3a4a695445574f4cb00bc00e8fce0513b7dcea",
+  "prompt_len": 128,
+  "prompt_token_sha256": "5b198544a8d90d31f561ccd2abfa6e4f5fe03a14f36c010e48491fe3fac8397e",
+  "tokenizer_load_ms": 72.7754000108689,
+  "tokenizer_ms": 14.115699974354357,
+  "tensor_ms": 1294.1069999942556,
+  "model_load_ms": 4992.540800012648,
+  "prefill_ms": 4339.930499962065,
+  "capture_ms": 21.16760000353679,
+  "rows": [
+    {
+      "n_tokens": 16,
+      "tokens_match": true,
+      "eager_decode_ms": 423.57539996737614,
+      "graph_decode_ms": 161.95619996869937,
+      "eager_request_ms": 4777.621599903796,
+      "graph_request_ms": 4516.002399905119,
+      "request_speedup": 1.0579315901169968,
+      "eager_cold_ms": 9770.162399916444,
+      "graph_cold_ms": 9529.710799921304,
+      "graph_cold_speedup": 1.0252317835287432
+    },
+    {
+      "n_tokens": 128,
+      "tokens_match": true,
+      "eager_decode_ms": 3433.081699826289,
+      "graph_decode_ms": 1299.2419997463003,
+      "eager_request_ms": 7787.127899762709,
+      "graph_request_ms": 5653.28819968272,
+      "request_speedup": 1.3774510735539267,
+      "eager_cold_ms": 12779.668699775357,
+      "graph_cold_ms": 10666.996599698905,
+      "graph_cold_speedup": 1.1980568832407883
+    }
+  ],
+  "peak_memory_mib": 1681,
+  "note": "Exploratory real-text request benchmark; prefill is canonical stepwise FP32; batch=1.",
+  "exit_code": 0
+}

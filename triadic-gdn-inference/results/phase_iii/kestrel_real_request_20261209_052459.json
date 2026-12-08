@@ -1,0 +1,57 @@
+{
+  "schema": "phase_iii_gdn340m_real_request_v1",
+  "run_id": "20261209_052528",
+  "ckpt": "triadic-gdn-inference\\checkpoints\\gdn340m_kestrel\\model.safetensors",
+  "ckpt_sha256": "9a4ef95877a3c2bfbc67e8deedb85cc8d519b4ac24d3f2d756afab6b28c65f52",
+  "text_file": "PAPER_DRAFT.md",
+  "text_sha256": "dcc3acac111415a90b8707fddd3a4a695445574f4cb00bc00e8fce0513b7dcea",
+  "prompt_len": 128,
+  "prompt_token_sha256": "5b198544a8d90d31f561ccd2abfa6e4f5fe03a14f36c010e48491fe3fac8397e",
+  "tokenizer_load_ms": 97.81140001723543,
+  "tokenizer_ms": 22.608600032981485,
+  "tensor_ms": 1358.1647999817505,
+  "model_load_ms": 5357.26199997589,
+  "prefill_ms": 10939.85419999808,
+  "capture_ms": 24.408400000538677,
+  "rows": [
+    {
+      "n_tokens": 16,
+      "tokens_match": true,
+      "eager_decode_ms": 421.34310002438724,
+      "graph_decode_ms": 171.26670002471656,
+      "eager_request_ms": 11383.80590005545,
+      "graph_request_ms": 11133.729500055779,
+      "request_speedup": 1.0224611528417695,
+      "eager_cold_ms": 16741.06790003134,
+      "graph_cold_ms": 16515.399900032207,
+      "graph_cold_speedup": 1.013664095411864
+    },
+    {
+      "n_tokens": 64,
+      "tokens_match": true,
+      "eager_decode_ms": 1735.1563000120223,
+      "graph_decode_ms": 648.5384003026411,
+      "eager_request_ms": 12697.619100043084,
+      "graph_request_ms": 11611.001200333703,
+      "request_speedup": 1.093585202598907,
+      "eager_cold_ms": 18054.881100018974,
+      "graph_cold_ms": 16992.671600310132,
+      "graph_cold_speedup": 1.0625098586433845
+    },
+    {
+      "n_tokens": 128,
+      "tokens_match": true,
+      "eager_decode_ms": 3361.277400457766,
+      "graph_decode_ms": 1296.039599867072,
+      "eager_request_ms": 14323.740200488828,
+      "graph_request_ms": 12258.502399898134,
+      "request_speedup": 1.1684739075964006,
+      "eager_cold_ms": 19681.002200464718,
+      "graph_cold_ms": 17640.172799874563,
+      "graph_cold_speedup": 1.115692143367477
+    }
+  ],
+  "peak_memory_mib": 1681,
+  "note": "Exploratory real-text request benchmark; prefill is canonical stepwise FP32; batch=1.",
+  "exit_code": 0
+}
