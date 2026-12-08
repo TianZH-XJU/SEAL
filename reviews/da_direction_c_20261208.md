@@ -240,3 +240,23 @@ None. No artifact number is wrong or unsupported.
 **CONDITIONAL (DA).** The E30 numeric core is sound: the GEMV v4 medians/ranges (lm_head **1.7466727x [1.7128814,1.8806280]**; other medians **0.7451-1.2157**), the NLL v4 mean **+0.0006756041204880603** and CI **[−0.002927790677858866,+0.004202484513143645]** over 1024 tokens, the paired geomeans **1.0794696018 [1.0275686604,1.1299248739]** and **1.0385493033 [0.9899679141,1.0771133532]** with **1/6** regressions each, and the conv **2.9127603618 / 2.9109545848** at D=256/512 with **rel-L2 0.0** all reproduce exactly from the committed arrays. The +0.05 margin and the 0.0055624 > 1e-3 drift gate are correctly applied, and the Direction C stop is robust.
 
 The record is not yet DA-SIGN-clean for two reasons: the n=6 paired CI is a percentile bootstrap that materially understates the 340M uncertainty (t-CI lower bound 1.0063 vs 1.0276), and the E30 evidence doc still advertises the pre-`0af48e9` 21/21 manifest count while the manifest has 22 verified entries. Both are one-line documentation fixes; neither requires a re-run or an artifact change. With those two fixes (and the recommended median-range wording), the DA sign can be unconditional for the exploratory, stopped-direction E30 record only. No paper-level INT8, quality-preserving, cross-model graph, or 1.45x×4.84x composition claim is authorized by this audit.
+
+---
+
+## 9. Final DA verdict (post-`1435f3d`)
+
+**SIGN (DA).** This supersedes the CONDITIONAL in §0/§8. The three conditions in §0/§7 are closed in `1435f3d` (`E30 DA fixes: t-CI disclosure (340M borderline), median/run-range wording, manifest 22/22 provenance`). Verified at `HEAD = 1435f3d`; the tracked tree was clean at verification. The only E30 record change in the commit is `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md` (the commit also lands the DA and RM reports). The post-commit working-tree changes are this §9 append and a concurrent RM report edit; neither touches an artifact. No numeric artifact, manifest hash, or run ID changed.
+
+| Fix | Verified text | Numeric check |
+|---|---|---|
+| **MEDIUM-1** | §1.2 line 29: "**At n=6 the percentile interval is anti-conservative**: a t-interval on the same six log ratios gives 340M lower bound 1.0063 (minimum gain 0.6%, not 2.8%), so the 340M result is borderline; Kestrel remains non-significant under both intervals." | Exact: t-CI **[1.0062702767, 1.1579936805]** vs bootstrap **[1.0275686604, 1.1299248739]**; min gain **0.6270%** vs **2.7569%**. Kestrel t-CI **[0.9775951276, 1.1033040416]** and bootstrap **[0.9899679141, 1.0771133532]** both include 1.0. |
+| **MEDIUM-2** | §4 line 99: "… hashes (**22/22 verified**; entry 22 is the P6-style regression control, which carries its own metadata/exit_code, so the blanket 'no exit_code' applies only to the pre-P6 artifacts)." | Manifest `n_entries=22`, **22/22** SHA256 + byte counts match. Entry 22 `exploratory_control_n1_not_cited`, 8,068 B, has `metadata` and `exit_code=0`. |
+| **LOW-1** | §3 line 87: "… the other E4 shapes have **median speedups of 0.75-1.22x (observed run range 0.67-1.62)** …" | Medians **0.7450980-1.2156863**; run range **0.6670323-1.6153846**. |
+
+**Residual non-blocking notes (summary hygiene, not numeric defects):**
+
+1. §3 line 86 still quotes "1.08x [1.03,1.13]" without the "borderline" tag; the binding caveat is now §1.2 line 29. `EXPERIMENT_LOG.md:498` and `FINAL_STATUS.md:69` likewise show only the percentile interval. If any of these is cited standalone, append "(borderline; t-CI lower 1.006; see E30 §1.2)". No re-run, no numeric correction.
+2. `FINAL_STATUS.md:70` still says "other shapes 0.75-1.22x (unstable)" without "median"/run range; the permitted bullet is now correct. Same summary-hygiene scope.
+3. The conv "exact" reference and GEMV 3-rep timer-quantization notes from §6 LOW-2/LOW-3 remain optional wording items; they do not affect any number.
+
+**Scope of this sign:** the exploratory, stopped-direction E30 record only. Direction C remains **STOPPED** at the pre-registered 1e-3 logit-drift gate (**0.0055624 > 1e-3**, 5.56x). This sign does not authorize a model-level INT8 speedup, a quality-preserving claim, a cross-model graph claim, or composition of the exploratory 1.45x with P6's 4.84x. The four audited artifacts and the 22/22 manifest are unchanged; all exact values in §1-§4 remain valid.

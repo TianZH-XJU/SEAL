@@ -83,8 +83,8 @@
                     },
                     {
                         "path":  "triadic-gdn-inference/results/manifests/e30_provenance.json",
-                        "sha256":  "81aab83c298e54283ad34060a7d6b6d6a5f59fa6599c13832a832a66d1b11eca",
-                        "bytes":  1475,
+                        "sha256":  "437718cc5b87de945dc2ccd18a6f16fee6fcd8a37fd1d8790de9243787a7ae17",
+                        "bytes":  1746,
                         "status":  "current"
                     },
                     {
@@ -136,5 +136,5 @@
                         "status":  "exploratory_control_n1_not_cited"
                     }
                 ],
-    "refreshed_utc":  "2026-12-08T08:52:35.4338202Z"
+    "refreshed_utc":  "2026-12-08T09:09:32.046474Z"
 }

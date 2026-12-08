@@ -242,3 +242,58 @@ It should **not** be marked frozen yet because:
 Once the exact fixes in §5 are applied and the final 21/21 (or 22/22) hash pass is recorded, freeze at the commit containing this report; new E30 artifacts must get new run IDs, and the frozen manifest/evidence must not be overwritten.
 
 *Read-only audit; the only file written is this report. No source, artifact, or signed review was modified.*
+
+---
+
+## 8. FINAL NP VERDICT — post-`1435f3d` (2026-12-08)
+
+**Verification snapshot**: At verification start, `HEAD = 1435f3d` and the tracked tree was clean. Concurrent user edits appeared during verification (DA §9 SIGN, RM wording, `FINAL_STATUS.md`/E30 copyedits); NP did not modify them. Manifest/artifact hashes were verified against `1435f3d`; the concurrent edits do not touch any manifest-hashed file. This is an append-only final verdict; §§0–7 remain the audit record.
+
+### 8.1 The five NP items
+
+| NP item | Status | Verification |
+|---|---|---|
+| 1. Manifest entry 22 (`p6_regression_headdim`) | **CLOSED** | `e30_run_manifest.json` has `n_entries=22`; entry 22 is `p6_end_to_end/p6_regression_headdim_20261208_152002.json`, SHA256 `3739ee13...a89ddd`, 8,068 bytes, status `exploratory_control_n1_not_cited`. Independent re-hash: **22/22 SHA256 and byte counts match**, 0 missing. |
+| 2. `refreshed_utc` | **CLOSED** | Added: `2026-12-08T08:52:35.4338202Z`; `created_utc` remains the original creation time (correct). |
+| 3. EA §10 addendum | **CLOSED** | `reviews/ea_direction_c_20261208.md:577-589`: §8.4's `0.91–0.98x` is superseded by **0.98x only**; the `0.91x` from `p7_int8_nll64_...` is explicitly excluded. |
+| 4. E30 header | **PARTIAL — stale RM/NP status** | `E30_DIRECTION_C_EVIDENCE.md:4` says "CA SIGN, EA SIGN; DA/RM/NP E30 reviews pending"; RM has now signed and this report is the NP sign. `FINAL_STATUS.md:67` still says "CA/EA SIGN, DA/RM/NP pending." |
+| 5. Disposition section | **CLOSED** | `E30_DIRECTION_C_EVIDENCE.md:101-105`: Direction C closed; arena port deferred/not authorized; no paper claim. |
+
+### 8.2 The DA fixes
+
+The three DA edits are present in the evidence doc:
+
+- **t-CI disclosure**: `E30_DIRECTION_C_EVIDENCE.md:29` now states the n=6 percentile interval is anti-conservative, gives the 340M t-CI lower bound **1.0063**, and labels the 340M result borderline. **CLOSED in §1.2.**
+- **22/22 provenance**: `E30_DIRECTION_C_EVIDENCE.md:99` now says 22/22 and qualifies the metadata sentence for entry 22. **CLOSED.**
+- **Median/run-range wording**: `E30_DIRECTION_C_EVIDENCE.md:87` now says "median speedups of 0.75-1.22x (observed run range 0.67-1.62)." **CLOSED in §3.**
+
+However, two of these did **not** propagate to the summary/claim-boundary lines that the DA review named:
+
+1. **DA MEDIUM-1 remains open in the permitted claim and summary docs.** `E30_DIRECTION_C_EVIDENCE.md:86` (the "Permitted" session bullet) still says only "1.08x [1.03, 1.13], n=6" without the t-CI/borderline caveat. `EXPERIMENT_LOG.md:498` and `FINAL_STATUS.md:69` also quote `1.079x [1.028,1.130]` without it. A reader using any of these three lines gets the bootstrap lower bound (2.8% minimum gain) instead of the t-CI lower bound (0.6%, borderline). This is exactly the claim-strength issue DA flagged.
+2. **DA LOW-1 remains open in `FINAL_STATUS.md:70`.** It still says "other shapes 0.75-1.22x (unstable)" without "median" or the observed run range. The E30 §3 bullet is fixed; the status summary is not.
+
+DA's §9 **SIGN (DA)**, present in the working tree at verification, explicitly classifies these two items as "summary hygiene, not numeric defects" and signs the exploratory record. NP accepts that classification: they are freeze-time copyedits (§8.5), not evidence blockers.
+
+### 8.3 Audit-chain note (manifest count)
+
+The current manifest has 22 entries, but CA's final sign (`reviews/ca_direction_c_20261208.md:585-612`) and RM's review (`reviews/rm_direction_c_20261208.md:43`) record the 21-entry manifest. Entry 22 is an uncited P6 regression control and does not change any signed claim, but the frozen record should acknowledge the post-sign addition: either add one sentence to `E30_DIRECTION_C_EVIDENCE.md:99` ("Entry 22 was added after the CA/EA/RM signs as an uncited control; their 21-entry signed claims are unchanged") or obtain a one-line CA/RM addendum confirming 22/22. This is a provenance/audit-chain note, not a numeric defect.
+
+### 8.4 Verdict
+
+**SIGN (NP)** — for the exploratory, stopped-direction E30 record only. The five NP items are closed: entry 22 is in the manifest and 22/22 hashes/bytes verify; `refreshed_utc` is present; EA §10 corrects the `0.91x` citation; the disposition section is present; the header is the only stale status token. DA's §9 **SIGN (DA)** is present in the working tree at verification (uncommitted; commit it with the freeze) and treats the remaining §3/log/status wording as non-blocking summary hygiene. RM is **SIGN (RM)**; CA and EA signed earlier. The E30 evidence, manifest, provenance, and Direction C stop are internally consistent and traceable.
+
+This sign does not authorize any paper-level E30 claim, model-level INT8 speedup, quality-preserving claim, cross-model graph claim, or composition of the 1.45x with P6's 4.84x.
+
+### 8.5 Non-blocking freeze-time copyedits (apply before external citation and the freeze commit)
+
+1. **`submission/artifacts/E30_DIRECTION_C_EVIDENCE.md:86`** — add the t-CI caveat to the permitted session bullet, e.g.:
+   > "On GDN-340M, fused-vs-two-pass session decode is 1.08x (percentile bootstrap [1.03,1.13]; t-CI [1.006,1.158], borderline), n=6; Kestrel 1.04x [0.99,1.08], not significant under both intervals; graph capture on this adapter path was not implemented."
+2. **`EXPERIMENT_LOG.md:498`** — same parenthetical: "GDN-340M 1.079x [1.028,1.130] (percentile bootstrap; t-CI lower 1.006, borderline); Kestrel ... not significant."
+3. **`FINAL_STATUS.md:69`** — same parenthetical, or label the 340M session result "preliminary/borderline."
+4. **`FINAL_STATUS.md:70`** — change "other shapes 0.75-1.22x (unstable)" to "other shapes median 0.75-1.22x; observed run range 0.67-1.62x (unstable)."
+5. **`E30_DIRECTION_C_EVIDENCE.md:4` and `FINAL_STATUS.md:67`** — update the audit-chain status to "CA/EA/RM/DA/NP SIGN" (this report is the NP sign; DA §9 is present but must be committed). Do not leave "RM/NP pending" in the frozen record.
+6. **`E30_DIRECTION_C_EVIDENCE.md:99`** (or a CA/RM addendum) — record that entry 22 was added after the CA/EA/RM signs as an uncited control, so the 21-entry signed claims are unchanged and the current manifest is 22/22.
+
+These are summary/status copyedits, not evidence or numeric defects. No artifact number, hash, run ID, or claim boundary changes. After the copyedits and the DA §9 commit, the E30 record is ready to freeze as exploratory evidence.
+
+*Final NP verdict appended; no source, artifact, manifest, or signed review was modified. The DA §9 draft observed in the working tree is concurrent user work and was not edited.*

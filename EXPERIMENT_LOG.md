@@ -495,7 +495,7 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 
 **Cross-model**:
 - Fused short-conv kernel exact at C=3136/D=128 (3.13x), C=3072/D=256 (2.91x), and a synthetic C=6144/D=512 width (2.91x). The 1.3B conv width is C=3072, not 6144.
-- Adapter session fused-vs-two_pass (n=6 paired, 12 tokens): GDN-340M 1.079x [1.028, 1.130]; Kestrel 1.039x [0.990, 1.077] (not significant); 1/6 regressions each.
+- Adapter session fused-vs-two_pass (n=6 paired, 12 tokens): GDN-340M 1.079x [1.028, 1.130]; Kestrel 1.039x [0.990, 1.077] (not significant); 1/6 regressions each. The percentile CI is anti-conservative at n=6 (340M t-CI lower 1.006, borderline; E30 1.2).
 - Graph capture on the adapter path was NOT implemented: the immediate error is an unpinned CPU-to-CUDA token tensor (fixable with a static buffer); state rebinding would additionally need an arena port. Do not call it infeasible.
 
 **Direction C (INT8 weight-only)**
