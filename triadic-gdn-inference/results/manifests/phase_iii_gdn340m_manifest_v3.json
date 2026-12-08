@@ -1,7 +1,7 @@
 {
   "schema": "phase_iii_gdn340m_manifest_v3",
   "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 records CRLF where different",
-  "created_utc": "2026-12-08T18:47:33.224605+00:00",
+  "created_utc": "2026-12-08T18:54:34.868759+00:00",
   "n_entries": 27,
   "entries": [
     {
@@ -128,12 +128,12 @@
     },
     {
       "path": "PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md.sha256",
-      "sha256": "2ff7f203d300663525d433d6dbe5ebdaaf302085118ac3b56de966c5365f97d2",
-      "bytes": 434,
+      "sha256": "44e725778886b69706e851763e9bcad6f4825f9a3da402b126447ed8b0154b82",
+      "bytes": 610,
       "status": "current",
       "kind": "protocol_wp5_v4_freeze",
-      "worktree_sha256": "0898f06c3a1f3d18bd43e0665e0b704df5df483af42241233b4b17b8f47cd9e9",
-      "worktree_bytes": 435
+      "worktree_sha256": "00b9b8096faecb15ba943d1ab7deab93bd26ece0363f2b218d4e08523f5f4e3e",
+      "worktree_bytes": 619
     },
     {
       "path": "triadic-gdn-inference/scripts/p8_gdn340m_wp0_geometry.py",
@@ -173,20 +173,20 @@
     },
     {
       "path": "triadic-gdn-inference/scripts/p8_gdn340m_full_state.py",
-      "sha256": "20122229aa31fed1cdd881780dfb04d64e728aed2926fcedd65d3e59410a0c17",
+      "sha256": "1874453d84c51da90f7c89f7a8456e0ae260c1b10308b04f94e24c6cdb3c43a1",
       "bytes": 8997,
       "status": "current",
       "kind": "script",
-      "worktree_sha256": "ddc08097962fd51487dd7273ceadea3cd46f98744dfb452ef6aab2038e296f0a",
+      "worktree_sha256": "74ccaa9197f1efcdc50a5b31e7fceb5c692d8f4b48b9f7bd7f202c55380707a5",
       "worktree_bytes": 9220
     },
     {
       "path": "triadic-gdn-inference/scripts/p8_gdn340m_four_arm.py",
-      "sha256": "a20be9e438dc4c699be209163e059597f5df87d4f5e497d100f9a4f6420800f7",
+      "sha256": "808c230cf36f946314deecd78af170942a8a8ecd54d1d951a19a3cec2b788694",
       "bytes": 9542,
       "status": "current",
       "kind": "script",
-      "worktree_sha256": "0805bef5c8bedd0f3b5b71f2a581b73395ab0a159b098d976cbf50135d00e81e",
+      "worktree_sha256": "b703a9835efa9487f81a348794d5623a95fb286b57a520cc8abf6a75e6cdd5a4",
       "worktree_bytes": 9788
     },
     {
@@ -232,11 +232,11 @@
     },
     {
       "path": "triadic-gdn-inference/results/manifests/phase_iii_gdn340m_manifest_v3_provenance.json",
-      "sha256": "62a3e608d6677360600d4c9e09265fce5b73dee960dfde8f130efb0f870237b2",
+      "sha256": "e3cef2605c0b236e0ac1affb0bd9372fc70a646f9331e8bc475a0b4a43b18c91",
       "bytes": 5660,
       "status": "current",
       "kind": "provenance",
-      "worktree_sha256": "f53156861ded13c9bfbfab5472ee3868a2fb215724d36f56b73ede5a54fe665c",
+      "worktree_sha256": "509a0107dee4a71eb6fbe22b5378be5925a188da5de509b554b1caa352949e78",
       "worktree_bytes": 5712
     }
   ],
