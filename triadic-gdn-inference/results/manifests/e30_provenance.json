@@ -8,12 +8,12 @@
   "triton": "3.9.0",
   "scripts": {
     "p7_int8_gemv.py": "bdcb838b5cb0b19e5072ebbcc3c9e93eb4d5c33cba3cae233fb53fde55499383",
-    "p7_int8_nll.py": "3c7d06dd0404add553cb67f6d7908caecbbf70cf0cb3f4758351417f40e8ff95",
-    "p7_int8_model.py": "f68ff5608223d79d3c0ae45aefbd217bb9c879debcc4ee89eed985382757434b",
+    "p7_int8_nll.py": "20e3a0e5d15e5595fbec885b04c48cb447a010f67aa420815be97696b2ce54ee",
+    "p7_int8_model.py": "47f391dec38b96c12d77a4d6b0e12174930c2408184e084e4d8f4abeaa1ef05c",
     "p7_int8_graph.py": "5f101b834a14033bcc62319a4ec3c85c77f54be57402856884d17e2b95986580",
     "p6_cross_session.py": "dd75f1e0f9cdc52fa663673925901c3d5f45e3f69b0d9a2dba548b8e739c6da6",
     "p4_cross_model_conv.py": "9fdf8c178e3abf8c53ed078b753ebbfcadedc834788dfa0ee56c4923053e3760",
-    "analyze_cross_model_session.py": "baef2518edd2ab913abc3cda70e6b5a0f9405caee0d6974833461d0dec3152b9"
+    "analyze_cross_model_session.py": "904c360d9cc63232dd539d3fa95ebd2f136622a9c61a292dee4361af0b7fc72e"
   },
   "generation_note": "v4 artifacts were generated at 5342990 (16:29-16:31); e5e832b is the post-cleanup provenance freeze; 88c1746 is the E30 base. The current worktree includes the post-audit remediation, so script hashes below are the current worktree bytes; scripts_blob records the canonical LF Git blobs where they differ.",
   "cross_model_checkpoints": {
@@ -30,12 +30,12 @@
       "bytes": 5072
     },
     "p7_int8_nll.py": {
-      "sha256": "4c9026ddca9bf915c8572a4ffb595b5d85dc8f9988ddf2a4c7a342b9b4b0634e",
-      "bytes": 6151
+      "sha256": "c72d258730dfb08b4cc4c1998aa19a8100fc7dec8a086179611b5288071ed146",
+      "bytes": 6148
     },
     "p7_int8_model.py": {
-      "sha256": "4ccd6c3307e4e8c1a612893435745938b9cf09d2fd6b403e6cb4e4681da8d12b",
-      "bytes": 11477
+      "sha256": "3aab6c598c3117d9fed0045051d20f7261309f2c88c25adbab0e7d3d743f3c4f",
+      "bytes": 11474
     },
     "p7_int8_graph.py": {
       "sha256": "5d847d95dc10d567336b8b5d3047db4b04e552d35003a2ec4eee0018a74d4f8b",
@@ -50,8 +50,8 @@
       "bytes": 3980
     },
     "analyze_cross_model_session.py": {
-      "sha256": "baef2518edd2ab913abc3cda70e6b5a0f9405caee0d6974833461d0dec3152b9",
-      "bytes": 4710
+      "sha256": "904c360d9cc63232dd539d3fa95ebd2f136622a9c61a292dee4361af0b7fc72e",
+      "bytes": 4707
     }
   },
   "annotation_sidecar": {
