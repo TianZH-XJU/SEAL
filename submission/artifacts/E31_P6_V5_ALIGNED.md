@@ -77,7 +77,7 @@ For steps **1, 2, 4, 8, 16**, compared graph_fused_conv vs fused_conv_eager:
 | `p6_end_to_end_system.py` | `2367a06acd5ec849...` | 20,187 |
 | `p6_full_state_correctness.py` | `ba8c89f3901c94ef...` | 9,183 |
 
-Manifest: `results/manifests/p6_v5_manifest.json`; provenance: `results/manifests/p6_v5_provenance.json`. Pinned v5 gate generator: `triadic-gdn-inference/scripts/p6_gate_derivation.py` with `--full-state`; the pinned reproduction is `p6_gate_derivation_v5_20261208_224416_pinned.json`. Checkpoint `295ecd66...`, GPU `RTX 3050 Ti`, torch `2.14.1+cu130`, triton `3.9.0`.
+Manifest: `results/manifests/p6_v5_manifest_v2.json` (10 entries, includes the pinned gate generator and protocol sidecar); provenance: `results/manifests/p6_v5_provenance_v2.json`. The v1 manifest/provenance are historical. Pinned v5 gate generator: `triadic-gdn-inference/scripts/p6_gate_derivation.py` with `--full-state`; the pinned reproduction is `p6_gate_derivation_v5_20261208_224416_pinned.json`. Checkpoint `295ecd66...`, GPU `RTX 3050 Ti`, torch `2.14.1+cu130`, triton `3.9.0`.
 
 ## 6. Boundary
 

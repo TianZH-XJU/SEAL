@@ -1,0 +1,39 @@
+{
+  "schema": "p6_v5_provenance_v2",
+  "run_id": "p6_full_v5_20261208_224416",
+  "generated_utc": "2026-12-08T15:09:45.830277+00:00",
+  "git_head_at_run": "ee1785517772cdc2f90554c92937cb269915f487",
+  "git_head_at_build": "367b6018deb32be7cf73feea2498952eb78d9064",
+  "git_head_note": "v5 run used uncommitted v5 scripts; artifact code_sha256 and this manifest pin the exact bytes. git_head_at_run is the nearest tracked base.",
+  "ckpt": "triadic-gdn-inference/checkpoints/original/model.safetensors",
+  "ckpt_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_total_mib": 4095,
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "protocol": {
+    "path": "PHASE_II_P6_V5_PROTOCOL.md",
+    "sha256": "ecf6b2ad859ec1ca316d85188bedd3ece0b5d09a574bec738d23b29db795e35e"
+  },
+  "gate_generator": {
+    "path": "triadic-gdn-inference/scripts/p6_gate_derivation.py",
+    "sha256": "c33b4e0a5ff3a8def4f3fc63955ba88801d3f5f7510144cdead18f130287dde1"
+  },
+  "scripts": {
+    "p6_end_to_end_system.py": "2367a06acd5ec849e243583ec3ced735c208da06556e2181973df154a457535b",
+    "p6_full_state_correctness.py": "ba8c89f3901c94efb3447806f99d5b867f0e31bf5bce4e211ed77690c73d05e8",
+    "p6_gate_derivation.py": "c33b4e0a5ff3a8def4f3fc63955ba88801d3f5f7510144cdead18f130287dde1",
+    "build_p6_v5_manifest_v2.py": "5d92d3fa34cd39db821bbf2620c12696f0ea5620df81ee0d16feeafb4199858e"
+  },
+  "artifacts": {
+    "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v5_20261208_224416.json": "01a0997287b030202c6b8fbd6d8bcb783cb3d7fb237153d6eb9105bf83609bc9",
+    "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_state_v5_20261208_224939.json": "451a4458cda18245533cc933eb8b0d45c7d377985fb2b2a872c1cd488d08c726",
+    "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_gate_derivation_v5_20261208_224416_pinned.json": "7035b74e2da330115e879f2ffb9f613297a3f209461a1245c674b1933cf4881a",
+    "PHASE_II_P6_V5_PROTOCOL.md": "ecf6b2ad859ec1ca316d85188bedd3ece0b5d09a574bec738d23b29db795e35e",
+    "PHASE_II_P6_V5_PROTOCOL.md.sha256": "ac942e56fd61b152b07b81c4db98151ce54d6ad2b17d113480d113a080b5807f",
+    "triadic-gdn-inference/scripts/p6_end_to_end_system.py": "2367a06acd5ec849e243583ec3ced735c208da06556e2181973df154a457535b",
+    "triadic-gdn-inference/scripts/p6_full_state_correctness.py": "ba8c89f3901c94efb3447806f99d5b867f0e31bf5bce4e211ed77690c73d05e8",
+    "triadic-gdn-inference/scripts/p6_gate_derivation.py": "c33b4e0a5ff3a8def4f3fc63955ba88801d3f5f7510144cdead18f130287dde1",
+    "triadic-gdn-inference/scripts/build_p6_v5_manifest_v2.py": "5d92d3fa34cd39db821bbf2620c12696f0ea5620df81ee0d16feeafb4199858e"
+  }
+}
