@@ -17,7 +17,7 @@ Artifact: `triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_c
 | synthetic GDN-340M/Kestrel width | 3072 | 256 | 0.0 | 0.1432 | 0.0492 | **2.91x** |
 | synthetic wide probe | 6144 | 512 | 0.0 | 0.1454 | 0.0500 | **2.91x** |
 
-Note: the 1.3B checkpoint has `use_short_conv=false` and q/k/v projections `[1024, 2048]` with `head_dim=256`, so its qkv width is **C=3072**; the C=6144 case is a synthetic width probe, not a checkpoint measurement.
+Note: the 1.3B checkpoint has `use_short_conv=false` and q/k/v projections `[1024, 2048]` with `head_dim=256`, so its qkv width is **C=3072**; the C=6144 case is a synthetic width probe, not a checkpoint measurement. Timing is a single run per width; "exact" means rel-L2 0 vs the script's `torch_chain` reference, not an independent numerical oracle.
 
 ### 1.2 Session-level decode (adapter, D=256, E=1; n=6 paired)
 
