@@ -57,14 +57,16 @@ def main() -> int:
     primary = c["aggregate"]["decode_tpot_ratio_vs_baseline"]["graph_fused_conv"]
     numeric = bool(primary["ci_lower"] > 1.2)
     correctness = bool(c["aggregate"].get("correctness_graph_vs_conv_all"))
-    full = bool(f.get("summary", {}).get("all_pass"))
+    fsum = f.get("summary", {})
+    full = bool(fsum.get("all_pass") and fsum.get("n_seeds") == 5 and fsum.get("n_pass") == 5)
     out = {
-        "schema": "phase_iii_gdn340m_gate_v5",
+        "schema": "phase_iii_gdn340m_gate_v6",
         "protocol": {"path": str(args.protocol), "sha256": sha(args.protocol)},
         "confirmatory": {"path": str(args.confirmatory), "sha256": sha(args.confirmatory),
                          "run_id": c.get("metadata", {}).get("seeds")},
         "full_state": {"path": str(args.full_state), "sha256": sha(args.full_state),
-                       "summary": f.get("summary")},
+                       "summary": f.get("summary"),
+                       "seeds": f_seeds},
         "primary_arm": "graph_fused_conv",
         "baseline_arm": "baseline_two_pass",
         "decode_tpot": primary,
