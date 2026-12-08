@@ -1,7 +1,7 @@
 ﻿# Traceability Report �?`submission/paper/main.tex` Numeric Claims
 
 **Baseline commit**: `2c1bf77`  
-**Current HEAD**: `aeb9b7e` (E30 group-audit remediation; paper source unchanged since the 8:35 compile)  
+**Current HEAD**: `1c7ba11` (E30 group-audit remediation content freeze; paper source unchanged since the 8:35 compile)  
 **Audit date**: 2026-12-08
 
 ---
