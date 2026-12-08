@@ -1,7 +1,7 @@
 ﻿# Artifact Declaration — Submission Candidate
 
-**Version**: v1.8 (2026-12-08)  
-**Commit**: content freeze `ea51e00`  
+**Version**: v1.9 (2026-12-08)  
+**Commit**: `ccbac4e`  
 **License**: Research-use only; no redistribution of model weights  
 **URL**: https://github.com/your-org/triadic-gdn-inference (anonymous URL for review)
 

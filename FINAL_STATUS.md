@@ -1,7 +1,7 @@
 ﻿# ACL Submission Package — Final Status Report
 
 **Date**: 2026-12-08  
-**Commit**: content freeze `ea51e00`; audit addenda after (see git log); paper source unchanged since the 8:35 compile  
+**Commit**: `ccbac4e`; v5 paper activated; PDF compiled 2026-12-08 23:43  
 **Status**: E28/E29/E30 complete. E27 GRAPH_REPLAY_CORRECTNESS_FAIL retracted as two protocol bugs. P3 exact 5.395x. P4 fused short-conv 2.93x kernel. P5 three-arm 1.044/1.115x. P6-v5 end-to-end runtime (protocol-corrected): **4.774x decode TPOT [4.603, 4.940]**, `SYSTEM_GATE_SUPPORTED`, 50/50 graph-vs-eager correctness, 5/5 full-state, five-role SIGN, paper updated. P6-v4 4.838x remains historical for its legacy protocol. E30 exploratory five-role SIGN after a five-agent group audit (all five remediation rechecks PASS; MEDIUM provenance/docs fixes applied): cross-model operator/session evidence; INT8 Direction C **STOPPED** at the pre-registered logit-drift gate; no paper claim. Final PDF: 6 pages, 157,088 B, SHA256 `14552EA4...`.
 
 ---
