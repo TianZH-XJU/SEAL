@@ -20,7 +20,18 @@ RES = ROOT / "triadic-gdn-inference/results/phase_ii/p6_end_to_end"
 MAN = ROOT / "triadic-gdn-inference/results/manifests"
 
 
+def _canonical_bytes(p: Path) -> bytes:
+    b = p.read_bytes()
+    if p.suffix.lower() in {".py", ".json", ".md", ".txt", ".sha256"}:
+        b = b.replace(b"\r\n", b"\n")
+    return b
+
+
 def sha(p: Path) -> str:
+    return hashlib.sha256(_canonical_bytes(p)).hexdigest()
+
+
+def wt_sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -55,6 +66,7 @@ def main() -> int:
     }
     prov = {
         "schema": "p6_v5_provenance_v2",
+        "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 records the Windows CRLF form where different",
         "run_id": run_id,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "git_head_at_run": git_run,
@@ -77,12 +89,17 @@ def main() -> int:
     entries = []
     for rel, h in artifacts.items():
         p = ROOT / rel
-        entries.append({"path": rel, "sha256": h, "bytes": p.stat().st_size, "status": "current"})
+        entry = {"path": rel, "sha256": h, "bytes": p.stat().st_size, "status": "current"}
+        w = wt_sha(p)
+        if w != h:
+            entry["worktree_sha256"] = w
+        entries.append(entry)
     entries.append({"path": str(prov_path.relative_to(ROOT)).replace("\\", "/"),
                     "sha256": sha(prov_path), "bytes": prov_path.stat().st_size, "status": "current",
                     "kind": "provenance"})
     manifest = {
         "schema": "p6_v5_manifest_v2",
+        "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 is the Windows CRLF form where different",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "n_entries": len(entries),
         "entries": entries,
