@@ -83,9 +83,14 @@ def main() -> int:
     }
     pp = MAN / "phase_iii_gdn340m_manifest_v2_provenance.json"
     pp.write_text(json.dumps(prov, indent=2), encoding="utf-8")
-    entries.append({"path": str(pp.relative_to(ROOT)).replace("\\", "/"),
-                    "sha256": sha(pp), "bytes": pp.stat().st_size,
-                    "status": "current", "kind": "provenance"})
+    pe = {"path": str(pp.relative_to(ROOT)).replace("\\", "/"),
+          "sha256": sha(pp), "bytes": len(_canon(pp)),
+          "status": "current", "kind": "provenance"}
+    pw = wt(pp)
+    if pw != pe["sha256"]:
+        pe["worktree_sha256"] = pw
+        pe["worktree_bytes"] = pp.stat().st_size
+    entries.append(pe)
     quarantine = [
         {"path": "triadic-gdn-inference/results/phase_iii/gdn340m_arena_smoke_20261209_013617.json",
          "status": "quarantined", "reason": "misaligned prefill 128 + argmax; superseded by aligned smoke"},

@@ -43,8 +43,9 @@ def main() -> int:
         raise SystemExit("full-state capture_steps must be [1,2,4,8,16]")
     arms = ("baseline_two_pass", "fused_eager", "fused_conv_eager", "graph_fused_conv")
     ckpt_ok = c.get("metadata", {}).get("ckpt_sha256") == f.get("metadata", {}).get("ckpt_sha256")
+    n_seeds = c.get("n_seeds_completed", len(c.get("results", [])))
     health = bool(c.get("pass") and c.get("exit_code") == 0 and f.get("exit_code") == 0
-                  and c.get("n_seeds_completed") == 50
+                  and n_seeds == 50
                   and all(r[a].get("pointer_stable") and r[a].get("logits_finite")
                           and r[a].get("all_steps_finite")
                           for r in c.get("results", []) for a in arms)
@@ -72,7 +73,7 @@ def main() -> int:
                             "capture_steps": f["metadata"].get("capture_steps"),
                             "confirmatory_exit_code": c.get("exit_code"),
                             "full_state_exit_code": f.get("exit_code"),
-                            "n_seeds": c.get("n_seeds_completed"),
+                            "n_seeds": n_seeds,
                             "ckpt_sha_match": ckpt_ok},
         "rule": "CI lower > 1.2 AND graph-vs-fused_conv correctness AND full-state 5/5 AND health/pointer/finite",
         "verdict": "SYSTEM_GATE_SUPPORTED" if (numeric and correctness and full and health) else "GATE_12X_NOT_SUPPORTED",

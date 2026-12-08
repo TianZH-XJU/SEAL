@@ -1,8 +1,8 @@
 {
   "schema": "phase_iii_gdn340m_manifest_v2_provenance",
   "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 records CRLF where different",
-  "generated_utc": "2026-12-08T18:29:41.088461+00:00",
-  "git_head": "d3b39454a00ec012ea110d6667a7672cea18c6dc",
+  "generated_utc": "2026-12-08T18:33:15.444733+00:00",
+  "git_head": "da9fa01608ea154713e878523cd552e1a24cc9c4",
   "ckpt": "triadic-gdn-inference/checkpoints/gdn340m/model.safetensors",
   "ckpt_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
   "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
@@ -16,7 +16,7 @@
     "triadic-gdn-inference/scripts/p8_gdn340m_arena_smoke.py": "0134164991c4fc16c92290f4e68d23de31a3dd2efe10f168e78ac859e76fb5b1",
     "triadic-gdn-inference/scripts/p8_gdn340m_full_state.py": "68b2337b010d4529141e3a23ffecea6a514ed9867ce6b8c67d3dfffe84f15ebc",
     "triadic-gdn-inference/scripts/p8_gdn340m_four_arm.py": "1fa9b1dc97b13659b5e402ace0cc5619df2334074372bdcb20057530b6cda3c8",
-    "triadic-gdn-inference/scripts/p8_gdn340m_gate.py": "6003acb9b8e9df1277cacdd5bf058ec1efc3aacdf9604e4fb669bb2625af9359",
+    "triadic-gdn-inference/scripts/p8_gdn340m_gate.py": "9ec98096f43593d4eb13644ccd1511dad41a117a6d988737e332b9c23edc7af5",
     "triadic-gdn-inference/scripts/p8_gdn340m_graph_stress.py": "3b2d02b28c031b6984b420a6edb9f8d62f01275070d44d00f8f92f06fe0e98ea",
     "triadic-gdn-inference/scripts/p8_gdn340m_isolation.py": "6f462547e52c637126d47a349a5ec69d82cea1635c398bfad608ee4b431fc068",
     "triadic-gdn-inference/src/models/gdn340m_arena.py": "fc488a96e9d45938795749846f9b4bb642cae45adde3489cf803a689752dbb1d"
@@ -43,7 +43,7 @@
     "triadic-gdn-inference/scripts/p8_gdn340m_arena_smoke.py": "0134164991c4fc16c92290f4e68d23de31a3dd2efe10f168e78ac859e76fb5b1",
     "triadic-gdn-inference/scripts/p8_gdn340m_full_state.py": "68b2337b010d4529141e3a23ffecea6a514ed9867ce6b8c67d3dfffe84f15ebc",
     "triadic-gdn-inference/scripts/p8_gdn340m_four_arm.py": "1fa9b1dc97b13659b5e402ace0cc5619df2334074372bdcb20057530b6cda3c8",
-    "triadic-gdn-inference/scripts/p8_gdn340m_gate.py": "6003acb9b8e9df1277cacdd5bf058ec1efc3aacdf9604e4fb669bb2625af9359",
+    "triadic-gdn-inference/scripts/p8_gdn340m_gate.py": "9ec98096f43593d4eb13644ccd1511dad41a117a6d988737e332b9c23edc7af5",
     "triadic-gdn-inference/scripts/p8_gdn340m_graph_stress.py": "3b2d02b28c031b6984b420a6edb9f8d62f01275070d44d00f8f92f06fe0e98ea",
     "triadic-gdn-inference/scripts/p8_gdn340m_isolation.py": "6f462547e52c637126d47a349a5ec69d82cea1635c398bfad608ee4b431fc068",
     "triadic-gdn-inference/src/models/gdn340m_arena.py": "fc488a96e9d45938795749846f9b4bb642cae45adde3489cf803a689752dbb1d"
