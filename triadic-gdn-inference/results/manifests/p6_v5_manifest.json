@@ -1,0 +1,49 @@
+{
+  "schema": "p6_v5_manifest_v1",
+  "created_utc": "2026-12-08T14:50:29.316069+00:00",
+  "n_entries": 6,
+  "entries": [
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v5_20261208_224416.json",
+      "sha256": "01a0997287b030202c6b8fbd6d8bcb783cb3d7fb237153d6eb9105bf83609bc9",
+      "bytes": 671142,
+      "status": "current",
+      "kind": "run"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_state_v5_20261208_224939.json",
+      "sha256": "451a4458cda18245533cc933eb8b0d45c7d377985fb2b2a872c1cd488d08c726",
+      "bytes": 259616,
+      "status": "current",
+      "kind": "full_state"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_gate_derivation_v5_20261208_224416.json",
+      "sha256": "72dbfe52ada4fa1969bb17292d5777bd403674dc85609ac3377fd10110f2b195",
+      "bytes": 1693,
+      "status": "current",
+      "kind": "gate_derivation"
+    },
+    {
+      "path": "PHASE_II_P6_V5_PROTOCOL.md",
+      "sha256": "ecf6b2ad859ec1ca316d85188bedd3ece0b5d09a574bec738d23b29db795e35e",
+      "bytes": 2919,
+      "status": "current",
+      "kind": "protocol"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p6_end_to_end_system.py",
+      "sha256": "2367a06acd5ec849e243583ec3ced735c208da06556e2181973df154a457535b",
+      "bytes": 20187,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p6_full_state_correctness.py",
+      "sha256": "ba8c89f3901c94efb3447806f99d5b867f0e31bf5bce4e211ed77690c73d05e8",
+      "bytes": 9183,
+      "status": "current",
+      "kind": "script"
+    }
+  ]
+}

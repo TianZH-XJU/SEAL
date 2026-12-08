@@ -6,8 +6,9 @@ Four arms, same weights, separate state arenas:
   3. fused_conv_eager    : fused recurrent kernel, fused short-conv, eager
   4. graph_fused_conv    : fused recurrent kernel, fused short-conv, CUDA Graph replay
 
-Protocol per seed:
-  - prefill a 128-token prompt
+Protocol per seed (default legacy = P6 v4; --prompt-protocol aligned = v5):
+  - legacy: prefill 128 tokens then re-feed the 128th token as first decode input
+  - aligned: prefill 127 tokens then feed the 128th prompt token as first decode input
   - autoregressively generate N=16 tokens (greedy argmax fed back), which forces
     a device sync every step and therefore measures realistic token-to-token
     latency including host dispatch, CPU wall, and GPU execution
@@ -140,8 +141,10 @@ def use_arena(gpt, arena):
         register_layer_in_arena(block.attn, i)
 
 
-def run_arm(gpt, arena, input_ids, arm: str, n_tokens: int, seed: int, use_graph: bool, state_evidence: bool = False):
+def run_arm(gpt, arena, input_ids, arm: str, n_tokens: int, seed: int, use_graph: bool,
+            state_evidence: bool = False, prompt_protocol: str = "legacy"):
     mode, fc = ARM_CFG[arm]
+    prefill_ids = input_ids if prompt_protocol == "legacy" else input_ids[:, :-1]
 
     def set_arm():
         use_arena(gpt, arena)
@@ -153,7 +156,7 @@ def run_arm(gpt, arena, input_ids, arm: str, n_tokens: int, seed: int, use_graph
         set_arm()
         reset_states()
         with torch.no_grad():
-            _ = gpt(input_ids)
+            _ = gpt(prefill_ids)
 
     prefill()
     t_pre0 = time.perf_counter()
@@ -243,6 +246,8 @@ def run_arm(gpt, arena, input_ids, arm: str, n_tokens: int, seed: int, use_graph
     gpu_sorted = sorted(gpu_ms)
     return {
         "arm": arm,
+        "prompt_protocol": prompt_protocol,
+        "prefill_tokens": int(prefill_ids.shape[1]),
         "prefill_ms": prefill_ms,
         "decode_wall_ms_per_token": wall_sorted[len(wall_sorted) // 2],
         "decode_gpu_ms_per_token": gpu_sorted[len(gpu_sorted) // 2],
@@ -343,6 +348,9 @@ def write_summary(out: Path, args, results, elapsed, status):
             "n_tokens": args.n_tokens,
             "seeds": args.seeds,
             "metric": "decode TPOT = token-to-token wall latency, prefill excluded; total loop includes prefill",
+            "prompt_protocol": args.prompt_protocol,
+            "prefill_tokens": 128 if args.prompt_protocol == "legacy" else 127,
+            "first_decode_input": "last prompt token (v4 legacy re-feed)" if args.prompt_protocol == "legacy" else "128th prompt token (aligned)",
         },
         "status": status,
         "n_seeds_completed": len(results),
@@ -394,6 +402,8 @@ def main():
     ap.add_argument("--n-tokens", type=int, default=16)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--state-evidence", action="store_true")
+    ap.add_argument("--prompt-protocol", choices=["legacy", "aligned"], default="legacy",
+                    help="legacy = P6 v4 (re-feeds last prompt token); aligned = P6 v5 (prefill 127, decode token 128)")
     args = ap.parse_args()
     if args.out.exists():
         raise SystemExit(f"refusing to overwrite {args.out}")
@@ -413,7 +423,8 @@ def main():
             stats = {}
             for arm in order:
                 r = run_arm(gpt, arena_of[arm], input_ids, arm, args.n_tokens, seed,
-                            use_graph=(arm == "graph_fused_conv"), state_evidence=args.state_evidence)
+                            use_graph=(arm == "graph_fused_conv"), state_evidence=args.state_evidence,
+                            prompt_protocol=args.prompt_protocol)
                 per[arm] = r
                 stats[arm] = {
                     "prefill_ms": r["prefill_ms"],
