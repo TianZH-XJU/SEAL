@@ -626,3 +626,16 @@ The two HIGH document blockers are fixed: E30 now cites the self-describing NLL 
 **SIGN (CA) remains valid at `628264f`** for the exploratory, stopped-direction E30 record only; no model-level INT8, quality-preserving, or cross-model graph claim is authorized. Entry 22 is acknowledged as an uncited post-sign control and does not alter the signed claim set.
 
 *Post-sign addendum appended; no source or artifact was modified.*
+
+---
+
+# POST-SIGN REMEDIATION ADDENDUM — `ba82337`
+
+**CA SIGN remains valid at `ba82337`.**
+
+- **Entry 22 acknowledged.** `p6_regression_headdim_20261208_152002.json` (`status: exploratory_control_n1_not_cited`) is a post-sign 1-seed/4-token control; it is not cited in `E30_DIRECTION_C_EVIDENCE.md`, `FINAL_STATUS.md`, or `EXPERIMENT_LOG.md` and enters no E30 claim. Its n=1 `gate_supported`/CI is degenerate, so `not_cited` is correct. It is annotated in `e30_artifact_status_20261208.json` and `e30_provenance.json` v6 `manifest_notes`.
+- **Post-sign edits are documentation/provenance/code-hygiene; there are no changes to the signed numeric results and no claim expansions.** The committed post-sign work (`155ae6c` synthetic-width labels, `4df796c` traceability/declaration, `a4a972c` single-run/`torch_chain` disclosure, per-instance `_head_dim`, shape asserts, fail-closed paired analysis v3, status sidecar, provenance v6) leaves the signed numbers untouched: lm_head **1.75x [1.71,1.88]**; NLL **+0.00068 [−0.00293,+0.00420]**; session **1.0795 [1.0276,1.1299] / 1.0385 [0.9900,1.0771]**; drift **0.00556 > 1e-3** → **STOPPED**. The conv-kernel claim is further restricted to all-synthetic/no-checkpoint width probes (a tightening within the signed kernel-level scope); the session table's per-mode ms are now geomeans, with the signed paired statistic unchanged. New caveats (real-weight lm_head rel-L2, t-CI/Bonferroni) are disclosures, not claim expansions.
+- **Provenance/manifest.** `e30_provenance.json` v6 records generation `5342990`, freeze `e5e832b`, base `88c1746`, and worktree/blob/`scripts_at_generation` hashes; `p6x_paired_analysis_v3_20261208_212057.json` reproduces the same paired stats and adds t-CI/input-SHA metadata; the status sidecar has **22 annotations** marking invalid NLL/graph fields uncitable. The committed manifest is **24/24** entries hash- and byte-verified (entry 22 is the uncited control; entries 23–24 are the paired-v3 analysis and the status sidecar), not 22/22; **22** is the sidecar annotation count. No change to the signed numeric results or claim set.
+- **Scope unchanged.** **SIGN (CA) remains valid at `ba82337`** for the exploratory, stopped-direction E30 record only; no model-level INT8, quality-preserving, or cross-model graph claim, and no composition with P6's 4.84x.
+
+*Remediation addendum appended; no source or artifact was modified.*

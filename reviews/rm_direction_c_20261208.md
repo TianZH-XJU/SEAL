@@ -164,3 +164,22 @@ The open RM wording item is LOW-7 (the v3 `block_n` characterization); the sessi
 *RM sign-off remains: E30 / Direction C (SEAL) - SIGN (exploratory record only), valid at `628264f`.*
 
 **Closure (post-addendum, `4df796c`):** LOW-7 is fixed at `155ae6c` (`E30:52` now reads "v1/v2 (block_n=8, single-run) and v3 (block_n=16, 3 reps) are superseded by v4; only v4 is cited"); the synthetic D=256/C=6144 labels (`E30:85`, `EXPERIMENT_LOG.md:497`) and the provenance v5 cross-model checkpoint SHAs (`e30_provenance.json:19-21`) are verified; manifest 22/22 and all 7 script hashes match; no remaining RM notes; SIGN remains valid at `4df796c`.
+
+---
+
+## 9. Post-sign remediation addendum (`ba82337`)
+
+**RM SIGN remains valid at `ba82337`; no remaining RM notes; no numeric or claim change. No substantive issue found.**
+
+Read-only verification:
+
+- **LOW-1..10 addressed.** t-CI/borderline in `E30:86`, `FINAL_STATUS.md:69`, `EXPERIMENT_LOG.md:498`; synthetic C=3072/D=256 at `E30:14-18` and `EXPERIMENT_LOG.md:497`; adapter-path graph scope at `E30:35` and `FINAL_STATUS.md:69`; within-graph heading/rationale at `E30:78,83,95`; Phase I pairing at `E30:33`; v3 `block_n=16/3-rep` at `E30:56`; cross-model checkpoint SHAs at `e30_provenance.json:19-21`; `quality_pass` scoping at `E30:68`; five-role status at `E30:4` and `FINAL_STATUS.md:67`.
+- **Group-audit remediation verified.** Per-instance `_head_dim` at `triadic_gdn_decode.py:38-40` (adapter `gdn340m_adapter.py:624,660,734`); shape/stride asserts at the `int8_gemv` boundary (`int8_gemv.py:55-68`); fail-closed analysis v3 at `analyze_cross_model_session.py:7-8,36-52,92-96` and `p6x_paired_analysis_v3_20261208_212057.json:2-10,12-23`; 22-entry status sidecar `e30_artifact_status_20261208.json` (invalid graph `:101,105-110`; invalid NLL `:169-183`; model NLL `:147-163`; entry 22 `:287-297`); provenance v6 at `e30_provenance.json:2-3,24-26,27-56,67-96`.
+- **Numbers unchanged.** lm_head `1.7467x [1.7129,1.8806]` (`p7_int8_gemv_v4_20261208_162904.json`); NLL `+0.0006756 [-0.0029278,+0.0042025]` (`p7_int8_nll_v4_20261208_162910.json`); session `1.0794696/1.0385493` (`p6x_paired_analysis_v3_20261208_212057.json:37,71`); drift `0.005562 > 1e-3` -> `logit_drift_gate_1e-3=false`, Direction C STOPPED (`p7_int8_nll_v4...json`; `E30:74-76`); no composition with P6 `4.838x` (`E30:100` forbids composition; no E30 text multiplies or adds the two).
+- **Hash state.** Status sidecar has 22 entries; `e30_run_manifest.json` has 24 entries (22 artifacts + v3 analysis + status sidecar) and **24/24 hashes match**; provenance v6 `annotation_sidecar` and `paired_analysis_v3` SHA256 match the on-disk files; all 7 `scripts` worktree hashes match.
+
+The post-sign edits are documentation, provenance, and fail-closed hardening; the stop verdict, claim boundary, and numeric results are unchanged. No substantive issue.
+
+*RM sign-off remains: E30 / Direction C (SEAL) - SIGN (exploratory record only), valid at `ba82337`.*
+
+**Remediation closure (post-addendum, `469d1f0`):** RM SIGN remains valid at `469d1f0`; post-addendum changes are provenance/docs/test-hygiene only; no remaining RM notes. One non-RM provenance pointer note: `e30_provenance.json` `annotation_sidecar.sha256` is one revision behind the current sidecar (`98d4152f...`/14207 vs `cf42198c...`/14332); the manifest's sidecar entry is current and no numeric/claim is affected.

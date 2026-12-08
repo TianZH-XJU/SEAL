@@ -375,3 +375,110 @@ verdict could then be unconditional **for the exploratory record**. Even with th
 claim should remain "preliminary, borderline" — the 340M result does not survive a
 two-checkpoint multiplicity correction, and the 12-token, no-warmup, fixed-order protocol
 is not a confirmatory design.
+
+---
+
+# Post-remediation recheck (2026-12-08)
+
+This section supersedes the verdict in §0 for the post-remediation state; the original
+findings above are retained as the audit history.
+
+**Snapshot**: requested at `945d487`; the tree advanced during the recheck through
+`ac5b162` (remediation) -> `e4ffd22` (provenance v6) -> `945d487` -> BOM hygiene
+(`d7ebbcf`) -> provenance/manifest refreshes -> `c8c0751` (EA `scripts_at_generation`
+correction). All file:line evidence below is at **`c8c0751`** unless stated. Several review
+files, `EXPERIMENT_LOG.md`, `gdn340m_adapter.py`, and a new `tests/test_head_dim.py` were
+being edited concurrently by other agents; none of them affects the p6x numbers, and none
+was touched by this recheck. The p6x raw session JSONs are byte-identical to the original
+audit (`f06823f9...` / `a094e843...`).
+
+**Verdict: PASS for the remediation.** M1-M5 and the table item are closed; no HIGH or
+MEDIUM finding remains. The only requested item still open is the **superseded v1 analysis
+encoding (UTF-16LE)**, which is LOW, uncited, and manifest-marked `superseded_by_v2`; two
+new LOW hygiene residuals are recorded below.
+
+## R1. What was verified
+
+| Check | Result | Evidence |
+|---|---|---|
+| Analysis script rewritten, v3 schema | **PASS** | `analyze_cross_model_session.py:1-124`; output `p6x_paired_analysis_v3_20261208_212057.json:2-11` |
+| v3 numbers | **PASS exact** | 340M `1.0794696018225247` [1.0275686604487342, 1.1299248739452117], t-CI [1.0062702767, 1.1579936805]; Kestrel `1.038549303301564` [0.9899679141108435, 1.0771133532026573], t-CI [0.9775951276, 1.1033040416]; `n_regress` 1/1 (`v3:37-57,71-91`) |
+| v3 self-description | **PASS** | `ci_method`, `bootstrap_seed`, `n_boot`, `t_ci_df5`, per-mode `geomean_ms_*`, input SHA256/bytes, `raw_field_notes` (`v3:3-23,46-47,76-80`) |
+| v3 reproducibility | **PASS** | rerun is identical to the committed artifact except `generated_utc`; input SHA256/bytes all match; `py_compile` exit 0 |
+| Fail-closed: empty input | **PASS** | `analyze_cross_model_session.py:94-96`; tested rc=1, no output file |
+| Fail-closed: seed/length/n_tokens/non-positive | **PASS** | `:41-52`; function-level tests raise the intended `ValueError` for seed mismatch, 6-vs-5 lengths, `n_tokens=8`, and median 0 (the CLI propagates as rc=1) |
+| Fail-closed: existing `--out` | **PASS** | `:92-93`; tested rc=1, file untouched |
+| Benchmark schema v2 | **PASS** | `p6_cross_session.py:101-116` records `run_id`, `exit_code`, `git_head`, `warmup`, `mode_order`/`arm_order`, `prefill_impl`, `kernel_dtype`, `measurement`, `geomean_ms`, `tokens_match` |
+| Default 12 tokens + warmup switch | **PASS** | `p6_cross_session.py:82-83` (`--n-tokens 12`, `--warmup 0`); docstring `:3-4` now says 12 |
+| Token-mismatch exit | **PASS** | `p6_cross_session.py:134-138` (`tokens_match` across all three modes, `exit_code=1` on mismatch, returned at `:144`) |
+| Status sidecar annotates raw files | **PASS** | `e30_artifact_status_20261208.json:33-54,66-87` record `warmup: 0`, `mode_order`, `n_tokens: 12`, `prefill_impl_recorded: false`, `kernel_dtype`, raw-field note |
+| E30 §1.2 updated | **PASS** | `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md:24-33` (geomeans 30.10/27.88, 28.22/27.17; raw-field caveat; no warmup/fixed order; LOO; t-CI 1.0063; Bonferroni 0.076) |
+| E30 §4 "predate" removed | **PASS** | `E30_DIRECTION_C_EVIDENCE.md:108` now says "written after the P6 metadata block ... an omission, not a pre-P6 artifact" |
+| Manifest | **PASS** | 24/24 entries match SHA256/bytes at snapshot; v3 `a48ad571...` (2,694 B) and sidecar `98d4152f...` (14,207 B) current |
+| Provenance script hashes | **PASS** | all 7 `scripts` entries match the current worktree (`e30_provenance.json:9-17`); `paired_analysis_v3` and `annotation_sidecar` hashes match (`:57-66`) |
+| L6 generation-head label | **PASS (clarified)** | `e30_provenance.json:3` now names the v4-generation commit 5342990 (`:18` generation note), with `git_base` 88c1746 and `git_head_at_freeze` e5e832b (`:24-25`); `scripts_at_generation` pins the v4-producing code (`:67-97`) |
+| UTF-8 / BOM of current artifacts | **PASS** | v3, manifest, provenance, sidecar are plain UTF-8; analysis script BOM removed (`d7ebbcf`) |
+
+## R2. M1-M5 closure
+
+| ID | Status | Evidence / residual |
+|---|---|---|
+| **M1** no warmup, fixed order, order not stored | **CLOSED** | The cited runs are still warmup=0 and fixed-order, but this is now disclosed and recorded: `E30:33`; sidecar `:41-46,74-79`; script supports `--warmup` and records `warmup`/`mode_order` (`p6_cross_session.py:83,109-111`). No claim change; the first-seed effect and LOO range are disclosed. |
+| **M2** raw unpaired speedup / upper-median misnomer | **CLOSED** | `v3:8-11` labels `median_ms_geomean_proxy` as upper median and `speedup_fused_over_two_pass` as unpaired/not cited; sidecar `:50,83`; `E30:31` states 1.1269/1.0505 are unpaired and not cited; script adds `median_ms_upper`, `geomean_ms`, `_unpaired`, `paired_analysis_required` (`p6_cross_session.py:122-133`). |
+| **M3** analysis not self-describing; t-CI in prose only | **CLOSED** | `v3:3-23` carries method/seed/n_boot/t-CI critical value/inputs; each result has `t_ci95_df5`, `geomean_ms_two_pass/fused`, `n_improve` (`v3:42-57,76-91`); rerun exact except timestamp. |
+| **M4** silent empty success; no pairing checks; overwrite | **CLOSED** | `analyze_cross_model_session.py:41-52,92-96,123-124`; all five guards tested rc=1. **LOW residual** below: missing/null `n_tokens` still passes. |
+| **M5** missing metadata; false "predate" justification | **CLOSED** | Sidecar `:33-54,66-87` records the protocol for the frozen raw files; `E30:108` retracts "predate"; future schema records the fields (`p6_cross_session.py:101-115`). **LOW residual** below: `prefill_impl` is a CLI default, not the adapter's measured value. |
+
+## R3. LOW items from the original report
+
+| Item | Status | Evidence |
+|---|---|---|
+| **Table ms columns do not reproduce the ratio** | **CLOSED** | `E30:26-29` now uses per-mode geomeans (30.10/27.88; 28.22/27.17), and `:31` says they reproduce the paired ratios "using unrounded values". Cosmetic: the 2-dp values divide to 1.0796/1.0387, so a reader who divides the displayed table gets 1.080/1.039; the unrounded values 30.100466/27.884496 and 28.221562/27.174023 give 1.079470/1.038549 exactly. |
+| **UTF-16 superseded v1 analysis** | **OPEN (LOW)** | `p6x_paired_analysis_20261208_161655.json` is still UTF-16LE (`ff fe`, 1,944 B). Neither `e30_run_manifest.json:135-138` nor `e30_artifact_status_20261208.json:230-238` records the encoding; both say only `superseded_by_v2`. Strict UTF-8 consumers still fail on it. It is uncited, so no claim impact. |
+| **BOMs** | **PARTIAL (LOW)** | Analysis script is clean (`"""` at byte 0, 4,707 B) and the manifest/provenance/sidecar are plain UTF-8. `p6_cross_session.py:1` still starts with `ef bb bf` (6,057 B worktree; present already at `f031504`, missed by the `d7ebbcf` hygiene pass). `py_compile` tolerates it. |
+
+## R4. New LOW residuals introduced/left by the remediation
+
+1. **Status sidecar has one stale self-hash.** `e30_artifact_status_20261208.json:204-206`
+   records `e30_provenance.json` as `437718cc...` / 1,746 B, but at `c8c0751` it is
+   `58c28461...` / 5,484 B (and was 5,269 B at `ba82337`). The other 21/22 sidecar entries
+   match, and the manifest's provenance entry is current (24/24). The stale record is
+   self-referential (the sidecar lists the provenance that lists the sidecar); drop the
+   provenance entry from the sidecar or mark it `self_hash_excluded`.
+2. **`prefill_impl` is asserted, not measured.** `p6_cross_session.py:84` defaults
+   `--prefill-impl` to `"stepwise"` and `:112` writes `args.prefill_impl`, while `:35`
+   already receives the adapter's measured value in `out["prefill_impl"]`
+   (`gdn340m_adapter.py:759,766`). A future chunk-prefill run that omits the flag would be
+   mislabeled. Current claims are unaffected: the sidecar says
+   `prefill_impl_recorded: false` for the cited runs, and `E30:33` says so explicitly.
+3. **Missing/null `n_tokens` passes the fail-closed check.**
+   `analyze_cross_model_session.py:43` tests `j.get("n_tokens") not in (12, None)`, so a
+   file with the key absent or null is accepted and recorded as `n_tokens: null`. Tested:
+   both pass through. This narrows the docstring claim "refuses ... non-12-token runs"
+   (`:7`). The two cited files have 12, so the current analysis is valid.
+4. **`--base` outside the repo root fails with a raw `ValueError`.** `:98` calls
+   `f.relative_to(ROOT)`; a temp `--base` produced
+   `ValueError: ... is not in the subpath of ...` instead of a clean message. It is
+   fail-closed (rc=1, no output), but the new option is only usable under the repo root.
+   Minor; the default base is correct.
+
+## R5. E30 §1.2 after remediation
+
+The rechecked §1.2 is **supported and materially stronger** than at the original audit:
+
+- Per-mode geomeans and paired ratios are mutually consistent (unrounded values reproduce
+  1.079470/1.038549 exactly); the table no longer implies 1.127/1.051.
+- The raw-field caveats (upper median; unpaired 1.1269/1.0505 not cited) are stated in the
+  artifact, the sidecar, and the doc.
+- The protocol is explicit: no warmup, fixed order, first-seed 11-22%, LOO 1.0625-1.0993.
+- The statistical fragility is explicit: percentile CI anti-conservative at n=6, t-CI lower
+  1.0063, 340M t p~0.038, Bonferroni x2~0.076; Kestrel non-significant.
+- The regime is correct: FP32 weights/activations, bf16 q/k/v kernel boundary, stepwise
+  prefill, not the BF16 arena runtime; `prefill_impl` is disclosed as absent from the raw
+  JSON and supplied by the annotation sidecar.
+- The claim remains "preliminary/borderline"; nothing here upgrades it to a confirmed
+  speedup.
+
+**Final line: PASS for the remediation** (LOW-only residuals: UTF-16 v1 remains
+unannotated; stale sidecar provenance hash; `prefill_impl` not instrumented; `n_tokens`
+null passthrough; BOM on `p6_cross_session.py`).

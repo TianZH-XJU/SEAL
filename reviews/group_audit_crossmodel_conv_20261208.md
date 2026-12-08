@@ -474,3 +474,88 @@ the frozen artifacts.
 
 *Read-only audit. The only file written is this report. No source, result, manifest, or signed
 report was modified.*
+
+---
+
+## 9. Post-remediation recheck (2026-12-08)
+
+**Snapshot**: the recheck began at `945d487` and was verified against the worktree at `c8c0751`;
+HEAD advanced repeatedly while the audit ran (`945d487 -> 611c41e -> d0b159e -> 35959f2 -> 6bb6822
+-> c8c0751`, and continued to move afterwards). No in-scope **code** changed across that span
+(`git diff 945d487..c8c0751 -- triadic_gdn_decode.py fused_conv_update.py p4_cross_model_conv.py
+gdn340m_adapter.py` is empty, and the hashes below were unchanged at the end of the recheck). The
+only in-scope doc changes after `945d487` are in `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`:
+the arena-scope sentence at `:22` (commit `611c41e`) and a §4 provenance-wording edit (commit
+`26a4f4c`); §1.1 and §3 are unchanged. Snapshot hashes (sha256, first 16 hex; worktree bytes):
+
+| File | Hash | Bytes |
+|---|---|---|
+| `triadic-gdn-inference/src/models/triadic_gdn_decode.py` | `fe9cc99b...` | 11,156 |
+| `triadic-gdn-inference/src/kernels/fused_conv_update.py` | `15b025e7...` | 4,592 |
+| `triadic-gdn-inference/scripts/p4_cross_model_conv.py` | `9fdf8c17...` | 4,075 |
+| `triadic-gdn-inference/src/models/gdn340m_adapter.py` | `870070b2...` | 72,798 |
+| `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md` | `31bee127...` | 12,990 |
+
+### 9.1 Status of the five named items
+
+| Item | Claimed fix | Status | Evidence |
+|---|---|---|---|
+| **MEDIUM-1** (global `_head_dim`, D=256 untested) | per-instance `attn.qkv_sizes[0] // attn.n_head`; E4=128, 340M=256 | **CLOSED (code)** | `triadic_gdn_decode.py:38-40`; call sites `:131, :140, :155, :183`; `install()` no longer writes a global (`:261`); `_AUTHOR_MOD` absent repo-wide. Executed on CPU: E4 128, GDN-340M 256, 1.3B 256. **No committed test** (`git diff 945d487..HEAD -- triadic-gdn-inference/tests` empty; no `_head_dim` reference under `tests/`) — verified by audit execution only. |
+| **MEDIUM-2** (docstring overpromised D=256) | disclose arena K/V + SMEM limit, E4-only | **CLOSED (record)** | `E30...md:22`: "the arena drivers still allocate K=V=128 and the FLA chunk prefill is SMEM-limited at D=256, so this does **not** enable a 340M model-level runtime". The remaining statement in `_head_dim` ("128 for E4, 256 for GDN-340M") is a derivation description, now bounded by that sentence. |
+| **LOW-1** (row 1 "E4" not labelled synthetic) | label all three synthetic | **CLOSED** | `E30...md:14` header "Probe (all synthetic; no checkpoint)", rows `:16-18` ("E4 geometry", "GDN-340M/Kestrel width", "wide probe"), `:20` "All three cases use `torch.randn` bf16 tensors with no checkpoint instantiated", `:92` "all three synthetic width probes"; `FINAL_STATUS.md:69` agrees. |
+| **LOW-2** (stale adapter comment) | "per-layer D, bridge still E4-only" | **OPEN** | `gdn340m_adapter.py:32-35` still reads "`src/models/triadic_gdn_decode.py`, which is left untouched: that bridge hard-codes D=128 in four places (T5: lines 85/94/109/131)". The file was not touched in `945d487..c8c0751` (empty diff; last change `8639bc0`). The statement is now false and its line refs are stale (the four sites are `:131/:140/:155/:183` and are dynamic). |
+| **LOW-5** (1.3B identity conv omitted) | T8 caveat | **CLOSED** | `E30...md:22`: "the adapter also installs a synthetic T8 identity conv (`[0,0,0,1]`), so this is a width match, not a 1.3B trained-conv measurement". |
+
+Also closed as a side effect (not in the five-item list): LOW-3 (dtype) — `p4_cross_model_conv.py:64`
+emits `"dtype": "torch.bfloat16"`, `E30...md:20` states bf16, and the status sidecar records it
+(`e30_artifact_status_20261208.json:16`); LOW-4 (timing wording) — `E30...md:20` and
+`p4_cross_model_conv.py:66` now say 30 warmups + 100 event-timed iterations, upper median, one run
+per width, reference benched first; LOW-6 (shape asserts) — `fused_conv_update.py:83-96`; LOW-7
+(arena-only model-level evidence) — appended at `E30...md:22` in `611c41e`.
+
+### 9.2 What was re-executed / re-hashed
+
+1. `conda run -n exp python -m py_compile` on the bridge, kernel and script — exit 0.
+2. `_head_dim` execution probe: `E4 128`, `340M 256`, `1.3B 256`; `hasattr(d, "_AUTHOR_MOD") == False`.
+3. New kernel asserts: five malformed calls (hist rows 2, hist C mismatch, 3-D weight, weight row
+   mismatch, 3-D proj) all raise `ValueError` **before** any CUDA work, and valid production shapes
+   (C=3136, hist `[1,3,3136]`, weight `[3136,4]`; C=3072) are accepted by the wrapper (kernel
+   stubbed). No false rejection of the E4/340M geometry.
+4. Provenance v6 is now correct for the script/artifact version split: `scripts_at_generation`
+   `p4_cross_model_conv.py = ca01fc64...` (3,438 B) is the v1 producing script — identical to the
+   worktree bytes I hashed at `d4d5ba6` and, for this file, also to the Git blob at `5342990`
+   (extracted and hashed; the current note correctly calls these actual producing-worktree hashes,
+   with `5342990` only the nearest base commit). `scripts = 9fdf8c17...` is the current v2
+   worktree, `scripts_blob = 1eec5b67...`/3,980 B is the canonical LF v2 blob. The v1 artifact
+   (`eb766b11...`, 1,227 B) is unchanged and its manifest entry also records
+   `blob_sha256 e7babfec...`/1,168 B.
+5. Status sidecar hash in provenance (`98d4152f...`, 14,207 B) matches the file; the sidecar carries
+   `dtype`/`timing_note`/`exit_code` for the v1 artifact (22 entries).
+6. `E30...md` §1.1 table numbers still equal the artifact exactly (0.1669/0.0532/3.13x;
+   0.1432/0.0492/2.91x; 0.1454/0.0500/2.91x); no artifact was regenerated, which is correct — the
+   script change is schema-only for future runs.
+
+### 9.3 Remaining condition
+
+**LOW-2** — `triadic-gdn-inference/src/models/gdn340m_adapter.py:33-34` (whole block `:32-35`).
+Required edit: replace "that bridge hard-codes D=128 in four places (T5: lines 85/94/109/131)" with
+the per-layer derivation (`D = qkv_sizes[0] // n_head`) and the E4-only scope (arena `K=V=128`, FLA
+prefill SMEM-limited at D=256). Everything else in the block ("left untouched", the in-module
+sigmoid gate note) is still accurate. Documentation-only; no re-run or artifact change.
+
+### 9.4 Residual notes (not conditions)
+
+- No regression test pins `_head_dim`; the 128/256 derivation is correct today but unprotected
+  against a future refactor. A one-line unit test on a fake `attn` would close this permanently.
+- `p4_cross_model_conv.py:63` generates `run_id` from wall-clock time independently of the `--out`
+  filename, so a future v2 artifact can carry a `run_id` that disagrees with its filename (the
+  historical v1 artifact has no `run_id`; the sidecar supplies `20261208_152306` from the filename).
+- `EXPERIMENT_LOG.md:497` still attaches the word "synthetic" only to the C=3072/6144 probes; the
+  trailing "no checkpoint is instantiated" covers all three, so it is ambiguous rather than false.
+  Optional wording fix for symmetry with `E30:14-20`.
+- LOW-8 (regression entry 22's vacuous `gate_supported`, driver-only hash) was not part of this
+  remediation and remains as recorded; the artifact is uncited, so no action is required.
+
+**Remediation verdict: CONDITIONAL** — MEDIUM-1, MEDIUM-2, LOW-1 and LOW-5 are closed and the
+supporting provenance/schema changes check out; LOW-2 remains open at
+`triadic-gdn-inference/src/models/gdn340m_adapter.py:33-34`. **Final: CONDITIONAL (remediation).**

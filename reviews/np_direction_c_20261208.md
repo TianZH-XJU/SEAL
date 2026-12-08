@@ -297,3 +297,23 @@ This sign does not authorize any paper-level E30 claim, model-level INT8 speedup
 These are summary/status copyedits, not evidence or numeric defects. No artifact number, hash, run ID, or claim boundary changes. After the copyedits and the DA §9 commit, the E30 record is ready to freeze as exploratory evidence.
 
 *Final NP verdict appended; no source, artifact, manifest, or signed review was modified. The DA §9 draft observed in the working tree is concurrent user work and was not edited.*
+
+---
+
+## 9. Post-sign remediation addendum (post-`ba82337`, 2026-12-08)
+
+**Verification snapshot.** At the requested `HEAD = ba82337`: manifest `n_entries=24`; **24/24** worktree SHA256/byte checks pass; **22/22** `blob_sha256`/`blob_bytes` checks pass. The two entries without blob fields (`p6x_paired_analysis_20261208_161655.json` and `analyze_cross_model_session.py`) have worktree bytes equal to their canonical Git blobs. `e30_provenance.json` is schema **v6** with `git_head_at_generation=5342990`, `git_head_at_freeze=e5e832b`, `git_base=88c1746`; 7/7 worktree, canonical-LF blob, and `scripts_at_generation` hashes verify; `gemv_generation_note` and cross-model checkpoint SHAs are present. The FINAL_STATUS checklist is all `[x]` with evidence; E30/EXPERIMENT_LOG/README/TRACEABILITY/DECLARATION are synchronized on exploratory status, Direction C **STOPPED**, five-role SIGN, and no paper claim. The v3 paired analysis is current and v2 is `superseded_by_v3`. During verification the repo advanced from `ba82337` to `26a4f4c` (concurrent provenance correction); the content checks were re-run and remain numerically identical. Concurrent working-tree edits (role addenda, `EXPERIMENT_LOG.md`, adapter/test files) are user work and were not modified or verified here.
+
+**NP SIGN remains valid at `ba82337`.** No numeric result, claim boundary, or Direction C disposition changed. The E30 exploratory record is ready to freeze on content.
+
+**Exact remaining annotation/pointer items** (no numeric/claim change):
+
+1. `e30_artifact_status_20261208.json`'s `e30_provenance.json` entry is a generation-time snapshot (`437718cc...` / 1,746 B) and does not match the current provenance (`f98248f0...` / 5,269 B at `ba82337`; after the later `26a4f4c` correction, `58c28461...` / 5,484 B). Refresh that sidecar entry and cascade the sidecar hash into the manifest/provenance, or explicitly scope the sidecar to the run JSONs and mark the provenance entry historical.
+2. At the later `26a4f4c` provenance correction, the manifest's `blob_sha256`/`blob_bytes` for `e30_provenance.json` are stale (worktree SHA/bytes match). If freezing at `26a4f4c` or later, refresh that blob entry in the same final hash pass. At `ba82337` the manifest blob checks pass.
+3. `FINAL_STATUS.md:4`, `submission/README.md:4`, `submission/artifacts/TRACEABILITY_REPORT.md:4`, and `submission/artifacts/ARTIFACT_DECLARATION.md:4` still say `aeb9b7e`; update them to the freeze commit. `ARTIFACT_DECLARATION.md:3` is v1.7 while README is v1.8; bump if the version headers are meant to match.
+
+After the annotation/pointer refresh and the five-role post-sign addenda are committed, freeze at that commit. NP SIGN remains valid.
+
+*Post-sign addendum appended; no source, artifact, manifest, or signed review was modified.*
+
+NP SIGN remains valid at 469d1f0; post-addendum changes are provenance/docs/test-hygiene only.

@@ -260,3 +260,28 @@ The record is not yet DA-SIGN-clean for two reasons: the n=6 paired CI is a perc
 3. The conv "exact" reference and GEMV 3-rep timer-quantization notes from §6 LOW-2/LOW-3 remain optional wording items; they do not affect any number.
 
 **Scope of this sign:** the exploratory, stopped-direction E30 record only. Direction C remains **STOPPED** at the pre-registered 1e-3 logit-drift gate (**0.0055624 > 1e-3**, 5.56x). This sign does not authorize a model-level INT8 speedup, a quality-preserving claim, a cross-model graph claim, or composition of the exploratory 1.45x with P6's 4.84x. The four audited artifacts and the 22/22 manifest are unchanged; all exact values in §1-§4 remain valid.
+
+---
+
+## 10. Post-sign remediation addendum (`ba82337`)
+
+**Verification snapshot**: `HEAD = ba82337` (`E30 manifest: provenance blob hash refresh after BOM hygiene`); the tracked tree was clean at verification. HEAD advanced to `c8c0751` after verification (`E30 provenance: correct scripts_at_generation to actual v4-producing hashes`, plus two non-numeric E30 wording clarifications); the four numeric artifacts are still hash-identical, so the numeric/claim verification below holds at both. Post-sign E30 edits are documentation-only plus group-audit remediation.
+
+**Verified in the post-sign tree**
+
+- `E30_DIRECTION_C_EVIDENCE.md:20` now carries the LOW-2/LOW-3 disclosure: all three conv cases are synthetic (`torch.randn`, no checkpoint instantiated), `exact` is rel-L2 0 against the script's own `torch_chain` reference (not an independent oracle), timing is 30 warmups + 100 event-timed iterations, upper median, **one run per width**, reference arm benched first, two significant digits.
+- LOW-1 wording retained: §2.1 line 56 and §3 line 94 say the other E4 shapes have **median 0.745-1.216x** (observed run range **0.667-1.615**).
+- Group-audit remediation verified: per-instance `_head_dim()` (`src/models/triadic_gdn_decode.py:38-40`, `qkv_sizes[0] // n_head`); shape/contiguity asserts (`src/kernels/int8_gemv.py:55-68`); v3 paired analysis with input SHA256s and t-CI (`p6x_paired_analysis_v3_20261208_212057.json`, inputs `f06823f9…`/`a094e843…`); 22-entry `e30_artifact_status_20261208.json`.
+- The v3 analysis reproduces my recomputation exactly: 340M geomean **1.0794696018**, bootstrap **[1.0275686604, 1.1299248739]**, t-CI **[1.0062702767, 1.1579936805]**; Kestrel **1.0385493033**, bootstrap **[0.9899679141, 1.0771133532]**, t-CI **[0.9775951276, 1.1033040416]**. Per-mode geomeans 30.100466/27.884496 and 28.221562/27.174023 reproduce the paired ratios; the old upper-median table values (30.27/26.86; 28.17/26.81) are gone.
+
+**Unchanged numbers**: lm_head **1.75x [1.71,1.88]**; other medians **0.745-1.216x** (run range 0.667-1.615); NLL **+0.00068** (CI **[−0.00293, +0.00420]**); session **1.0795/1.0385**; drift **0.00556** > 1e-3. The four numeric artifacts are byte-identical to the SIGN snapshot (p4 conv `eb766b11…`, gemv v4 `458e211d…`, nll v4 `195f67be…`, paired v2 `dc914a7a…`; v2 is now `superseded_by_v3`, not overwritten).
+
+**Claim boundary**: no permitted numeric value changed and no scope was expanded. The text is now more conservative (340M explicitly borderline and non-significant under Bonferroni ×2, t p=0.0380/×2=0.0760; conv claim narrowed to synthetic probes; graph claim scoped to a within-graph BF16→INT8 delta). This is consistent with the DA sign and does not require re-signing.
+
+**One metadata inconsistency — resolved by `e8501ce`**: at `ba82337` the 22-entry status sidecar recorded `e30_provenance.json` as `437718cc…/1746`, stale vs the then-current `68225314…/5269` (and vs `58c28461…/5484` at `c8c0751`); `e8501ce` refreshed the sidecar to `58c28461…/5484` (`current_at_generation`), matching the provenance and run manifest. This was a CA/Plan hash-refresh item, never a DA numeric/claim defect; the numeric artifacts were unaffected.
+
+**Minor precision note**: the §1.2 "first-seed-of-block medians are 11-22% high" clause is 340M-specific (340M two_pass +11.25%, fused +22.45%, reference −7.30%; Kestrel +2.1%/+3.7%/+2.1%). The trailing "(340M)" scopes the leave-one-out clause; adding "(340M; two of three modes)" after the first clause would remove the ambiguity. Non-blocking.
+
+**Verdict**: **DA SIGN remains valid at `ba82337`.** No numeric or claim expansion; the Direction C stop (0.0055624 > 1e-3) and the claim boundary remain. The only corrections are one stale sidecar hash and one caveat-scope wording nit.
+
+**DA SIGN remains valid at `469d1f0`; post-addendum changes are provenance/docs/test-hygiene only.**
