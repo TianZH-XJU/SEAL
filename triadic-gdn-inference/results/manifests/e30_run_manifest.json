@@ -190,8 +190,8 @@
       "bytes": 14332,
       "status": "current",
       "kind": "annotation_sidecar",
-      "blob_sha256": "d4d4e6b910caeab091af78ce8a74c49f28b7437364804759644fa067e285f41f",
-      "blob_bytes": 13893
+      "blob_sha256": "095b5f3117b9c2460b70eb48d8549ca1dc49e37a9a749458dcea3b640f215e9c",
+      "blob_bytes": 14017
     }
   ],
   "refreshed_utc": "2026-12-08T13:25:41.484446+00:00",
