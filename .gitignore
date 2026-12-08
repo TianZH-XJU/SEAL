@@ -76,3 +76,5 @@ submission/paper/*.pdf
 submission/paper/*.synctex.gz
 
 triadic-gdn-inference/results/phase_ii/p3_tpot/p3_fair_smoke_*
+
+submission/paper/all.txt
