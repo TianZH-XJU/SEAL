@@ -105,9 +105,14 @@ def main():
     boots.sort()
     ci = (boots[int(0.025 * len(boots))], boots[int(0.975 * len(boots))])
     d = q_logits - bf_logits
-    drift = torch.linalg.vector_norm(d).item() / torch.linalg.vector_norm(bf_logits).clamp_min(1e-12).item()
+    bf_norm = float(torch.linalg.vector_norm(bf_logits).item())
+    q_norm = float(torch.linalg.vector_norm(q_logits).item())
+    logits_finite = bool(torch.isfinite(bf_logits).all().item() and torch.isfinite(q_logits).all().item())
+    logits_valid = bool(bf_norm > 0 and q_norm > 0 and logits_finite)
+    drift = (torch.linalg.vector_norm(d).item() / bf_norm) if logits_valid else float("inf")
     res = {
-        "schema": "p7_int8_nll_v4",
+        "schema": "p7_int8_nll_v5",
+        "schema_revision": 5,
         "ckpt": str(args.ckpt), "device": args.device, "quantized_linears": nq,
         "prompt_len": args.prompt_len, "target_len": args.target_len,
         "tokens_scored": len(deltas),
@@ -119,15 +124,18 @@ def main():
         "nll_margin_pass": bool(mean_delta <= 0.05 and ci[1] < 0.05),
         "quality_pass": bool(mean_delta <= 0.05 and ci[1] < 0.05),
         "quality_pass_meaning": "NLL margin only; the Direction C logit-drift guardrail still applies",
-        "direction_c_stop": bool(drift > 1e-3),
-        "exit_code": 0,
+        "direction_c_stop": bool((not logits_valid) or drift > 1e-3),
+        "logit_drift_gate_1e-3": bool(logits_valid and drift <= 1e-3),
+        "exit_code": 0 if logits_valid else 1,
         "first_call_logit_rel_l2": drift,
+        "bf16_logits_norm": bf_norm, "int8_logits_norm": q_norm,
+        "logits_valid": logits_valid,
+        "invalid_reason": None if logits_valid else "zero or non-finite logits; drift gate fails closed",
         "tokenizer_path": str(tok_path), "tokenizer_sha256": tok_sha,
         "text_source": "wikitext2/test-00000-of-00001.parquet (first contiguous chunk)",
         "bootstrap_seed": 20261208, "bootstrap_method": "percentile, 10k resamples over token deltas",
         "margin_provenance": "prospectively specified in this script before the run (no separate dated freeze)",
         "per_token_deltas": deltas,
-        "logit_drift_gate_1e-3": bool(drift <= 1e-3),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")

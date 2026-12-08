@@ -154,6 +154,7 @@ def run_arm(gpt, prompt_ids, decode_ids, device):
         out_pre = gpt(prompt_ids)
     logits0 = out_pre[0].float()
     first_logits = logits0.detach().clone()
+    first_decode_logits = None
     nlls = [float(torch.nn.functional.cross_entropy(
         logits0.reshape(1, -1), torch.tensor([decode_ids[0]], device=device)))]
     op, of = patch(gpt, 1)
@@ -167,6 +168,8 @@ def run_arm(gpt, prompt_ids, decode_ids, device):
             with torch.no_grad():
                 out = gpt(idx)
             logits = out[0].float()
+            if i == 0:
+                first_decode_logits = logits.detach().clone()
             e_ev.record()
             torch.cuda.synchronize()
             t1 = time.perf_counter()
@@ -179,7 +182,8 @@ def run_arm(gpt, prompt_ids, decode_ids, device):
     finally:
         unpatch(gpt, op, of)
     return {"wall_med": walls[len(walls) // 2], "gpu_med": gpus[len(gpus) // 2],
-            "first_logits": first_logits, "nll": sum(nlls) / len(nlls),
+            "first_logits": first_logits, "first_decode_logits": first_decode_logits,
+            "nll": sum(nlls) / len(nlls),
             "n_eval": len(nlls), "timed_steps": len(walls)}
 
 
@@ -232,9 +236,11 @@ def main():
     d = q["first_logits"] - bf["first_logits"]
     rel = torch.linalg.vector_norm(d).item() / torch.linalg.vector_norm(bf["first_logits"]).clamp_min(1e-12).item()
     top1 = bool(q["first_logits"].argmax() == bf["first_logits"].argmax())
+    dd = q["first_decode_logits"] - bf["first_decode_logits"]
+    rel_decode = torch.linalg.vector_norm(dd).item() / torch.linalg.vector_norm(bf["first_decode_logits"]).clamp_min(1e-12).item()
     run_id = time.strftime("%Y%m%d_%H%M%S")
     out = {
-        "schema": "p7_int8_model_v2",
+        "schema": "p7_int8_model_v3",
         "run_id": run_id,
         "ckpt": str(args.ckpt), "device": args.device,
         "quantized_linears": n_quant,
@@ -245,9 +251,11 @@ def main():
         "nll_invalid_reason": None if nll_valid else "tokenizer/data fallback",
         "tokenizer_path": str(tok_path), "tokenizer_sha256": tok_sha,
         "text_source": "wikitext2/test-00000-of-00001.parquet (first contiguous chunk)",
-        "first_step_logits_rel_l2": rel, "first_step_top1_agree": top1,
-        "bf16": {k: v for k, v in bf.items() if k != "first_logits"},
-        "int8": {k: v for k, v in q.items() if k != "first_logits"},
+        "prefill_logits_rel_l2": rel, "prefill_top1_agree": top1,
+        "first_decode_logits_rel_l2": rel_decode,
+        "comparison_scope": "prefill is lm_head-only drift (body BF16); first_decode is a full-model T=1 step after feeding decode[0]",
+        "bf16": {k: v for k, v in bf.items() if k not in ("first_logits", "first_decode_logits")},
+        "int8": {k: v for k, v in q.items() if k not in ("first_logits", "first_decode_logits")},
         "speedup_wall": bf["wall_med"] / q["wall_med"] if q["wall_med"] > 0 else 0.0,
         "speedup_gpu": bf["gpu_med"] / q["gpu_med"] if q["gpu_med"] > 0 else 0.0,
         "speedup_wall_unpaired": bf["wall_med"] / q["wall_med"] if q["wall_med"] > 0 else 0.0,
@@ -258,7 +266,7 @@ def main():
         out["exit_code"] = 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print(json.dumps({k: out[k] for k in ("quantized_linears", "first_step_logits_rel_l2", "first_step_top1_agree",
+    print(json.dumps({k: out[k] for k in ("quantized_linears", "prefill_logits_rel_l2", "first_decode_logits_rel_l2",
                                           "speedup_wall", "speedup_gpu", "nll_delta", "nll_valid")}, indent=2))
     return out["exit_code"]
 
