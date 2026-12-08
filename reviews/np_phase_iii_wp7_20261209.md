@@ -47,3 +47,19 @@
 ## 3. Sign condition
 
 No numeric/gate/manifest/paper change; the Kestrel gate remains a **candidate** pending the five-role chain. Apply 2.1–2.5 (2.6 for exact parity), no rerun; then NP can sign the WP7 status. Kestrel WP6 remains exploratory and is not a gate; the red-line amendment and paper integration wait for the Kestrel five-role sign.
+
+---
+
+## 4. Recheck at `91ea76f` — NP SIGN
+
+**Pin**: `91ea76f`. `git diff --name-only 4a9421d..91ea76f` touches only the six status/planning docs, `submission/artifacts/ARTIFACT_DECLARATION.md`, and the two WP7 review files. No `triadic-gdn-inference/results/`, `scripts/`, `paper/main.tex`, `submission/paper/main.tex`, `PAPER_DRAFT.md`, or `PHASE_III_KESTREL_PROTOCOL.md` change.
+
+**Verified**:
+- E33 `:495/:507/:509/:511` now records Kestrel WP7 as a gate candidate (five-role pending), WP6 v2 as exploratory complete, E34 + the Kestrel manifest (21 entries; 1 quarantined, 1 superseded) in the artifact list, and a two-checkpoint boundary with no composition with E4 4.774x, GDN-340M 2.621x, or Phase I 1.809x. Next step is Kestrel WP6, then the red-line amendment + paper integration after the Kestrel review. No "no Kestrel claim" or "WP7 only after..." text remains in the current status/planning docs.
+- `FINAL_STATUS.md:3`, `RESEARCH_STATUS.md:1`, `PHASE_III_CROSS_MODEL_FULL_PIPELINE_PLAN.md:3/:330`, and `PHASE_III_CROSS_MODEL_PLAIN_LANGUAGE.md:5/:220` all state GDN-340M WP6 v2 complete (exploratory), Kestrel WP7 gate candidate 2.782x, five-role pending, Kestrel WP6 next. No "WP0–WP1 next action" or "Kestrel WP7 pending" text remains.
+- `submission/artifacts/ARTIFACT_DECLARATION.md` now has a Phase III section with GDN-340M 2.621x and Kestrel 2.782x, with the section marked "not yet in paper"; no composition claim.
+- Paper/evidence unchanged: `paper/main.tex` and `submission/paper/main.tex` are byte-identical and contain no `2.782`, `2.621`, WP7, or Phase III claim. The Kestrel manifest is still 21/1/1 and unchanged since `4a9421d`.
+
+**Verdict: SIGN (NP) at `91ea76f`.** This signs planning/status consistency only. The Kestrel gate remains a **candidate** pending the five-role chain; Kestrel WP6 remains exploratory; no paper claim is authorized. No rerun or artifact change.
+
+**Non-blocking wording note**: the no-composition sentence in `RESEARCH_STATUS.md:1`, `submission/README.md:119`, `submission/artifacts/TRACEABILITY_REPORT.md:180`, `paper/ARTIFACT_DECLARATION.md:182`, and the new submission artifact section names E4 4.774x and Phase I 1.809x but not GDN-340M 2.621x. E33/E34 carry the full prohibition; adding GDN-340M 2.621x is optional completeness, not a sign condition.
