@@ -490,6 +490,22 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 **Red lines**: no paper gate-flip claim until the five-role chain signs; Phase I operator (1.809x) and model (1.026-1.033x) numbers remain paired; v1/v2/v3 are exploratory only.
 
+## E31 - P6 v5 Aligned Prompt + Full-State Correctness (2026-12-08)
+
+**Status**: confirmatory run complete; `SYSTEM_GATE_SUPPORTED`; independent audits in progress.
+
+**Why v5**: P6 v4 prefilled 128 tokens then re-fed the 128th prompt token as the first decode input. v5 prefills 127 tokens, feeds the 128th prompt token as the first decode input, then runs 16 greedy decode steps.
+
+**Result (50 new seeds 20264302-20264351)**: graph_fused_conv vs baseline **4.774x decode TPOT [4.603, 4.940]**; fused_conv 1.101x [1.084, 1.118]; fused 1.041x [1.025, 1.056]; correctness 50/50 tokens/state/SHA. Cross-arm: graph vs fused_conv 4.336x [4.163, 4.501]; conv layer 1.058x [1.042, 1.075].
+
+**Full-state (5 new seeds 20264402-06)**: steps 1/2/4/8/16, full-vocabulary logits and full 24-layer S/conv_hist; all SHA equal, rel-L2/max-abs 0.0.
+
+**Gate**: `SYSTEM_GATE_SUPPORTED` (CI lower 4.603 > 1.2 + correctness + full-state). v4 artifact untouched.
+
+**Artifacts**: `p6_full_v5_20261208_224416.json`, `p6_full_state_v5_20261208_224939.json`, `p6_gate_derivation_v5_20261208_224416.json` + pinned gate, `p6_v5_manifest_v2.json`, `p6_v5_provenance_v2.json`; `submission/artifacts/E31_P6_V5_ALIGNED.md`.
+
+**Also**: P3 C5 autoregressive isolation on seeds 20264502-04, 3/3 PASS (`p3_c5_manifest.json`).
+
 ## E30 - Cross-Model Checks and Direction C (INT8 Weight-Only) (2026-12-08)
 
 **Status**: EXPLORATORY; five-role SIGN (CA/EA/DA/RM/NP); five-agent group audit remediation PASS; Direction C STOPPED at the pre-registered logit-drift gate (`PHASE_II_PLAN.md:76`).
