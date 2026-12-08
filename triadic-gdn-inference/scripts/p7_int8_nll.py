@@ -108,7 +108,7 @@ def main():
     d = q_logits - bf_logits
     drift = torch.linalg.vector_norm(d).item() / torch.linalg.vector_norm(bf_logits).clamp_min(1e-12).item()
     res = {
-        "schema": "p7_int8_nll_v2",
+        "schema": "p7_int8_nll_v4",
         "ckpt": str(args.ckpt), "device": args.device, "quantized_linears": nq,
         "prompt_len": args.prompt_len, "target_len": args.target_len,
         "tokens_scored": len(deltas),

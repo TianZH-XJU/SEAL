@@ -476,3 +476,33 @@ The E4 D=128 behavior is preserved by the `_head_dim()` port by code inspection;
 The remaining blockers are documentary, not experimental: E30 §3 line 86 still authorizes the superseded 1.04–1.63x GEMV range, and E30 §2.2 still cites the v2 NLL artifact that lacks the fields the doc describes. Fix those two lines, add the manifest status flags and the 1.3B `use_short_conv=false` caveat, and refresh the EA final section to v3; then the package is a sound exploratory, stopped-direction record and the CA sign can be made unconditional. Until then: **CONDITIONAL**.
 
 *Final CA verdict appended; no source or artifact was modified.*
+
+---
+
+# FINAL CA VERDICT — post-`5342990` (final document fixes)
+
+**Date**: 2026-12-08 (after the `5342990` fixes, local UTC+8)
+**Commit**: `5342990` (`E30 final doc fixes: v3 GEMV/NLL references, manifest status flags, 1.3B use_short_conv caveat`)
+**Verdict**: **CONDITIONAL** — the two HIGH E30 document blockers are verified fixed, and the v3 numerical evidence is clean. Two artifact-integrity blockers remain before an unconditional SIGN: the provenance sidecar is stale, and the manifest marks the invalid 64-token NLL artifact `current` (with partial-only status for the 16-token model artifact). Both are documentation/provenance fixes; no re-runs are required.
+
+## 1. Verified fixes
+
+- **E30 line 56** now cites `p7_int8_nll_v3_*` and states v2 is superseded; the v3 artifact carries tokenizer path/SHA, text source, bootstrap seed/method, and all 1024 per-token deltas. Verified against `p7_int8_nll_v3_20261208_161451.json`.
+- **E30 line 86** now states: stable **1.73x [1.70,1.82] on lm_head only**; other E4 shapes **0.60–1.04x**. This matches E30 §2.1 and `p7_int8_gemv_v3_20261208_161430.json`; the old 1.04–1.63x range is gone from the Permitted section.
+- **E30 line 20** now says the 1.3B checkpoint has `use_short_conv=false` and q/k/v width C=3072; C=6144 is synthetic. This is the correct caveat.
+- **Manifest statuses** are present for all 18 entries: n=2 sessions `superseded_by_n6`; v1/v2 GEMV `superseded_by_v3`; graph `_152829`/`_152921` `invalid`; `_152953` `exploratory_valid`; v3 GEMV/NLL, paired analysis, and analysis script `current`; hashes all match.
+- **v3 evidence** is internally consistent: GEMV 3 reps at `block_n=16` with `o_proj`; NLL 1024 tokens; paired analysis 340M 1.07947 [1.02757,1.12992], Kestrel 1.03855 [0.98997,1.07711]; graph 1.45x with constant-token-repeat caveat; Direction C STOPPED at the 1e-3 drift gate.
+
+## 2. Exact remaining blockers
+
+1. **Provenance sidecar is stale (HIGH).** `e30_provenance.json` still has `"git_head": "c158feb…"`, the old `p7_int8_gemv.py` hash `433b6d36…` (current `342656a1…`), the old `p7_int8_nll.py` hash `4b68b431…` (current `d7e2e62f…`), and no `analyze_cross_model_session.py` entry (current `7ceafe4c…`). The manifest marks `e30_provenance.json` as `current` and hashes the stale file, so the v3 artifacts are not tied to their producing code. Update `git_head` to `5342990`, refresh the two script hashes, add the analysis script, re-hash the sidecar, and update its manifest entry. This was EA §7.2.3; it is the main reason the EA could not sign.
+2. **Manifest marks the invalid 64-token NLL `current` (HIGH).** `p7_int8_nll64_20261208_153031.json` has `status: "current"`, but E30 §3 Forbidden explicitly says "Using the invalid 16/64-token NLL…" is forbidden; this is the off-by-one 64-token NLL. Set it to `invalid_off_by_one`/`superseded_by_v3`. If its timing (0.91x) is still used in E30 §2.4, add a scoped `timing_valid_nll_invalid` status or a timing-only artifact; a whole-artifact `current` is misleading and contradicts the document.
+3. **Partial status for the 16-token model artifact (MEDIUM).** `p7_int8_model_20261208_152734.json` is `invalid_off_by_one`; its NLL is invalid, but its timing (0.98x) and first-step logits (0.005714) are cited in E30 §2.4/§2.3. A whole-artifact invalid status leaves the eager timing and the full-model first-step drift without a current artifact. Use a scoped status (`timing_valid_nll_invalid`) or a timing-only extraction; keep the NLL forbidden.
+4. **EA review refresh (governance, MEDIUM).** `reviews/ea_direction_c_20261208.md` §7 is post-64984a6; `5342990` resolves its §7.2 items 1–2, but §7.5 still says not signed and §7.2 item 3 (provenance) remains. Add a `5342990` addendum/refresh before the five-role chain is complete. A CA sign does not substitute for EA sign-off.
+5. **Lower-priority disclosures (not SIGN blockers once the above are fixed):** `p6x_paired_analysis_20261208_161655.json` is UTF-16LE with BOM (standard `json.load` needs `encoding="utf-16"`); E30 §4 line 98 still says there is no ckpt/git SHA in the JSON while `e30_provenance.json` has them; `p7_int8_gemv.py:3-4` still lists the old 5632/160 shapes; the v3 GEMV/NLL artifacts still declare `schema` v1/v2; the duplicated `deq_err` line remains. These are cleanup, not evidence defects.
+
+## 3. Final statement
+
+The two HIGH document blockers are fixed: E30 now cites the self-describing NLL v3, the Permitted GEMV claim matches the stable v3 table, the 1.3B caveat is correct, and the manifest has status flags. The v3 GEMV/NLL/paired/graph evidence and the Direction C stop are sound. The package is **not yet SIGN-clean** for two artifact-integrity reasons: the provenance sidecar still hashes the pre-v3 scripts and the old `c158feb` head, and the manifest labels the invalid 64-token NLL `current` while leaving the 16-token model artifact only partially represented. Fix the provenance sidecar and the two status entries (plus the EA `5342990` addendum), and the CA sign becomes unconditional. Until then: **CONDITIONAL**.
+
+*Final CA verdict appended; no source or artifact was modified.*

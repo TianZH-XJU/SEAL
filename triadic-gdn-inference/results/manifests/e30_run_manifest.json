@@ -1,7 +1,7 @@
 ﻿{
     "schema":  "e30_run_manifest_v1",
-    "created_utc":  "2026-12-08T08:17:20.2875959Z",
-    "n_entries":  18,
+    "created_utc":  "2026-12-08T08:32:26.0011873Z",
+    "n_entries":  21,
     "entries":  [
                     {
                         "path":  "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_conv_20261208_152306.json",
@@ -61,13 +61,13 @@
                         "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_model_20261208_152734.json",
                         "sha256":  "a6af3eb98da3a93d7eb819f7fefaf9b543384d5179ae5917fa52afee6d16dd8f",
                         "bytes":  677,
-                        "status":  "invalid_off_by_one"
+                        "status":  "timing_valid_nll_invalid"
                     },
                     {
                         "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll64_20261208_153031.json",
                         "sha256":  "f895a03200c1b41399943d736b87da583f764417658fd327299b869c46ce8e98",
                         "bytes":  672,
-                        "status":  "current"
+                        "status":  "invalid_off_by_one"
                     },
                     {
                         "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v2_20261208_160217.json",
@@ -83,7 +83,7 @@
                     },
                     {
                         "path":  "triadic-gdn-inference/results/manifests/e30_provenance.json",
-                        "sha256":  "51bc76adbf4fe8ac4b6d89c93e4d72fca97a8cbeafe3c2abaed093092f8c7d53",
+                        "sha256":  "b118ae90f8437264fbb13d94b3edc64b84d9f3f91ac1d551c28ab8f1aae1b000",
                         "bytes":  894,
                         "status":  "current"
                     },
@@ -91,24 +91,42 @@
                         "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",
                         "sha256":  "a50ab93a40620999bd6d5467e0c86279a53e39303c8b8d51f7e97e192a01e6bc",
                         "bytes":  5135,
-                        "status":  "current"
+                        "status":  "superseded_by_v4"
                     },
                     {
                         "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v3_20261208_161451.json",
                         "sha256":  "8c577c86e251a66ecf24ff58fe3078e4b507c1934aaffd472ee7b9a338deffdc",
                         "bytes":  28732,
-                        "status":  "current"
+                        "status":  "superseded_by_v4"
                     },
                     {
                         "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_20261208_161655.json",
                         "sha256":  "411628a83fabf83a9dee90552c7ab695bc72094db524dd84075e779b9fb65c22",
                         "bytes":  1944,
-                        "status":  "current"
+                        "status":  "superseded_by_v2"
                     },
                     {
                         "path":  "triadic-gdn-inference/scripts/analyze_cross_model_session.py",
                         "sha256":  "7ceafe4c0ef2d1b23ca7eb601276b0e523dff913915d9e7c53b61990165c69ef",
                         "bytes":  1154,
+                        "status":  "current"
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v4_20261208_162904.json",
+                        "sha256":  "458e211de57be14c0d2a406477bcac456ca84069a0e1d99da0e20bfe790b20d2",
+                        "bytes":  5123,
+                        "status":  "current"
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v4_20261208_162910.json",
+                        "sha256":  "195f67bedb29e85a24be663fddff3ad1c35efa0aabab7799bfd01e7748ff4cb7",
+                        "bytes":  28732,
+                        "status":  "current"
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_v2_20261208_163140.json",
+                        "sha256":  "dc914a7aab9957dd9e7fa7c0a4753f9827e68128c9d6824eb7d88b2b11b0639e",
+                        "bytes":  969,
                         "status":  "current"
                     }
                 ]

@@ -1,7 +1,7 @@
 ﻿"""Direction C experiment: INT8 weight-only GEMV correctness + microbench.
 
 Shapes from the E4 decode step (batch=1): lm_head 32000x1024, MLP gate_up
-5632x1024, MLP down 1024x5632, qkv 3136x1024, gate 160x1024.
+5632x1024, MLP down 1024x2816, qkv 3136x1024, o_proj 1024x1024, gate 168x1024.
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def main():
               ("mlp_down", 1024, 2816), ("qkv", 3136, 1024),
               ("o_proj", 1024, 1024), ("gate_below_threshold", 168, 1024)]
     torch.manual_seed(20261208)
-    res = {"schema": "p7_int8_gemv_v1", "cases": []}
+    res = {"schema": "p7_int8_gemv_v4", "cases": []}
     for name, N, K in shapes:
         x = torch.randn(K, device="cuda", dtype=torch.bfloat16)
         w_bf16 = torch.randn(N, K, device="cuda", dtype=torch.bfloat16)

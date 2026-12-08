@@ -3,7 +3,7 @@ import math
 import random
 from pathlib import Path
 
-base = Path(r"D:\experiment-tzh\triadic-gdn-inference\results\phase_ii\p6_cross_model")
+base = Path(__file__).resolve().parents[1] / "results" / "phase_ii" / "p6_cross_model"
 
 
 def paired_stats(path, boot=10000, seed=20261208):
@@ -31,5 +31,10 @@ def paired_stats(path, boot=10000, seed=20261208):
     }
 
 
-out = {"schema": "p6x_paired_analysis_v1", "results": [paired_stats(f) for f in sorted(base.glob("p6x_session_*_n6_*.json"))]}
-print(json.dumps(out, indent=2))
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument("--out", type=Path, required=True)
+args = ap.parse_args()
+out = {"schema": "p6x_paired_analysis_v2", "results": [paired_stats(f) for f in sorted(base.glob("p6x_session_*_n6_*.json"))]}
+args.out.write_text(json.dumps(out, indent=2), encoding="utf-8")
+print(args.out)
