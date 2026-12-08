@@ -61,7 +61,7 @@ This sign is for the **exploratory record only**. It does **not** authorize any 
 
 ## 4. Findings
 
-At the audit snapshot `a1ab07c`, the record had several low-severity summary gaps. The subsequent `1435f3d` and `628264f` commits closed all of them except LOW-7; the other LOW items are recorded here as closed for audit continuity. All are LOW and non-blocking for the exploratory sign; none changes the stop verdict or the numeric evidence.
+At the audit snapshot `a1ab07c`, the record had several low-severity summary gaps. The subsequent `1435f3d`, `628264f`, and `155ae6c` commits closed all of them; the LOW items are recorded here as closed for audit continuity. There are no remaining RM notes at `4df796c`. All were LOW and non-blocking for the exploratory sign; none changed the stop verdict or the numeric evidence.
 
 ### LOW-1 (closed at `628264f`) - 340M session t-CI/borderline caveat
 
@@ -87,11 +87,9 @@ At the audit snapshot `a1ab07c`, the record had several low-severity summary gap
 
 `E30:29` now says "E4 Phase I model result (1.032653x/1.026383x, reported together with the 1.809x operator number; the recurrent kernel alone is ~1.03x)." This satisfies red line #2 in the E30 note. No action.
 
-### LOW-7 - "v1-v3 block_n=8 or single-run" mischaracterizes v3
+### LOW-7 (closed at `155ae6c`) - v3 `block_n` characterization
 
-`E30:52` says "v1-v3 block_n=8 or single-run numbers are superseded." v3 was `block_n=16` with 3 reps (`reviews/ca_direction_c_20261208.md:440`; `p7_int8_gemv_v3_20261208_161430.json`), not `block_n=8` or single-run; v3 is superseded by v4, but for the v3/v4 result difference, not for `block_n=8`.
-
-**Recommended edit**: "v1-v2 block_n=8/single-run numbers are superseded; v3 is block_n=16 but superseded by v4."
+`E30:52` now reads "v1/v2 (block_n=8, single-run) and v3 (block_n=16, 3 reps) are superseded by v4; only v4 is cited." This matches the v3 artifact and the CA record (`reviews/ca_direction_c_20261208.md:440`). No action.
 
 ### LOW-8 (closed at `628264f`) - Cross-model checkpoint SHAs
 
@@ -115,7 +113,7 @@ At the audit snapshot `a1ab07c`, the record had several low-severity summary gap
 
 **Residual drift vectors to watch**:
 1. The cross-model numbers remain operator/session-level exploratory results; do not let them become a paper contribution (`E30:105`).
-2. The only open RM wording item is LOW-7: `E30:52` still says "v1-v3 block_n=8 or single-run numbers are superseded", while v3 was block_n=16/3-rep. It is a non-numeric provenance description and does not affect the sign.
+2. The LOW-7 v3 `block_n` wording is fixed at `155ae6c` (`E30:52` now distinguishes v1/v2 block_n=8 single-run from v3 block_n=16/3-rep); no remaining RM wording items at `4df796c`.
 
 None of these is a current red-line violation. They are claim-boundary hygiene for an exploratory record.
 
@@ -157,11 +155,11 @@ The open RM wording item is LOW-7 (the v3 `block_n` characterization); the sessi
 - **§2.4 heading:** `E30:72` now reads "Within-graph timing on the P6 runtime (exploratory only)". PASS.
 - **P6-runtime rationale:** `E30:88` now says "on the P6 runtime ... within-graph BF16->INT8 delta, not an end-to-end graph-vs-eager gain". PASS.
 - **Phase I pairing:** `E30:29` now pairs 1.032653x/1.026383x with the 1.809x operator number. PASS.
-- **v3 characterization:** **not found in the current tree.** `E30:52` still says "v1-v3 block_n=8 or single-run numbers are superseded", while v3 was block_n=16/3-rep (`reviews/ca_direction_c_20261208.md:440`). This is the one remaining LOW-7 wording item; it is non-numeric and does not affect the sign.
+- **v3 characterization:** at `628264f`, **not found**; `E30:52` still said "v1-v3 block_n=8 or single-run numbers are superseded", while v3 was block_n=16/3-rep (`reviews/ca_direction_c_20261208.md:440`). Fixed at `155ae6c`; see the closure below.
 - **Cross-model checkpoint SHAs:** `e30_provenance.json:19-22` records `gdn340m 57845cde...` and `gdn340m_kestrel 9a4ef958...`. All 7 script hashes in the same file match the current scripts. PASS.
 - **`quality_pass` wording:** `E30:62` now says `quality_pass=true` refers only to the NLL margin and the Direction C drift gate still fails. PASS.
 
-**RM SIGN remains valid at `628264f`.** The post-sign changes are documentation/provenance edits plus one uncited control entry; no E30 numeric result, stop verdict, or claim boundary changed. The red-line/topic-drift checks in Sections 1-3 still pass. Entry 22 is acknowledged as an uncited post-sign control and does not enter any E30 claim. The only open RM note is LOW-7 (v3 `block_n` wording), which is non-numeric and does not affect the sign.
+**RM SIGN remains valid at `628264f`.** The post-sign changes are documentation/provenance edits plus one uncited control entry; no E30 numeric result, stop verdict, or claim boundary changed. The red-line/topic-drift checks in Sections 1-3 still pass. Entry 22 is acknowledged as an uncited post-sign control and does not enter any E30 claim. The only open RM note at `628264f` was LOW-7 (v3 `block_n` wording), which is non-numeric and does not affect the sign; it is fixed at `155ae6c` (see closure).
 
 *RM sign-off remains: E30 / Direction C (SEAL) - SIGN (exploratory record only), valid at `628264f`.*
 
