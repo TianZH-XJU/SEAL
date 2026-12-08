@@ -112,8 +112,8 @@
       "sha256": "78e84453e98cfb2e38d6ef942c9871ce9a67e53514cd385a9986f436cbaa3315",
       "bytes": 5519,
       "status": "current",
-      "blob_sha256": "9f8b8fe16bdebe4107c5f786c7ec1b20227540172a9eb135275fc3e5f283886b",
-      "blob_bytes": 5403
+      "blob_sha256": "2b843893a8f3fe23da2c6a0623046f201de469158e689dfa7edd58c41dfa6851",
+      "blob_bytes": 5438
     },
     {
       "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",
@@ -190,8 +190,8 @@
       "bytes": 14374,
       "status": "current",
       "kind": "annotation_sidecar",
-      "blob_sha256": "095b5f3117b9c2460b70eb48d8549ca1dc49e37a9a749458dcea3b640f215e9c",
-      "blob_bytes": 14017
+      "blob_sha256": "6adcb5faf0a7eb5c6937765e2dc1a55b74ab3d6ca5c52f4e7289f06cedcee572",
+      "blob_bytes": 14058
     }
   ],
   "refreshed_utc": "2026-12-08T13:25:41.484446+00:00",
