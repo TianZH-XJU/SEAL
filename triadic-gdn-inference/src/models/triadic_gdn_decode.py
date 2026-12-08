@@ -35,6 +35,14 @@ _FUSED_CONV = {"enabled": False}  # P4 opt-in fused short-convolution kernel
 # P1 Static-State Arena support
 _ARENA = None  # StaticStateArena | None
 _ARENA_LAYER_ID: dict[int, int] = {}  # id(self) -> layer_id in arena
+_AUTHOR_MOD = {"mod": None}
+
+
+def _head_dim(default: int = 128) -> int:
+    """Runtime head dimension from the installed author module (128 for E4, 256 for GDN-340M)."""
+    m = _AUTHOR_MOD.get("mod")
+    return int(getattr(m, "HEAD_DIM", default)) if m is not None else default
+
 
 # T3 Gate A canonical stage labels. Read-only profiler markers only: they never
 # change state write order, tensor values, conv history or kernel math.
@@ -124,7 +132,7 @@ def register_layer_in_arena(self, layer_id: int) -> None:
 
 
 def _gate_parts(self, x, B, T):
-    H, D, E = self.n_head, 128, self.E
+    H, D, E = self.n_head, _head_dim(), self.E
     decay_in, beta_in, gate_in = self.gate_proj(x).split(self.gate_sizes, dim=-1)
     log_alpha = -(self.A_log.float().exp().view(H, E)
                   * F.softplus(decay_in.float().view(B, T, H, E)
@@ -133,7 +141,7 @@ def _gate_parts(self, x, B, T):
 
 
 def _project(self, x, B, T):
-    H, D, E = self.n_head, 128, self.E
+    H, D, E = self.n_head, _head_dim(), self.E
     proj = self.qkv_proj(x)
     conv = self.qkv_conv1d(proj, None)
     q, k, v, *second = conv.split(self.qkv_sizes, dim=-1)
@@ -148,7 +156,7 @@ def _project(self, x, B, T):
 
 def prefill_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
     B, T, _ = x.shape
-    H, D = self.n_head, 128
+    H, D = self.n_head, _head_dim()
     proj, q, k, v, k2, q2 = _project(self, x, B, T)
     log_alpha, beta, gate_in = _gate_parts(self, x, B, T)
     o, S = chunk_triadic_gdn(
@@ -176,7 +184,7 @@ def decode_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
     B, T, _ = x.shape
     if T != 1:
         raise ValueError(f"decode expects one token, got T={T}")
-    H, D = self.n_head, 128
+    H, D = self.n_head, _head_dim()
     with _mark("qkv_projection"):
         proj = self.qkv_proj(x)
     with _mark("short_convolution"):
@@ -255,6 +263,7 @@ def dispatch_forward(self, x, cu_seqlens=None, pos_ids=None, block_mask=None):
 
 
 def install(author_model_module, gpt_instance) -> None:
+    _AUTHOR_MOD["mod"] = author_model_module
     author_model_module.TriadicGDN.forward = dispatch_forward
     def decode_step(idx):
         if idx.ndim == 1:

@@ -1,0 +1,60 @@
+{
+  "schema": "p4_cross_model_conv_v1",
+  "cases": [
+    {
+      "C": 3136,
+      "ACT": 3072,
+      "CONV": 4,
+      "head_dim": 128,
+      "out": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "hist": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "pass": true,
+      "torch_ms": 0.1669120043516159,
+      "fused_ms": 0.053247999399900436,
+      "speedup": 3.1346155016657398
+    },
+    {
+      "C": 3072,
+      "ACT": 3072,
+      "CONV": 4,
+      "head_dim": 256,
+      "out": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "hist": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "pass": true,
+      "torch_ms": 0.14316800236701965,
+      "fused_ms": 0.04915200173854828,
+      "speedup": 2.9127603617969795
+    },
+    {
+      "C": 6144,
+      "ACT": 6144,
+      "CONV": 4,
+      "head_dim": 512,
+      "out": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "hist": {
+        "rel_l2": 0.0,
+        "max_abs": 0.0
+      },
+      "pass": true,
+      "torch_ms": 0.1454080045223236,
+      "fused_ms": 0.04995200037956238,
+      "speedup": 2.9109545847500553
+    }
+  ],
+  "all_pass": true
+}

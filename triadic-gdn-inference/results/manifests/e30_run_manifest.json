@@ -1,0 +1,62 @@
+﻿{
+    "schema":  "e30_run_manifest_v1",
+    "created_utc":  "2026-12-08T07:36:20.9069452Z",
+    "n_entries":  11,
+    "entries":  [
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_conv_20261208_152306.json",
+                        "sha256":  "eb766b11729e2d9e46b563b7c93441cc2f96f54b73c8e489466be38f87debd8c",
+                        "bytes":  1227
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_20261208_152359.json",
+                        "sha256":  "da9b0f63bb3dfc9543d78dc48fc4a27681f3ebe64d337a6bac4c0680b6f56823",
+                        "bytes":  2564
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_n6_20261208_153252.json",
+                        "sha256":  "f06823f9c47d0e726cfe22a3343839c46b97c446b3d57a0a5fefc42b08c77bb3",
+                        "bytes":  7448
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_20261208_153110.json",
+                        "sha256":  "756b6811a8372c5288c2a211f1cdf82b74995135930b33fd5740a54153442c36",
+                        "bytes":  2526
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_n6_20261208_153432.json",
+                        "sha256":  "a094e843f90738e499d02b50d3da5a6378cc3aba4d3fa38ea1c911161c564d05",
+                        "bytes":  7303
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_20261208_152535.json",
+                        "sha256":  "8afa003c0299a64c7785e18d2159802b94ed5f0abece9ac92fc1f09ae4749013",
+                        "bytes":  1786
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152829.json",
+                        "sha256":  "06cc0b6a262ea7d7deaebd5b48639b5bcf9ecb2e344d3e100d46daf9f85fd9ad",
+                        "bytes":  398
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152921.json",
+                        "sha256":  "24f60557c24cb2093f748e6d486ef242b24ded845d0d84556ca8bf577debd384",
+                        "bytes":  620
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152953.json",
+                        "sha256":  "f8c332fbdaebe2e4eb47542722131befd15b9aed2cb43a94d730615f266b86d2",
+                        "bytes":  666
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_model_20261208_152734.json",
+                        "sha256":  "a6af3eb98da3a93d7eb819f7fefaf9b543384d5179ae5917fa52afee6d16dd8f",
+                        "bytes":  677
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll64_20261208_153031.json",
+                        "sha256":  "f895a03200c1b41399943d736b87da583f764417658fd327299b869c46ce8e98",
+                        "bytes":  672
+                    }
+                ]
+}

@@ -488,3 +488,22 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 **Artifacts**: `p6_full_20261208_072716.json` (v1), `p6_full_v2_20261208_075406.json`, `p6_full_v3_20261208_075952.json`, `p6_full_v4_20261208_081043.json` (confirmatory), `p6_gate_derivation_v4b_20261208_082040.json`, `p6_step0_logits_v1_20261208_082657.npz` (200/200 SHA match), `p6_state_evidence_*.json`, `results/manifests/e28_run_manifest.json` (n=19).
 
 **Red lines**: no paper gate-flip claim until the five-role chain signs; Phase I operator (1.809x) and model (1.026-1.033x) numbers remain paired; v1/v2/v3 are exploratory only.
+
+## E30 - Cross-Model Checks and Direction C (INT8 Weight-Only) (2026-12-08)
+
+**Status**: EXPLORATORY; CA/EA audits in flight; no paper claim yet.
+
+**Cross-model** (kernel/session level; the full four-arm bridge is D=128-only):
+- Fused short-conv kernel is exact and ~2.91x at D=256 (GDN-340M/Kestrel) and D=512 (1.3B geometry); E4 D=128 is 3.13x.
+- Adapter session fused-vs-two_pass decode: GDN-340M 1.033x (n=2) / 1.127x (n=6); Kestrel 1.077x (n=2) / 1.051x (n=6); 8-12 tokens. Preliminary, no CI.
+- CUDA Graph replay is INFEASIBLE in the adapter path (state rebinding + CPU-to-CUDA copies during capture). Honest negative; the E4 graph runtime is not portable without an arena port.
+
+**Direction C (INT8 weight-only GEMV)**:
+- Kernel microbench: lm_head 1.71x, qkv 1.46x, mlp_down 1.40x, mlp_gate_up 1.16x, gate 0.64x; output rel-L2 0.8-1.0%; top-1 preserved.
+- Eager model-level: 0.91-0.98x (honest negative; launch-gap dominated).
+- Under CUDA Graph replay: 6.343 ms BF16 vs 4.375 ms INT8 = 1.45x; top-1 agrees; logits rel-L2 5.9% after multi-step state.
+- Quality: decode NLL delta -0.005 nats on 63 real WikiText-2 tokens; not statistically meaningful. No quality claim.
+
+**Artifacts**: `results/phase_ii/p4_fused_conv/p4_cross_model_conv_*.json`, `results/phase_ii/p6_cross_model/p6x_session_*.json`, `results/phase_ii/p7_int8/p7_int8_*.json`, `results/manifests/e30_run_manifest.json`.
+
+**Claim boundary**: kernel-level and graph-qualified runtime results only; no model-level INT8 speedup, no cross-model graph claim, no quality non-inferiority.

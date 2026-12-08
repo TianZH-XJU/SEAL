@@ -1,0 +1,115 @@
+{
+  "schema": "p6_cross_session_v1",
+  "model_dir": "triadic-gdn-inference\\checkpoints\\gdn340m",
+  "seeds": [
+    20264002,
+    20264003
+  ],
+  "n_tokens": 8,
+  "modes": {
+    "two_pass": {
+      "median_ms_geomean_proxy": 32.212299993261695,
+      "per_seed": [
+        {
+          "seed": 20264002,
+          "median_ms": 32.212299993261695,
+          "generated": [
+            28733,
+            28760,
+            3329,
+            28733,
+            28743,
+            600,
+            28733,
+            28743
+          ]
+        },
+        {
+          "seed": 20264003,
+          "median_ms": 29.82160000829026,
+          "generated": [
+            2242,
+            28766,
+            28849,
+            28772,
+            922,
+            1078,
+            2385,
+            28773
+          ]
+        }
+      ]
+    },
+    "fused": {
+      "median_ms_geomean_proxy": 31.18470002664253,
+      "per_seed": [
+        {
+          "seed": 20264002,
+          "median_ms": 31.18470002664253,
+          "generated": [
+            28733,
+            28760,
+            3329,
+            28733,
+            28743,
+            600,
+            28733,
+            28743
+          ]
+        },
+        {
+          "seed": 20264003,
+          "median_ms": 27.44249999523163,
+          "generated": [
+            2242,
+            28766,
+            28849,
+            28772,
+            922,
+            1078,
+            2385,
+            28773
+          ]
+        }
+      ]
+    },
+    "reference": {
+      "median_ms_geomean_proxy": 35.30409996164963,
+      "per_seed": [
+        {
+          "seed": 20264002,
+          "median_ms": 32.39109995774925,
+          "generated": [
+            28733,
+            28760,
+            3329,
+            28733,
+            28743,
+            600,
+            28733,
+            28743
+          ]
+        },
+        {
+          "seed": 20264003,
+          "median_ms": 35.30409996164963,
+          "generated": [
+            2242,
+            28766,
+            28849,
+            28772,
+            922,
+            1078,
+            2385,
+            28773
+          ]
+        }
+      ]
+    }
+  },
+  "speedup_fused_over_two_pass": 1.032952055518932,
+  "graph_feasibility": {
+    "feasible": false,
+    "error": "RuntimeError: Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True."
+  }
+}

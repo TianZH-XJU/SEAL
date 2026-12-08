@@ -1,0 +1,270 @@
+{
+  "schema": "p6_end_to_end_v1",
+  "metadata": {
+    "hostname": "DESKTOP-MFC102C",
+    "pid": 25536,
+    "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+    "ckpt_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "torch_version": "2.14.1+cu130",
+    "triton_version": "3.9.0",
+    "gpu_total_memory_mib": 4095,
+    "git_head": "88c17469888530b187a473112049d0f050faf4f8",
+    "code_sha256": "08cc8c4d0b34744f722a31be70898903b6ef4be54ab68b4027db2b6b9fd1630e",
+    "n_tokens": 4,
+    "seeds": [
+      20263802
+    ],
+    "metric": "decode TPOT = token-to-token wall latency, prefill excluded; total loop includes prefill"
+  },
+  "status": "complete",
+  "n_seeds_completed": 1,
+  "results": [
+    {
+      "graph_fused_conv": {
+        "prefill_ms": 46.16819997318089,
+        "decode_wall_ms_per_token": 6.432500027585775,
+        "decode_gpu_ms_per_token": 6.384128093719482,
+        "decode_wall_total_ms": 26.335000002291054,
+        "total_loop_ms": 72.50319997547194,
+        "wall_ms_all": [
+          7.150599965825677,
+          6.370400020387024,
+          6.432500027585775,
+          6.381499988492578
+        ],
+        "gpu_ms_all": [
+          6.785024166107178,
+          6.333024024963379,
+          6.384128093719482,
+          6.324863910675049
+        ],
+        "generated": [
+          28759,
+          626,
+          301,
+          884
+        ],
+        "state_chain": [],
+        "first_logit_sha256": null,
+        "vs_baseline_first_logits": {
+          "rel_l2": 0.0,
+          "max_abs": 0.0,
+          "top1_agree": true
+        },
+        "token_agreement": 1.0
+      },
+      "fused_eager": {
+        "prefill_ms": 44.157200027257204,
+        "decode_wall_ms_per_token": 34.475000051315874,
+        "decode_gpu_ms_per_token": 34.43251037597656,
+        "decode_wall_total_ms": 136.04360009776428,
+        "total_loop_ms": 180.2008001250215,
+        "wall_ms_all": [
+          36.24909999780357,
+          32.861500047147274,
+          34.475000051315874,
+          32.45800000149757
+        ],
+        "gpu_ms_all": [
+          35.91270446777344,
+          32.82089614868164,
+          34.43251037597656,
+          32.42211151123047
+        ],
+        "generated": [
+          28759,
+          626,
+          301,
+          884
+        ],
+        "state_chain": [],
+        "first_logit_sha256": null,
+        "vs_baseline_first_logits": {
+          "rel_l2": 0.0,
+          "max_abs": 0.0,
+          "top1_agree": true
+        },
+        "token_agreement": 1.0
+      },
+      "baseline_two_pass": {
+        "prefill_ms": 49.03539997758344,
+        "decode_wall_ms_per_token": 36.97909996844828,
+        "decode_gpu_ms_per_token": 36.61209487915039,
+        "decode_wall_total_ms": 148.09229999082163,
+        "total_loop_ms": 197.12769996840507,
+        "wall_ms_all": [
+          36.97909996844828,
+          35.495100019034,
+          41.05790000176057,
+          34.56020000157878
+        ],
+        "gpu_ms_all": [
+          36.61209487915039,
+          35.42326354980469,
+          41.01472091674805,
+          34.519615173339844
+        ],
+        "generated": [
+          28759,
+          626,
+          301,
+          884
+        ],
+        "state_chain": [],
+        "first_logit_sha256": null,
+        "vs_baseline_first_logits": {
+          "rel_l2": 0.0,
+          "max_abs": 0.0,
+          "top1_agree": true
+        },
+        "token_agreement": 1.0
+      },
+      "fused_conv_eager": {
+        "prefill_ms": 46.23390000779182,
+        "decode_wall_ms_per_token": 32.42589998990297,
+        "decode_gpu_ms_per_token": 32.37142562866211,
+        "decode_wall_total_ms": 126.05860008625314,
+        "total_loop_ms": 172.29250009404495,
+        "wall_ms_all": [
+          31.10630001174286,
+          32.434500055387616,
+          30.091900029219687,
+          32.42589998990297
+        ],
+        "gpu_ms_all": [
+          30.76812744140625,
+          32.39369583129883,
+          30.048063278198242,
+          32.37142562866211
+        ],
+        "generated": [
+          28759,
+          626,
+          301,
+          884
+        ],
+        "state_chain": [],
+        "first_logit_sha256": null,
+        "vs_baseline_first_logits": {
+          "rel_l2": 0.0,
+          "max_abs": 0.0,
+          "top1_agree": true
+        },
+        "token_agreement": 1.0
+      },
+      "seed": 20263802,
+      "arm_order": [
+        "graph_fused_conv",
+        "fused_eager",
+        "baseline_two_pass",
+        "fused_conv_eager"
+      ]
+    }
+  ],
+  "aggregate": {
+    "decode_tpot_ratio_vs_baseline": {
+      "baseline_two_pass": {
+        "geometric_mean": 1.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_eager": {
+        "geometric_mean": 1.072635240417841,
+        "ci_lower": 1.072635240417841,
+        "ci_upper": 1.072635240417841,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_conv_eager": {
+        "geometric_mean": 1.1404186153649742,
+        "ci_lower": 1.1404186153649742,
+        "ci_upper": 1.1404186153649742,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "graph_fused_conv": {
+        "geometric_mean": 5.7487912646503565,
+        "ci_lower": 5.7487912646503565,
+        "ci_upper": 5.7487912646503565,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      }
+    },
+    "total_loop_ratio_vs_baseline": {
+      "baseline_two_pass": {
+        "geometric_mean": 1.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_eager": {
+        "geometric_mean": 1.0939335443107903,
+        "ci_lower": 1.0939335443107903,
+        "ci_upper": 1.0939335443107903,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_conv_eager": {
+        "geometric_mean": 1.1441455655980612,
+        "ci_lower": 1.1441455655980612,
+        "ci_upper": 1.1441455655980612,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "graph_fused_conv": {
+        "geometric_mean": 2.718882753245291,
+        "ci_lower": 2.718882753245291,
+        "ci_upper": 2.718882753245291,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      }
+    },
+    "cross_arm_top1_agree_step0": true,
+    "total_loop_note": "approximate: prefill_ms is CPU-side unsynchronized; graph capture/restore setup is excluded from the timed decode loop; use decode TPOT as the primary gate metric",
+    "cross_arm_decode_tpot": {
+      "graph_vs_fused_conv": {
+        "geometric_mean": 0.1983753736855038,
+        "ci_lower": 0.1983753736855038,
+        "ci_upper": 0.1983753736855038,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "graph_vs_fused": {
+        "geometric_mean": 0.18658448203077677,
+        "ci_lower": 0.18658448203077677,
+        "ci_upper": 0.18658448203077677,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      },
+      "fused_conv_vs_fused": {
+        "geometric_mean": 0.9405627249205852,
+        "ci_lower": 0.9405627249205852,
+        "ci_upper": 0.9405627249205852,
+        "n_bootstrap": 10000,
+        "n_samples": 1
+      }
+    },
+    "gate_primary_arm": "graph_fused_conv",
+    "gate_primary_ci_lower": 5.7487912646503565,
+    "correctness_gate_graph_vs_eager": true,
+    "gate_supported": true,
+    "system_gate_1_2x": {
+      "arms_with_ci_lower_above_1_2": [
+        "graph_fused_conv"
+      ],
+      "arms_with_ci_upper_below_1_2": [
+        "baseline_two_pass",
+        "fused_eager",
+        "fused_conv_eager"
+      ]
+    }
+  },
+  "elapsed_s": 6.616542816162109,
+  "run_id": "p6_regression_headdim_20261208_152002",
+  "exit_code": 0
+}

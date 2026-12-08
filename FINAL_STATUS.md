@@ -62,3 +62,10 @@ Historical E27 v1/v2 reports remain untouched.
 - [ ] Paper: activate the P6 claim only after sign-off; add P6 section and re-scope `main.tex:197`
 - [ ] Final PDF compile + page count + SHA256
 - [ ] Commit + push E28/P6 (v4 artifact + manifest currently untracked)
+
+
+## E30 / Direction C (exploratory)
+
+- Cross-model: fused conv kernel exact 2.91x at D=256/512; session fused 1.03-1.13x (n=2/6, preliminary); graph replay infeasible in the adapter path (honest negative).
+- INT8 weight-only GEMV: 1.16-1.71x on main GEMV shapes; eager model-level 0.91-0.98x (launch-bound honest negative); under CUDA Graph 1.45x; NLL delta -0.005 on 63 tokens (no quality claim).
+- Evidence: submission/artifacts/E30_DIRECTION_C_EVIDENCE.md; artifacts in results/phase_ii/{p4_fused_conv,p6_cross_model,p7_int8}; manifest e30_run_manifest.json.

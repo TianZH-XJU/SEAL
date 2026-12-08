@@ -1,0 +1,17 @@
+{
+  "schema": "p7_int8_graph_v1",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\original\\model.safetensors",
+  "device": "cuda",
+  "seed": 20264102,
+  "n_iters": 50,
+  "quantized_linears": 97,
+  "graph_bf16_ms": 6.335360050201416,
+  "graph_int8_ms": 4.369120121002197,
+  "graph_speedup_int8": 1.450031098881346,
+  "first_logits_rel_l2": 0.0,
+  "top1_agree": true,
+  "bf16_logits_sha": "eec19bc6af0b3b6dfb97a08782c65f4bb3c3203e789a015d2008b0d689ad08be",
+  "int8_logits_sha": "eec19bc6af0b3b6dfb97a08782c65f4bb3c3203e789a015d2008b0d689ad08be",
+  "bf16_norm": 0.0,
+  "int8_norm": 0.0
+}
