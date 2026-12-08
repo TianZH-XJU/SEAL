@@ -2,7 +2,7 @@
 
 **日期**: 2026-12-09  
 **基准**: `TianZH-XJU/SEAL` main / `v1.9` at `ba7ef977…`  
-**状态**: 只写计划，不跑 GPU；不改 v1.9。
+**状态**: GDN-340M WP0–WP5 已完成（v6，五角色 SIGN）；WP6 全矩阵与 Kestrel WP7 进行中；未改 v1.9 论文。
 
 ---
 

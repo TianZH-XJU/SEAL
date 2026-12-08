@@ -53,3 +53,19 @@ No numeric or artifact change; v6 remains a gate **candidate** pending five-role
 **Exact fix**: replace “Graph capture executes one additional forward inside capture” with **“Graph capture records one additional forward inside the graph capture”**, and “that step” with **“that recorded step.”** No rerun; no numeric/artifact change.
 
 **Verdict: DOC FIX (one-word wording correction) — NP sign after this edit.**
+
+---
+
+## 6. Final recheck at `c28ca11` — NP SIGN
+
+**Pin**: `c28ca11` (“E32: capture records (does not execute) the extra forward”). The only substantive change from `0898e15` is `E32:44`; Kestrel draft, E33, the three index files, manifest v4, gate v6, and both `main.tex` copies are unchanged.
+
+**Verified**:
+
+- `E32:44` now reads: “Graph capture **records** one additional forward inside the graph capture; the canonical cache is reloaded before the timed loop, so that **recorded** step is not part of the 6 warmup decodes and cannot affect timed state.” This matches CA v6 and the 6-warmup parity claim.
+- Manifest still **29/29** verifies at HEAD (16 quarantine, 12 superseded); gate v6 still `SYSTEM_GATE_SUPPORTED` with **2.621× [2.594, 2.650]**, median **2.605× [2.564, 2.641]**, full-state 5/5.
+- No `results/`, checkpoint, manifest, or `main.tex` change from `6d40ee3`; no Phase III claim in `paper/main.tex` or `submission/paper/main.tex`.
+
+**Verdict: SIGN (NP, planning/status) at `c28ca11`.**
+
+This signs status/roadmap consistency only. With CA, EA, DA, and RM v6 signs already in the record, this completes the five-role chain for the **v6 gate candidate**; it is not a paper or Kestrel authorization. WP6 full L=512/1024 and Kestrel WP7 preconditions remain as recorded in E33 and the Kestrel draft.

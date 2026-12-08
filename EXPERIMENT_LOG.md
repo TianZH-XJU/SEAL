@@ -492,7 +492,7 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 ## E33 - Phase III GDN-340M Full-Pipeline Runtime (2026-12-09)
 
-**Status**: WP0-WP5 v6 gate candidate `SYSTEM_GATE_SUPPORTED`; WP6 exploratory; five-role review in progress. v1-v5 artifacts quarantined. Branch `phase-iii-gdn340m`.
+**Status**: WP0-WP5 v6 gate candidate `SYSTEM_GATE_SUPPORTED`; five-role SIGN (CA/EA/DA/RM/NP); WP6 exploratory; v1-v5 artifacts quarantined. Branch `phase-iii-gdn340m`.
 
 **Checkpoint**: GDN-340M `57845cde...e41551`, H=4/D=256/E=1/C=3072/24 layers/conv4, real checkpoint.
 

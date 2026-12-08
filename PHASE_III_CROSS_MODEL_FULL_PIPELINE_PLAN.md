@@ -1,6 +1,6 @@
 # Phase III — Cross-Model Full-Pipeline Runtime Validation
 
-**Status**: planning only; no GPU experiment launched in this document  
+**Status**: WP0–WP5 GDN-340M complete (v6, five-role SIGN); WP6 full matrix and Kestrel WP7 pending.  
 **Baseline**: `TianZH-XJU/SEAL` main / `v1.9` at `ba7ef977240872fb49882d55ab48106b2dae6850`  
 **Scope**: real-checkpoint D=256 runtime port and four-arm full-pipeline comparison, starting with GDN-340M, then Kestrel.  
 **Non-goal**: making the E4 number larger, or claiming cross-model generality before a real checkpoint passes the same protocol.
