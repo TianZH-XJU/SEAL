@@ -612,3 +612,17 @@ The two HIGH document blockers are fixed: E30 now cites the self-describing NLL 
 **SIGN (CA).** The E30 evidence is now internally consistent: the v4 GEMV table is the honest operator result (only lm_head is a stable sizable gain at 1.75x; other shapes 0.75-1.22x and run-sensitive), the v4 NLL is a self-describing 1024-token paired check with tokenizer SHA and per-token deltas, the cross-model paired analysis is committed and reproducible, the provenance/manifest are current, and the Direction C stop is correctly enforced at the pre-registered 1e-3 logit-drift gate. The remaining notes are provenance/metadata hygiene, not claim or numeric defects. This is a CA sign for the exploratory, stopped-direction record only; the paper-level claim boundary in E30 §3 and §4 remains binding.
 
 *Final CA sign appended; no source or artifact was modified.*
+
+---
+
+# POST-SIGN ADDENDUM — `628264f`
+
+**CA SIGN remains valid at `628264f`.**
+
+- **Manifest entry 22 acknowledged.** `p6_regression_headdim_20261208_152002.json` is `status: exploratory_control_n1_not_cited`. It was added after the CA/EA/RM signs as a 1-seed/4-token control, is not cited in `E30_DIRECTION_C_EVIDENCE.md`, `FINAL_STATUS.md`, or `EXPERIMENT_LOG.md` (verified by search), and does not enter any E30 claim. `e30_provenance.json` v5 `manifest_notes` records it; manifest **22/22** hashes and byte counts verify. Its n=1 `gate_supported`/CI is degenerate, which is exactly why the `not_cited` status is correct.
+- **Post-sign copyedits are disclosure-only.** E30 header says CA/EA/DA/RM/NP all SIGN; E30 §1.2/line 86, `FINAL_STATUS:69`, and `EXPERIMENT_LOG:498` add the n=6 t-CI caveat (340M t-CI lower **1.006**, borderline; Kestrel non-significant); E30:87 and `FINAL_STATUS:70` give the GEMV **median 0.75-1.22x** with observed run range **0.67-1.62**; provenance v5 adds cross-model checkpoint SHAs `gdn340m 57845cde…` / `kestrel 9a4ef958…`.
+- **No numeric changes.** lm_head **1.75x [1.71,1.88]**; NLL **+0.00068 [−0.00293,+0.00420]**; session **1.079x / 1.039x** (with the new t-CI caveat); stop **0.00556 > 1e-3**. The copyedits tighten disclosure, not the numbers.
+
+**SIGN (CA) remains valid at `628264f`** for the exploratory, stopped-direction E30 record only; no model-level INT8, quality-preserving, or cross-model graph claim is authorized. Entry 22 is acknowledged as an uncited post-sign control and does not alter the signed claim set.
+
+*Post-sign addendum appended; no source or artifact was modified.*

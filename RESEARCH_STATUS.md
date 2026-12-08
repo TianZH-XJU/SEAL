@@ -328,10 +328,28 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 | P3 Launch-Overhead | DONE (idle rerun) | p3_tpot_20261207_222007.json, 5.395x [5.313, 5.482], 50/50 exact |
 | P4 Small-Kernel Fusion | KERNEL DONE; n=50 pending | 18/18, 2.93x kernel, 1-seed smoke 1.088x |
 | P5 Three-way | DONE (v4/v5) | 1.035x/1.114x (v4), 1.044x/1.115x (v5); conv 1.068x |
-| P6 End-to-End | v4 CONFIRMATORY COMPLETE; five-role pending | p6_full_v4_20261208_081043.json, 4.838x [4.647, 5.024], gate SYSTEM_GATE_SUPPORTED, correctness 50/50 |
+| P6 End-to-End | v4 CONFIRMATORY COMPLETE; five-role SIGN | p6_full_v4_20261208_081043.json, 4.838x [4.647, 5.024], gate SYSTEM_GATE_SUPPORTED, correctness 50/50 |
 
 **P6 details**: authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; seeds 20263702-51; graph vs fused-conv 4.5105x [4.3434, 4.6743]; v1/v2/v3 exploratory only; gate derivation `p6_gate_derivation_v4b_20261208_082040.json`; manifest `e28_run_manifest.json` n=19.
 
 **Open**: none for P6; five-role signatures complete (DA/EA/RM/NP/CA SIGN), erratum applied, v4/manifest committed, paper claim activated.
 
 **Boundary**: Phase I operator 1.809x and model 1.026-1.033x remain paired; P6 ratio is not composed with them.
+
+
+## 17. E30 status (2026-12-08, exploratory closure)
+
+**Scope**: exploratory cross-model checks and INT8 weight-only Direction C. Five-role SIGN (CA/EA/DA/RM/NP); no paper claim.
+
+| Check | Result |
+|---|---|
+| Fused conv kernel, synthetic C=3072/D=256 | 2.91x, rel-L2 0 |
+| Adapter session fused vs two-pass, n=6 | GDN-340M 1.079x [1.028, 1.130] (t-CI lower 1.006, borderline); Kestrel 1.039x [0.990, 1.077] (not significant) |
+| Graph capture on adapter path | not implemented (unpinned token tensor; state rebind needs arena port) |
+| INT8 GEMV, block_n=16, 3 reps | lm_head 1.75x [1.71, 1.88]; others median 0.75-1.22x (run range 0.67-1.62) |
+| Corrected NLL, 1024 tokens | +0.00068 nats [-0.00293, +0.00420] (supporting only) |
+| Pre-registered logit-drift gate | 0.00556 > 1e-3 -> **Direction C STOPPED** (`PHASE_II_PLAN.md:76`) |
+
+**Evidence**: `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`; `results/manifests/e30_run_manifest.json` (22/22 hashes) + `e30_provenance.json` v5; reviews `{ca,ea,da,rm,np}_direction_c_20261208.md`.
+
+**Boundary**: Direction C is closed as an honest negative; the arena port is deferred/not authorized. No model-level INT8, quality-preserving, cross-model graph, or 1.45x x 4.84x composition claim.

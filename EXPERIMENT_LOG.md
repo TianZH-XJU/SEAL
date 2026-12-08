@@ -481,7 +481,7 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 - v4 confirmatory: graph vs fused-conv state chain, generated tokens, and first-logit SHA identical 50/50; baseline token-exact 50/50 (min 1.0), 9/50 nonzero logit rel-L2 (max 0.0131), first-step top-1 50/50 (descriptive only, not gated).
 - The 5-seed `p6_state_evidence_*.json` artifact (17-entry chain) predates v4; v4 carries 17-entry per-arm state chains for all 50 seeds.
 
-**Gate derivation**: `p6_gate_derivation_v4_20261208_081552.json` — numeric CI lower 4.6468 > 1.2; runtime isolation CI lower 4.3434 > 1.2; correctness gate 50/50; verdict `SYSTEM_GATE_SUPPORTED`. The authorization and the correctness-gate adjudication are still pending five-role signatures.
+**Gate derivation**: `p6_gate_derivation_v4_20261208_081552.json` — numeric CI lower 4.6468 > 1.2; runtime isolation CI lower 4.3434 > 1.2; correctness gate 50/50; verdict `SYSTEM_GATE_SUPPORTED`. The authorization and the correctness-gate adjudication are signed by all five roles (DA/EA/RM/NP/CA).
 
 **Governance note**: the authorization was frozen at 2026-12-08T00:10:33Z (before v4); its §5 seed line was corrected in place at 08:18:34 local, after v4 completed. The freeze statement already named 20263702-51, so the pre-registered seed range is unchanged. Erratum 1 is recorded in the authorization §9 with the post-edit SHA256 sidecar; no metric, arm, gate, or seed rule changed.
 
@@ -491,7 +491,7 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 
 ## E30 - Cross-Model Checks and Direction C (INT8 Weight-Only) (2026-12-08)
 
-**Status**: EXPLORATORY; Direction C STOPPED at the pre-registered logit-drift gate (`PHASE_II_PLAN.md:76`).
+**Status**: EXPLORATORY; five-role SIGN (CA/EA/DA/RM/NP); Direction C STOPPED at the pre-registered logit-drift gate (`PHASE_II_PLAN.md:76`).
 
 **Cross-model**:
 - Fused short-conv kernel exact at C=3136/D=128 (3.13x), C=3072/D=256 (2.91x), and a synthetic C=6144/D=512 width (2.91x). The 1.3B conv width is C=3072, not 6144.
