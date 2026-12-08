@@ -33,3 +33,23 @@ Reason: v6's gate fix over v5 is the fail-closed full-state count; Kestrel must 
 ## 4. Scope
 
 No numeric or artifact change; v6 remains a gate **candidate** pending five-role review. This is not a technical gate sign. Apply the four text edits and NP can sign the status without re-auditing the numbers.
+
+---
+
+## 5. Recheck at `0898e15` — one residual wording fix; SIGN withheld
+
+**Pin**: `0898e15` (doc-only commits from `6d40ee3`; no `results/`, checkpoint, manifest, or `main.tex` change).
+
+**Verified**:
+
+- `PHASE_III_KESTREL_PROTOCOL_DRAFT.md`: gate now **v6** (`:26`); condition 3 has `n_seeds=5, n_pass=5, all_pass=true` (`:32`); WP7 precondition includes both the v6 five-role sign and a new Phase III red-line amendment (`:19`); freeze checklist v6 (`:50`).
+- `EXPERIMENT_LOG.md`: WP5 v6 says **gate candidate** `SYSTEM_GATE_SUPPORTED` (`:503`); WP6 is scoped to **single-seed L=128/N-grid**, full L=512/1024 pending (`:505`); boundary records the same next steps (`:509`).
+- `E32`: paper-claim boundary now includes the red-line amendment (`:105`); upper-median TPOT disclosure is present and matches the code (`:52`); capture disclosure present but see residual below.
+- Indexing: `submission/README.md:117`, `paper/ARTIFACT_DECLARATION.md:170`, and `submission/artifacts/TRACEABILITY_REPORT.md:178` all mark Phase III as **not in paper yet**; no Phase III number in `paper/main.tex` or `submission/paper/main.tex`.
+- Manifest still **29/29** verifies at HEAD (16 quarantine, 12 superseded); gate v6 still `SYSTEM_GATE_SUPPORTED` (health/correctness/full-state true); v6 numbers unchanged.
+
+**Residual (LOW, wording/fairness disclosure)** — `E32:44` says “Graph capture **executes** one additional forward inside capture.” CA v6 (`reviews/ca_phase_iii_wp5_v6_20261209.md:12`) says the capture at `p8_gdn340m_four_arm.py:74-75` **records** the forward and does not execute it; the three warmups at `:69-70` are the executed ones. As written, E32 implies 7 executed decodes for the graph arm versus 6 for eager, contradicting the 6-warmup parity claim.
+
+**Exact fix**: replace “Graph capture executes one additional forward inside capture” with **“Graph capture records one additional forward inside the graph capture”**, and “that step” with **“that recorded step.”** No rerun; no numeric/artifact change.
+
+**Verdict: DOC FIX (one-word wording correction) — NP sign after this edit.**

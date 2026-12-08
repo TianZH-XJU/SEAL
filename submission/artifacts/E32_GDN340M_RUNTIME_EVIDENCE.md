@@ -41,7 +41,7 @@ P6 v5 proved the runtime design on E4 (D=128). E32 ports the same four-arm desig
 
 ## 4. WP5 v6: 50-seed confirmatory (quiet run)
 
-Seeds `20266802–20266851`; aligned 127 prefill + 128th prompt token first decode + 16 decode steps; **6 pre-timed decode steps per arm** (3 base + 3 capture/extra warmup); **static token buffer for every arm**; randomized arm order; canonical cache reload. Graph capture executes one additional forward inside capture; the canonical cache is reloaded before the timed loop, so that step is not part of the 6 warmup decodes and cannot affect timed state. The run had no concurrent GPU jobs or heavy audit I/O.
+Seeds `20266802–20266851`; aligned 127 prefill + 128th prompt token first decode + 16 decode steps; **6 pre-timed decode steps per arm** (3 base + 3 capture/extra warmup); **static token buffer for every arm**; randomized arm order; canonical cache reload. Graph capture records one additional forward inside the graph capture; the canonical cache is reloaded before the timed loop, so that recorded step is not part of the 6 warmup decodes and cannot affect timed state. The run had no concurrent GPU jobs or heavy audit I/O.
 
 | Arm / contrast | Speedup vs baseline | 95% CI |
 |---|---|---|

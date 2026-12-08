@@ -4,7 +4,7 @@
 **Scope**: v6 protocol freeze, confirmatory/full-state/gate, manifest v4, E32/E33.
 **Read-only**: no source, artifact, manifest, or signed report modified; no GPU run; only this report written.
 
-**Verdict: SIGN (RM).** The v6 gate candidate at `6d40ee3` is pre-registered, frozen before the run, fail-closed, and red-line-clean in its stated scope. This signs the **candidate/measurement only**: CA/EA/DA/NP v6 signatures are not in the committed record at this HEAD, and a Phase III paper red-line amendment remains pending (E28 currently scopes the paper runtime gate to the E4 383M checkpoint).
+**Verdict: SIGN (RM).** The v6 gate candidate at `6d40ee3` is pre-registered, frozen before the run, fail-closed on the pre-registered fields, and red-line-clean in its stated scope. This signs the **candidate/measurement only**: CA/EA/DA/NP v6 signatures are not in the committed record at `6d40ee3`, and a Phase III paper red-line amendment remains pending (E28 currently scopes the paper runtime gate to the E4 383M checkpoint).
 
 ## Five Checks
 
@@ -27,14 +27,14 @@
 ## Low Notes (Non-Blocking)
 
 - The gate artifact does not record its own script SHA; the sidecar and manifest v4 do (`00ded177…`). Add it at the next schema change.
-- `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md` is not indexed in `submission/README.md`, `ARTIFACT_DECLARATION.md`, or `TRACEABILITY_REPORT.md`; close before any paper/submission use.
-- E33 line 503 repeats `SYSTEM_GATE_SUPPORTED` without the word “candidate”; the status line 495 and E32 qualify it. Wording only.
+- At the audited `6d40ee3`, `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md` was not indexed in `submission/README.md`, `ARTIFACT_DECLARATION.md`, or `TRACEABILITY_REPORT.md`; concurrent `0898e15` adds those indexes, closing this note (not re-audited here).
+- At the audited `6d40ee3`, E33 line 503 repeated `SYSTEM_GATE_SUPPORTED` without the word “candidate”; concurrent `0898e15` adds “gate candidate”, closing this note (not re-audited here).
 - The gate reads the precomputed `correctness_gate`/`full_state` summary rather than recomputing per-seed; the raw artifacts were independently recomputed here, so this is a robustness note, not a data defect.
 - Quiet-run evidence is timestamp/timing-based; there is no separate GPU telemetry/monitor artifact.
-- `PHASE_III_KESTREL_PROTOCOL_DRAFT.md:24` still says the gate is “identical to GDN-340M v5”; the current gate is v6. The draft is unfrozen and unrun; update before any Kestrel freeze.
+- At the audited `6d40ee3`, `PHASE_III_KESTREL_PROTOCOL_DRAFT.md:24` said the gate was “identical to GDN-340M v5”; concurrent `9c75778` updates it to v6, closing this note (not re-audited here).
 
 ## Sign-Off
 
-**RM SIGN** for the v6 **gate candidate** at `6d40ee3`. No HIGH/MEDIUM red-line or pre-registration defect. This is not a paper authorization and not a five-role closure: CA/EA/DA/NP v6 signs are still required; any paper integration needs a Phase III red-line amendment (red lines #1/#8 currently admit only the E28/E29 Phase II numbers, and E28 names E4 383M); and the no-composition, no-Kestrel, and Direction-C-stopped boundaries remain in force.
+**RM SIGN** for the v6 **gate candidate** at `6d40ee3`. No HIGH/MEDIUM red-line or pre-registration defect. This is not a paper authorization and not a five-role closure: CA/EA/DA/NP v6 signatures are not in the committed record at `6d40ee3`; any paper integration needs a Phase III red-line amendment (red line #8 admits no new numbers beyond T6–T9/E28–E29, and E28 scopes the runtime gate to E4 383M); and the no-composition, no-Kestrel, and Direction-C-stopped boundaries remain in force.
 
-*Worktree note: concurrent CA/DA/NP v6 reports and an E32 text edit appeared during/after this audit; this sign is pinned to committed HEAD `6d40ee3`, and those concurrent edits are outside this verdict.*
+*Worktree note: concurrent CA/DA/NP v6 reports and E32/E33 text edits appeared during/after this audit, and HEAD advanced to `0898e15`; this sign is pinned to the audited commit `6d40ee3`, and those concurrent edits are outside this verdict.*
