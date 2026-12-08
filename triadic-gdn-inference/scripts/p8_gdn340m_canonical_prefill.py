@@ -28,8 +28,14 @@ for p in (ROOT / "triadic-gdn-inference" / "src" / "models",
         __import__("sys").path.insert(0, str(p))
 
 from gdn340m_adapter import load_gdn340m, GDN340MSession, _attn_decode  # noqa: E402
+from gdn340m_arena import GDN340MArenaSession  # noqa: E402
 
-ARMS = ("two_pass", "fused", "reference")
+ARMS = {
+    "baseline_two_pass": ("two_pass", False),
+    "fused_eager": ("fused", False),
+    "fused_conv_eager": ("fused", True),
+    "graph_fused_conv": ("fused", True),
+}
 
 
 def sha_tensor(t: torch.Tensor) -> str:
@@ -155,13 +161,18 @@ def main() -> int:
     )
 
     arm_states = {}
-    for arm in ARMS:
-        sess = GDN340MSession(gpt, device=args.device, decode_mode=arm)
-        sess._cache = copy.deepcopy(cache1)
-        sess._prefill_impl = "canonical_reference_fp32"
+    for arm, (mode, fused_conv) in ARMS.items():
+        sess = GDN340MArenaSession(gpt, device=args.device, decode_mode=mode,
+                                   use_fused_conv=fused_conv)
+        sess.load_cache(cache1)
+        arm_cache = [{"S": sess.arena.get_layer(i).S,
+                      "hist": sess.arena.get_layer(i).conv_hist}
+                     for i in range(len(gpt.transformer.h))]
         arm_states[arm] = {
-            "combined_state_sha256": combined_state_sha(sess._cache),
-            "layer_hashes": state_hashes(sess._cache),
+            "mode": mode,
+            "use_fused_conv": fused_conv,
+            "combined_state_sha256": combined_state_sha(arm_cache),
+            "layer_hashes": state_hashes(arm_cache),
         }
     arm_match = all(v["combined_state_sha256"] == state_sha1 for v in arm_states.values())
 

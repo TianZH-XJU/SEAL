@@ -1,0 +1,77 @@
+{
+  "schema": "phase_iii_gdn340m_wp01_manifest_v2",
+  "created_utc": "2026-12-08T17:46:20.285193+00:00",
+  "n_entries": 10,
+  "entries": [
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_geometry_20261209_012936.json",
+      "sha256": "468e4ba9f4b959ff51af944a1accbc752d9b00c3d1c6b207d71f88311baed12d",
+      "bytes": 227732,
+      "status": "current",
+      "kind": "wp0_geometry"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_canonical_prefill_20261209_014428.json",
+      "sha256": "3803464507f566d826095aa855e6c211ed0b44eefd35c63d448426af89025b8f",
+      "bytes": 64032,
+      "status": "current",
+      "kind": "wp1_canonical_prefill"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_oracle_parity_20261209_014502.json",
+      "sha256": "3fb4e83b9dc57eba2184c93e0c458f68ce10d5779a33187b4d23d4d7afae79d9",
+      "bytes": 2760,
+      "status": "current",
+      "kind": "wp1_oracle_parity"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_pytest.log",
+      "sha256": "6c7fed4c61c0c772bad2c216725dfaa6d6e0cdcda68105ffd86981a722e3cda5",
+      "bytes": 204,
+      "status": "current",
+      "kind": "wp0_pytest"
+    },
+    {
+      "path": "PHASE_III_GDN340M_PROTOCOL.md",
+      "sha256": "3e974a92ad44e14a108b99640420b765fc6d736886903020fa122786647c5a8d",
+      "bytes": 3730,
+      "status": "current",
+      "kind": "protocol"
+    },
+    {
+      "path": "PHASE_III_GDN340M_PROTOCOL.md.sha256",
+      "sha256": "7fd093ba4f6aaba358a75f4d500cc5bb049a22d8de5354290c78bc6eac5f1dcf",
+      "bytes": 212,
+      "status": "current",
+      "kind": "protocol_freeze"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_wp0_geometry.py",
+      "sha256": "beb16d3f8f50060ba0c48c61f310c9909e91ca32c0d5659ecb8578a8d143110d",
+      "bytes": 4010,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_canonical_prefill.py",
+      "sha256": "bdec8f5248759e1750d78c8d8b9d66fcff5e87aae9827ed18977aa1820d32078",
+      "bytes": 9172,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_oracle_parity.py",
+      "sha256": "c557e6454f04aa35ebeb91948201d5ec28aaface5f30a31d0daf8335c0ea8bb0",
+      "bytes": 3753,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/phase_iii_gdn340m_wp01_provenance_v2.json",
+      "sha256": "26237bc8fb06ca131ed4030c4825d21f4bac1fd49bc247fba30c5977912fd1df",
+      "bytes": 2211,
+      "status": "current",
+      "kind": "provenance"
+    }
+  ]
+}

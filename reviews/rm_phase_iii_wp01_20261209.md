@@ -35,7 +35,7 @@
 
 | # | Check | Result | Basis |
 |---|---|---|---|
-| 1 | Stays within Phase III plan: no 50-seed timing, no cross-model claim, no paper change, no v1.9 artifact modification | **PASS** | One 128-token prefill, seed `20265001`; no decode timing; `git diff v1.9^{} HEAD` = 10 adds, 0 modifications; 28/28 golden hashes match; no `paper/` or `submission/` path in diff |
+| 1 | Stays within Phase III plan: no 50-seed timing, no cross-model claim, no paper change, no v1.9 artifact modification | **PASS** | One 128-token prefill, seed `20265001`; no decode timing; `git diff v1.9^{} HEAD` = 10 adds, 0 modifications; 28/28 golden tensor hashes match; no `paper/` or `submission/` path in diff |
 | 2 | Canonical prefill is a fairness fix, not a performance claim; prefill timing excluded from decode TPOT | **PASS with caveat** | Protocol `:29-42`; plan `:102-113, 168`; artifact `canonical_prefill.elapsed_s=9.6338`, no TPOT/decode timing. Caveat: the 9.63 s is an unlabeled stepwise-FP32 prefill wall time in JSON and must never be compared to chunk prefill or used in TPOT |
 | 3 | GDN-340M is a real checkpoint; no synthetic width substitution | **PASS** | Independent safetensors header: 459 tensors, 24 layers, `model.embeddings.weight (32000,1024)`, `lm_head.weight (32000,1024)`, `layers.0.attn.q_proj.weight (1024,1024)`, `layers.0.attn.k_conv1d.weight (1024,1,4)`, `layers.0.mlp.gate_proj.weight (2816,1024)`, `layers.23.attn.o_norm.weight (256,)`; `load_gdn340m` hard-fails on missing/unexpected keys (`gdn340m_adapter.py:528-555`) |
 | 4 | D=256 SMEM limitation disclosed; stepwise reference prefill is a legitimate first path, not a hidden optimization | **PASS** | Protocol `:29`; plan `:93-100` (Path A recommended); plain doc `:58, 103`; adapter comment `:725-731`; prior measured failure `results/end_to_end/phase1_profile_g1.log:15` (`Required 132612 > 101376`). Canonical path uses official FLA `naive_recurrent_triadic_gdn` in FP32 (`gdn340m_adapter.py:686-690`), not a custom fast path |
@@ -58,7 +58,7 @@
 
 **What the artifact actually contains**
 
-- `:644-2028` has exactly three keys: `two_pass` (`:645`), `fused` (`:1106`), `reference` (`:1567`). There is no `graph`, `fused_conv`, `A2`, or `A3` entry.
+- `:644-2028` has exactly three keys: `two_pass` (`:645`), `fused` (`:1106`), `reference` (`:1567`). There is no `graph`, `fused_conv`, `A2`, or `A3` entry. Counting the canonical cache itself as a fourth state does not satisfy the protocol: it is the source, not an independent session/arena.
 - `scripts/p8_gdn340m_canonical_prefill.py:32` `ARMS = ("two_pass", "fused", "reference")`; the loop at `:157-166` creates one `GDN340MSession` per entry and deep-copies the same cache.
 - The `reference` entry is a session with `decode_mode="reference"` (the adapter’s naive recurrence), **not** the official FLA oracle (`FLAReferenceSession`, `gdn340m_adapter.py:975-994`) and **not** arm A3.
 
@@ -97,7 +97,7 @@
 
 **Fix (C2)**
 
-- Run one prompt (plan target: 1–3; X1 uses 3) comparing canonical vs `FLAReferenceSession` / official FLA `fused_recurrent` (`gdn340m_adapter.py:975-994`): full logits `[1,L,32000]`, all 24 S `[1,4,256,256]`, all 24 conv_hist; pre-register rel-L2/max-abs tolerance before the run; record per-layer and aggregate results in a new artifact and manifest entry.
+- Run one prompt (plan target: 1–3; X1 uses 3) comparing canonical vs `FLAReferenceSession` / official FLA `fused_recurrent` (`gdn340m_adapter.py:975-994`): full logits `[1,L,32000]`, all 24 S `[1,4,256,256]`, all 24 conv_hist; pre-register rel-L2/max-abs tolerance before the run; record per-layer and aggregate results in a new artifact and manifest entry. The disclosed CPU official shim is acceptable if the GPU official path cannot run at D=256; label it.
 - Add a fresh-process determinism check, or relabel the current result “same-process repeat” and add a cross-process check.
 - Do not label WP1 “PASS” in status docs until C2 is closed.
 
@@ -127,7 +127,8 @@
 - `environment.git_head` / provenance `git_head` is `c35ec74` (parent), not `cc309e7`; the scripts are identified only by manifest SHA. This is expected for a pre-commit run but should be labeled “uncommitted code” rather than a git head alone.
 - WP0 JSON was generated 17:29:44Z, **after** WP1 17:28:54Z, although the protocol lists WP0 before WP1. WP1 independently re-derives and asserts geometry (`p8_gdn340m_canonical_prefill.py:127-136`), so this is a documentation inconsistency, not a gate failure.
 - Neither artifact records `argv`/exact command; the manifest records paths and hashes but not the invocation.
-- **Fix (C5)**: add `started_utc`, `argv`, and a `code_state` field (`uncommitted` + script SHAs) to future run artifacts; align run_id and filename.
+- `build_phase_iii_wp01_manifest.py:11` hardcodes `ROOT = Path(r"D:\experiment-tzh")`, and `latest()` (`:20-24`) selects by filename sort, not by an explicit run ID; rebuilding after a new run silently changes which artifact the manifest describes. The builder’s own SHA is not in the manifest.
+- **Fix (C5)**: add `started_utc`, `argv`, and a `code_state` field (`uncommitted` + script SHAs) to future run artifacts; align run_id and filename; take explicit run paths in the manifest builder and record the builder SHA.
 
 ---
 
@@ -181,14 +182,14 @@
 
 | ID | Condition | Closes |
 |---|---|---|
-| **C1** | Add the fourth (graph/A3, and explicitly A2) arm initialization check in a new artifact, **or** amend protocol §3.5/§3.6 with a written rationale and add a correction note to the commit/status record; stop using “four arm” until done. | F1 |
+| **C1** | Add the missing A2 (fused+conv) and A3 (graph) arm initialization checks in a new artifact (at minimum a named graph/A3 entry), **or** amend protocol §3.5/§3.6 with a written rationale that A2/A3 share the fused initial state and are initialized in WP2, plus a correction note to the commit/status record; stop using “four arm” until done. | F1 |
 | **C2** | Run oracle parity on 1–3 prompts against `FLAReferenceSession`/official FLA: full logits, 24 S, 24 conv_hist; pre-register rel-L2/max-abs tolerance before the run; new artifact + manifest entry; add fresh-process determinism or relabel. Do not start WP4/WP5 timing before this. | F2 |
 | **C3** | Record WP0 CPU/meta pytest execution (command, log path, exit code) in the manifest or a WP0 sidecar. | F3 |
 | **C4** | Add a protocol SHA256 freeze sidecar with UTC timestamp and parent commit; commit it before the run for future WPs. For this run, record mtime + manifest as the evidence trail. | F4 |
 | **C5** | Provenance/code hygiene: `started_utc` + `argv` + `code_state`; align run_id/filename; factor/deduplicate the canonical prefill and add a unit test; add SMEM reason and disambiguate `reference` vs `oracle`. | F5, F6 |
 | **C6** | Add the v5 49/50 baseline caveat to the plain-language summary; update `reviews/PHASE_III_CROSS_MODEL_BLOCKERS.md` (or the existing `P6_CROSS_MODEL_RUNTIME_BLOCKERS_20261208.md`) with WP0/WP1 outcomes. | F7, plan deliverable |
 
-**Upgrade rule**: C1–C4 closed, C5/C6 same-pass → **SIGN** for WP0/WP1 as a fairness/setup stage, with WP1 still explicitly “parity-pending” until C2. If any status/paper text repeats “four arm” or “validated prefill” without C1/C2, or if WP4/WP5 timing starts before C2, the verdict is **WITHHOLD**.
+**Upgrade rule**: C1–C4 closed (C2 includes oracle parity), C5/C6 same-pass → **SIGN** for WP0/WP1 as a fairness/setup stage. A narrower sign covering only the fairness fix before parity is possible only if WP1 is explicitly labeled “parity-pending”; it is not a full WP1 closure. If any status/paper text repeats “four arm” or “validated prefill” without C1/C2, or if WP4/WP5 timing starts before C2, the verdict is **WITHHOLD**.
 
 ---
 
@@ -203,7 +204,7 @@
 
 ## 8. Overall
 
-The six red-line/topic-drift checks pass: the work is confined to WP0/WP1, uses the real 1.598 GB GDN-340M checkpoint (SHA independently verified; 459 tensors, 24 layers, D=256), discloses the 132,612 B > 101,376 B SM86 limit, uses the official FLA naive recurrence in FP32 as a legitimate first-path canonical prefill, excludes prefill from decode TPOT, makes no performance/cross-model/system-gate claim, and modifies neither the paper nor any v1.9 artifact (28/28 golden hashes match).
+The six red-line/topic-drift checks pass: the work is confined to WP0/WP1, uses the real 1.598 GB GDN-340M checkpoint (SHA independently verified; 459 tensors, 24 layers, D=256), discloses the 132,612 B > 101,376 B SM86 limit, uses the official FLA naive recurrence in FP32 as a legitimate first-path canonical prefill, excludes prefill from decode TPOT, makes no performance/cross-model/system-gate claim, and modifies neither the paper nor any v1.9 artifact (28/28 golden tensor hashes match).
 
 I nevertheless sign **CONDITIONALLY** because WP1’s own gate is not met as written: the artifact initializes **three** sessions, not the four named arms, while the commit claims “four arm initial states identical”; and the plan/plain-language requirement to compare the canonical prefill against the official FLA oracle (with pre-registered tolerances) was removed from the protocol gate and never executed. Those are fixable without a new scientific direction: a ~22 s fourth-arm re-run and one oracle-parity prompt (plus a tolerance pre-registration) would close the substantive gaps; the remaining items are provenance/test-log hygiene.
 

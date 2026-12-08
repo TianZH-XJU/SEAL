@@ -68,7 +68,8 @@ Create four independent sessions/arenas from the **same canonical final cache** 
 
 - Geometry/mapping assertions pass.
 - Canonical prefill is deterministic across two independent runs (logits and state SHA equal).
-- Four arm initial state hashes are identical.
+- Four named arms (`baseline_two_pass`, `fused_eager`, `fused_conv_eager`, `graph_fused_conv`) initial state hashes are identical.
+- Official FLA reference parity on a 32-token prompt: max positional logits rel-L2 <= 1e-2 and top-1 agreement 100%.
 - Full logits and all 24 layer states are finite.
 - Artifact records checkpoint SHA, prompt, implementation, hashes, timing, peak memory.
 
@@ -78,6 +79,7 @@ If any arm starts from a different state, WP1 fails; do not run WP2/WP3 timing.
 
 - `results/phase_iii/gdn340m_wp0_geometry_<run>.json`
 - `results/phase_iii/gdn340m_canonical_prefill_<run>.json`
+- `results/phase_iii/gdn340m_oracle_parity_<run>.json`
 - `results/manifests/phase_iii_gdn340m_wp01_manifest.json`
 - provenance sidecar.
 
