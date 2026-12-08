@@ -1,4 +1,4 @@
-# E32 — GDN-340M Full-Pipeline Runtime Evidence (Phase III)
+﻿# E32 — GDN-340M Full-Pipeline Runtime Evidence (Phase III)
 
 **Date**: 2026-12-09  
 **Status**: WP5 v4 gate candidate; five-role review pending; v2/v3 quarantined.
@@ -78,7 +78,7 @@ Correctness: graph vs fused_conv_eager tokens, state-digest chain, first-logit S
 - `gdn340m_isolation_20261209_020949.json`
 - `gdn340m_canonical_prefill_20261209_014428.json`
 - `gdn340m_oracle_parity_state_20261209_021055.json`
-- `phase_iii_gdn340m_manifest_v3.json` (27 entries, canonical LF; 10 quarantined v1/v2/v3/pilot artifacts)
+- `phase_iii_gdn340m_manifest_v3.json` (27 entries, canonical LF; 11 quarantined v1/v2/v3/pilot/non-b-gate artifacts)
 - `phase_iii_gdn340m_manifest_v3_provenance.json`
 
 ## 7. Quarantine
