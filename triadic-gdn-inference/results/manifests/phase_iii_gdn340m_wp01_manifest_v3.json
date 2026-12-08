@@ -1,24 +1,24 @@
 {
   "schema": "phase_iii_gdn340m_wp01_manifest_v3",
   "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 is CRLF where different",
-  "created_utc": "2026-12-08T18:12:59.957724+00:00",
+  "created_utc": "2026-12-08T18:37:58.693886+00:00",
   "n_entries": 10,
   "entries": [
     {
-      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_geometry_20261209_012936.json",
-      "sha256": "7a354a1cffbe6e6cd378c4b1dd1d5f91587c0a535456a5bced4166b347fc8a0d",
-      "bytes": 227732,
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_geometry_v2_20261209_023628.json",
+      "sha256": "74e5badaf0dd873c54a093bbec1cd283077816a7bf16b3528e3d625194fc949b",
+      "bytes": 227832,
       "status": "current",
       "kind": "wp0_geometry",
-      "worktree_sha256": "468e4ba9f4b959ff51af944a1accbc752d9b00c3d1c6b207d71f88311baed12d"
+      "worktree_sha256": "fecc5063d293b6b77e191f7f04707d6e413def9b0064016fe6a5d73689c59aa0"
     },
     {
-      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_canonical_prefill_20261209_014428.json",
-      "sha256": "fd0e43fafaec436998eebea8ff21a004feadba8a45a1b0facc4650a430d19df4",
-      "bytes": 64032,
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_canonical_prefill_v3_20261209_023642.json",
+      "sha256": "6056979544ef4f303776aac1a9cca1899586345ee4453bfd5a6517a963bff74c",
+      "bytes": 64155,
       "status": "current",
       "kind": "wp1_canonical_prefill",
-      "worktree_sha256": "3803464507f566d826095aa855e6c211ed0b44eefd35c63d448426af89025b8f"
+      "worktree_sha256": "6a7325b13c36f56dd75a5262bfcfa55bff224cb01cc1abb53c2116e6b7535e80"
     },
     {
       "path": "triadic-gdn-inference/results/phase_iii/gdn340m_oracle_parity_state_20261209_021055.json",
@@ -77,8 +77,8 @@
     },
     {
       "path": "triadic-gdn-inference/results/manifests/phase_iii_gdn340m_wp01_provenance_v3.json",
-      "sha256": "343810451f270b843a0171de47e37c66e45d16fbd0a3499a70e6acf40ea98eb6",
-      "bytes": 2317,
+      "sha256": "f25d75ee43516872fd2088edb0f00e75a5e598569fb9ff196ff09e4d6eb1b946",
+      "bytes": 2323,
       "status": "current",
       "kind": "provenance"
     }

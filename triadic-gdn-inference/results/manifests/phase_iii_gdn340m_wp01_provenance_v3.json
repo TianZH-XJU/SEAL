@@ -1,8 +1,8 @@
 {
   "schema": "phase_iii_gdn340m_wp01_provenance_v3",
   "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 records CRLF where different",
-  "generated_utc": "2026-12-08T18:12:58.012134+00:00",
-  "git_head": "96d69819c08db99f379e1d47a8f46db8376f1471",
+  "generated_utc": "2026-12-08T18:37:56.912631+00:00",
+  "git_head": "77d8a2972f67d3eba969d6380c6249204ddcee46",
   "ckpt": "triadic-gdn-inference/checkpoints/gdn340m/model.safetensors",
   "ckpt_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
   "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
@@ -19,8 +19,8 @@
     "p8_gdn340m_oracle_parity.py": "5e74547fd0c1e9336ac4ab6ce912fe35a30f4a66372d8218065f1c15d62e4382"
   },
   "artifacts": {
-    "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_geometry_20261209_012936.json": "7a354a1cffbe6e6cd378c4b1dd1d5f91587c0a535456a5bced4166b347fc8a0d",
-    "triadic-gdn-inference/results/phase_iii/gdn340m_canonical_prefill_20261209_014428.json": "fd0e43fafaec436998eebea8ff21a004feadba8a45a1b0facc4650a430d19df4",
+    "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_geometry_v2_20261209_023628.json": "74e5badaf0dd873c54a093bbec1cd283077816a7bf16b3528e3d625194fc949b",
+    "triadic-gdn-inference/results/phase_iii/gdn340m_canonical_prefill_v3_20261209_023642.json": "6056979544ef4f303776aac1a9cca1899586345ee4453bfd5a6517a963bff74c",
     "triadic-gdn-inference/results/phase_iii/gdn340m_oracle_parity_state_20261209_021055.json": "8dae01576d6609e7acb00e649a4707b270976f08621d250a565c7ee8569e2e0b",
     "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_pytest.log": "6c7fed4c61c0c772bad2c216725dfaa6d6e0cdcda68105ffd86981a722e3cda5",
     "PHASE_III_GDN340M_PROTOCOL.md": "fd081fac3aa8c3a66aaf59a178fe03319b6ba100fc7261e1aed59f785ccf3d4c",
