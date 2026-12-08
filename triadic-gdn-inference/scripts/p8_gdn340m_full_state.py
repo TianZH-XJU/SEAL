@@ -147,8 +147,8 @@ def main() -> int:
     for seed in args.seeds:
         torch.manual_seed(seed)
         prompt = torch.randint(0, 32000, (1, 128), device=args.device)
-        logits_pre, cache = canonical_prefill(gpt, prompt, torch.device(args.device))
-        first_token = int(logits_pre[0, -1].argmax().item())
+        logits_pre, cache = canonical_prefill(gpt, prompt[:, :-1], torch.device(args.device))
+        first_token = int(prompt[0, -1].item())
         cache_sha = combined_state_sha(cache)
 
         graph_sess = GDN340MArenaSession(gpt, device=args.device, decode_mode="fused")

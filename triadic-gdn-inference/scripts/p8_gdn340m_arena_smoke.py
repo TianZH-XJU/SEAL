@@ -61,8 +61,8 @@ def main() -> int:
     gpt, cfg = load_gdn340m(args.ckpt.parent)
     gpt = gpt.to(args.device).eval()
     prompt = torch.randint(0, 32000, (1, args.prompt_len), device=args.device)
-    logits_pre, cache = canonical_prefill(gpt, prompt, torch.device(args.device))
-    token = int(logits_pre[0, -1].argmax().item())
+    logits_pre, cache = canonical_prefill(gpt, prompt[:, :-1], torch.device(args.device))
+    token = int(prompt[0, -1].item())
     cache_sha = combined_state_sha(cache)
 
     # Dict eager reference.

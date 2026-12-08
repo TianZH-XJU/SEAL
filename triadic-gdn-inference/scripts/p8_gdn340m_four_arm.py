@@ -81,6 +81,13 @@ def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
     mode, fused_conv = ARMS[arm]
     sess = GDN340MArenaSession(gpt, device="cuda", decode_mode=mode, use_fused_conv=fused_conv)
     sess.load_cache(cache)
+    # Fair warmup for every arm; graph capture adds its own warmup but the
+    # timed sequence always starts from a reloaded canonical state.
+    with torch.no_grad():
+        for _ in range(3):
+            sess.decode_step(torch.tensor([[first_token]], dtype=torch.long, device=sess.device))
+    torch.cuda.synchronize()
+    sess.load_cache(cache)
     use_graph = arm == "graph_fused_conv"
     if use_graph:
         g, gout, static = capture(sess, cache, first_token)
@@ -127,6 +134,7 @@ def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
         "first_logit_sha256": first_sha,
         "state_chain": chain,
         "pointer_stable": sess.arena.pointer_stable(),
+        "logits_finite": bool(torch.isfinite(first_logits).all().item()),
         "graph_capture": bool(use_graph),
     }
     del sess
@@ -200,6 +208,7 @@ def main() -> int:
             "seeds": args.seeds, "n_tokens": args.n_tokens,
             "protocol": "aligned 127 prefill + 128th prompt token first decode + 16 decode",
             "metric": "decode TPOT, prefill excluded; canonical prefill shared by all arms",
+            "warmup_steps_per_arm": 3,
             "elapsed_s": time.time() - t0,
         },
         "results": results,
@@ -212,11 +221,18 @@ def main() -> int:
         "peak_memory_mib": torch.cuda.max_memory_allocated() // (1024 ** 2),
         "exit_code": 0,
     }
+    out["pass"] = bool(
+        out["aggregate"]["correctness_graph_vs_conv_all"]
+        and all(r[a]["pointer_stable"] and r[a]["logits_finite"]
+                for r in results for a in ARMS)
+    )
+    if not out["pass"]:
+        out["exit_code"] = 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps({"aggregate": agg, "correctness": out["aggregate"]["correctness_graph_vs_conv_all"],
-                      "peak_memory_mib": out["peak_memory_mib"]}, indent=2))
-    return 0
+                      "peak_memory_mib": out["peak_memory_mib"], "pass": out["pass"]}, indent=2))
+    return out["exit_code"]
 
 
 if __name__ == "__main__":
