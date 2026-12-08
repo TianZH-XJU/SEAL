@@ -1,0 +1,41 @@
+{
+  "schema": "phase_iii_gdn340m_wp2_smoke_v1",
+  "run_id": "20261209_034632",
+  "ckpt": "triadic-gdn-inference\\checkpoints\\gdn340m_kestrel\\model.safetensors",
+  "ckpt_sha256": "9a4ef95877a3c2bfbc67e8deedb85cc8d519b4ac24d3f2d756afab6b28c65f52",
+  "prompt_len": 128,
+  "token": 11599,
+  "canonical_state_sha256": "b5596fcebceedb7951a962b737fb67601228bb66e1e23c2102d98c1edc14608c",
+  "dict_eager": {
+    "logits_sha256": "cd051524aefdfc60d02dfa3e003f04c56ba7d1826170bf27b419509036aeff40",
+    "state_sha256": "30bad537f4a10c656fedcd92cbac692fa7d123f84bf5df797042680351429e05"
+  },
+  "arena_eager": {
+    "logits_sha256": "cd051524aefdfc60d02dfa3e003f04c56ba7d1826170bf27b419509036aeff40",
+    "state_sha256": "30bad537f4a10c656fedcd92cbac692fa7d123f84bf5df797042680351429e05",
+    "logits_cmp_vs_dict": {
+      "rel_l2": 0.0,
+      "max_abs": 0.0,
+      "sha_equal": true,
+      "top1_agree": true
+    },
+    "state_match_vs_dict": true
+  },
+  "graph": {
+    "capture_ok": true,
+    "error": null,
+    "logits_cmp": {
+      "rel_l2": 0.0,
+      "max_abs": 0.0,
+      "sha_equal": true,
+      "top1_agree": true
+    },
+    "state_match": true
+  },
+  "pointer_stable_before": true,
+  "pointer_stable_after": true,
+  "peak_memory_mib": 1681,
+  "elapsed_s": 18.201454877853394,
+  "pass": true,
+  "exit_code": 0
+}

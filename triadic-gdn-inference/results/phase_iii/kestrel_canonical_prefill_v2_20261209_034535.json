@@ -1,0 +1,2506 @@
+{
+  "schema": "phase_iii_gdn340m_wp01_v1",
+  "run_id": "20261209_034600",
+  "generated_utc": "2026-12-08T19:46:00Z",
+  "branch": "phase-iii-gdn340m",
+  "ckpt": "triadic-gdn-inference\\checkpoints\\gdn340m_kestrel\\model.safetensors",
+  "ckpt_sha256": "9a4ef95877a3c2bfbc67e8deedb85cc8d519b4ac24d3f2d756afab6b28c65f52",
+  "config": {
+    "source": "triadic-gdn-inference\\checkpoints\\gdn340m_kestrel\\config.json",
+    "hidden_size": 1024,
+    "num_heads": 4,
+    "head_dim": 256,
+    "num_hidden_layers": 24,
+    "E": 1,
+    "conv_size": 4,
+    "qkv_width": 3072,
+    "use_short_conv": true,
+    "tie_word_embeddings": true
+  },
+  "geometry": {
+    "n_layers": 24,
+    "H": 4,
+    "E": 1,
+    "D": 256,
+    "C": 3072,
+    "conv_size": 4,
+    "qkv_sizes": [
+      1024,
+      1024,
+      1024
+    ],
+    "qkv_proj_out": 3072
+  },
+  "prompt": {
+    "seed": 20267101,
+    "len": 128,
+    "token_sha256": "4ecbe030061bcd7f761e0929d5228f0adb5914d392c652fba301b1dddab0931b",
+    "token_ids": [
+      22329,
+      15443,
+      20016,
+      16051,
+      28031,
+      18125,
+      1142,
+      24158,
+      20331,
+      15622,
+      7052,
+      24607,
+      30512,
+      7543,
+      5389,
+      11124,
+      10227,
+      28674,
+      5685,
+      18275,
+      7766,
+      28759,
+      5678,
+      30222,
+      16840,
+      25212,
+      4831,
+      10614,
+      22008,
+      3543,
+      17091,
+      28975,
+      20339,
+      20177,
+      26142,
+      28942,
+      31429,
+      26204,
+      14029,
+      26995,
+      1525,
+      29541,
+      24628,
+      13877,
+      23100,
+      29003,
+      12885,
+      25224,
+      3235,
+      21321,
+      23579,
+      28252,
+      18369,
+      18274,
+      14316,
+      13659,
+      4472,
+      13891,
+      15878,
+      10127,
+      14328,
+      18243,
+      23225,
+      26771,
+      21556,
+      26357,
+      5123,
+      2754,
+      19388,
+      14914,
+      13150,
+      715,
+      27773,
+      18418,
+      6431,
+      19041,
+      30352,
+      19524,
+      17471,
+      2417,
+      12776,
+      7263,
+      28741,
+      7002,
+      23272,
+      23867,
+      28877,
+      9947,
+      5895,
+      2286,
+      30941,
+      28170,
+      14613,
+      13163,
+      5480,
+      18828,
+      26367,
+      3815,
+      17934,
+      28667,
+      9621,
+      15506,
+      9879,
+      30753,
+      26715,
+      22229,
+      28180,
+      16507,
+      5667,
+      13211,
+      955,
+      20641,
+      27956,
+      27811,
+      23767,
+      27148,
+      10288,
+      5465,
+      17311,
+      13794,
+      5306,
+      7376,
+      11938,
+      3414,
+      6162,
+      11287,
+      9888,
+      11599
+    ]
+  },
+  "canonical_prefill": {
+    "implementation": "stepwise_reference_fp32",
+    "kernel": "naive_recurrent_triadic_gdn",
+    "decode_mode_independent": true,
+    "elapsed_s": 9.339214400039054,
+    "logits_shape": [
+      1,
+      128,
+      32000
+    ],
+    "logits_sha256": "12b2d669abf335f644492a1541f604de95d326f1b28fa979bbcc74b74e5b0117",
+    "logits_finite": true,
+    "state_sha256": "11f828dc3b4c9f9d191acb553dacba68d87b5e615be04c236b0e41915e3725e8",
+    "layer_hashes": [
+      {
+        "layer": 0,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "ac1e9191ca62c6ea12ca9934c2341b8154449ac55a568e3b272af762eee53447",
+        "hist_sha256": "24a181e86f8c64bd866a19fbd9662722e50d2db647e39e327e6f8a44ca55c78b",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 1,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "613e15ca4e1dd9b7d0f8dfd38c6682965aed5532404b9c28a0a917fc8dd4b760",
+        "hist_sha256": "46a26dc6e526a93a943407d7726ee08ba7669fb25f49751a7577ec4cfbca37b5",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 2,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "197877ccdb3c4f14c6fc4f94bdb24b8ff4a3bb467c8feecadc42601b3a66b460",
+        "hist_sha256": "048c589138730c187ed092c671ac764868aa54221582cfde37eb0c48cdc31158",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 3,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "dd7802022e8806af9780741e6d5825b7793d0bb05d99cf4642b1946787028d09",
+        "hist_sha256": "24648dbeedcfdb2e661168b4c59c0ff77594cb5230709855d88210654079e4aa",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 4,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "b89a7ac1e21e83e4745482831793b4f27ddc5519496e725b43745122ade5a578",
+        "hist_sha256": "9912b71c5ff2446af43ef11c78dcf68f1623c262845b2e0143961a07778eb2ae",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 5,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "7c4171a05a89394290b09f8905ab8de30c0785b42db3d0999af02c5ed232557e",
+        "hist_sha256": "f9990ee2db2a2bda4bef186a4b59d99638cadc4cbaaafb4e254ecc3fc3af63a2",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 6,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "1bbe1b1673dc41663c0b7ed1984f61d13e6df49e6750270d778ca1976cb9b641",
+        "hist_sha256": "6b32b3a4635d0fe40fcde7e7c0434a4220b4bab71e841f563fdd27b748a6ec64",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 7,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "e391d4218a8ca0cdac840b5e207ac2e3198e4513c9f1867595ddab771a4487ba",
+        "hist_sha256": "c1afc9ce49e5ee51857567afcacc3b6d3444da92e119b9ec218818f2d23ed142",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 8,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "e0e9e79ea17f0d2fd67c449c45e4929ac772d749d88b6ab68939671b745e7b69",
+        "hist_sha256": "083123b5881e9e1e19698147486812ed1be725b74539ad1109257e9dcd2e83be",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 9,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "b667941201fc13d2310fb41b58129381740e649dfc716591248675260360b352",
+        "hist_sha256": "922ac57b891fbd032c8f9c0160d871da34c98eddf3d3030bf8ae1716db907799",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 10,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "38331f4924a2e625092bd82443580b0719c2a73b863b3984f4951b19d92926f0",
+        "hist_sha256": "6817050625bffa5713d8d1e7c32cc8f3a04ae2bf15872fa814369ffcf8b7d8d9",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 11,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "d65b3838471901fe943dc782280e882735aeaf42eec4ae9def6ce05424f4b355",
+        "hist_sha256": "0ace49823c80da342876b158c5bf996fadf3cfa0b718d30378cf3065cbe58d5b",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 12,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "5f4978baf277fea5bb4ad7f17ee6c8f9a593a94ae36acad7388110a51234db8b",
+        "hist_sha256": "bc076db34d10dd210b779d546aa2899225ccae351d140c9eb0865d84bf730d82",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 13,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "a1fecd6ccc5188238c958eb233d360f85b8595b07f0e671f7cb09f334c674bed",
+        "hist_sha256": "bc4c6c459ac9ca054c70dac8e3f9d449c4572db8063e334c987f8771b8753b0f",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 14,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "f48435d1698d1a2174d6474cb766adeadd2ea7577ca0a7601ab4ae9a2192bc3c",
+        "hist_sha256": "79db0e57efe613c60aad063d0fb4a768219326c415b24648f72254f075aa8ebf",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 15,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "90435aa5cff741c09da3d469e87e3841b72b67f4da8fd2d149fec6d7c25ecb95",
+        "hist_sha256": "33f032fb94c285bbfd850bbd33e57ccaac160d7968494cfe752650ff7042d7de",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 16,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "10f893b3cadc4e0e99380e85c41af899364872d3fccda00e83dd7ba1fa6d58b7",
+        "hist_sha256": "212ed7c6a52f4a4e0f4096a856ac073e909c92ecdac8d38f4e9dd613591ba219",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 17,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "b8735e823901f8ac9ba742cda9bf49a0457ea66bdfd1c9783fc735ef01566e97",
+        "hist_sha256": "9523dd08e94e392e1630fda10db67843adb4dad87cfb7404fff98476f19ab877",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 18,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "41ecd9fbe14bd0f854bbeb116c122f30b030a9783a64368811e93604d9a9ca2f",
+        "hist_sha256": "826d606bc43ecc021fb0f8a2107311bc84c1901f6b1dde0d3488d61822b769a1",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 19,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "f98d8094bcec0e7d06f273c9e3821f0e47b3479769d67c7ffeb6e53b4827d04c",
+        "hist_sha256": "2cd63d9be465f5bd42782a01b36b03cc4c8e766549813f6500545d4f3b769511",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 20,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "f8b3ee40dc4b13af36a36714852260636f3ac524f6edbe31f3947c2faa044b8d",
+        "hist_sha256": "e51a295f1b890334634bc80bd51ae7c0d72113712f32f750eea87da57831d672",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 21,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "0e3e490a2b6e726e88013dd8ab96e432d87e40586994cd25ca189bc9c137361c",
+        "hist_sha256": "805a046688f84a168d797d72f5f9526d42e116cf80886b4a9e9808da3ece3e9f",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 22,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "9a009f26158a5691a1432771d5b1961e1c2aa9ef3e8980ed7214c759320d29be",
+        "hist_sha256": "8bc5fa663aa3b09d2ebccd9c497fa438c18248ed432811e15f9a0e5aec04944d",
+        "S_finite": true,
+        "hist_finite": true
+      },
+      {
+        "layer": 23,
+        "S_shape": [
+          1,
+          4,
+          1,
+          256,
+          256
+        ],
+        "hist_shape": [
+          1,
+          3,
+          3072
+        ],
+        "S_sha256": "6ba3073675092242ed16197bd33b3bc50978d3273eeda431ab64835b2168564c",
+        "hist_sha256": "45c5ddb4ed18c693a7b52be8d6a8be58f7804905c53f8c22f8f20834ea8c6e36",
+        "S_finite": true,
+        "hist_finite": true
+      }
+    ]
+  },
+  "determinism": {
+    "pass": true,
+    "logits_sha256_run2": "12b2d669abf335f644492a1541f604de95d326f1b28fa979bbcc74b74e5b0117",
+    "state_sha256_run2": "11f828dc3b4c9f9d191acb553dacba68d87b5e615be04c236b0e41915e3725e8"
+  },
+  "arm_initial_states": {
+    "baseline_two_pass": {
+      "mode": "two_pass",
+      "use_fused_conv": false,
+      "combined_state_sha256": "11f828dc3b4c9f9d191acb553dacba68d87b5e615be04c236b0e41915e3725e8",
+      "layer_hashes": [
+        {
+          "layer": 0,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "ac1e9191ca62c6ea12ca9934c2341b8154449ac55a568e3b272af762eee53447",
+          "hist_sha256": "24a181e86f8c64bd866a19fbd9662722e50d2db647e39e327e6f8a44ca55c78b",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 1,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "613e15ca4e1dd9b7d0f8dfd38c6682965aed5532404b9c28a0a917fc8dd4b760",
+          "hist_sha256": "46a26dc6e526a93a943407d7726ee08ba7669fb25f49751a7577ec4cfbca37b5",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 2,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "197877ccdb3c4f14c6fc4f94bdb24b8ff4a3bb467c8feecadc42601b3a66b460",
+          "hist_sha256": "048c589138730c187ed092c671ac764868aa54221582cfde37eb0c48cdc31158",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 3,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "dd7802022e8806af9780741e6d5825b7793d0bb05d99cf4642b1946787028d09",
+          "hist_sha256": "24648dbeedcfdb2e661168b4c59c0ff77594cb5230709855d88210654079e4aa",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 4,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b89a7ac1e21e83e4745482831793b4f27ddc5519496e725b43745122ade5a578",
+          "hist_sha256": "9912b71c5ff2446af43ef11c78dcf68f1623c262845b2e0143961a07778eb2ae",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 5,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "7c4171a05a89394290b09f8905ab8de30c0785b42db3d0999af02c5ed232557e",
+          "hist_sha256": "f9990ee2db2a2bda4bef186a4b59d99638cadc4cbaaafb4e254ecc3fc3af63a2",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 6,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "1bbe1b1673dc41663c0b7ed1984f61d13e6df49e6750270d778ca1976cb9b641",
+          "hist_sha256": "6b32b3a4635d0fe40fcde7e7c0434a4220b4bab71e841f563fdd27b748a6ec64",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 7,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "e391d4218a8ca0cdac840b5e207ac2e3198e4513c9f1867595ddab771a4487ba",
+          "hist_sha256": "c1afc9ce49e5ee51857567afcacc3b6d3444da92e119b9ec218818f2d23ed142",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 8,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "e0e9e79ea17f0d2fd67c449c45e4929ac772d749d88b6ab68939671b745e7b69",
+          "hist_sha256": "083123b5881e9e1e19698147486812ed1be725b74539ad1109257e9dcd2e83be",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 9,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b667941201fc13d2310fb41b58129381740e649dfc716591248675260360b352",
+          "hist_sha256": "922ac57b891fbd032c8f9c0160d871da34c98eddf3d3030bf8ae1716db907799",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 10,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "38331f4924a2e625092bd82443580b0719c2a73b863b3984f4951b19d92926f0",
+          "hist_sha256": "6817050625bffa5713d8d1e7c32cc8f3a04ae2bf15872fa814369ffcf8b7d8d9",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 11,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "d65b3838471901fe943dc782280e882735aeaf42eec4ae9def6ce05424f4b355",
+          "hist_sha256": "0ace49823c80da342876b158c5bf996fadf3cfa0b718d30378cf3065cbe58d5b",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 12,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "5f4978baf277fea5bb4ad7f17ee6c8f9a593a94ae36acad7388110a51234db8b",
+          "hist_sha256": "bc076db34d10dd210b779d546aa2899225ccae351d140c9eb0865d84bf730d82",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 13,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "a1fecd6ccc5188238c958eb233d360f85b8595b07f0e671f7cb09f334c674bed",
+          "hist_sha256": "bc4c6c459ac9ca054c70dac8e3f9d449c4572db8063e334c987f8771b8753b0f",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 14,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f48435d1698d1a2174d6474cb766adeadd2ea7577ca0a7601ab4ae9a2192bc3c",
+          "hist_sha256": "79db0e57efe613c60aad063d0fb4a768219326c415b24648f72254f075aa8ebf",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 15,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "90435aa5cff741c09da3d469e87e3841b72b67f4da8fd2d149fec6d7c25ecb95",
+          "hist_sha256": "33f032fb94c285bbfd850bbd33e57ccaac160d7968494cfe752650ff7042d7de",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 16,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "10f893b3cadc4e0e99380e85c41af899364872d3fccda00e83dd7ba1fa6d58b7",
+          "hist_sha256": "212ed7c6a52f4a4e0f4096a856ac073e909c92ecdac8d38f4e9dd613591ba219",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 17,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b8735e823901f8ac9ba742cda9bf49a0457ea66bdfd1c9783fc735ef01566e97",
+          "hist_sha256": "9523dd08e94e392e1630fda10db67843adb4dad87cfb7404fff98476f19ab877",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 18,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "41ecd9fbe14bd0f854bbeb116c122f30b030a9783a64368811e93604d9a9ca2f",
+          "hist_sha256": "826d606bc43ecc021fb0f8a2107311bc84c1901f6b1dde0d3488d61822b769a1",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 19,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f98d8094bcec0e7d06f273c9e3821f0e47b3479769d67c7ffeb6e53b4827d04c",
+          "hist_sha256": "2cd63d9be465f5bd42782a01b36b03cc4c8e766549813f6500545d4f3b769511",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 20,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f8b3ee40dc4b13af36a36714852260636f3ac524f6edbe31f3947c2faa044b8d",
+          "hist_sha256": "e51a295f1b890334634bc80bd51ae7c0d72113712f32f750eea87da57831d672",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 21,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "0e3e490a2b6e726e88013dd8ab96e432d87e40586994cd25ca189bc9c137361c",
+          "hist_sha256": "805a046688f84a168d797d72f5f9526d42e116cf80886b4a9e9808da3ece3e9f",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 22,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "9a009f26158a5691a1432771d5b1961e1c2aa9ef3e8980ed7214c759320d29be",
+          "hist_sha256": "8bc5fa663aa3b09d2ebccd9c497fa438c18248ed432811e15f9a0e5aec04944d",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 23,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "6ba3073675092242ed16197bd33b3bc50978d3273eeda431ab64835b2168564c",
+          "hist_sha256": "45c5ddb4ed18c693a7b52be8d6a8be58f7804905c53f8c22f8f20834ea8c6e36",
+          "S_finite": true,
+          "hist_finite": true
+        }
+      ]
+    },
+    "fused_eager": {
+      "mode": "fused",
+      "use_fused_conv": false,
+      "combined_state_sha256": "11f828dc3b4c9f9d191acb553dacba68d87b5e615be04c236b0e41915e3725e8",
+      "layer_hashes": [
+        {
+          "layer": 0,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "ac1e9191ca62c6ea12ca9934c2341b8154449ac55a568e3b272af762eee53447",
+          "hist_sha256": "24a181e86f8c64bd866a19fbd9662722e50d2db647e39e327e6f8a44ca55c78b",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 1,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "613e15ca4e1dd9b7d0f8dfd38c6682965aed5532404b9c28a0a917fc8dd4b760",
+          "hist_sha256": "46a26dc6e526a93a943407d7726ee08ba7669fb25f49751a7577ec4cfbca37b5",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 2,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "197877ccdb3c4f14c6fc4f94bdb24b8ff4a3bb467c8feecadc42601b3a66b460",
+          "hist_sha256": "048c589138730c187ed092c671ac764868aa54221582cfde37eb0c48cdc31158",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 3,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "dd7802022e8806af9780741e6d5825b7793d0bb05d99cf4642b1946787028d09",
+          "hist_sha256": "24648dbeedcfdb2e661168b4c59c0ff77594cb5230709855d88210654079e4aa",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 4,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b89a7ac1e21e83e4745482831793b4f27ddc5519496e725b43745122ade5a578",
+          "hist_sha256": "9912b71c5ff2446af43ef11c78dcf68f1623c262845b2e0143961a07778eb2ae",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 5,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "7c4171a05a89394290b09f8905ab8de30c0785b42db3d0999af02c5ed232557e",
+          "hist_sha256": "f9990ee2db2a2bda4bef186a4b59d99638cadc4cbaaafb4e254ecc3fc3af63a2",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 6,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "1bbe1b1673dc41663c0b7ed1984f61d13e6df49e6750270d778ca1976cb9b641",
+          "hist_sha256": "6b32b3a4635d0fe40fcde7e7c0434a4220b4bab71e841f563fdd27b748a6ec64",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 7,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "e391d4218a8ca0cdac840b5e207ac2e3198e4513c9f1867595ddab771a4487ba",
+          "hist_sha256": "c1afc9ce49e5ee51857567afcacc3b6d3444da92e119b9ec218818f2d23ed142",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 8,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "e0e9e79ea17f0d2fd67c449c45e4929ac772d749d88b6ab68939671b745e7b69",
+          "hist_sha256": "083123b5881e9e1e19698147486812ed1be725b74539ad1109257e9dcd2e83be",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 9,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b667941201fc13d2310fb41b58129381740e649dfc716591248675260360b352",
+          "hist_sha256": "922ac57b891fbd032c8f9c0160d871da34c98eddf3d3030bf8ae1716db907799",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 10,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "38331f4924a2e625092bd82443580b0719c2a73b863b3984f4951b19d92926f0",
+          "hist_sha256": "6817050625bffa5713d8d1e7c32cc8f3a04ae2bf15872fa814369ffcf8b7d8d9",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 11,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "d65b3838471901fe943dc782280e882735aeaf42eec4ae9def6ce05424f4b355",
+          "hist_sha256": "0ace49823c80da342876b158c5bf996fadf3cfa0b718d30378cf3065cbe58d5b",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 12,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "5f4978baf277fea5bb4ad7f17ee6c8f9a593a94ae36acad7388110a51234db8b",
+          "hist_sha256": "bc076db34d10dd210b779d546aa2899225ccae351d140c9eb0865d84bf730d82",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 13,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "a1fecd6ccc5188238c958eb233d360f85b8595b07f0e671f7cb09f334c674bed",
+          "hist_sha256": "bc4c6c459ac9ca054c70dac8e3f9d449c4572db8063e334c987f8771b8753b0f",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 14,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f48435d1698d1a2174d6474cb766adeadd2ea7577ca0a7601ab4ae9a2192bc3c",
+          "hist_sha256": "79db0e57efe613c60aad063d0fb4a768219326c415b24648f72254f075aa8ebf",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 15,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "90435aa5cff741c09da3d469e87e3841b72b67f4da8fd2d149fec6d7c25ecb95",
+          "hist_sha256": "33f032fb94c285bbfd850bbd33e57ccaac160d7968494cfe752650ff7042d7de",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 16,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "10f893b3cadc4e0e99380e85c41af899364872d3fccda00e83dd7ba1fa6d58b7",
+          "hist_sha256": "212ed7c6a52f4a4e0f4096a856ac073e909c92ecdac8d38f4e9dd613591ba219",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 17,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b8735e823901f8ac9ba742cda9bf49a0457ea66bdfd1c9783fc735ef01566e97",
+          "hist_sha256": "9523dd08e94e392e1630fda10db67843adb4dad87cfb7404fff98476f19ab877",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 18,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "41ecd9fbe14bd0f854bbeb116c122f30b030a9783a64368811e93604d9a9ca2f",
+          "hist_sha256": "826d606bc43ecc021fb0f8a2107311bc84c1901f6b1dde0d3488d61822b769a1",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 19,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f98d8094bcec0e7d06f273c9e3821f0e47b3479769d67c7ffeb6e53b4827d04c",
+          "hist_sha256": "2cd63d9be465f5bd42782a01b36b03cc4c8e766549813f6500545d4f3b769511",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 20,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f8b3ee40dc4b13af36a36714852260636f3ac524f6edbe31f3947c2faa044b8d",
+          "hist_sha256": "e51a295f1b890334634bc80bd51ae7c0d72113712f32f750eea87da57831d672",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 21,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "0e3e490a2b6e726e88013dd8ab96e432d87e40586994cd25ca189bc9c137361c",
+          "hist_sha256": "805a046688f84a168d797d72f5f9526d42e116cf80886b4a9e9808da3ece3e9f",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 22,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "9a009f26158a5691a1432771d5b1961e1c2aa9ef3e8980ed7214c759320d29be",
+          "hist_sha256": "8bc5fa663aa3b09d2ebccd9c497fa438c18248ed432811e15f9a0e5aec04944d",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 23,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "6ba3073675092242ed16197bd33b3bc50978d3273eeda431ab64835b2168564c",
+          "hist_sha256": "45c5ddb4ed18c693a7b52be8d6a8be58f7804905c53f8c22f8f20834ea8c6e36",
+          "S_finite": true,
+          "hist_finite": true
+        }
+      ]
+    },
+    "fused_conv_eager": {
+      "mode": "fused",
+      "use_fused_conv": true,
+      "combined_state_sha256": "11f828dc3b4c9f9d191acb553dacba68d87b5e615be04c236b0e41915e3725e8",
+      "layer_hashes": [
+        {
+          "layer": 0,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "ac1e9191ca62c6ea12ca9934c2341b8154449ac55a568e3b272af762eee53447",
+          "hist_sha256": "24a181e86f8c64bd866a19fbd9662722e50d2db647e39e327e6f8a44ca55c78b",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 1,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "613e15ca4e1dd9b7d0f8dfd38c6682965aed5532404b9c28a0a917fc8dd4b760",
+          "hist_sha256": "46a26dc6e526a93a943407d7726ee08ba7669fb25f49751a7577ec4cfbca37b5",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 2,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "197877ccdb3c4f14c6fc4f94bdb24b8ff4a3bb467c8feecadc42601b3a66b460",
+          "hist_sha256": "048c589138730c187ed092c671ac764868aa54221582cfde37eb0c48cdc31158",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 3,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "dd7802022e8806af9780741e6d5825b7793d0bb05d99cf4642b1946787028d09",
+          "hist_sha256": "24648dbeedcfdb2e661168b4c59c0ff77594cb5230709855d88210654079e4aa",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 4,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b89a7ac1e21e83e4745482831793b4f27ddc5519496e725b43745122ade5a578",
+          "hist_sha256": "9912b71c5ff2446af43ef11c78dcf68f1623c262845b2e0143961a07778eb2ae",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 5,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "7c4171a05a89394290b09f8905ab8de30c0785b42db3d0999af02c5ed232557e",
+          "hist_sha256": "f9990ee2db2a2bda4bef186a4b59d99638cadc4cbaaafb4e254ecc3fc3af63a2",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 6,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "1bbe1b1673dc41663c0b7ed1984f61d13e6df49e6750270d778ca1976cb9b641",
+          "hist_sha256": "6b32b3a4635d0fe40fcde7e7c0434a4220b4bab71e841f563fdd27b748a6ec64",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 7,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "e391d4218a8ca0cdac840b5e207ac2e3198e4513c9f1867595ddab771a4487ba",
+          "hist_sha256": "c1afc9ce49e5ee51857567afcacc3b6d3444da92e119b9ec218818f2d23ed142",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 8,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "e0e9e79ea17f0d2fd67c449c45e4929ac772d749d88b6ab68939671b745e7b69",
+          "hist_sha256": "083123b5881e9e1e19698147486812ed1be725b74539ad1109257e9dcd2e83be",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 9,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b667941201fc13d2310fb41b58129381740e649dfc716591248675260360b352",
+          "hist_sha256": "922ac57b891fbd032c8f9c0160d871da34c98eddf3d3030bf8ae1716db907799",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 10,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "38331f4924a2e625092bd82443580b0719c2a73b863b3984f4951b19d92926f0",
+          "hist_sha256": "6817050625bffa5713d8d1e7c32cc8f3a04ae2bf15872fa814369ffcf8b7d8d9",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 11,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "d65b3838471901fe943dc782280e882735aeaf42eec4ae9def6ce05424f4b355",
+          "hist_sha256": "0ace49823c80da342876b158c5bf996fadf3cfa0b718d30378cf3065cbe58d5b",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 12,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "5f4978baf277fea5bb4ad7f17ee6c8f9a593a94ae36acad7388110a51234db8b",
+          "hist_sha256": "bc076db34d10dd210b779d546aa2899225ccae351d140c9eb0865d84bf730d82",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 13,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "a1fecd6ccc5188238c958eb233d360f85b8595b07f0e671f7cb09f334c674bed",
+          "hist_sha256": "bc4c6c459ac9ca054c70dac8e3f9d449c4572db8063e334c987f8771b8753b0f",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 14,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f48435d1698d1a2174d6474cb766adeadd2ea7577ca0a7601ab4ae9a2192bc3c",
+          "hist_sha256": "79db0e57efe613c60aad063d0fb4a768219326c415b24648f72254f075aa8ebf",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 15,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "90435aa5cff741c09da3d469e87e3841b72b67f4da8fd2d149fec6d7c25ecb95",
+          "hist_sha256": "33f032fb94c285bbfd850bbd33e57ccaac160d7968494cfe752650ff7042d7de",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 16,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "10f893b3cadc4e0e99380e85c41af899364872d3fccda00e83dd7ba1fa6d58b7",
+          "hist_sha256": "212ed7c6a52f4a4e0f4096a856ac073e909c92ecdac8d38f4e9dd613591ba219",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 17,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b8735e823901f8ac9ba742cda9bf49a0457ea66bdfd1c9783fc735ef01566e97",
+          "hist_sha256": "9523dd08e94e392e1630fda10db67843adb4dad87cfb7404fff98476f19ab877",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 18,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "41ecd9fbe14bd0f854bbeb116c122f30b030a9783a64368811e93604d9a9ca2f",
+          "hist_sha256": "826d606bc43ecc021fb0f8a2107311bc84c1901f6b1dde0d3488d61822b769a1",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 19,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f98d8094bcec0e7d06f273c9e3821f0e47b3479769d67c7ffeb6e53b4827d04c",
+          "hist_sha256": "2cd63d9be465f5bd42782a01b36b03cc4c8e766549813f6500545d4f3b769511",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 20,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f8b3ee40dc4b13af36a36714852260636f3ac524f6edbe31f3947c2faa044b8d",
+          "hist_sha256": "e51a295f1b890334634bc80bd51ae7c0d72113712f32f750eea87da57831d672",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 21,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "0e3e490a2b6e726e88013dd8ab96e432d87e40586994cd25ca189bc9c137361c",
+          "hist_sha256": "805a046688f84a168d797d72f5f9526d42e116cf80886b4a9e9808da3ece3e9f",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 22,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "9a009f26158a5691a1432771d5b1961e1c2aa9ef3e8980ed7214c759320d29be",
+          "hist_sha256": "8bc5fa663aa3b09d2ebccd9c497fa438c18248ed432811e15f9a0e5aec04944d",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 23,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "6ba3073675092242ed16197bd33b3bc50978d3273eeda431ab64835b2168564c",
+          "hist_sha256": "45c5ddb4ed18c693a7b52be8d6a8be58f7804905c53f8c22f8f20834ea8c6e36",
+          "S_finite": true,
+          "hist_finite": true
+        }
+      ]
+    },
+    "graph_fused_conv": {
+      "mode": "fused",
+      "use_fused_conv": true,
+      "combined_state_sha256": "11f828dc3b4c9f9d191acb553dacba68d87b5e615be04c236b0e41915e3725e8",
+      "layer_hashes": [
+        {
+          "layer": 0,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "ac1e9191ca62c6ea12ca9934c2341b8154449ac55a568e3b272af762eee53447",
+          "hist_sha256": "24a181e86f8c64bd866a19fbd9662722e50d2db647e39e327e6f8a44ca55c78b",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 1,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "613e15ca4e1dd9b7d0f8dfd38c6682965aed5532404b9c28a0a917fc8dd4b760",
+          "hist_sha256": "46a26dc6e526a93a943407d7726ee08ba7669fb25f49751a7577ec4cfbca37b5",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 2,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "197877ccdb3c4f14c6fc4f94bdb24b8ff4a3bb467c8feecadc42601b3a66b460",
+          "hist_sha256": "048c589138730c187ed092c671ac764868aa54221582cfde37eb0c48cdc31158",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 3,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "dd7802022e8806af9780741e6d5825b7793d0bb05d99cf4642b1946787028d09",
+          "hist_sha256": "24648dbeedcfdb2e661168b4c59c0ff77594cb5230709855d88210654079e4aa",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 4,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b89a7ac1e21e83e4745482831793b4f27ddc5519496e725b43745122ade5a578",
+          "hist_sha256": "9912b71c5ff2446af43ef11c78dcf68f1623c262845b2e0143961a07778eb2ae",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 5,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "7c4171a05a89394290b09f8905ab8de30c0785b42db3d0999af02c5ed232557e",
+          "hist_sha256": "f9990ee2db2a2bda4bef186a4b59d99638cadc4cbaaafb4e254ecc3fc3af63a2",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 6,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "1bbe1b1673dc41663c0b7ed1984f61d13e6df49e6750270d778ca1976cb9b641",
+          "hist_sha256": "6b32b3a4635d0fe40fcde7e7c0434a4220b4bab71e841f563fdd27b748a6ec64",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 7,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "e391d4218a8ca0cdac840b5e207ac2e3198e4513c9f1867595ddab771a4487ba",
+          "hist_sha256": "c1afc9ce49e5ee51857567afcacc3b6d3444da92e119b9ec218818f2d23ed142",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 8,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "e0e9e79ea17f0d2fd67c449c45e4929ac772d749d88b6ab68939671b745e7b69",
+          "hist_sha256": "083123b5881e9e1e19698147486812ed1be725b74539ad1109257e9dcd2e83be",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 9,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b667941201fc13d2310fb41b58129381740e649dfc716591248675260360b352",
+          "hist_sha256": "922ac57b891fbd032c8f9c0160d871da34c98eddf3d3030bf8ae1716db907799",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 10,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "38331f4924a2e625092bd82443580b0719c2a73b863b3984f4951b19d92926f0",
+          "hist_sha256": "6817050625bffa5713d8d1e7c32cc8f3a04ae2bf15872fa814369ffcf8b7d8d9",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 11,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "d65b3838471901fe943dc782280e882735aeaf42eec4ae9def6ce05424f4b355",
+          "hist_sha256": "0ace49823c80da342876b158c5bf996fadf3cfa0b718d30378cf3065cbe58d5b",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 12,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "5f4978baf277fea5bb4ad7f17ee6c8f9a593a94ae36acad7388110a51234db8b",
+          "hist_sha256": "bc076db34d10dd210b779d546aa2899225ccae351d140c9eb0865d84bf730d82",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 13,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "a1fecd6ccc5188238c958eb233d360f85b8595b07f0e671f7cb09f334c674bed",
+          "hist_sha256": "bc4c6c459ac9ca054c70dac8e3f9d449c4572db8063e334c987f8771b8753b0f",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 14,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f48435d1698d1a2174d6474cb766adeadd2ea7577ca0a7601ab4ae9a2192bc3c",
+          "hist_sha256": "79db0e57efe613c60aad063d0fb4a768219326c415b24648f72254f075aa8ebf",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 15,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "90435aa5cff741c09da3d469e87e3841b72b67f4da8fd2d149fec6d7c25ecb95",
+          "hist_sha256": "33f032fb94c285bbfd850bbd33e57ccaac160d7968494cfe752650ff7042d7de",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 16,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "10f893b3cadc4e0e99380e85c41af899364872d3fccda00e83dd7ba1fa6d58b7",
+          "hist_sha256": "212ed7c6a52f4a4e0f4096a856ac073e909c92ecdac8d38f4e9dd613591ba219",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 17,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "b8735e823901f8ac9ba742cda9bf49a0457ea66bdfd1c9783fc735ef01566e97",
+          "hist_sha256": "9523dd08e94e392e1630fda10db67843adb4dad87cfb7404fff98476f19ab877",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 18,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "41ecd9fbe14bd0f854bbeb116c122f30b030a9783a64368811e93604d9a9ca2f",
+          "hist_sha256": "826d606bc43ecc021fb0f8a2107311bc84c1901f6b1dde0d3488d61822b769a1",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 19,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f98d8094bcec0e7d06f273c9e3821f0e47b3479769d67c7ffeb6e53b4827d04c",
+          "hist_sha256": "2cd63d9be465f5bd42782a01b36b03cc4c8e766549813f6500545d4f3b769511",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 20,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "f8b3ee40dc4b13af36a36714852260636f3ac524f6edbe31f3947c2faa044b8d",
+          "hist_sha256": "e51a295f1b890334634bc80bd51ae7c0d72113712f32f750eea87da57831d672",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 21,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "0e3e490a2b6e726e88013dd8ab96e432d87e40586994cd25ca189bc9c137361c",
+          "hist_sha256": "805a046688f84a168d797d72f5f9526d42e116cf80886b4a9e9808da3ece3e9f",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 22,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "9a009f26158a5691a1432771d5b1961e1c2aa9ef3e8980ed7214c759320d29be",
+          "hist_sha256": "8bc5fa663aa3b09d2ebccd9c497fa438c18248ed432811e15f9a0e5aec04944d",
+          "S_finite": true,
+          "hist_finite": true
+        },
+        {
+          "layer": 23,
+          "S_shape": [
+            1,
+            4,
+            1,
+            256,
+            256
+          ],
+          "hist_shape": [
+            1,
+            3,
+            3072
+          ],
+          "S_sha256": "6ba3073675092242ed16197bd33b3bc50978d3273eeda431ab64835b2168564c",
+          "hist_sha256": "45c5ddb4ed18c693a7b52be8d6a8be58f7804905c53f8c22f8f20834ea8c6e36",
+          "S_finite": true,
+          "hist_finite": true
+        }
+      ]
+    }
+  },
+  "arm_initial_state_match": true,
+  "all_finite": true,
+  "peak_memory_mib": 1713,
+  "elapsed_s": 21.448891162872314,
+  "exit_code": 0,
+  "pass": true
+}

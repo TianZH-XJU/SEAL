@@ -1,0 +1,410 @@
+{
+  "schema": "phase_iii_gdn340m_isolation_v1",
+  "run_id": "20261209_034721",
+  "seed": 20267101,
+  "C0": {
+    "logits": {
+      "rel_l2": 0.0,
+      "max_abs": 0.0,
+      "sha_equal": true,
+      "top1_agree": true
+    },
+    "state": {
+      "layers": [
+        {
+          "layer": 0,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 1,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 2,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 3,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 4,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 5,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 6,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 7,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 8,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 9,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 10,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 11,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 12,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 13,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 14,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 15,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 16,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 17,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 18,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 19,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 20,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 21,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 22,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        },
+        {
+          "layer": 23,
+          "S": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          },
+          "C": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "sha_equal": true,
+            "top1_agree": true
+          }
+        }
+      ],
+      "max_S_rel_l2": 0.0,
+      "max_C_rel_l2": 0.0,
+      "all_S_sha_equal": true,
+      "all_C_sha_equal": true
+    },
+    "pass": true
+  },
+  "C1": {
+    "status": "N/A",
+    "note": "arena path has no capture-safe patch; C1 applies to the E4 bridge"
+  },
+  "C2": {
+    "logits": {
+      "rel_l2": 0.0,
+      "max_abs": 0.0,
+      "sha_equal": true,
+      "top1_agree": true
+    },
+    "state_max_S_rel_l2": null,
+    "note": "arena uses fused_conv_update; dict uses torch chain. State may differ by FP32 conv reduction order; logits are the gate."
+  },
+  "C3": {
+    "status": "covered_by",
+    "artifact": "gdn340m_arena_smoke_aligned_*.json"
+  },
+  "C4": {
+    "status": "covered_by",
+    "artifact": "gdn340m_full_state_v2_*.json"
+  },
+  "C5": {
+    "status": "covered_by",
+    "artifact": "gdn340m_graph_stress_*.json"
+  },
+  "pass": true,
+  "exit_code": 0
+}
