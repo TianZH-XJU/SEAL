@@ -1,7 +1,7 @@
-# Artifact Declaration — Submission Candidate
+﻿# Artifact Declaration — Submission Candidate
 
-**Version**: v1.2 (2026-12-05)  
-**Commit**: `8639bc0`  
+**Version**: v1.7 (2026-12-08)  
+**Commit**: `155ae6c`  
 **License**: Research-use only; no redistribution of model weights  
 **URL**: https://github.com/your-org/triadic-gdn-inference (anonymous URL for review)
 
@@ -20,6 +20,17 @@
 | `triadic-gdn-inference/scripts/run_g1b_quality_eval.py` | LAMBADA quality evaluation | `python run_g1b_quality_eval.py --device cpu --n 200` |
 | `triadic-gdn-inference/scripts/run_g1b_nll_gate.py` | NLL floor gate (WikiText2) | `python run_g1b_nll_gate.py --device cpu` |
 | `triadic-gdn-inference/tests/test_gdn1300m_adapter.py` | 103 unit tests for adapter | `pytest triadic-gdn-inference/tests/ -v` |
+
+
+### Phase II Runtime Implementation (E28/E29)
+
+| File | Purpose | Invocation |
+|------|---------|------------|
+| `triadic-gdn-inference/scripts/p3_tpot_measurement.py` | 50-seed single-step TPOT measurement (idle-GPU gate) | `python p3_tpot_measurement.py --seeds 50` |
+| `triadic-gdn-inference/scripts/p4_fused_conv_experiment.py` | Fused short-conv kernel correctness + microbench | `python p4_fused_conv_experiment.py` |
+| `triadic-gdn-inference/scripts/p5_three_way_validation.py` | Two-pass vs fused vs fused_conv, 50 seeds | `python p5_three_way_validation.py --seeds 50` |
+| `triadic-gdn-inference/scripts/p6_end_to_end_system.py` | Four-arm end-to-end runtime (prefill + 16 greedy tokens) | `python p6_end_to_end_system.py --seeds 50` |
+| `triadic-gdn-inference/scripts/p6_gate_derivation.py` | Pre-registered gate derivation and verdict | `python p6_gate_derivation.py` |
 
 ### Pre-Registered Experiment Plans
 
@@ -45,6 +56,21 @@ All results are stored in `triadic-gdn-inference/results/end_to_end/`:
 | `formal_t3_summary.json` | T3 mechanism | Two-level bottleneck confirmed |
 | `t4_paired_analysis_r2_L128_n50.json` | T4 statistics (L128) | geo=1.0856, CI [1.0255, 1.1577] (file stored as `t4_paired_analysis_r2_n50.json`) |
 | `t4_paired_analysis_r2_L512_n50.json` | T4 statistics | geo=1.0249, CI [0.9779, 1.0823] |
+
+
+### Phase II Results (E28/E29/E30)
+
+| Result File | Experiment | Key Finding |
+|-------------|------------|-------------|
+| `phase_ii/p3_tpot/p3_tpot_20261207_222007.json` | P3 idle-GPU TPOT | 5.395x [5.313, 5.482], 50/50, exact |
+| `phase_ii/p4_fused_conv/p4_kernel_correctness_20261208_054520_v3.json` | P4 fused short-conv | 18/18 correct (2.58e-08), 2.93x microbench |
+| `phase_ii/p5_three_way/p5_full_v4_20261208_065122.json` | P5 three-way | 1.0352x / 1.1136x; conv 1.0757x; 50/50 |
+| `phase_ii/p6_end_to_end/p6_full_v4_20261208_081043.json` | P6 v4 confirmatory | 4.8377x [4.6468, 5.0241] decode TPOT; SYSTEM_GATE_SUPPORTED; 50/50 correctness |
+| `submission/artifacts/E29_P6_END_TO_END.md` | E29 P6 evidence | Claim boundary + five-role sign-off record |
+| `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md` | E30 exploratory | Cross-model operator/session; INT8 Direction C STOPPED; no paper claim |
+| `results/manifests/e30_run_manifest.json` | E30 provenance | 22/22 hashes with status flags; `e30_provenance.json` v5 |
+
+**Phase II boundary**: the Phase I operator path remains `GATE_12X_NOT_SUPPORTED`; the P6 runtime claim is `SYSTEM_GATE_SUPPORTED` only for E4/RTX 3050 Ti/batch=1/16-token decode, and is never composed with the 1.809x operator or E7 1.026-1.033x. E30 is exploratory and not in the paper.
 
 ---
 

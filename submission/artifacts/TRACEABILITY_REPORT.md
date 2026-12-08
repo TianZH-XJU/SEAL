@@ -1,7 +1,7 @@
 ﻿# Traceability Report �?`submission/paper/main.tex` Numeric Claims
 
 **Baseline commit**: `2c1bf77`  
-**Current HEAD**: E28/P6-v4 worktree (pre-commit; base `3c93b6c`)  
+**Current HEAD**: `155ae6c` (E30 closure; paper source unchanged since the 8:35 compile)  
 **Audit date**: 2026-12-08
 
 ---
@@ -10,11 +10,11 @@
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| PASS | 59 | Claims fully traceable to on-disk artifacts |
-| ⚠️ CONDITIONAL | 1 | P6-v4 gate verdict pending five-role sign-off |
-| �?FAIL | 0 | No fabricated values detected |
+| PASS | 60 | Claims fully traceable to on-disk artifacts |
+| CONDITIONAL | 0 | none |
+| FAIL | 0 | No fabricated values detected |
 
-**Overall**: **PASS with 1 CONDITIONAL** — all numeric claims trace to audited artifacts; the P6-v4 gate verdict is conditional on five-role sign-off. The CROSS_MODEL_REPLICATED claim is correctly scoped to 3 of 4 checkpoints (E4, gdn340m, Kestrel satisfy D>1.5 and top-2>50%; 1.3B does not).
+**Overall**: **PASS** - all numeric claims trace to audited artifacts; the P6-v4 gate verdict is signed by all five roles. The CROSS_MODEL_REPLICATED claim is correctly scoped to 3 of 4 checkpoints (E4, gdn340m, Kestrel satisfy D>1.5 and top-2>50%; 1.3B does not).
 
 ---
 
@@ -95,7 +95,7 @@
 | P5 fused_conv vs two_pass | 1.115x, CI [1.104, 1.126] | same - aggregate.fused_conv_vs_two_pass | PASS |
 | P5 conv-fusion exactness | rel_l2 = 0, state 0 | same - aggregate.conv_fusion_exact_all / worst_conv_fusion_rel_l2 | PASS |
 | P6-v4 graph decode TPOT | 4.838x, CI [4.647, 5.024] | `triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v4_20261208_081043.json` + `p6_gate_derivation_v4b_20261208_082040.json` | PASS |
-| P6-v4 gate verdict | SYSTEM_GATE_SUPPORTED (CI lower 4.647 > 1.2; graph==eager 50/50; pending five-role sign-off) | `p6_gate_derivation_v4b_20261208_082040.json` | CONDITIONAL (five-role pending) |
+| P6-v4 gate verdict | SYSTEM_GATE_SUPPORTED (CI lower 4.647 > 1.2; graph==eager 50/50; five-role SIGN complete; erratum applied) | `p6_gate_derivation_v4b_20261208_082040.json`; `PHASE_II_P6_AUTHORIZATION.md` + `.sha256` | PASS |
 | P6-v4 correctness vs baseline | first-step top-1 50/50; 50/50 token-exact (min 1.0) | same v4 artifact, `baseline_vs_fused_descriptive` | PASS |
 | P6 exploratory replication (v1/v2/v3) | 4.766x / 5.104x / 5.035x vs baseline; not gate-bearing | `p6_full_20261208_072716.json`, `p6_full_v2_20261208_075406.json`, `p6_full_v3_20261208_075952.json` | PASS (exploratory only) |
 | P3 logit_rel_l2 | 0.0 | same �?`logit_rel_l2` | �?PASS |
@@ -170,3 +170,10 @@ The following items are fully documented with remediation paths and do not block
 - `triadic-gdn-inference/results/microbench/two_pass_rerun.json`
 - `submission/paper/main.tex`
 - `EXPERIMENT_LOG.md`
+
+
+---
+
+## Exploratory E30 (not a paper claim)
+
+E30 (cross-model operator/session checks and INT8 weight-only Direction C) is an exploratory, five-role-signed record. **No E30 number appears in `main.tex`.** Direction C is stopped at the pre-registered 1e-3 logit-drift gate (0.00556 > 1e-3). Evidence: `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`; manifest `results/manifests/e30_run_manifest.json` (22/22 hashes). Do not compose E30 timings with the P6 4.838x claim.
