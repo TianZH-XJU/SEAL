@@ -2,7 +2,7 @@
 
 **Date**: 2026-12-08  
 **Commit**: content freeze `ea51e00`; audit addenda after (see git log); paper source unchanged since the 8:35 compile  
-**Status**: E28/E29/E30 complete. E27 GRAPH_REPLAY_CORRECTNESS_FAIL retracted as two protocol bugs. P3 exact 5.395x. P4 fused short-conv 2.93x kernel. P5 three-arm 1.044/1.115x. P6-v4 end-to-end runtime: **4.838x decode TPOT [4.647, 5.024]**, `SYSTEM_GATE_SUPPORTED`, 50/50 graph-vs-eager correctness, five-role SIGN, paper claim activated. E30 exploratory five-role SIGN after a five-agent group audit (all five remediation rechecks PASS; MEDIUM provenance/docs fixes applied): cross-model operator/session evidence; INT8 Direction C **STOPPED** at the pre-registered logit-drift gate; no paper claim. Final PDF: 6 pages, 156,842 B, SHA256 `A8B7160B...`.
+**Status**: E28/E29/E30 complete. E27 GRAPH_REPLAY_CORRECTNESS_FAIL retracted as two protocol bugs. P3 exact 5.395x. P4 fused short-conv 2.93x kernel. P5 three-arm 1.044/1.115x. P6-v5 end-to-end runtime (protocol-corrected): **4.774x decode TPOT [4.603, 4.940]**, `SYSTEM_GATE_SUPPORTED`, 50/50 graph-vs-eager correctness, 5/5 full-state, five-role SIGN, paper updated. P6-v4 4.838x remains historical for its legacy protocol. E30 exploratory five-role SIGN after a five-agent group audit (all five remediation rechecks PASS; MEDIUM provenance/docs fixes applied): cross-model operator/session evidence; INT8 Direction C **STOPPED** at the pre-registered logit-drift gate; no paper claim. Final PDF: 6 pages, 157,088 B, SHA256 `14552EA4...`.
 
 ---
 
@@ -47,8 +47,8 @@ Artifact: `p5_full_v4_20261208_065122.json` (SHA256 `709B9C50...AD60F`)
 - Authorization frozen 2026-12-08T00:10:33Z; v4 launched 00:10:43Z; gate derivation `p6_gate_derivation_v4_20261208_081552.json`; manifest `n_entries=17`
 - Graph vs baseline: **4.8377x [4.6468, 5.0241]**; graph vs fused-conv: **4.5105x [4.3434, 4.6743]**; conv: 1.0418x [1.0071, 1.0763]; fused vs baseline: 1.0295x [0.9987, 1.0586] (INCONCLUSIVE)
 - Correctness: graph vs fused-conv state chain/tokens/first-logit SHA 50/50; baseline 50/50 exact (min token agreement 1.0); total loop 3.8431x [3.7206, 3.9745] descriptive only
-- Gate: `SYSTEM_GATE_SUPPORTED` (CI lower 4.647 > 1.2); five-role signatures complete (DA/EA/RM/NP/CA SIGN); erratum applied; paper claim activated as SYSTEM_GATE_SUPPORTED
-- P6-v5 aligned confirmatory (new): 127-token prefill + 128th prompt token as first decode input; **4.774x decode TPOT [4.603,4.940]**, 50/50 token/state/SHA correctness; full-state 5/5 seeds x steps 1/2/4/8/16 with logits/S/conv rel-L2 0; `SYSTEM_GATE_SUPPORTED`; protocol/stats/full-state/process audits PASS; five-role sign pending. v4 artifact untouched.
+- P6-v4 legacy gate: `SYSTEM_GATE_SUPPORTED` (CI lower 4.647 > 1.2); historical for its own 128-token-prefill protocol
+- P6-v5 aligned confirmatory (new): 127-token prefill + 128th prompt token as first decode input; **4.774x decode TPOT [4.603,4.940]**, 50/50 token/state/SHA correctness; full-state 5/5 seeds x steps 1/2/4/8/16 with logits/S/conv rel-L2 0; `SYSTEM_GATE_SUPPORTED`; protocol/stats/full-state/process audits PASS; five-role SIGN; paper updated. v4 artifact untouched.
 - v1/v2/v3 are exploratory only (not gate-bearing)
 
 ### 7. Five-role E28 audits
@@ -61,7 +61,7 @@ Historical E27 v1/v2 reports remain untouched.
 - [x] P6 five-role sign-off (CA/EA/DA/RM red-line/NP) on the frozen authorization + adjudication (`PHASE_II_P6_AUTHORIZATION.md:102-110`)
 - [x] §5 seed-range erratum: applied and documented in authorization §9 with SHA sidecar (freeze statement and v4 use 20263702-51)
 - [x] Paper: P6 claim activated as `SYSTEM_GATE_SUPPORTED`; T9 section added; claim boundary re-scoped (`main.tex:186`)
-- [x] Final PDF compile + page count + SHA256 (6 pages, 156,842 B, `A8B7160B...`)
+- [x] Final PDF compile + page count + SHA256 (6 pages, 157,088 B, `14552EA4...`)
 - [x] Commit + push E28/P6/E30 (artifacts, manifests, audits all tracked)
 
 ## E30 / Direction C (exploratory; five-role SIGN: CA/EA/DA/RM/NP)

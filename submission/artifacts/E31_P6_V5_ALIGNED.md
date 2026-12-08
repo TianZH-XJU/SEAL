@@ -1,7 +1,7 @@
 # E31 P6 v5: Aligned Prompt Decode + Full-State Correctness
 
 **Date**: 2026-12-08  
-**Status**: P6 v5 confirmatory run complete; `SYSTEM_GATE_SUPPORTED`; protocol/stats/full-state/process audits PASS; five-role sign pending.  
+**Status**: P6 v5 confirmatory run complete; `SYSTEM_GATE_SUPPORTED`; protocol/stats/full-state/process audits PASS; five-role SIGN (CA/EA/DA/RM/NP).  
 **Scope**: E4 383M, RTX 3050 Ti Laptop 4GB, batch=1, BF16, 16-token decode. No cross-model or cold-start claim.
 
 ## 1. Why v5

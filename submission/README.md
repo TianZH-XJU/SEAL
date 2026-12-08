@@ -1,8 +1,8 @@
-﻿# ACL Submission Package - Submission Candidate v1.8 (2026-12-08)
+﻿# ACL Submission Package - Submission Candidate v1.9 (2026-12-08)
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
 **Commit**: content freeze `ea51e00`; audit addenda in git log  
-**Status**: E28/E29/P6-v4 complete; E30 exploratory closed after a five-agent group audit (all five remediation rechecks PASS). P3 idle rerun 5.395x CI [5.313, 5.482]. P4 conv 2.93x kernel. P5 v4/v5 1.114x/1.115x. P6-v4 legacy: 4.838x [4.647, 5.024]; **P6-v5 aligned confirmatory: 4.774x [4.603, 4.940]**, full-state 5/5, `SYSTEM_GATE_SUPPORTED`, four independent audits PASS; five-role sign pending; v4 untouched. E30: cross-model operator/session evidence; INT8 Direction C stopped at the pre-registered logit-drift gate; no paper claim. Final PDF 6 pages, 156,842 B, SHA256 `A8B7160B...`.
+**Status**: E28/E29/P6-v5 complete; E30 exploratory closed after a five-agent group audit (all five remediation rechecks PASS). P3 idle rerun 5.395x CI [5.313, 5.482]. P4 conv 2.93x kernel. P5 v4/v5 1.114x/1.115x. P6-v5 aligned confirmatory (five-role SIGN): **4.774x [4.603, 4.940]**, full-state 5/5, `SYSTEM_GATE_SUPPORTED`; P6-v4 4.838x remains historical for its legacy protocol. E30: cross-model operator/session evidence; INT8 Direction C stopped at the pre-registered logit-drift gate; no paper claim. Final PDF 6 pages, 157,088 B, SHA256 `14552EA4...`.
 
 ---
 
@@ -116,6 +116,7 @@ Audit reports are stored in:
 
 ## Version History
 
+- **v1.9** (2026-12-08): P6-v5 protocol-corrected confirmatory (127-token prefill + 128th token first decode; 4.774x [4.603, 4.940], full-state 5/5, five-role SIGN); paper updated from v4 4.838x to v5 4.774x; PDF 6 pages, 157,088 B, SHA 14552EA4...
 - **v1.8** (2026-12-08): Five-agent group audit of E30 (cross-model conv/head_dim, session stats, INT8 GEMV, NLL/graph, process/provenance): no CRITICAL/HIGH; 7 MEDIUM fixes applied (per-instance head_dim, fail-closed analysis, metadata/t-CI, artifact status sidecar, provenance HEAD/hash representation, post-sign addenda, FINAL_STATUS checklist). E30 remains exploratory; Direction C STOPPED; no paper claim.
 - **v1.7** (2026-12-08): E30 exploratory closed with five-role SIGN (cross-model conv 2.91x exact at C=3072; adapter session n=6 preliminary 1.079x/1.039x; INT8 lm_head 1.75x; NLL +0.00068 nats; logit drift 0.00556 > 1e-3 -> Direction C STOPPED; no paper claim). P6 five-role SIGN reflected in the status header.
 - **v1.6** (2026-12-08): P6-v4 confirmatory (graph runtime 4.838x decode TPOT [4.647, 5.024], `SYSTEM_GATE_SUPPORTED`, 50/50 graph-vs-eager correctness); P3 idle 5.395x; P5 v4/v5; manifest n=19; five-role P6 sign-off complete (DA/EA/RM/NP/CA SIGN); final PDF 6 pages, 156,842 B, SHA A8B7160B...

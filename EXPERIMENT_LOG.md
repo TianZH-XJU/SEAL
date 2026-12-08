@@ -492,7 +492,7 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 ## E31 - P6 v5 Aligned Prompt + Full-State Correctness (2026-12-08)
 
-**Status**: confirmatory run complete; `SYSTEM_GATE_SUPPORTED`; protocol/stats/full-state/process audits PASS; five-role sign pending.
+**Status**: confirmatory run complete; `SYSTEM_GATE_SUPPORTED`; protocol/stats/full-state/process audits PASS; five-role SIGN (CA/EA/DA/RM/NP).
 
 **Why v5**: P6 v4 prefilled 128 tokens then re-fed the 128th prompt token as the first decode input. v5 prefills 127 tokens, feeds the 128th prompt token as the first decode input, then runs 16 greedy decode steps.
 

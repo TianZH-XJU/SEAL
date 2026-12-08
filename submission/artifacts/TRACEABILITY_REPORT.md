@@ -10,7 +10,7 @@
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| PASS | 60 | Claims fully traceable to on-disk artifacts |
+| PASS | 61 | Claims fully traceable to on-disk artifacts |
 | CONDITIONAL | 0 | none |
 | FAIL | 0 | No fabricated values detected |
 
@@ -94,9 +94,10 @@
 | P5 fused vs two_pass | 1.044x, CI [1.034, 1.055] | same - aggregate.fused_vs_two_pass | PASS |
 | P5 fused_conv vs two_pass | 1.115x, CI [1.104, 1.126] | same - aggregate.fused_conv_vs_two_pass | PASS |
 | P5 conv-fusion exactness | rel_l2 = 0, state 0 | same - aggregate.conv_fusion_exact_all / worst_conv_fusion_rel_l2 | PASS |
-| P6-v4 graph decode TPOT | 4.838x, CI [4.647, 5.024] | `triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v4_20261208_081043.json` + `p6_gate_derivation_v4b_20261208_082040.json` | PASS |
-| P6-v4 gate verdict | SYSTEM_GATE_SUPPORTED (CI lower 4.647 > 1.2; graph==eager 50/50; five-role SIGN complete; erratum applied) | `p6_gate_derivation_v4b_20261208_082040.json`; `PHASE_II_P6_AUTHORIZATION.md` + `.sha256` | PASS |
-| P6-v4 correctness vs baseline | first-step top-1 50/50; 50/50 token-exact (min 1.0) | same v4 artifact, `baseline_vs_fused_descriptive` | PASS |
+| P6-v5 graph decode TPOT | 4.774x, CI [4.603, 4.940] | `triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v5_20261208_224416.json` + `p6_gate_derivation_v5_20261208_224416_pinned.json` | PASS |
+| P6-v5 gate verdict | SYSTEM_GATE_SUPPORTED (CI lower 4.603 > 1.2; graph==eager 50/50; full-state 5/5; five-role SIGN) | `p6_gate_derivation_v5_20261208_224416_pinned.json`; `PHASE_II_P6_V5_PROTOCOL.md` + `.sha256` | PASS |
+| P6-v5 correctness vs baseline | first-step top-1 50/50; 49/50 token-exact, one seed 8/16 (min 0.5), max first-step rel-L2 1.01e-2 | same v5 artifact; pinned gate `baseline_vs_fused_disclosure` | PASS |
+| P6-v5 full-state correctness | 5/5 seeds, steps 1/2/4/8/16, full logits/S/conv_hist rel-L2 0, SHA equal | `p6_full_state_v5_20261208_224939.json` | PASS |
 | P6 exploratory replication (v1/v2/v3) | 4.766x / 5.104x / 5.035x vs baseline; not gate-bearing | `p6_full_20261208_072716.json`, `p6_full_v2_20261208_075406.json`, `p6_full_v3_20261208_075952.json` | PASS (exploratory only) |
 | P3 logit_rel_l2 | 0.0 | same �?`logit_rel_l2` | �?PASS |
 | P3 state_finite | true (all seeds) | same �?`state_finite` | �?PASS |
