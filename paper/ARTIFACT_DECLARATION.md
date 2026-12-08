@@ -3,7 +3,7 @@
 **Version**: v1.9 + E35 (five-role SIGN, 2026-12-09)  
 **Commit**: current main HEAD  
 **License**: Research-use only; no redistribution of model weights  
-**URL**: https://github.com/your-org/triadic-gdn-inference (anonymous URL for review)
+**Artifact availability**: artifact documentation is included in the submission package; no external URL is required for review.
 
 ---
 

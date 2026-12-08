@@ -1,4 +1,4 @@
-﻿# ACL Submission Package - Submission Candidate v2.2 (2026-12-09)
+﻿# ACL Submission Package - Submission Candidate v2.4 (2026-12-09)
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
 **Commit**: `ccbac4e` (v5 paper activated)  
