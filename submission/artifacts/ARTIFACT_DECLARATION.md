@@ -1,7 +1,7 @@
 ﻿# Artifact Declaration — Submission Candidate
 
 **Version**: v1.7 (2026-12-08)  
-**Commit**: `80a3fec`  
+**Commit**: `aeb9b7e`  
 **License**: Research-use only; no redistribution of model weights  
 **URL**: https://github.com/your-org/triadic-gdn-inference (anonymous URL for review)
 

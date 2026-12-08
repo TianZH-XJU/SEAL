@@ -1,7 +1,7 @@
 ﻿# ACL Submission Package — Final Status Report
 
 **Date**: 2026-12-08  
-**Commit**: `80a3fec` (E30 five-role closure; paper source unchanged since the 8:35 compile)  
+**Commit**: `aeb9b7e` (E30 group-audit remediation; paper source unchanged since the 8:35 compile)  
 **Status**: E28/E29/E30 complete. E27 GRAPH_REPLAY_CORRECTNESS_FAIL retracted as two protocol bugs. P3 exact 5.395x. P4 fused short-conv 2.93x kernel. P5 three-arm 1.044/1.115x. P6-v4 end-to-end runtime: **4.838x decode TPOT [4.647, 5.024]**, `SYSTEM_GATE_SUPPORTED`, 50/50 graph-vs-eager correctness, five-role SIGN, paper claim activated. E30 exploratory five-role SIGN: cross-model operator/session evidence; INT8 Direction C **STOPPED** at the pre-registered logit-drift gate; no paper claim. Final PDF: 6 pages, 156,842 B, SHA256 `A8B7160B...`.
 
 ---
