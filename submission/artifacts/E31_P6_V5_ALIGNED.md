@@ -17,9 +17,9 @@ v5 fixes this without touching v4:
 
 Protocol: `PHASE_II_P6_V5_PROTOCOL.md`, SHA256 `ecf6b2ad859ec1ca...`; frozen before the run.
 
-## 2. Confirmatory result (50 new seeds: 20264302–20264351)
+## 2. Confirmatory result (50 new seeds: 20264302-20264351)
 
-Primary: `baseline_two_pass / graph_fused_conv` decode TPOT.
+Primary: `baseline_two_pass / graph_fused_conv` **median decode TPOT**. Each per-seed value is the upper median of the 16 decode-step wall times; the aggregate is the 50-seed geometric mean.
 
 | Arm | Speedup vs baseline | 95% CI |
 |---|---|---|
@@ -35,9 +35,11 @@ Cross-arm decomposition (inverse of the stored time ratios):
 | graph_fused_conv vs fused_eager | 4.588× | [4.429, 4.739] |
 | fused_conv_eager vs fused_eager (conv layer) | 1.058× | [1.042, 1.075] |
 
-Correctness in the 50 seeds: graph vs fused-conv eager generated tokens, state-digest chain, and step-0 logit SHA **50/50 identical**.
+Correctness in the 50 seeds: graph vs fused-conv eager generated tokens, state-digest chain, and step-0 logit SHA **50/50 identical**. Baseline-vs-optimized disclosure: first-step top-1 **50/50**; token agreement **49/50 exact**, one seed **8/16** (min 0.5); first-step logits max rel-L2 **1.01e-2** (8/50 nonzero).
 
-## 3. Full-state correctness (5 seeds: 20264402–20264406)
+Approximate total-loop ratio: **3.824x [3.732, 3.917]**, descriptive only; prefill is CPU-side unsynchronized and graph capture/restore setup is excluded.
+
+## 3. Full-state correctness (5 seeds: 20264402-20264406)
 
 Artifact: `results/phase_ii/p6_end_to_end/p6_full_state_v5_20261208_224939.json`
 
