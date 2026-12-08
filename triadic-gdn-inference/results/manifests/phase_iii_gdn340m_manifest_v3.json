@@ -1,7 +1,7 @@
 {
   "schema": "phase_iii_gdn340m_manifest_v3",
   "hash_mode": "canonical LF-normalized text bytes; worktree_sha256 records CRLF where different",
-  "created_utc": "2026-12-08T18:46:31.629895+00:00",
+  "created_utc": "2026-12-08T18:47:33.224605+00:00",
   "n_entries": 27,
   "entries": [
     {
@@ -232,11 +232,11 @@
     },
     {
       "path": "triadic-gdn-inference/results/manifests/phase_iii_gdn340m_manifest_v3_provenance.json",
-      "sha256": "8b9b05e7df3bbb6bcc3787285fa05579e5b0b3a1bb41f4b276c423e11ddf3b0b",
+      "sha256": "62a3e608d6677360600d4c9e09265fce5b73dee960dfde8f130efb0f870237b2",
       "bytes": 5660,
       "status": "current",
       "kind": "provenance",
-      "worktree_sha256": "e5dac95b730df99a484dcc20f85f13842af7b954f9e8ad9c1de51e4384e0ddd3",
+      "worktree_sha256": "f53156861ded13c9bfbfab5472ee3868a2fb215724d36f56b73ede5a54fe665c",
       "worktree_bytes": 5712
     }
   ],
@@ -280,6 +280,11 @@
       "path": "triadic-gdn-inference/results/phase_iii/gdn340m_gate_v2_20261209_020847.json",
       "status": "quarantined",
       "reason": "v2 gate fail-open"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_gate_v4_20261209_024432.json",
+      "status": "quarantined",
+      "reason": "v4 health check pre-fix false; superseded by v4b"
     },
     {
       "path": "triadic-gdn-inference/results/phase_iii/gdn340m_confirmatory_v3_50seed_20261209_023057.json",

@@ -100,6 +100,7 @@ def main() -> int:
         ("gdn340m_confirmatory_v2_50seed_20261209_020250.json", "v2 order/gate defects"),
         ("gdn340m_full_state_v2_20261209_020847.json", "v2 historical"),
         ("gdn340m_gate_v2_20261209_020847.json", "v2 gate fail-open"),
+        ("gdn340m_gate_v4_20261209_024432.json", "v4 health check pre-fix false; superseded by v4b"),
         ("gdn340m_confirmatory_v3_50seed_20261209_023057.json", "v3 pre-finite hardening"),
         ("gdn340m_pilot_10seed_20261209_014028.json", "pilot only, not gate-bearing"),
     ]
