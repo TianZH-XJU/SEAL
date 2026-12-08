@@ -52,3 +52,24 @@ Local `submission/paper/acl.sty` SHA256 `19DFEDDC2C0E448F3926A0BEF048A9DB3F3611B
 3. Git diff `bc81b96..9609af5` touches only `reviews/package_audit_v2.4_20261209.md`; the audited package is unchanged from v2.4 audit.
 
 **Signed**: CA (code/artifact auditor), 2026-12-09 — **SIGN**.
+
+---
+
+## Addendum — Final pin `5619e29` (2026-12-09)
+
+**Scope**: re-verification after the two precision fixes only. HEAD `5619e29`; package diff vs `9609af5` is the Limitations sentence and the supplementary L128 cell, plus metadata/docs. Read-only re-audit.
+
+| Check | Evidence | Result |
+|---|---|---|
+| Source sync | `paper/main.tex` ≡ `submission/paper/main.tex`, SHA256 `03F14110682F3E0F0BA8509601124D46C7C3C179F3B0CBC4A2A6515D5309784F`, 23,100 B | PASS |
+| Fix 1 — limitations | `main.tex:226` now reads “both quality-checked checkpoints (E4 and GDN-340M) sit at the quality floor”; rendered fragments confirmed in PDF p.6 | PASS |
+| Fix 2 — supplement | GDN-340M L128 decode now `2.53–2.66` (U+2013) in `phase_iii_protocol.tex:73` and rendered PDF; stale `2.49–2.66` absent | PASS |
+| Main PDF | 7 pages, 173,524 B, SHA256 `22ACA0E4519F01BB78246EECC1FF83C1EF81F1BBD30A1A3B4C626BD9FCA075D5`; References p.6; fonts 8/8 embedded; line numbers visible; author anonymous; Title/Author empty | PASS |
+| Compile log | `main.log` (same 05:08:04 timestamp as PDF): 0 errors, 0 undefined cites/refs, 0 warnings; 22 cited keys / 27 bib keys / 0 missing | PASS |
+| ACL style | Local `acl.sty` unchanged, SHA256 `19DFEDDC2C0E448F3926A0BEF048A9DB3F3611B46265B760CAABD7ADA4F361DE` (exact upstream master match verified above) | PASS |
+| Supplementary PDF | 2 pages, 83,328 B, SHA256 `1CF67CD652E105136973A319828F8FF35D81A34E95FD8EF598444CC987BE5A78`; log 0 errors, 0 overfull boxes | PASS |
+| E4 label | Unchanged: geometric-mean 4.774× [4.603, 4.940] and conventional median 4.834× [4.678, 5.037]; zero `median 4.774/4.77` matches | PASS |
+
+No blockers. Both precision fixes are confined to their intended cells and do not disturb page count, citations, fonts, or anonymity.
+
+**Signed**: CA (code/artifact auditor), 2026-12-09 — **SIGN** (final pin `5619e29`).

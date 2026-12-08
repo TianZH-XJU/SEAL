@@ -1,7 +1,7 @@
 ﻿# Artifact Declaration — Submission Candidate
 
 **Version**: v2.4 (2026-12-09)  
-**Commit**: `9609af5`  
+**Commit**: `5619e29` (PDF build)  
 **Package PDF**: 7 pages, 173,524 B, SHA256 `22ACA0E4...`; supplementary 2 pages, 83,328 B, SHA256 `1CF67CD6...`  
 **License**: Research-use only; no redistribution of model weights  
 **Artifact availability**: artifact documentation is included in the submission package; no external URL is required for review.

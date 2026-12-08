@@ -41,3 +41,22 @@ At `9609af5`, three of the four status/version documents were stale:
 User-side: (1) tag `v2.4` after EA/RM co-sign; (2) upload `submission/paper/main.pdf` and `submission/supplementary/phase_iii_protocol.pdf`; (3) complete the Responsible NLP checklist in OpenReview (draft tracked at `submission/artifacts/RESPONSIBLE_NLP_CHECKLIST.md`); (4) complete all author profiles; (5) register the service contributor within 48 hours.
 
 **Overall**: repository/PDF/artifact checks PASS; status-doc consistency PASS at `0cab427`; v2.4 tag pending EA/RM only. No numeric, artifact, or PDF defect.
+
+---
+
+## 5. Re-pin at `5619e29` — DOC FIX (NP sign withheld)
+
+**Pin**: `5619e29be33ff1bf6e580ba3662a870e75dd3908` (HEAD). Rechecked the status/package docs after the precision rebuild.
+
+**Verified PASS** — current PDF metadata is consistent in `submission/README.md:7/:121/:127`, `FINAL_STATUS.md:3/:8/:68`, `submission/artifacts/ARTIFACT_DECLARATION.md:5`, and `submission/artifacts/TRACEABILITY_REPORT.md:4`: main **7 pages / 173,524 B / `22ACA0E4...`**; supplementary **2 pages / 83,328 B / `1CF67CD6...`**. No current old-PDF references (`6BEB560D`, `4CD90815`, `173,502`, `83,329`) remain. The precision delta is limited to the supplement Table 3 GDN L=128 range (`2.49--2.66` -> `2.53--2.66`, supported by `gdn340m_amortization_v2_20261209_033520.json` `summary.128.by_n` 2.661198 / 2.654794 / 2.528097) and the Limitations wording (“both quality-checked checkpoints (E4 and GDN-340M)”); no numeric claim changed.
+
+**Exact doc fix (2 lines) before NP sign**:
+
+1. `submission/README.md:4` — change `**Commit**: 9609af5 (pre-tag v2.4)` to `**Commit**: 5619e29 (pre-tag v2.4)`.
+2. `submission/artifacts/ARTIFACT_DECLARATION.md:4` — change `**Commit**: 9609af5` to `**Commit**: 5619e29`.
+
+Reason: `5619e29` changes `submission/paper/main.tex` and `submission/supplementary/phase_iii_protocol.tex` and rebuilds both PDFs; a `9609af5` package-commit header no longer identifies the final package bytes. No numeric/artifact change and no rerun required.
+
+Optional LOW: `reviews/package_audit_v2.4_20261209.md:3` retains the original audit scope `bc81b96`; its §8 addendum records the final `5619e29` pin, so this is historical, not a current metadata contradiction.
+
+**Verdict: DOC FIX — no NP SIGN at `5619e29` until the two commit fields are updated.** Technical package, precision fixes, and PDF metadata otherwise PASS.

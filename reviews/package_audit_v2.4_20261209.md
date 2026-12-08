@@ -27,10 +27,10 @@
 | Citations resolve | 22 cited keys, 27 bib entries, 0 missing | PASS |
 | Labels/refs | 8 labels, 1 ref, 0 undefined | PASS |
 | Fonts embedded | `pdffonts`: all Type 1, `emb=yes` | PASS |
-| Abstract length | 230 words (≤250) | PASS |
+| Abstract length | 224 words (230 if × is read as “times”; ≤250) | PASS |
 | Figures | 0 `\includegraphics`; empty `figures/` is intentional | PASS |
-| Main PDF SHA256 | `22ACA0E49A77AB8557AE3FF1E43DDBEADEDD4779C6F93D0FD00639493D10DC6E` | — |
-| Supplementary PDF | 2 pages, 83,328 B, SHA256 `1CF67CD67A9577E3F02DF16E0A6F7C400F7CF0830328F8F9979886C73184D1B9` | PASS |
+| Main PDF SHA256 | `22ACA0E4519F01BB78246EECC1FF83C1EF81F1BBD30A1A3B4C626BD9FCA075D5` | — |
+| Supplementary PDF | 2 pages, 83,328 B, SHA256 `1CF67CD652E105136973A319828F8FF35D81A34E95FD8EF598444CC987BE5A78` | PASS |
 
 ## 3. Metric-label correction (E4 / P6-v5)
 

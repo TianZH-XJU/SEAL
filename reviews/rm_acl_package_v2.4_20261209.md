@@ -29,3 +29,18 @@
 ## Sign-Off
 
 **RM SIGN** for the ACL 2027 v2.4 package at `9609af5`. E35 remains active and its (i)–(viii) conditions hold; the E4 metric label is corrected without changing the number; page layout, anonymity, official style, no-composition, two-checkpoint scope, and Direction C closure all verify. The only note is the LOW antecedent wording above; it does not affect any claim, number, or red line.
+
+---
+
+## Final recheck at `5619e29` — RM SIGN
+
+**Pin**: `5619e29be33ff1bf6e580ba3662a870e75dd3908`; working tree clean at audit start. This pin changes one paper sentence, one supplementary table cell, and the rebuilt PDFs; no result, manifest, or protocol artifact changed.
+
+- **LOW note closed.** `submission/paper/main.tex:226` now reads “both quality-checked checkpoints (E4 and GDN-340M) sit at the quality floor.” This adopts the RM wording exactly: E4 (T8) and GDN-340M (E21 NLL `ABORT_FLOOR`) are the two floor-level checks; Kestrel has no quality run and the 1.3B checkpoint is `NON_FLOOR` (T8). The antecedent no longer implies Kestrel and narrows, rather than expands, the scope. **PASS.**
+- **Supplement correction.** `submission/supplementary/phase_iii_protocol.tex:73` now prints `2.53--2.66` for GDN-340M L=128, matching `gdn340m_amortization_v2_20261209_033520.json` ratio medians 2.661198 (N=16), 2.654794 (N=64), 2.528097 (N=128); 2.49 is the L=1024 lower bound. This is a supplementary data correction; the paper claims are unchanged. **PASS.**
+- **Claim boundary unchanged.** E35 (i)–(viii) still hold: `main.tex:186` reports the two D=256 checkpoints separately and never pooled, with no composition with E4 4.774× or Phase I 1.809×; `:191` retains the WP6 prefill caveat; Limitations repeats the decode-only, single-GPU, same-family, 16-token limits. No Direction C or new INT8 claim. **PASS.**
+- **Format.** Main PDF: 7 pages, 173,524 B, SHA256 `22ACA0E4519F01BB78246EECC1FF83C1EF81F1BBD30A1A3B4C626BD9FCA075D5`. Supplementary: 2 pages, 83,328 B, SHA256 `1CF67CD652E105136973A319828F8FF35D81A34E95FD8EF598444CC987BE5A78`. `paper/main.tex` and `submission/paper/main.tex` are byte-identical (SHA256 `03F14110682F3E0F0BA8509601124D46C7C3C179F3B0CBC4A2A6515D5309784F`); both logs show 0 errors. **PASS.**
+
+**Non-red-line correction required before tag/upload**: `reviews/package_audit_v2.4_20261209.md:32-33` updated only the hash prefixes; the full SHA256 tails are stale. Replace them with the two full hashes above. This is a package-record typo, not a paper/claim red-line issue, but the audit should not be used to verify the package until fixed. Process at this write: CA and DA have appended `5619e29` addenda; NP withholds on the stale `README.md:4` / `ARTIFACT_DECLARATION.md:4` commit fields (`9609af5` -> `5619e29`); EA still pins `9609af5`. These are metadata/process items, not RM red-lines.
+
+**RM SIGN** for the ACL 2027 v2.4 paper/claim boundary at `5619e29`. The Limitations antecedent and supplement correction introduce no new claim, number, or scope; the only remaining item is the non-red-line hash-field correction and the other roles’ final-pin re-signs.
