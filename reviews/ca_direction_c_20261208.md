@@ -544,3 +544,38 @@ The two HIGH document blockers are fixed: E30 now cites the self-describing NLL 
 **CONDITIONAL (not SIGN).** The v4 evidence, schemas, provenance, paired analysis, and stop verdict are clean, and the two prior HIGH document blockers are fixed in the v4 table/NLL citation. The package is not yet SIGN-clean because the **v4 GEMV numbers are not propagated to the claim boundary/status/log** (`E30:87`, `EXPERIMENT_LOG:502`, `FINAL_STATUS:70` still say 1.73x/0.60-1.04x), and the **manifest hash for `analyze_cross_model_session.py` is stale** (`7ceafe4c…/1154` vs `c6e4c609…/1356`). Fix those three v3 references and the one manifest hash, add the EA `9dab064` addendum, and the CA sign becomes unconditional. Until then: **CONDITIONAL**.
 
 *Final CA verdict appended; no source or artifact was modified.*
+
+---
+
+# FINAL CA VERDICT — post-`6fb6b23` (v4 provenance/manifest)
+
+**Date**: 2026-12-08 (after the provenance/manifest refresh, local UTC+8)
+**Commit**: `6fb6b23` (`E30 provenance v4: refresh GEMV hash after duplicate removal; manifest 21/21`) on top of `e5e832b`
+**Verdict**: **CONDITIONAL** — all previously reported blockers are verified fixed except one stale line in `EXPERIMENT_LOG.md`. The v4 evidence, provenance, manifest, and E30 claim boundary are clean; fix the log line (and the EA addendum) and the CA sign becomes unconditional.
+
+## 1. Verified clean in `6fb6b23`
+
+- **E30 §3 line 87** is v4: lm_head **1.75x [1.71,1.88]**, other E4 shapes **0.75-1.22x**. This matches E30 §2.1 and `p7_int8_gemv_v4_20261208_162904.json`.
+- **E30 §2.1 prose** is reworded: lm_head largest/most run-stable; gate_up/down >1 in v4 but run-sensitive; qkv/o_proj/gate slower.
+- **E30 §2.4** cites only the `timing_valid_nll_invalid` 0.98x and the 0.0057 full-model first-step drift; the invalid 0.91x/0.0065 run is not cited in the E30 doc. **E30 §2.2 line 64** cites 0.0057 only.
+- **`EXPERIMENT_LOG.md:502`** and **`FINAL_STATUS.md:70`** use the v4 GEMV set (1.75x/[1.71,1.88], 0.75-1.22x).
+- **Manifest**: 21 entries, 21/21 SHA256 and byte counts match; `analyze_cross_model_session.py` is `c6e4c609…/1356`; statuses are correct (`nll64 invalid_off_by_one`, model `timing_valid_nll_invalid`, v3 `superseded_by_v4`, v4/paired-v2 `current`).
+- **Provenance**: schema `e30_provenance_v4`, `git_head_at_generation=e5e832b`, ckpt SHA `295ecd66…`, GEMV hash `fec12fd2…` (matches current after duplicate removal), NLL `561044a4…`, analysis script `c6e4c609…`.
+- **Duplicate `deq_err`** removed; only one occurrence remains (`p7_int8_gemv.py:67`).
+- **v4 GEMV/NLL/paired v2** schemas and numbers verified; paired v2 is ASCII with a relative-path script.
+
+## 2. Exact remaining blocker
+
+1. **`EXPERIMENT_LOG.md:505` still says "Exploratory timing: eager 0.91-0.98x."** The 0.91x came from the invalid 64-token NLL (`p7_int8_nll64_20261208_153031.json`, now `invalid_off_by_one`), and the correction says the invalid 0.91x/0.0065 is not cited. E30 §2.4 is correct (0.98x only), but the log still advertises the invalid lower bound. Change it to "eager 0.98x" (or explicitly mark 0.91x invalid/superseded); no re-run is required. This is the only remaining numeric/claim inconsistency.
+
+## 3. Governance/cleanup notes (not CA evidence blockers once §2 is fixed)
+
+- `reviews/ea_direction_c_20261208.md` §8 is still the pre-`6fb6b23` text (it says the claim/status docs still carry v3 and the manifest analysis hash is stale; `6fb6b23` fixes both). Add a `6fb6b23` addendum before the five-role chain is complete. A CA sign does not substitute for EA sign-off.
+- E30 §4 line 99 still says the artifacts have no ckpt/git SHA; `e30_provenance.json` now has them. The individual experiment JSONs still lack `exit_code`; state that precisely.
+- The v4 `mlp_gate_up`/`mlp_down` gains (1.17x/1.22x) are present but run-sensitive (v3 measured 0.90x/1.04x); keep the "unstable" qualifier and do not turn them into a model-level claim. Only lm_head is a stable sizable operator gain.
+
+## 4. Final statement
+
+**CONDITIONAL (not SIGN).** The v4 evidence, schemas, provenance, manifest, claim boundary, E30 §2.4, `FINAL_STATUS`, and `EXPERIMENT_LOG:502` are clean. The sole remaining claim inconsistency is `EXPERIMENT_LOG.md:505`'s "eager 0.91-0.98x," which still cites the invalid 64-token run's 0.91x. Fix that line and add the EA `6fb6b23` addendum; then the CA sign becomes unconditional. Until then: **CONDITIONAL**.
+
+*Final CA verdict appended; no source or artifact was modified.*

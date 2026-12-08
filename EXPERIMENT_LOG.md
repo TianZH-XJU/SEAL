@@ -502,7 +502,7 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 - Kernel microbench (E4 shapes, 3 reps, model block_n=16): lm_head 1.75x [1.71,1.88] is the only stable sizable gain; gate_up 1.17x, down 1.22x, qkv 0.93x, o_proj 0.80x, gate 0.75x (other shapes unstable across runs). Output rel-L2 0.8-0.9%; top-1 preserved.
 - Corrected quality check (1024 tokens, E4 Llama-2 tokenizer SHA 8eea70c4..., correct alignment, per-token deltas): BF16 NLL 7.3375 vs INT8 7.3382; delta +0.00068 nats, paired CI [-0.00293, +0.00420]; quality margin PASS.
 - First-call logit drift 0.00556 > 1e-3 -> **STOP CONDITION TRIGGERED**; Direction C aborted as a pre-registered honest negative.
-- Exploratory timing: eager 0.91-0.98x (launch-bound); graph replay 6.343 -> 4.375 ms = 1.45x, but the drift gate still fails; only one of three graph JSONs is valid.
+- Exploratory timing: eager 0.98x (timing_valid_nll_invalid model artifact; launch-bound); the 0.91x from the invalid 64-token NLL run is not cited; graph replay 6.343 -> 4.375 ms = 1.45x, but the drift gate still fails; only one of three graph JSONs is valid.
 
 **Artifacts**: `results/phase_ii/p4_fused_conv/p4_cross_model_conv_*.json`, `results/phase_ii/p6_cross_model/p6x_session_*.json`, `results/phase_ii/p7_int8/p7_int8_*.json`, `results/manifests/e30_run_manifest.json`.
 

@@ -96,4 +96,4 @@ Forbidden:
 ## 4. Provenance
 
 - Corrected NLL artifact includes tokenizer choice, token count, per-token-delta CI, margins, and the drift gate.
-- E30 artifacts predate the P6-style metadata block (no exit_code/env/git/ckpt SHA in the JSON); this is a known gap recorded here. Manifest: `results/manifests/e30_run_manifest.json` (hash list).
+- E30 individual JSONs predate the P6-style metadata block (no exit_code/env in each JSON); `results/manifests/e30_provenance.json` supplies git base, checkpoint SHA256 `295ecd66...`, GPU, torch/triton, and per-script SHA256, and `e30_run_manifest.json` records status flags and hashes (21/21 verified).
