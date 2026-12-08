@@ -321,7 +321,8 @@
 | ��� | StaticStateArena��pre-allocate �̶���ַ S + conv_hist��in-place update��pointer stability proof |
 | ʵ�� | src/models/static_state_arena.py��79 �У���LayerBuffer dataclass + StaticStateArena class |
 | ���� | 	ests/test_static_state_arena.py��6/6 PASS��allocation��pointer stability��finiteness��reset��no rebind��memory budget�� |
-| ��� | CA CONDITIONAL PASS �� EA SIGN_OFF �� DA APPROVED��udit/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}��eviews/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md} |
+| ��� | CA CONDITIONAL PASS �� EA SIGN_OFF �� DA APPROVED��udit/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md}��
+eviews/{ca_p1_design.md,ea_p1_tests.md,da_p1_design.md} |
 | ֤�� | 6 passed in 1.72s��CPU only���� kernel �Ķ����� frozen artifacts �޸� |
 | ��һ�� | P2 CUDA Graph Capture Feasibility Smoke��������Ȩ���� |
 
@@ -350,7 +351,9 @@
 | DA 终审 | **APPROVED**（results/audit/da_acl_ready.md）：无授权偏离，预注册门合规，论文主张有证据支撑 |
 | 修复内容 | 1) PAPER_DRAFT.md 摘要/结论改为 "three of four"；2) main.tex 摘要/T7 intro/conclusion 改为 "three of four"；3) 表格 footnote 移出 caption；4) 删除重复 \bibliographystyle{acl} |
 | 编译状态 | **PASS**：pdflatex ×3 + bibtex 全通过，main.pdf 149,567 bytes，无 error |
-| 产物 | esults/audit/{ea,da}_acl_ready.md、esults/research/np_plan_e26_acl_ready.md |
+| 产物 | 
+esults/audit/{ea,da}_acl_ready.md、
+esults/research/np_plan_e26_acl_ready.md |
 | 推送 | commit 1a35416 已推送到 origin/main |
 | 结论 | **ACL-READY 终审闭环完成**（CA/EA/DA 全 PASS），可进入最终提交 |
 
@@ -480,8 +483,8 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 
 **Gate derivation**: `p6_gate_derivation_v4_20261208_081552.json` — numeric CI lower 4.6468 > 1.2; runtime isolation CI lower 4.3434 > 1.2; correctness gate 50/50; verdict `SYSTEM_GATE_SUPPORTED`. The authorization and the correctness-gate adjudication are still pending five-role signatures.
 
-**Governance note**: the authorization was frozen at 2026-12-08T00:10:33Z (before v4), but its §5 seed line was corrected **in place at 08:18:34 local, after v4 completed**. The freeze statement already named 20263702-51, so the pre-registered seed range is unchanged, but the document is no longer byte-frozen; a signed erratum must record the post-freeze edit and confirm that no metric, arm, gate, or seed rule changed.
+**Governance note**: the authorization was frozen at 2026-12-08T00:10:33Z (before v4); its §5 seed line was corrected in place at 08:18:34 local, after v4 completed. The freeze statement already named 20263702-51, so the pre-registered seed range is unchanged. Erratum 1 is recorded in the authorization §9 with the post-edit SHA256 sidecar; no metric, arm, gate, or seed rule changed.
 
-**Artifacts**: `p6_full_20261208_072716.json` (v1), `p6_full_v2_20261208_075406.json`, `p6_full_v3_20261208_075952.json`, `p6_full_v4_20261208_081043.json`, `p6_gate_derivation_v4_20261208_081552.json`, `p6_state_evidence_*.json`, `results/manifests/e28_run_manifest.json` (n=17; v4 + derivation registered).
+**Artifacts**: `p6_full_20261208_072716.json` (v1), `p6_full_v2_20261208_075406.json`, `p6_full_v3_20261208_075952.json`, `p6_full_v4_20261208_081043.json` (confirmatory), `p6_gate_derivation_v4b_20261208_082040.json`, `p6_step0_logits_v1_20261208_082657.npz` (200/200 SHA match), `p6_state_evidence_*.json`, `results/manifests/e28_run_manifest.json` (n=19).
 
 **Red lines**: no paper gate-flip claim until the five-role chain signs; Phase I operator (1.809x) and model (1.026-1.033x) numbers remain paired; v1/v2/v3 are exploratory only.

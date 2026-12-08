@@ -226,7 +226,7 @@ WikiText-2 小样本保持性通过�?*G3 全量已执行（LAMBADA 5153 全量
 | P2 Graph Capture Smoke | PENDING | 需新授权包（CA/EA/DA/RM/PS）；P1 完成后可启动 |
 | P3 Launch-Overhead | COMPLETE (verified local speedup) | E28: two protocol bugs fixed (decode-step misalignment; arena conv_hist FP32->BF16); isolation C0-C4 all exact; 50/50 seeds PASS, geo 5.395x CI [5.313, 5.482], logit rel-L2=0, state exact; `TPOT_SPEEDUP_LOCAL_ONLY` in T9 |
 | P4 Small-Kernel Fusion | COMPLETE | `fused_conv_update.py`; kernel 2.93x, 18/18 correct, conv-only decode 1.068x (P5 v5); 144 fewer launches/step |
-| P5/P6 Independent Validation | COMPLETE (gate supported) | P5 three-arm 1.044/1.115x; P6 end-to-end graph 5.035x [4.813,5.252] decode TPOT, gate SYSTEM_GATE_SUPPORTED (CI lower>1.2, graph==eager 50/50); `PHASE_II_P6_AUTHORIZATION.md` |
+| P5/P6 Independent Validation | COMPLETE (gate supported) | P5 three-arm 1.044/1.115x; P6 v4 end-to-end graph 4.838x [4.647,5.024] median decode TPOT, gate SYSTEM_GATE_SUPPORTED (CI lower>1.2, graph==eager 50/50); `PHASE_II_P6_AUTHORIZATION.md` |
 
 **P1 交付�?*�?
 - `src/models/static_state_arena.py`：固定地址 state arena，in-place 更新
