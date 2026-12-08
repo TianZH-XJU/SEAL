@@ -186,8 +186,8 @@
     },
     {
       "path": "triadic-gdn-inference/results/manifests/e30_artifact_status_20261208.json",
-      "sha256": "98d4152fccf906895a7d0b80abed60c6cba7704a456702f29b526dc81e8e1390",
-      "bytes": 14207,
+      "sha256": "cf42198cf0656aca3013fdd8d5f21f6adc168c7ad9f121145413855296d8f5c9",
+      "bytes": 14332,
       "status": "current",
       "kind": "annotation_sidecar",
       "blob_sha256": "d4d4e6b910caeab091af78ce8a74c49f28b7437364804759644fa067e285f41f",
