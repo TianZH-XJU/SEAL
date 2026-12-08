@@ -1,7 +1,7 @@
 ﻿# E30 Evidence: Cross-Model Checks and Direction C (INT8 Weight-Only)
 
 **Date**: 2026-12-08  
-**Status**: exploratory; CA/EA audits received; Direction C **STOPPED at the pre-registered logit-drift gate**.
+**Status**: exploratory; CA SIGN, EA SIGN; DA/RM/NP E30 reviews pending; Direction C **STOPPED** at the pre-registered logit-drift gate.
 
 ---
 
@@ -97,3 +97,9 @@ Forbidden:
 
 - Corrected NLL artifact includes tokenizer choice, token count, per-token-delta CI, margins, and the drift gate.
 - E30 individual JSONs predate the P6-style metadata block (no exit_code/env in each JSON); `results/manifests/e30_provenance.json` supplies git base, checkpoint SHA256 `295ecd66...`, GPU, torch/triton, and per-script SHA256, and `e30_run_manifest.json` records status flags and hashes (21/21 verified).
+
+## 5. Disposition
+
+- **Direction C is closed** as a pre-registered honest negative at the 1e-3 logit-drift gate. Re-open only with a new pre-registration and new evidence (e.g., a quantization scheme whose first-call logit drift is within tolerance).
+- **Cross-model graph runtime (arena port)** is deferred and not authorized in this round; the D=256 adapter path remains correctness/session-level only.
+- No paper claim, no model-level INT8 speedup, no quality-preserving or cross-model graph claim is made from E30.

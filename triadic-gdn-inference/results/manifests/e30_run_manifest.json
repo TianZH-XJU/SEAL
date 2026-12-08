@@ -1,7 +1,7 @@
 ﻿{
     "schema":  "e30_run_manifest_v1",
     "created_utc":  "2026-12-08T08:32:26.0011873Z",
-    "n_entries":  21,
+    "n_entries":  22,
     "entries":  [
                     {
                         "path":  "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_conv_20261208_152306.json",
@@ -128,6 +128,13 @@
                         "sha256":  "dc914a7aab9957dd9e7fa7c0a4753f9827e68128c9d6824eb7d88b2b11b0639e",
                         "bytes":  969,
                         "status":  "current"
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_regression_headdim_20261208_152002.json",
+                        "sha256":  "3739ee13809bf8187a909814f912ac0f72be9d28bf53510e14d823f5c5a89ddd",
+                        "bytes":  8068,
+                        "status":  "exploratory_control_n1_not_cited"
                     }
-                ]
+                ],
+    "refreshed_utc":  "2026-12-08T08:52:35.4338202Z"
 }
