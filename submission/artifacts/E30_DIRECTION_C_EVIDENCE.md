@@ -1,7 +1,7 @@
 ﻿# E30 Evidence: Cross-Model Checks and Direction C (INT8 Weight-Only)
 
 **Date**: 2026-12-08  
-**Status**: exploratory; CA/EA/DA/RM/NP all SIGN; post-sign documentation-only edits covered by role addenda; Direction C **STOPPED** at the pre-registered logit-drift gate.
+**Status**: exploratory; CA/EA/DA/RM/NP all SIGN; five-agent group audit remediation PASS (conv, session, GEMV, NLL/graph, process); Direction C **STOPPED** at the pre-registered logit-drift gate.
 
 ---
 

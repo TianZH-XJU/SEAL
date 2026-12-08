@@ -491,7 +491,7 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 
 ## E30 - Cross-Model Checks and Direction C (INT8 Weight-Only) (2026-12-08)
 
-**Status**: EXPLORATORY; five-role SIGN (CA/EA/DA/RM/NP); Direction C STOPPED at the pre-registered logit-drift gate (`PHASE_II_PLAN.md:76`).
+**Status**: EXPLORATORY; five-role SIGN (CA/EA/DA/RM/NP); five-agent group audit remediation PASS; Direction C STOPPED at the pre-registered logit-drift gate (`PHASE_II_PLAN.md:76`).
 
 **Cross-model**:
 - Fused short-conv kernel exact at three synthetic width probes (no checkpoint instantiated): C=3136/D=128 (3.13x), C=3072/D=256 (2.91x), C=6144/D=512 (2.91x). The 1.3B conv width is C=3072, not 6144.

@@ -1,7 +1,7 @@
 ﻿# Traceability Report �?`submission/paper/main.tex` Numeric Claims
 
 **Baseline commit**: `2c1bf77`  
-**Current HEAD**: content freeze `912f1f0`; audit addenda after (paper source unchanged since the 8:35 compile)  
+**Current HEAD**: content freeze `ea51e00`; audit addenda after (paper source unchanged since the 8:35 compile)  
 **Audit date**: 2026-12-08
 
 ---
