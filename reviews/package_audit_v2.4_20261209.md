@@ -1,6 +1,6 @@
 # ACL 2027 Package Audit — v2.4 (2026-12-09)
 
-**Scope**: `submission/` at PDF-build commit `5619e29`; final package commit `9b9c6a3` (tag `v2.4-acl-package`); paper E35 + ACL 2027 review formatting; supplementary Phase III protocol.
+**Scope**: `submission/` at PDF-build commit `5619e29`; final package commit `a28af3c` (tag `v2.4-acl-package`); paper E35 + ACL 2027 review formatting; supplementary Phase III protocol.
 **Auditor**: package checklist (scripted + manual); no GPU rerun.
 **Verdict**: **PASS (repository/PDF/artifact) + CONDITIONAL external** — all checks pass; five-role package sign complete (CA/EA/DA/RM at `5619e29`, NP at `2e35f25`); three OpenReview actions remain user-side (Responsible NLP checklist, author profiles, service contributor).
 
@@ -102,4 +102,4 @@ Rebuilt hashes: main PDF 7 pages, 173,524 B, SHA256 `22ACA0E4...`; supplementary
 | RM | `reviews/rm_acl_package_v2.4_20261209.md` | `5619e29` | SIGN |
 | NP | `reviews/np_acl_package_v2.4_20261209.md` | `2e35f25` | SIGN |
 
-The tag `v2.4-acl-package` is at `9b9c6a3`. External OpenReview actions are unchanged and listed in §6.
+The tag `v2.4-acl-package` is at `a28af3c`. External OpenReview actions are unchanged and listed in §6.
