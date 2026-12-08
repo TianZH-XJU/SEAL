@@ -1,0 +1,17 @@
+{
+  "schema": "e30_provenance_v1",
+  "git_head": "c158febbafe93c8e65704b65076077e22ef92cbd",
+  "ckpt_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_total_mib": 4095,
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "scripts": {
+    "p7_int8_gemv.py": "433b6d36cea870859eb4a78a2dd3f98a23278d093b984452d8f129c5f9f15b21",
+    "p7_int8_nll.py": "4b68b4314cd079a0ab9460bd22c99d29f4ebf4b932fa8342b302466d487b2963",
+    "p7_int8_model.py": "446d4e1b8fe7e374d13006e61323e7c43b2e22066c7c5229ea24f7bd99d12e7c",
+    "p7_int8_graph.py": "2f2d12fba91462ba7ed1aa5ee9e470bf7693a45fc834ce2b8343c0f675b68b22",
+    "p6_cross_session.py": "bcce7efa830b12141ddc7287ad982a03dd578b4bfef60de9065c8c94ff677acb",
+    "p4_cross_model_conv.py": "ca01fc64a9ba9a51e47a4abb260a795ce40c47332c4b8f8b4bbfb2acc122aafa"
+  }
+}
