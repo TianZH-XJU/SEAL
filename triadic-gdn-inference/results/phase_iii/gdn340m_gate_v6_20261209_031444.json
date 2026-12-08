@@ -1,0 +1,120 @@
+{
+  "schema": "phase_iii_gdn340m_gate_v6",
+  "protocol": {
+    "path": "PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V6.md",
+    "sha256": "dc2d52efbdb587d27fb2ac4af3c8671dd57f677134951b645c2e5acd0e65c5bd"
+  },
+  "confirmatory": {
+    "path": "triadic-gdn-inference\\results\\phase_iii\\gdn340m_confirmatory_v6_50seed_20261209_030655.json",
+    "sha256": "c8456d75ff658f118a258f4b245f888bb849151690662433c73e0b41bc189ee9",
+    "run_id": [
+      20266802,
+      20266803,
+      20266804,
+      20266805,
+      20266806,
+      20266807,
+      20266808,
+      20266809,
+      20266810,
+      20266811,
+      20266812,
+      20266813,
+      20266814,
+      20266815,
+      20266816,
+      20266817,
+      20266818,
+      20266819,
+      20266820,
+      20266821,
+      20266822,
+      20266823,
+      20266824,
+      20266825,
+      20266826,
+      20266827,
+      20266828,
+      20266829,
+      20266830,
+      20266831,
+      20266832,
+      20266833,
+      20266834,
+      20266835,
+      20266836,
+      20266837,
+      20266838,
+      20266839,
+      20266840,
+      20266841,
+      20266842,
+      20266843,
+      20266844,
+      20266845,
+      20266846,
+      20266847,
+      20266848,
+      20266849,
+      20266850,
+      20266851
+    ]
+  },
+  "full_state": {
+    "path": "D:\\experiment-tzh\\triadic-gdn-inference\\results\\phase_iii\\gdn340m_full_state_v6_20261209_031353.json",
+    "sha256": "f03de548ff984bba53c6728714a91c836b5cbf1959253fb7f72e6861cc2f453d",
+    "summary": {
+      "n_seeds": 5,
+      "n_pass": 5,
+      "all_pass": true,
+      "max_logits_rel_l2": 0.0,
+      "max_S_rel_l2": 0.0,
+      "max_C_rel_l2": 0.0
+    },
+    "seeds": [
+      20266902,
+      20266903,
+      20266904,
+      20266905,
+      20266906
+    ]
+  },
+  "primary_arm": "graph_fused_conv",
+  "baseline_arm": "baseline_two_pass",
+  "decode_tpot": {
+    "geometric_mean": 2.621092089657426,
+    "ci_lower": 2.59383678049898,
+    "ci_upper": 2.6504373805719927,
+    "n_bootstrap": 10000,
+    "n_samples": 50
+  },
+  "median_sensitivity": {
+    "median": 2.6047313697695103,
+    "ci_lower": 2.5644964922751132,
+    "ci_upper": 2.6411272724635992,
+    "n_bootstrap": 10000,
+    "n_samples": 50
+  },
+  "correctness_gate": true,
+  "full_state_gate": true,
+  "health_gate": true,
+  "protocol_fields": {
+    "n_tokens": 16,
+    "warmup_steps_per_arm": 6,
+    "aligned": true,
+    "capture_steps": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "static_input": true,
+    "confirmatory_exit_code": 0,
+    "full_state_exit_code": 0,
+    "n_seeds": 50,
+    "ckpt_sha_match": true
+  },
+  "rule": "CI lower > 1.2 AND graph-vs-fused_conv correctness AND full-state 5/5 AND health/pointer/finite",
+  "verdict": "SYSTEM_GATE_SUPPORTED"
+}

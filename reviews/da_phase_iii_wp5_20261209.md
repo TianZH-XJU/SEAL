@@ -214,3 +214,106 @@ If C1 and C2 are closed in new artifacts, the DA sign can be upgraded to **PASS*
 - **Final DA verdict: CONDITIONAL PASS.** Sign the numeric evidence as `PASS`; withhold the unconditional final DA sign until C1 and C2 are recorded in new artifacts. If the five-role chain treats C1/C2 as documentation-only and records them as such, the numeric evidence is sufficient for the Phase III GDN-340M claim at the stated boundary (GDN-340M only; no composition with E4 4.774x or Phase I 1.809x; no cross-model claim).
 
 *No source, artifact, manifest, or existing signed report was modified by this DA. Only this report was written.*
+
+---
+
+# DA Follow-up - Phase III GDN-340M WP5 v4 Recheck (HEAD 7fc3be6)
+
+**Role**: Data Analyst (DA)  
+**Date**: 2026-12-09 (local, UTC+08:00)  
+**Snapshot**: HEAD `7fc3be626af53f8c4b2128ad4dc1ade2951ef969` - *Phase III manifest: quarantine non-b v4 gate*  
+**Scope**: `gdn340m_confirmatory_v4_50seed_20261209_023746.json` (+ log), `gdn340m_full_state_v4_20261209_024432.json`, `gdn340m_gate_v4b_20261209_024432.json`, `phase_iii_gdn340m_manifest_v3.json` + provenance, `PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md` (+ freeze sidecar), `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`, and E33 in `EXPERIMENT_LOG.md`.  
+**Read-only**: only this follow-up section was appended; no source, artifact, manifest, or prior signed text was modified. No GPU rerun.
+
+**Verdict**: **CONDITIONAL PASS** - the v4 numeric/gate/manifest checks requested here all reproduce exactly, and the v4b gate is fail-closed in the data. Three documentation/provenance mismatches remain: E32 still carries v2 labels/peak/boundary, E33's quarantine count is 10 vs the manifest's 11, and the v4 protocol freeze's gate hash binds the pre-v4b gate script. No data number is withdrawn; the v4b gate result is supported.
+
+---
+
+## 1. v4 confirmatory - exact
+
+Artifact: `triadic-gdn-inference/results/phase_iii/gdn340m_confirmatory_v4_50seed_20261209_023746.json` (660,544 worktree bytes; canonical SHA256 `e9e50d92e8a077914c4c504cca7998cdd187fc30a36813325050ccd8cbf83969`; worktree SHA256 `d407a2c67cfa02e43291af62679cc942c68fb6869e8d9de6a0bd758dfa0531c6`). Seeds `20265802-20265851` (`:6-57`), 16 decode tokens (`:58`), aligned 127+1 protocol (`:59`), 3 warmup steps (`:61`), checkpoint SHA `57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551` (`:5`).
+
+| Arm | Geomean | 95% CI | n |
+|---|---:|---:|---:|
+| `baseline_two_pass` | 1.000000 | [1.000000, 1.000000] | 50 |
+| `fused_eager` | 1.042609 | [1.024932, 1.062259] | 50 |
+| `fused_conv_eager` | 1.132496 | [1.110320, 1.156226] | 50 |
+| `graph_fused_conv` | **2.848507** | **[2.801067, 2.901247]** | 50 |
+
+Exact JSON values (`:17716-17745`):
+
+- `graph_fused_conv`: `2.848507290086187` [`2.801066521301442`, `2.9012468150167217`]
+- `fused_conv_eager`: `1.1324957025537292` [`1.1103204624129577`, `1.1562261169854355`]
+- `fused_eager`: `1.0426089100889802` [`1.0249323651718287`, `1.0622590562016048`]
+
+Independent recomputation from the 50 stored per-seed ratios gives exact `(geomean, ci_lower, ci_upper)` equality for all four arms; every per-seed ratio equals `baseline_median / arm_median` with max absolute error `0.0`; every `decode_wall_ms_per_token` is the 9th sorted wall sample. `correctness_graph_vs_conv_all: true` (`:17747`); 50/50 tokens, state-chain, and first-logit SHA; 200/200 `pointer_stable`, `logits_finite`, and `all_steps_finite`; `pass: true`, `exit_code: 0`, `peak_memory_mib: 1658` (`:17750-17752`). The 200 log lines match the JSON medians to 2 decimals. GPU-event ratio is `2.8656903892178676` [`2.8171462492184944`, `2.9188934634248414`], consistent with wall time. Per-seed graph ratios: median `2.802027132069904`, min `2.5671110848841336`, max `3.536832375988198`; all 50 are >2.
+
+**Confirmatory v4: PASS.** `2.848507290086187 [2.801066521301442, 2.9012468150167217]`; 50/50 correctness.
+
+## 2. Full-state v4 - exact 5/5
+
+Artifact: `triadic-gdn-inference/results/phase_iii/gdn340m_full_state_v4_20261209_024432.json` (262,320 worktree bytes; canonical SHA256 `b6e0123bbd294d2f611b6f4152155591a5fd663de8898c73dea49c9a8078859f`; worktree SHA256 `673f85c7d7e9b0652ddec8b62904e02aa6552523c2cada9d3eb80dd6bf99044d`).
+
+- Seeds `20265902-20265906` (5 unique, `:7-13`); 16 decode tokens (`:14`); capture steps `[1,2,4,8,16]` (`:15-21`); aligned 127+1 protocol (`:22`); full logits + 24-layer S/conv comparison (`:23`).
+- 5 step records per seed -> 25 step records; 24 layers per step -> 600 layer records -> 600 S + 600 C = 1,200 state-tensor comparisons, plus 25 full-logits comparisons.
+- All 25 logits comparisons and all 600 S + 600 C comparisons have `sha_equal: true`, `top1_agree: true`, `rel_l2: 0.0`, `max_abs: 0.0`; no bad record.
+- `tokens_match: true` 5/5; per-seed `pass: true` 5/5; `pointer_stable: true` 5/5; `summary` is `n_seeds: 5`, `n_pass: 5`, `all_pass: true`, all three max rel-L2 `0.0` (`:9593-9600`); `exit_code: 0` (`:9601`).
+
+**Full-state v4: PASS.** 5/5 seeds, 25 step records, 24 layers, 1,200 exact state-tensor comparisons.
+
+## 3. Gate v4b - expected seeds and health
+
+Artifact: `triadic-gdn-inference/results/phase_iii/gdn340m_gate_v4b_20261209_024432.json` (2,493 worktree bytes; canonical SHA256 `e0fe82a5c6b30c57759236580e7953db5a1af6da8a486b1481f17cb1807168e0`; worktree SHA256 `3cef0d76189846573fcf7e6d878595f9a72ed22478ef9c206c55f0addd86e47e`).
+
+- Protocol: `PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md`, SHA256 `6c411ffda3325d9cae5a11bec50298b5bc2c61b4f99349c195f237415a38895c` (`:4-5`); actual raw hash matches.
+- Confirmatory: recorded SHA256 `d407a2c67cfa02e43291af62679cc942c68fb6869e8d9de6a0bd758dfa0531c6` (`:8-9`); actual worktree hash matches. Canonical is `e9e50d92...` (manifest v3 `:78-84`).
+- Full-state: recorded SHA256 `673f85c7d7e9b0652ddec8b62904e02aa6552523c2cada9d3eb80dd6bf99044d` (`:64-65`); actual worktree hash matches. Canonical is `b6e0123b...` (manifest v3 `:69-75`).
+- Expected seeds: confirmatory `20265802-20265851` (50), full-state `20265902-20265906` (5). The gate's `confirmatory.run_id` is exactly the 50-seed list (`:10-61`); the full-state artifact's `metadata.seeds` is exactly the 5-seed list. The gate script enforces both against `--expected-*` and requires lengths 50/5 (`p8_gdn340m_gate.py:28-35`); the protocol v4 sidecar records the same ranges (`.sha256:5-6`). No seed mismatch.
+- Encoded AND: `decode_tpot.ci_lower = 2.801066521301442 > 1.2`; `correctness_gate: true`; `full_state_gate: true` (5/5); `health_gate: true`; `protocol_fields` `n_tokens: 16`, `warmup_steps_per_arm: 3`, `aligned: true`, `capture_steps: [1,2,4,8,16]`, confirmatory/full-state exit codes `0`, `n_seeds: 50`, `ckpt_sha_match: true` (`:84-102`); `verdict: SYSTEM_GATE_SUPPORTED` (`:104`).
+- I independently recomputed `health`: `c["pass"] == true`, both exit codes 0, `len(c["results"]) == 50`, all 200 arm rows `pointer_stable`/`logits_finite`/`all_steps_finite`, and checkpoint hashes equal -> **true**. The gate's `decode_tpot` block is exactly the confirmatory aggregate (`:17739-17745`); `full_state.summary` is exactly the full-state summary (`:9593-9600`).
+
+The non-b v4 gate (`gdn340m_gate_v4_20261209_024432.json`) had `health_gate: false` and `n_seeds: null` and therefore `INCONCLUSIVE`; v4b fixes the `n_seeds` lookup (`p8_gdn340m_gate.py:46-48`). The manifest v3 quarantines v4 and keeps v4b (`phase_iii_gdn340m_manifest_v3.json:243-...`). That history is disclosed, but see C3 below.
+
+**Gate v4b: PASS on data, expected seeds, health, and AND.**
+
+## 4. Manifest v3 - 27 canonical LF + 11 quarantine + worktree fields
+
+Artifact: `triadic-gdn-inference/results/manifests/phase_iii_gdn340m_manifest_v3.json` (12,319 worktree bytes; `n_entries: 27` at `:5`; `hash_mode` at `:3`).
+
+- `len(entries)=27` equals `n_entries=27`; 27/27 canonical SHA256 values match the canonical LF worktree bytes **and** the committed Git blobs at `7fc3be6`.
+- All CRLF entries now carry both `worktree_sha256` and `worktree_bytes`; `bytes` is canonical size. The previous M1/L1 gaps are closed.
+- The provenance entry (`:234-240`) records `sha256: 62a3e608d6677360600d4c9e09265fce5b73dee960dfde8f130efb0f870237b2`, `bytes: 5660`, `worktree_sha256: f53156861ded13c9bfbfab5472ee3868a2fb215724d36f56b73ede5a54fe665c`, `worktree_bytes: 5712`. No bad entry in the 27.
+- Quarantine: **11** entries (`:243-...`), all exist, all unique, no overlap with the 27 current entries. They include v1/v2/v3 confirmatory/full-state/gate artifacts, the v4 non-b gate, and the pilot.
+- Checkpoint: `gdn340m/model.safetensors`, 1,598,174,184 bytes, SHA256 `57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551`; provenance `:6-7` and both v4 artifact metadata fields match.
+- Provenance `artifacts` has exactly the 26 non-provenance entries; `scripts` has all 11 script entries; no missing/extra/hash mismatch. `git_head` is `212e339...` (parent of `7fc3be6`), see C4.
+
+**Manifest v3: PASS.** 27/27 canonical LF, 11 quarantine, worktree fields present, checkpoint exact.
+
+## 5. Exact residual mismatches
+
+These are documentation/provenance mismatches, not data errors in the v4 artifacts:
+
+1. **E32 peak memory is stale.** `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md:60` says `peak 1,656 MiB` in the v4 section, but the v4 confirmatory JSON says `peak_memory_mib: 1658` (`gdn340m_confirmatory_v4...json:17750`). `1,656` is the v2 value.
+2. **E32 section label and boundary are stale.** `E32:42` is headed `## 4. WP5 v2: 50-seed confirmatory` although the seeds/numbers in the section are v4 (`E32:44-50`); `E32:95` says `Do not compose 2.929x ...` although the v4 headline is `2.849x` (`E32:50`). The cross-arm table (`E32:56-58`) does recompute exactly for v4 (`2.515247769738044 [2.480241177174677, 2.555071888889971]`; `2.7320956712743656 [2.6938903367221947, 2.770665858536213]`; `1.0862133361751893 [1.0646219074294758, 1.1076982267041255]`).
+3. **E32 artifact list is stale.** `E32:79` lists `gdn340m_canonical_prefill_20261209_014428.json`; the current manifest v3 WP1 entry is `gdn340m_canonical_prefill_v3_20261209_023642.json` (`phase_iii_gdn340m_manifest_v3.json:16-24`). The old 014428 artifact is not in manifest v3.
+4. **E33 quarantine count is stale.** `EXPERIMENT_LOG.md:507` says `27 entries, canonical LF; 10 quarantined`; the manifest v3 has **11** quarantine entries (`phase_iii_gdn340m_manifest_v3.json:243-...`). E32 correctly says 11 (`E32:81`).
+5. **v4 protocol freeze gate hash binds the pre-v4b gate script.** `PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md.sha256:4` records `gate_sha256=8f3c22d51d9b16f0f4414e43bc983252b0657d8a811ab2bd13c800ab2566f95c`; that is the CRLF worktree hash of the v4 gate script at `77d8a29`, not the v4b script. The v4b script is canonical `9195686481d3621b833d6daee3bfa5aa80c5316745c059fdd67c01a6afb6dc7c` / worktree `ccbaf3cb1b29c97d1c2d2c28f1619e57579907986a227e9304ec99c8d6c28561` (`phase_iii_gdn340m_manifest_v3.json:192-200`). The only code change is the `n_seeds` fallback that makes `health_gate` true; the data/thresholds are unchanged, and the manifest v3 quarantine reason discloses the v4 pre-fix gate. But the v4 freeze sidecar does not bind the script that actually produced v4b.
+6. **LOW: provenance `git_head` is the parent commit.** `phase_iii_gdn340m_manifest_v3_provenance.json:5` records `212e339...`; `7fc3be6` is the commit containing the final manifest. Same pattern as the prior report's L2. The provenance was generated at 18:47:30, before the 18:47:34 commit; hashes still bind the artifacts.
+7. **LOW: gate v4b does not persist full-state seeds or expected seed lists.** `gdn340m_gate_v4b...json:63-73` records only `full_state.summary`; the 5 full-state seeds are in the full-state artifact and protocol v4 sidecar, and the gate script checks them, but a self-contained gate artifact reader must consult those files. The `confirmatory.run_id` field is a 50-element seed list, not a scalar run ID.
+
+## 6. Conditions for unconditional sign
+
+1. **C1 (E32):** update the v4 section to say `WP5 v4`, change `peak 1,656 MiB` to `1,658 MiB` (`E32:60` vs v4 JSON `:17750`), replace the old canonical-prefill path at `E32:79` with `gdn340m_canonical_prefill_v3_20261209_023642.json`, and change `2.929x` at `E32:95` to `2.849x` (or "this v4 result").
+2. **C2 (E33):** change `10 quarantined` to `11 quarantined` at `EXPERIMENT_LOG.md:507`.
+3. **C3 (protocol v4b):** add a v4b protocol addendum/freeze recording the v4b gate script canonical hash `91956864...` / worktree `ccbaf3cb...` and the `n_seeds` fix, or record the gate-script hash in the v4b gate JSON; do not rewrite the frozen v4 sidecar.
+4. **C4 (optional):** add `manifest_commit: 7fc3be6` or a post-commit provenance; persist the full-state seed list and expected seed lists in the gate JSON; label the v4 sidecar's worktree hashes as worktree.
+
+No GPU rerun is required. If C1-C3 are corrected, the v4 numeric/gate/manifest evidence can be upgraded to **PASS** without changing any number.
+
+## 7. Overall
+
+- **v4 numeric/data sign: PASS.** Confirmatory `2.848507290086187 [2.801066521301442, 2.9012468150167217]`, fused_conv `1.1324957025537292`, fused `1.0426089100889802`, 50/50 correctness; full-state v4 5/5 with 1,200 exact state-tensor comparisons; gate v4b expected seeds/health/AND true.
+- **Manifest v3: PASS.** 27/27 canonical LF, 11 quarantine, all worktree fields present, checkpoint `57845cde...e41551`.
+- **Final DA verdict: CONDITIONAL PASS.** The v4 evidence is numerically sound and the v4b gate is fail-closed in the data. The remaining conditions are exact documentation/provenance corrections (E32/E33 labels and counts, v4b gate-script freeze). No number is withdrawn or weakened; the v4b `SYSTEM_GATE_SUPPORTED` result is supported.
+
+**Post-snapshot note (live worktree/HEAD moved):** after the `7fc3be6` audit, HEAD advanced to `8a2bc4d` (*Phase III v4: defaults match protocol seeds; manifest refresh*) and the worktree contains further sibling fixes. The E32 heading, peak (`1,658`), and boundary (`2.849x`) and the E33 quarantine count (`11`) are now corrected in the live tree; the v4 protocol sidecar now records both `gate_sha256_at_freeze=8f3c22d5...` and `gate_sha256_v4b=ccbaf3cb...`. Two live-tree items remain: (a) `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md:79` still lists the old `gdn340m_canonical_prefill_20261209_014428.json` instead of the manifest-v3 current `gdn340m_canonical_prefill_v3_20261209_023642.json`; (b) at commit `8a2bc4d` the manifest v3 entry for the protocol v4 sidecar hashes the uncommitted 610-byte sidecar (`sha256 44e72577...`, worktree `00b9b809...`), while the committed sidecar at `8a2bc4d` is still the 434-byte old version (`2ff7f203...`). In addition, the live worktree has continued uncommitted edits to `p8_gdn340m_four_arm.py`, `p8_gdn340m_full_state.py`, and `p8_gdn340m_gate.py` after `8a2bc4d`; the manifest v3 script entries no longer match the live worktree (24/27 at this check). The `7fc3be6` snapshot remains the stable audit point; a final sign must be taken on a clean commit with the manifest refreshed. The v4 confirmatory/full-state/gate artifacts are unchanged; the numbers in this report remain valid.

@@ -158,3 +158,68 @@ The provenance hashes the 9 p8 scripts + `gdn340m_arena.py`, but not `gdn340m_ad
 **CA verdict: CONDITIONAL — no CA SIGN.** The confirmatory numbers are not in doubt: the 2.929× [2.875, 2.989] interval reproduces exactly, A3 vs A2 is exact 50/50, full-state is 5/5 with zero rel-L2, and the 200-step/C0/C2 evidence is real. The blockers are that the four-arm harness only proves first-step logits finite, the gate script does not enforce the pre-registered fourth condition (and ignores the artifacts' own `pass`/`exit_code`), the pinned WP0/WP1 artifacts predate the logits-finite/config fixes and therefore do not evidence the WP1 full-logits gate, and the full-state script's default seed block is not the protocol block. These are cheap, non-numerical fixes; until they are closed, the correct status is **"WP5 v2 numbers supported; gate and manifest not CA-signed."**
 
 *CA audit read-only; only this report written at HEAD `0ef0d6e`. The audited p8 scripts are byte-identical to `e1a00eb`; `45f4f4c` (WP6), `ef27d7e` (E32) and `0ef0d6e` (EXPERIMENT_LOG) are outside this CA scope and outside the 25-entry manifest v2.*
+
+---
+
+## 7. v4 recheck (task pin `7fc3be6`; current HEAD `8a2bc4d`)
+
+**Snapshot**: the requested pin `7fc3be6` moved during the audit. Current committed HEAD is **`8a2bc4d`** ("defaults match protocol seeds; manifest refresh"), and the worktree has further uncommitted edits from other roles (`p8_gdn340m_four_arm.py` 10,529 B, `p8_gdn340m_full_state.py` 9,220 B, `p8_gdn340m_gate.py` 5,479 B; sidecar/E32/review files). The committed `8a2bc4d` scripts are 9,542/8,997/4,996 B and are the basis of this recheck; the uncommitted worktree scripts are **not** audited. The worktree also contains an untracked `reviews/ca_phase_iii_wp5_v4_20261209.md` from another role; not mine.
+
+**Verdict**: **CONDITIONAL — no SIGN.** The v4 numerical evidence is sound and the prior B1/B3 are closed; the defaults are fixed at `8a2bc4d`. Three blockers remain: the committed V4 protocol sidecar no longer matches manifest v3 (one of 27 entries fails at HEAD), the gate still trusts the full-state `summary.all_pass` without checking `n_seeds/n_pass`, and the graph arm still receives 6 warmup decodes while the protocol/metadata say 3. The worktree appears to contain further hardening, but it is uncommitted and unpinned.
+
+### 7.1 Closed in v4
+
+- **B1 (per-step finite)** — closed. `state_digest` checks `isfinite` on every layer's S and conv_hist and returns a flag (`p8_gdn340m_four_arm.py:54-64`); logits are checked every step (`:121`), state every step (`:129-131`), accumulated in `all_steps_finite` (`:144`), and required with `pointer_stable`/`logits_finite` for all four arms (`:231-235`), with non-zero exit on failure (`:236-242`). The v4 confirmatory artifact has `all_steps_finite=true`, `logits_finite=true`, `pointer_stable=true` for all 50×4 arm-rows; `pass=true`, `exit_code=0`.
+- **B3 (WP0/WP1 stale)** — closed. `gdn340m_wp0_geometry_v2_20261209_023628.json` has `config_source` (the model `config.json`), `pass=true`, `exit_code=0`; `gdn340m_canonical_prefill_v3_20261209_023642.json` has `canonical_prefill.logits_finite=true`, `all_finite=true`, `pass=true`, `exit_code=0`. Manifest v3 pins both v2/v3 artifacts.
+- **B4 (defaults)** — closed at committed `8a2bc4d`: `p8_gdn340m_four_arm.py:169` is `range(20265802, 20265852)` and `p8_gdn340m_full_state.py:136` is `range(20265902, 20265907)`. At the requested `7fc3be6` they were still the v3 blocks (`20265602-51` / `20265702-06`); commit `8a2bc4d` fixes them. The v4 run used explicit `--seeds`, so the artifacts were already correct.
+- **B2 (gate health)** — the current gate does read `c.pass`, `c.exit_code`, `f.exit_code`, `n_seeds` (from `n_seeds_completed` or result count), `n_tokens=16`, `warmup=3`, aligned protocol, `capture_steps=[1,2,4,8,16]`, and ckpt-SHA equality (`p8_gdn340m_gate.py:36-52`); `gate_v4b_20261209_024432.json` has `health_gate=true`, `n_seeds=50`, `verdict=SYSTEM_GATE_SUPPORTED`. The non-b `gate_v4` is correctly quarantined in manifest v3.
+
+### 7.2 Remaining blockers
+
+**B1′ — Manifest v3 no longer verifies 27/27 at HEAD (HIGH, packaging/provenance).**
+The committed V4 sidecar and the manifest disagree:
+
+- `triadic-gdn-inference/results/manifests/phase_iii_gdn340m_manifest_v3.json` entry for `PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md.sha256` records `sha256=44e725778886b69706e851763e9bcad6f4825f9a3da402b126447ed8b0154b82`, `bytes=610` (the split-hash sidecar with `gate_sha256_at_freeze` + `gate_sha256_v4b` + note).
+- The committed `PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md.sha256` at `8a2bc4d` is **434 B**, canonical `2ff7f203…5f97d2`, and still records only `gate_sha256=8f3c22…` (the **pre-fix** gate). The worktree file is 441 B / canonical `2ff7f203…` (also the single pre-fix hash).
+- Consequence: 26/27 manifest entries verify at HEAD; the V4 sidecar entry fails. The split-hash note that documents the post-freeze gate hardening is not committed, and the committed sidecar pins the pre-fix gate while the passing `gate_v4b` was produced by the post-fix gate.
+- The gate evidence is visible: `gdn340m_gate_v4_20261209_024432.json` (pre-fix) has `health_gate=false`, `n_seeds=null`, `INCONCLUSIVE`; `gdn340m_gate_v4b_…json` (post-fix) has `health_gate=true`, `n_seeds=50`, `SYSTEM_GATE_SUPPORTED`; manifest v3 quarantines `gate_v4` with reason "v4 health check pre-fix false; superseded by v4b". The missing sidecar note makes the freeze chain inconsistent at HEAD.
+- **Fix (C1)** — commit the split-hash V4 sidecar exactly as the manifest expects (`gate_sha256_at_freeze=8f3c22…`, `gate_sha256_v4b=ccbaf3…`, `gate_hash_note=…`) and refresh the manifest v3 entry; or issue a v5 protocol that pins the executed gate script. Do not leave the manifest pinning a 610-B file that is not in the tree.
+
+**B2′ — Gate still trusts `full_state.summary.all_pass` only (MEDIUM, code fail-open).**
+`p8_gdn340m_gate.py:56` sets `full = bool(f.get("summary", {}).get("all_pass"))`; `health` (`:47-52`) checks the confirmatory `n_seeds` but not `f["summary"]["n_seeds"] == 5`, `f["summary"]["n_pass"] == 5`, or the full-state protocol string. The v4b summary is 5/5, so the current verdict is right; a malformed full-state artifact with `all_pass=true` but `n_seeds=1`/empty results would still pass the full-state gate. **Fix (C2)**: AND `n_seeds == 5`, `n_pass == 5`, and the aligned full-state protocol into `full`/`health`; the artifact already carries them.
+
+**B3′ — Graph warmup is 6, not 3 (MEDIUM, protocol/fairness).**
+`p8_gdn340m_four_arm.py:70-72` performs 3 capture warmups and `:88-91` performs 3 outer warmups; the graph arm therefore executes 6 warmup decodes while A0/A1/A2 execute 3. The v4 protocol says "3 warmup steps per arm" (`PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md:19`) and the artifact metadata records `warmup_steps_per_arm=3` (`:218`). The graph speedup is 2.8485× [2.8011, 2.9012], far above 1.2, so this is not a gate-killer, but the "3 warmups all arms" claim is not literally true for A3. **Fix (C3)**: skip the outer 3 for the graph arm or record `capture_warmup_steps=3` / `total_warmup_steps=6` and disclose.
+
+**B4′ — Worktree scripts are uncommitted and no longer match the manifest (MEDIUM, packaging).**
+At the current worktree, `four_arm.py` is 10,529 B (canonical `1eaa46ab…`), `full_state.py` 9,220 B (`39103bc4…`), and `gate.py` 5,479 B (`b17769cf…`). Manifest v3 at HEAD pins 9,542 B (`808c230c…`), 8,997 B (`1874453d…`), and 4,996 B (`91956864…`). A worktree manifest check is 23/27, not 27/27. The worktree edits may be the intended hardening, but they are not committed or pinned. **Fix (C4)**: commit the intended script edits, regenerate manifest v3/provenance, and re-run the hash check; do not sign a mixed worktree.
+
+### 7.3 Non-blocking disclosures (paper/packaging)
+
+- **Manifest v3 `_canon` and UTF-16 log**: `build_phase_iii_gdn340m_manifest_v3.py:16-20` still byte-normalizes CRLF; `gdn340m_wp0_pytest.log` is UTF-16LE (BOM `ff fe`) and is raw-hashed. The 27/27 (or 26/27) canonical hashes are reproducible under the builder's rule, but the `hash_mode` wording "canonical LF-normalized text bytes" is inaccurate for that entry. The builder still returns 0 unconditionally (`:116`) and does not assert `pass`/`exit_code`; a failing artifact would still be pinned.
+- **Manifest provenance**: `phase_iii_gdn340m_manifest_v3_provenance.json` records `git_head=0697119` (the manifest was generated before `8a2bc4d`). The `8a2bc4d` commit refreshed the manifest but not the `git_head`; low.
+- **E32**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md` still cites `gdn340m_canonical_prefill_20261209_014428.json` (line 79) although manifest v3 uses `gdn340m_canonical_prefill_v3_20261209_023642.json`; the committed headings still say "Full-state v2"/"WP5 v2" with v4 seeds (the worktree fixes the headings/peak 1,658 but not the old WP1 line). It also still says "Official FLA `fused_recurrent`" (line 26; E33 line 499) while the oracle runs the CPU shim (`p8_gdn340m_oracle_parity.py:58`; `gdn340m_adapter.py:952,971-972`). Correct the citations/label before paper use.
+- **Four-arm observations**: v4 has two baseline `two_pass` token mismatches vs graph (seeds 20265807, 20265840); A3 vs A2 is exact 50/50, which is what the gate requires. The initial `state_digest` finite flag is discarded (`four_arm.py:103`), so a non-finite initial cache is not directly flagged (step 1 would normally catch it). Gate output still stores the seed list under `run_id` and has no `exit_code`/canonical hash (`gate.py:60-61,88`).
+
+### 7.4 What is verified / numbers
+
+- **v4 confirmatory**: 50 unique seeds `20265802–20265851`; `pass=true`, `exit_code=0`; all 50×4 arm rows have `all_steps_finite=true`, `logits_finite=true`, `pointer_stable=true`; initial state digests equal across all four arms; A3 vs A2 `state_chain` and first-logit SHA exact 50/50; graph `2.848507290086187` [2.801066521301442, 2.9012468150167217], reproduced exactly from stored per-seed medians and the same bootstrap; fused_conv `1.1324957` [1.1103205, 1.1562261]; fused `1.0426089` [1.0249324, 1.0622591].
+- **v4 full-state**: 5 seeds `20265902–20265906`; steps 1/2/4/8/16; 24 layers; all S/C `sha_equal=true`; `max_{logits,S,C}_rel_l2=0.0`; `n_pass=5/5`; `exit_code=0`.
+- **Gate v4b**: `health_gate=true`, `n_seeds=50`, `ckpt_sha_match=true`, `full_state_gate=true`, `correctness_gate=true`, verdict `SYSTEM_GATE_SUPPORTED`.
+- **Manifest v3**: 27 entries, 11 quarantine, at the committed `8a2bc4d` 26/27 verify (only the V4 sidecar entry fails); at the worktree 23/27 because the scripts/sidecar are dirty. The 11 quarantine entries include v1/v2/v3/pilot/non-b gate.
+- **WP0 v2 / WP1 v3**: config source and logits-finite/all-finite present; pass/exit 0.
+- **Paper**: `paper/`, `submission/paper/`, `PAPER_DRAFT.md` have no diff from `ccbac4e`.
+
+### 7.5 Conditions to lift to SIGN
+
+| ID | Condition | Closes |
+|---|---|---|
+| **C1** | Commit the split-hash V4 sidecar (at_freeze 8f3c22 + v4b ccbaf3 + note) and refresh manifest v3; or issue v5 with the executed gate hash. The manifest must be 27/27 at the signed HEAD. | B1′ |
+| **C2** | Add `summary.n_seeds == 5`, `summary.n_pass == 5`, and full-state aligned-protocol checks to `gate.py:56`/health. | B2′ |
+| **C3** | Make graph warmup equal to 3, or record total 6 and disclose; update protocol/metadata wording. | B3′ |
+| **C4** | Commit the intended worktree script edits and regenerate manifest v3/provenance, or revert to the 8a2bc4d scripts; no mixed worktree sign. | B4′ |
+| **C5** | Packaging/paper cleanup: manifest UTF-16/fail-closed builder; E32 WP1-v3 citation and official-FLA label; gate `run_id`/`exit_code`; initial-state finite flag. | 7.3 |
+
+**CA verdict: CONDITIONAL — no SIGN.** The v4 measurements are numerically sound and the prior B1/B3 plus the default-seed blocker are closed at `8a2bc4d`. The remaining gate on SIGN is packaging/provenance: the committed V4 sidecar and manifest v3 disagree on one entry, the passing gate used a post-freeze gate script whose hash is only in the uncommitted split note, and the worktree scripts are dirty. C2/C3 are small code/protocol hardening items. Once C1/C4 are committed and C2/C3 are closed, the v4 gate can be signed.
+
+*Recheck read-only at current HEAD `8a2bc4d` (task pin `7fc3be6`); only this section appended. The uncommitted worktree edits and the other roles' v4 reports are outside this verdict.*

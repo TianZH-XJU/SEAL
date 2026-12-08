@@ -202,3 +202,116 @@ At `d3b3945`, replace “25-entry” with “26-entry (including WP6 amortizatio
 The final status is accurate on the core facts: WP0–WP5 v2 evidence is present and hash-verified; the gate artifact reports `SYSTEM_GATE_SUPPORTED` at 2.929× [2.875, 2.989]; full-state is 5/5; the 25-entry canonical-LF manifest and 5 quarantined v1 artifacts are correct; WP6 is exploratory; v1/pilot are not gate-bearing; no paper/cross-model claim is authorized; Direction C is stopped.
 
 This sign does **not** mean the gate is paper-ready or five-role signed. The technical carry-forward items in §3 (especially T1 static-input/warmup fairness and T2 gate order) must be closed by CA/EA/DA/RM, and a new Phase III red-line amendment is required before any paper integration. The status-text fixes in §2 are non-numeric and should be applied before the parent cites “final” at `d3b3945`.
+
+---
+
+# NP recheck — Phase III GDN-340M WP5 v4 final at `7fc3be6` (2026-12-09)
+
+**Audit pin**: `7fc3be6` (“Phase III manifest: quarantine non-b v4 gate”)
+**Live HEAD at close**: `0697119` (“E32: quarantine count 11”) — one commit later; only E32’s quarantine count changed.
+**Scope**: v4 confirmatory, full-state v4, gate v4b, manifest v3 (27 current + 11 quarantine), E32/E33 status, WP6/Kestrel roadmap.
+**Mode**: read-only; no GPU rerun, no artifact/manifest edit. Only this report section was appended.
+
+**Verdict**: **CONDITIONAL SIGN (NP, planning/status)** — the v4 numeric, full-state and gate evidence is clean and accepted; the status body still contains stale v2 labels/numbers and a 10-vs-11 quarantine count. The condition is a one-line status sync, not a rerun. This is **not** a technical gate sign and **not** a five-role closure.
+
+---
+
+## 9.1 Verified v4 facts
+
+| Item | Verified value | Evidence |
+|---|---|---|
+| v4 confirmatory seeds | `20265802–20265851` (50 unique) | `gdn340m_confirmatory_v4_50seed_20261209_023746.json` |
+| v4 graph vs baseline | **2.848507290086187×**, 95% CI **[2.801066521301442, 2.9012468150167217]** | same artifact; `n_samples=50`, 10k bootstrap |
+| v4 fused_conv / fused | 1.132496 [1.110320, 1.156226] / 1.042609 [1.024932, 1.062259] | same artifact |
+| v4 correctness | 50/50 graph-vs-fused_conv; `pass=true`; `exit_code=0`; 200/200 arm rows `pointer_stable`, `logits_finite`, `all_steps_finite` true | same artifact |
+| v4 peak memory | **1,658 MiB** | same artifact (`peak_memory_mib`) |
+| v4 full-state | seeds `20265902–20265906`; steps 1/2/4/8/16; **5/5**; max logits/S/conv rel-L2 **0.0**; `exit_code=0` | `gdn340m_full_state_v4_20261209_024432.json` |
+| v4 gate v4b | **`SYSTEM_GATE_SUPPORTED`**; `health_gate=true`; `protocol_fields.n_seeds=50`; confirmatory/full-state exit 0; ckpt SHA match | `gdn340m_gate_v4b_20261209_024432.json` |
+| v4 gate non-b | `INCONCLUSIVE` (`health_gate=false`, `n_seeds=null`); superseded and quarantined | `gdn340m_gate_v4_20261209_024432.json`; manifest quarantine |
+| Manifest v3 | **27/27** current entries verified (canonical LF + worktree hashes/bytes); **11/11** quarantine entries exist | `phase_iii_gdn340m_manifest_v3.json` |
+| E32 cross-arm | graph vs fused_conv **2.515× [2.480, 2.555]**, graph vs fused **2.732× [2.694, 2.771]**, conv vs fused **1.086× [1.065, 1.108]**; reproduced from v4 per-seed ratios with bootstrap seed `20261205` | E32 §4; independent recompute |
+| Gate order | v4 protocol frozen `18:37:34Z`; v4 run `18:37:46Z` (12 s later); WP1 state/conv parity, WP2 smoke, WP3 stress/isolation, full-state v2 all closed before v4 | `PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md`; timestamps |
+| v4 full-state / gate write | full-state `02:44:32`; gate v4b `02:45:46` | filenames |
+| Paper / roadmap | No Phase III paper claim; no Kestrel/Cross-model claim; Direction C stopped | `E32…:93-96`; E33; plan §9 |
+
+**Positive changes vs the v2 report**
+
+- **T2 (gate order) is closed for v4**: the v4 protocol explicitly records the preconditions and the run starts after them; no waiver is needed for v4.
+- **T4 (gate integrity) is largely closed for v4**: v4b enforces health/pointer/finite, protocol fields, exact 50/5 seeds, exit codes and checkpoint SHA; per-row `all_steps_finite` is true on 200/200 arm rows. The v4 non-b gate is isolated as `INCONCLUSIVE` and quarantined.
+- The manifest now includes v4 gate v4b, v4 full-state, v4 confirmatory, v4 protocol/sidecar, WP6 amortization, and quarantines v1/v2/v3 plus the v4 non-b gate and pilot (11 entries).
+
+---
+
+## 9.2 Status findings (conditions for unconditional NP sign)
+
+### V4-NP-1 (MEDIUM) — E33 says “10 quarantined”; manifest has 11
+
+`EXPERIMENT_LOG.md` E33 still says `phase_iii_gdn340m_manifest_v3.json` has **27 entries, canonical LF; 10 quarantined**. The manifest has **11** quarantine entries (the 11th is `gdn340m_gate_v4_20261209_024432.json`, “v4 health check pre-fix false; superseded by v4b”). At `7fc3be6`, E32 also says 10; live `0697119` fixes E32 to 11 but E33 remains 10.
+
+**Fix**: change E33 “10 quarantined” → **11 quarantined** and name the v4 non-b gate as the 11th; at `7fc3be6`, apply the same 10→11 fix to E32.
+
+### V4-NP-2 (MEDIUM) — E32 body still carries v2 labels and numbers
+
+`submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md` has a correct v4 header but stale body text:
+
+- §3 says “**Full-state v2**: 5 seeds `20265902–20265906`” — those are **v4** seeds; change the heading to **Full-state v4**.
+- §4 says “**WP5 v2**: 50-seed confirmatory” and “Seeds `20265802–20265851`” — those are **v4** seeds; change the heading to **WP5 v4**.
+- §4 says “peak **1,656 MiB**” — the v4 artifact is **1,658 MiB**.
+- §8 says “Do not compose **2.929×** with E4 4.774× …” — the v4 number is **2.849×** (2.8485).
+- §7 lists only v1 quarantines; the manifest has 11 including v2/v3/v4 non-b/pilot; point to the manifest or list all 11. E33 says “v1/v2/v3” but the v4 non-b gate is also quarantined.
+
+These are text-only; no number in the v4 artifacts changes.
+
+### V4-NP-3 (LOW) — v4 freeze sidecar’s gate hash does not match the pinned gate script
+
+`PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md.sha256` records:
+
+- `gate_sha256=8f3c22d51d9b16f0f4414e43bc983252b0657d8a811ab2bd13c800ab2566f95c`.
+
+The manifest v3 pins `p8_gdn340m_gate.py` at canonical `9195686481d3621b833d6daee3bfa5aa80c5316745c059fdd67c01a6afb6dc7c` / worktree `ccbaf3cb1b29c97d1c2d2c28f1619e57579907986a227e9304ec99c8d6c28561`; the v4-freeze commit `77d8a29` has `c9257120…`. The v4b gate JSON also does not record a gate-script SHA. The sidecar’s `8f3c…` matches neither the manifest-pinned script nor the v4-freeze commit’s script, so the freeze sidecar cannot be tied to the v4b producer.
+
+**Fix**: add `gate_script_sha256` (canonical and worktree) and `hash_mode` to a v4b gate sidecar/artifact, or issue a new v4 sidecar version; do not overwrite the frozen one. Note that the v4b gate records worktree hashes for confirmatory (`d407…` vs manifest canonical `e9e50d…`) and full-state (`673f…` vs canonical `b6e012…`); add a hash-mode note.
+
+### V4-NP-4 (LOW) — top-level status and residual manifest classification
+
+- `FINAL_STATUS.md` / `RESEARCH_STATUS.md` still have no Phase III v4 entry; E32/E33 are the authoritative Phase III records. Add a dated pointer or a short Phase III section.
+- The 27-entry manifest does not classify older v1/v2 WP0/WP1 JSONs and the v1/v2/v3/v4 confirmatory logs; they are neither `current` nor `quarantined`. If the manifest is a curated gate manifest, state that; otherwise add `superseded`/`historical` entries. Do not add logs to `current` without pinning their hashes.
+
+---
+
+## 9.3 Technical carry-forward (not covered by this NP sign)
+
+- **T1 (HIGH, still open)** — static-input/warmup asymmetry remains in the v4 harness. `p8_gdn340m_four_arm.py:67-79` gives the graph arm 3 capture warmups; `:88-90` gives every arm 3 run warmups, so graph gets **6** vs **3** for eager. Eager arms still create `torch.tensor([[cur]], …)` per step (`:111-116`) while graph uses `static.fill_` + replay. The v4 protocol says “3 warmup steps per arm”; the code does not deliver that for graph. 2.849× is valid as a full-stack A3-vs-A0 result; E32’s 2.515× is **graph+static-input vs fused_conv eager**, not a pure graph-replay isolation. CA/EA/DA/RM must close or explicitly scope before any paper claim.
+- **T3 (MEDIUM, still open)** — only the upper median is reported; the conventional median (average of 8th/9th) is not in the v4 artifact or a sidecar. Add the sensitivity check.
+- **T4 (closed for v4)** — v4b health/protocol/exit-code checks and per-row finite/pointer evidence close the v2 gate fail-open defect. Minor hardening: assert `full_state.summary.n_seeds==5`/results count, not only `all_pass` and the seed array.
+- **T2 (closed for v4)** — v4 preconditions were closed before the v4 run; no gate-order waiver is needed for v4.
+- **T5 (pending)** — the existing WP5 reviews (`rm/da/ca/ea_phase_iii_wp5_20261209.md`) are pinned to `0ef0d6e`/v2, not v4. No CA/EA/DA/RM sign for v4 yet. The v4 gate is a candidate, not signed.
+- **T6 (next)** — WP6 remains exploratory (one seed/L=128/N-grid); Kestrel WP7 has no Phase III protocol/artifact. Kestrel only after v4 five-role sign + a new Phase III red-line amendment. Direction C remains stopped.
+
+---
+
+## 9.4 Conditions and next steps
+
+1. **Apply V4-NP-1..3 status sync** (E33 10→11; E32 v2→v4 labels, 2.929→2.849, 1,656→1,658, quarantine list; gate-script sidecar hash). No rerun; no artifact change.
+2. **CA/EA/DA/RM re-audit v4** (not v2), close T1/T3 or scope them, and only then add the Phase III red-line amendment and paper integration.
+3. **WP6 full matrix**: L=128/512/1024, N=16/64/128, 5–10 prompts/cell, cold/warm, capture/breakeven per cell. Keep exploratory until its own sign.
+4. **Kestrel WP7**: after GDN-340M v4 five-role sign + new red-line amendment; freeze Kestrel checkpoint SHA/tied embeddings/tokenizer/mapping/seeds; no reuse of GDN-340M state/seeds/aggregates.
+5. **Boundary**: GDN-340M only; no cross-model/Kestrel claim; no composition with E4 4.774× or Phase I 1.809×; Direction C stopped.
+
+---
+
+## 9.5 Allowed v4 status wording
+
+> Phase III GDN-340M WP5 **v4** is a gate **candidate**: `graph_fused_conv` **2.8485× [2.8011, 2.9012]** vs `baseline_two_pass` (50 new seeds `20265802–20265851`), 50/50 graph-vs-fused-conv correctness, 5/5 full-state at steps 1/2/4/8/16 with rel-L2 0. Gate `gdn340m_gate_v4b_20261209_024432.json` reports `SYSTEM_GATE_SUPPORTED` with health/pointer/finite and protocol-field checks; the non-b v4 gate is `INCONCLUSIVE` and quarantined. Manifest v3 has **27 current entries + 11 quarantined** (v1/v2/v3, v4 non-b gate, pilot). WP6 is exploratory; five-role v4 review is pending; no paper, cross-model, or Kestrel claim is authorized; Direction C remains stopped.
+
+At `7fc3be6`, E32/E33 still say **10 quarantined**; use **11** after the V4-NP-1 sync. Do not quote 2.929× or the v2 section labels from E32 as v4 results.
+
+---
+
+## 9.6 Overall
+
+**CONDITIONAL SIGN (NP, planning/status)** at `7fc3be6`.
+
+The v4 numeric/gate/manifest evidence is clean: 2.8485× [2.8011, 2.9012], 50/50 correctness, 5/5 full-state, gate v4b supported with health checks, 27/27 manifest + 11/11 quarantine, v4 gate-order and finite-evidence defects closed. The conditional part is purely status text: E33’s 10-vs-11 quarantine count and E32’s stale v2 headings/2.929/1,656 values. Apply those one-line fixes and the NP status sign upgrades to **SIGN** at the new commit without re-auditing the numbers.
+
+This recheck does **not** sign the technical gate, the five-role closure, or any paper/cross-model claim. T1 static-input/warmup fairness and T3 conventional-median sensitivity remain for CA/EA/DA/RM, and the v4 protocol sidecar’s gate-script hash needs reconciliation before the gate is fully traceable.

@@ -492,19 +492,19 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 ## E33 - Phase III GDN-340M Full-Pipeline Runtime (2026-12-09)
 
-**Status**: WP0-WP5 v4 gate candidate `SYSTEM_GATE_SUPPORTED`; WP6 exploratory; five-role review in progress. v1/v2/v3 artifacts quarantined. Branch `phase-iii-gdn340m`.
+**Status**: WP0-WP5 v6 gate candidate `SYSTEM_GATE_SUPPORTED`; WP6 exploratory; five-role review in progress. v1-v5 artifacts quarantined. Branch `phase-iii-gdn340m`.
 
 **Checkpoint**: GDN-340M `57845cde...e41551`, H=4/D=256/E=1/C=3072/24 layers/conv4, real checkpoint.
 
-**WP0/WP1**: geometry/mapping pass; 20/20 pytest; canonical stepwise FP32 prefill deterministic; four named arms initial state hashes equal; official FLA `fused_recurrent` parity max logits rel-L2 1.83e-6, 24-state 9.46e-7, conv 5.85e-7, top-1 100%.
+**WP0/WP1**: geometry/mapping pass; 20/20 pytest; canonical stepwise FP32 prefill deterministic; four named arms initial state hashes equal; FLA reference path (`fused_recurrent` semantics; CPU shim) parity max logits rel-L2 1.83e-6, 24-state 9.46e-7, conv 5.85e-7, top-1 100%.
 
-**WP2/WP3**: aligned arena smoke graph vs eager exact; 200-step stress finite/pointer-stable; C0/C2 isolation pass; full-state v4 5/5 seeds at steps 1/2/4/8/16, full logits/S/conv rel-L2 0.
+**WP2/WP3**: aligned arena smoke graph vs eager exact; 200-step stress finite/pointer-stable; C0/C2 isolation pass; full-state v6 5/5 seeds at steps 1/2/4/8/16, full logits/S/conv rel-L2 0.
 
-**WP5 v4**: 50 new seeds 20265802-51; graph **2.849x [2.801,2.901]**; fused_conv 1.132x [1.110,1.156]; fused 1.043x [1.025,1.062]; correctness 50/50; per-step finite/pointer checks; gate `SYSTEM_GATE_SUPPORTED` (CI lower 2.801 > 1.2 + full-state 5/5). v1/v2/v3 artifacts quarantined.
+**WP5 v6**: 50 new seeds 20266802-51 (quiet run); graph **2.621x [2.594,2.650]**; median 2.605x [2.564,2.641]; fused_conv 1.126x [1.111,1.141]; fused 1.056x [1.042,1.071]; correctness 50/50; 6 warmups + static input for every arm; per-step finite/pointer checks; gate `SYSTEM_GATE_SUPPORTED` (CI lower 2.594 > 1.2 + full-state 5/5). v1-v5 artifacts quarantined.
 
 **WP6 exploratory**: capture 23.2 ms; prefill 11.2 s (stepwise); graph warm request N=16 11.36 s vs eager 11.80 s; breakeven 1.43 tokens.
 
-**Artifacts**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; `results/manifests/phase_iii_gdn340m_manifest_v3.json` (27 entries, canonical LF; 10 quarantined); `gdn340m_gate_v4b_20261209_024432.json`; full-state v4; confirmatory v4; isolation/stress/amortization.
+**Artifacts**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; `results/manifests/phase_iii_gdn340m_manifest_v4.json` (29 entries, canonical LF; 16 quarantined, 12 superseded); `gdn340m_gate_v6_20261209_031444.json`; full-state v6; confirmatory v6; isolation/stress/amortization.
 
 **Boundary**: GDN-340M only; no Kestrel/cross-model claim; no paper change; no composition with E4 4.774x or Phase I 1.809x. Direction C STOPPED.
 

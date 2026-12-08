@@ -1,4 +1,4 @@
-# EA Experiment Audit — Phase III WP5 GDN-340M Final (v2 Snapshot / v3 Remediation)
+# EA Experiment Audit — Phase III WP5 GDN-340M Final (v2 Snapshot / v4 Sign; v3 Remedial)
 
 **Role**: Experiment Auditor (EA)
 **Date**: 2026-12-09 (local, UTC+08:00)
@@ -151,8 +151,97 @@ The v2 confirmatory/full-state artifacts lack top-level `run_id`, `started_utc`,
 
 The v2 measurement is honest and reproduces exactly: 50 fresh seeds, real checkpoint, aligned 127+1, 3 fair warmups, graph **2.929× [2.875, 2.989]**, 50/50 A3-vs-A2 correctness, 5/5 full-state on 1,225/1,225 exact rows, v1 quarantined, no paper change/composition. The numerical result is not in doubt.
 
-The **gate claim is not valid at `0ef0d6e`**: the 50-seed timing started before WP1 C2a, WP3 isolation, and WP3 full-state, and the gate was written before isolation/C2a; the gate script omits protocol condition 4 and the confirmatory finite check is first-logit only. These are the exact blockers; the v3 run completed but its artifact lacks the v3 gate’s `all_steps_finite`/`n_seeds_completed` fields, and v4 adds the per-step finite fields/new WP1/WP0 artifacts but is not audited. The E32/E33 docs also present the gate before the five-role review.
+The **gate claim is not valid at `0ef0d6e`**: the 50-seed timing started before WP1 C2a, WP3 isolation, and WP3 full-state, and the gate was written before isolation/C2a; the gate script omits protocol condition 4 and the confirmatory finite check is first-logit only. These are the exact blockers; the v3 run completed but its artifact lacks the v3 gate’s `all_steps_finite`/`n_seeds_completed` fields, and v4 adds the per-step finite fields/new WP1/WP0 artifacts; the v4 gate is audited and signed in §9. The E32/E33 docs also present the gate before the five-role review.
 
-**EA verdict: CONDITIONAL — no EA SIGN at `0ef0d6e`.** The 2.929× result may be cited only as a scoped, post-hoc measurement, **not** as `SYSTEM_GATE_SUPPORTED`, until S1–S3 close on a post-order run and the five-role chain signs. The live v3 run is not audited or signed here.
+**EA verdict: CONDITIONAL — no EA SIGN at `0ef0d6e`.** The 2.929× result may be cited only as a scoped, post-hoc measurement, **not** as `SYSTEM_GATE_SUPPORTED`, until S1–S3 close on a post-order run and the five-role chain signs. The v3 run is not audited or signed here; the v4 recheck is in §9.
 
 *Auditor: EA (read-only). No source, artifact, manifest, protocol, or existing report was modified; this file is the only write. No GPU run was launched.*
+
+---
+
+## 9. v4 recheck at HEAD `7fc3be6` (append; supersedes the v2 gate verdict)
+
+**Requested pin**: `7fc3be6` ("Phase III manifest: quarantine non-b v4 gate").
+**Verdict**: **SIGN (EA) — v4 gate accepted.** The v4 order, protocol freeze, seeds, per-step finite/pointer checks, statistics, full-state, and v4b gate all check out. The v2 conditional in §1–§8 remains historical; v2/v3/v4-non-b are quarantined. The only remaining items are paper-document corrections and low-severity provenance/reproducibility hygiene — no gate blocker.
+
+### 9.1 v4 freeze and order (all preconditions before the v4 run)
+
+| Time (local +08) | Event | Evidence |
+|---|---|---|
+| 01:59:29 | WP3 200-step stress artifact | `gdn340m_graph_stress_20261209_015906.json` |
+| 02:00:02 | WP2 aligned smoke | `gdn340m_arena_smoke_aligned_20261209_015941.json` |
+| 02:09:33 | WP3 full-state v2 | `gdn340m_full_state_v2_20261209_020847.json` |
+| 02:10:43 | WP3 C0/C2 isolation | `gdn340m_isolation_20261209_020949.json` |
+| 02:11:18 | WP1 FLA logits/24-state/conv parity | `gdn340m_oracle_parity_state_20261209_021055.json` |
+| 02:36:41 | WP0 geometry v2 | `gdn340m_wp0_geometry_v2_20261209_023628.json` |
+| 02:37:11 | WP1 canonical prefill v3 | `gdn340m_canonical_prefill_v3_20261209_023642.json` |
+| 02:37:24 | v4 protocol written | `PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md` mtime |
+| **02:37:34.743** | **v4 protocol frozen** | sidecar `frozen_utc=2026-12-08T18:37:34.7428668Z`; commit `77d8a29` 02:37:34 |
+| **02:37:46** | **v4 50-seed run starts** | filename `…_023746`; artifact mtime 02:43:41, `elapsed_s=350.714` ⇒ 02:37:50.3 |
+| 02:43:41 | v4 confirmatory JSON/log | 660,544 B JSON / 22,944 B log |
+| 02:44:32 | v4 full-state run starts | filename `…_024432`; artifact mtime 02:45:17 |
+| 02:45:28 | v4 gate (non-b) | `gdn340m_gate_v4_20261209_024432.json` — `health_gate=false`, `n_seeds=null`, `INCONCLUSIVE` |
+| 02:45:46 | **v4b gate** | `gdn340m_gate_v4b_20261209_024432.json` — `SYSTEM_GATE_SUPPORTED` |
+
+Every WP1/WP2/WP3 precondition artifact predates the v4 50-seed start (02:37:46); the v4 full-state (02:44:32) and gate (02:45:46) follow, as designed. The v4 protocol freeze precedes the run by 11–16 s. This closes the v2 order blocker.
+
+**Sidecar hashes** (`PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md.sha256`): protocol `6c411ffda3325d9cae5a11bec50298b5bc2c61b4f99349c195f237415a38895c`; four_arm `0805bef5c8bedd0f3b5b71f2a581b73395ab0a159b098d976cbf50135d00e81e`; full_state `ddc08097962fd51487dd7273ceadea3cd46f98744dfb452ef6aab2038e296f0a`; gate `8f3c22d51d9b16f0f4414e43bc983252b0657d8a811ab2bd13c800ab2566f95c`; seeds `20265802-20265851` / `20265902-20265906`. The four_arm/full_state/protocol hashes match the HEAD worktree; the v4b gate was produced by the later gate script `ccbaf3cb…` (the v4 gate with `8f3c22…` is the non-b gate, quarantined) — see 9.5.
+
+### 9.2 v4 confirmatory: exact recomputation
+
+`gdn340m_confirmatory_v4_50seed_20261209_023746.json`, 660,544 B, worktree SHA256 `d407a2c67cfa02e43291af62679cc942c68fb6869e8d9de6a0bd758dfa0531c6` (manifest canonical `e9e50d92…`).
+
+- 50 seeds exactly `20265802`–`20265851`, 50 unique, no duplicates; 200 arm rows; 16 generated tokens and 17-entry state chain per arm; `n_tokens=16`; `warmup_steps_per_arm=3`; aligned protocol string.
+- `all_steps_finite` true **200/200**; `pointer_stable` true **200/200**; first-logit `logits_finite` true **200/200**; `pass=true`; `exit_code=0`; `peak_memory_mib=1658`.
+- A3 vs A2 correctness: tokens **50/50**, state-chain **50/50**, first-logit SHA **50/50**; all four initial state digests equal 50/50.
+- Recomputed ratios with the script’s exact geometric mean / 10,000-resample percentile bootstrap (RNG 20261205):
+
+| Arm | Recomputed geo-mean | 95% CI | Artifact |
+|---|---|---|---|
+| `baseline_two_pass` | 1.0 | [1.0, 1.0] | 1.0 [1.0, 1.0] |
+| `fused_eager` | 1.042608910 | [1.024932365, 1.062259056] | 1.042608910 [1.024932365, 1.062259056] |
+| `fused_conv_eager` | 1.132495703 | [1.110320462, 1.156226117] | 1.132495703 [1.110320462, 1.156226117] |
+| `graph_fused_conv` | **2.848507290** | **[2.801066521, 2.901246815]** | **2.848507290 [2.801066521, 2.901246815]** |
+
+This matches the user’s `2.8485 [2.8011, 2.9012]`, fused_conv `1.1325`, fused `1.0426` to the stated precision.
+
+**A0/A2 disclosure (v4):** A0 vs A2 first-logit SHA equal **2/50**; A1 vs A2 **35/50**; A3 vs A2 **50/50**. A0/A2 generated sequences are equal **48/50** (2 divergent seeds; first-token equal 49/50). The gate is A3/A2 and is exact; the 2/50 A0/A2 divergence is the expected two-pass-vs-fused arithmetic difference, but it must be disclosed before citing the 1.1325× secondary contrast.
+
+### 9.3 v4 full-state and v4b gate
+
+- `gdn340m_full_state_v4_20261209_024432.json`, 262,320 B, worktree SHA256 `673f85c7…` (manifest canonical `b6e0123b…`): seeds `20265902`–`20265906`; steps 1/2/4/8/16; 24 layers; **1,225/1,225 rows exact** (`rel_l2=0`, `max_abs=0`, SHA equal, top-1 agree); tokens 5/5; `summary.n_seeds=5`, `n_pass=5`, `all_pass=true`; `exit_code=0`.
+- `gdn340m_gate_v4b_20261209_024432.json`, 2,493 B, worktree SHA256 `3cef0d76189846573fcf7e6d878595f9a72ed22478ef9c206c55f0addd86e47e` (manifest canonical `e0fe82a5…`):
+  - protocol `PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V4.md`, SHA `6c411ffd…` — matches;
+  - confirmatory SHA `d407a2c6…` — matches the v4 JSON;
+  - full-state SHA `673f85c7…` — matches the v4 full-state;
+  - `decode_tpot` `2.848507290 [2.801066521, 2.901246815]`;
+  - `correctness_gate=true`, `full_state_gate=true`, `health_gate=true`;
+  - `protocol_fields`: n_tokens 16, warmup 3, aligned true, capture_steps [1,2,4,8,16], confirmatory/full-state exit 0, `n_seeds=50`, `ckpt_sha_match=true`;
+  - `verdict=SYSTEM_GATE_SUPPORTED`.
+- The non-b `gdn340m_gate_v4_20261209_024432.json` is `INCONCLUSIVE` (`health_gate=false`, `n_seeds=null`) and is **quarantined** in `manifest_v3`; the v4b gate is the supported gate.
+- `phase_iii_gdn340m_manifest_v3.json`: **27/27 canonical hashes, 27/27 worktree hashes, 27/27 worktree byte counts verify**; v4b gate is a current entry; v4 gate non-b is not; **11 quarantine entries**: old smoke/full-state, v1 confirmatory/full-state/gate, v2 confirmatory/full-state/gate, v3 confirmatory, pilot, and v4 non-b gate. v1/v2/v3/pilot are quarantined as requested.
+
+### 9.4 Paper-document corrections (required before paper integration; not gate blockers)
+
+The v4 gate is clean. The current E32/E33 text is **mostly correct**: E32 §3 says “Full-state v4”, §4 says “WP5 v4”, §4 peak is **1,658 MiB**, §6 says 27 entries/11 quarantined, §8 gives the **2.849×** boundary; E33 line 507 also says 11 quarantined. Two E32 provenance/list corrections remain:
+
+1. `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md:79` lists `gdn340m_canonical_prefill_20261209_014428.json`; the current WP1 artifact in `manifest_v3` is `gdn340m_canonical_prefill_v3_20261209_023642.json`. Replace the old path.
+2. `E32 §7` (lines 88–90) lists only old smoke/full-state/v1; `manifest_v3` quarantines **11** artifacts including v2/v3/pilot and the v4 non-b gate. Make §7 point to `manifest_v3.quarantine` or list all 11.
+
+These are provenance/list corrections in the submission text, not numerical changes: the v4 artifacts and the v4b gate remain the source of truth. They must be fixed before the 2.849× is integrated into the paper.
+
+### 9.5 Low-severity provenance/reproducibility notes
+
+- The v4 protocol sidecar pins gate script `8f3c22…`; the v4b gate was produced by the later gate script `ccbaf3…` (fallback `n_seeds = len(results)` because the v4 JSON has no `n_seeds_completed`). The v4 non-b gate with `8f3c22…` is quarantined; the v4b gate is the supported one. Add the v4b gate script hash and an updated freeze sidecar; do not overwrite the v4 sidecar.
+- The v4 JSON has no top-level `n_seeds_completed` (the gate fallback reads 50 results); add it in a new sidecar/artifact, not by overwriting.
+- `p8_gdn340m_four_arm.py:169` default seeds are `20265602–20265651` (v3); `p8_gdn340m_full_state.py:136` default is `20265702–20265706` (v3). The v4 run used explicit `--seeds` for `20265802–51` / `20265902–06`; a clean default invocation would produce v3 seeds and fail the v4 gate’s expected-seed check. Fix the defaults or require explicit seeds and record `argv`/`run_command`.
+- The v4b gate schema is `phase_iii_gdn340m_gate_v3`, its `confirmatory.run_id` is the seed list, and its confirmatory/full-state hashes are worktree CRLF hashes while `manifest_v3.sha256` is canonical LF. The manifest’s `worktree_sha256` matches; add `hash_mode`/canonical hashes to the gate or traceability table.
+- Warmup/dtype/A0-A2 disclosures from F1–F3 remain: the fair warmup is 3 steps/arm but A3 `capture()` adds 3 capture-warmup steps; eager arms allocate the input tensor per timed step; timed kernels are bf16 while state/canonical prefill are FP32; v4 A0/A2 sequences diverge on 2/50 seeds. These are paper-wording conditions, not gate blockers.
+
+### 9.6 v4 overall
+
+The v4 order is now correct: every WP1/WP2/WP3 precondition (including the new WP1 canonical prefill v3, WP0 v2, FLA state/conv parity, aligned smoke, 200-step stress, C0/C2 isolation, and full-state v2) predates the v4 50-seed start; the v4 protocol was frozen 11–16 s before the run; the seeds are fresh and disjoint (`20265802–51`, full-state `20265902–06`); the 50-seed artifact has per-step finite/pointer state for all 200 rows; the statistics reproduce exactly; the v4 full-state is 1,225/1,225 exact; and the v4b gate is `SYSTEM_GATE_SUPPORTED` with CI lower 2.801 > 1.2, correctness 50/50, full-state 5/5, health/pointer/finite, and protocol fields. v1/v2/v3/pilot and the v4 non-b gate are quarantined in `manifest_v3`.
+
+**EA sign-off: Phase III WP5 v4 GDN-340M — SIGN.** The v4 gate is accepted. The §9.4 E32 provenance/list corrections and §9.5 low-severity notes are required before paper integration but do not change the v4 gate verdict. The earlier v2 conditional remains historical; the v2 number 2.929× and v3 2.986× are not gate-bearing.
+
+*EA v4 recheck: read-only. No source, artifact, manifest, protocol, or existing report was modified; only this appendix was written. No GPU run was launched.*
