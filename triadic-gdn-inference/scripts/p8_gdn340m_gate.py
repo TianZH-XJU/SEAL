@@ -35,15 +35,19 @@ def main() -> int:
         raise SystemExit("expected 50 confirmatory and 5 full-state seeds")
     if c.get("metadata", {}).get("n_tokens") != 16:
         raise SystemExit("confirmatory n_tokens must be 16")
-    if c.get("metadata", {}).get("warmup_steps_per_arm") != 3:
-        raise SystemExit("confirmatory warmup_steps_per_arm must be 3")
+    if c.get("metadata", {}).get("warmup_steps_per_arm") != 6:
+        raise SystemExit("confirmatory warmup_steps_per_arm must be 6")
+    if c.get("metadata", {}).get("static_input") is not True:
+        raise SystemExit("confirmatory static_input must be true")
     if "aligned" not in str(c.get("metadata", {}).get("protocol", "")):
         raise SystemExit("confirmatory protocol must be aligned")
     if f.get("metadata", {}).get("capture_steps") != [1, 2, 4, 8, 16]:
         raise SystemExit("full-state capture_steps must be [1,2,4,8,16]")
     arms = ("baseline_two_pass", "fused_eager", "fused_conv_eager", "graph_fused_conv")
     ckpt_ok = c.get("metadata", {}).get("ckpt_sha256") == f.get("metadata", {}).get("ckpt_sha256")
-    n_seeds = c.get("n_seeds_completed", len(c.get("results", [])))
+    n_seeds = c.get("n_seeds_completed")
+    if n_seeds != 50:
+        raise SystemExit(f"n_seeds_completed must be 50, got {n_seeds}")
     health = bool(c.get("pass") and c.get("exit_code") == 0 and f.get("exit_code") == 0
                   and n_seeds == 50
                   and all(r[a].get("pointer_stable") and r[a].get("logits_finite")
@@ -55,7 +59,7 @@ def main() -> int:
     correctness = bool(c["aggregate"].get("correctness_graph_vs_conv_all"))
     full = bool(f.get("summary", {}).get("all_pass"))
     out = {
-        "schema": "phase_iii_gdn340m_gate_v3",
+        "schema": "phase_iii_gdn340m_gate_v5",
         "protocol": {"path": str(args.protocol), "sha256": sha(args.protocol)},
         "confirmatory": {"path": str(args.confirmatory), "sha256": sha(args.confirmatory),
                          "run_id": c.get("metadata", {}).get("seeds")},
@@ -64,6 +68,7 @@ def main() -> int:
         "primary_arm": "graph_fused_conv",
         "baseline_arm": "baseline_two_pass",
         "decode_tpot": primary,
+        "median_sensitivity": c["aggregate"].get("median_ratio_vs_baseline", {}).get("graph_fused_conv"),
         "correctness_gate": correctness,
         "full_state_gate": full,
         "health_gate": health,
@@ -71,6 +76,7 @@ def main() -> int:
                             "warmup_steps_per_arm": c["metadata"].get("warmup_steps_per_arm"),
                             "aligned": "aligned" in str(c["metadata"].get("protocol", "")),
                             "capture_steps": f["metadata"].get("capture_steps"),
+                            "static_input": c["metadata"].get("static_input"),
                             "confirmatory_exit_code": c.get("exit_code"),
                             "full_state_exit_code": f.get("exit_code"),
                             "n_seeds": n_seeds,

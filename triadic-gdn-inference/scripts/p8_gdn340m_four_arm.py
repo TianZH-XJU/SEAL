@@ -64,8 +64,7 @@ def state_digest(sess: GDN340MArenaSession) -> tuple[str, bool]:
     return sha_tensor(torch.cat(parts)), finite
 
 
-def capture(sess, cache, token):
-    static = torch.tensor([[token]], dtype=torch.long, device=sess.device)
+def capture(sess, cache, static):
     with torch.no_grad():
         for _ in range(3):
             sess.decode_step(static)
@@ -76,25 +75,29 @@ def capture(sess, cache, token):
         gout = sess.decode_step(static)
     torch.cuda.synchronize()
     sess.load_cache(cache)
-    return g, gout, static
+    return g, gout
 
 
 def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
     mode, fused_conv = ARMS[arm]
     sess = GDN340MArenaSession(gpt, device="cuda", decode_mode=mode, use_fused_conv=fused_conv)
     sess.load_cache(cache)
-    # Fair warmup for every arm; graph capture adds its own warmup but the
-    # timed sequence always starts from a reloaded canonical state.
+    # Equal pre-timed work for every arm: 3 base warmup steps plus 3 more
+    # (capture warmup for the graph arm, extra warmup for eager arms).
+    static = torch.tensor([[first_token]], dtype=torch.long, device=sess.device)
     with torch.no_grad():
         for _ in range(3):
-            sess.decode_step(torch.tensor([[first_token]], dtype=torch.long, device=sess.device))
+            sess.decode_step(static)
     torch.cuda.synchronize()
-    sess.load_cache(cache)
     use_graph = arm == "graph_fused_conv"
     if use_graph:
-        g, gout, static = capture(sess, cache, first_token)
+        g, gout = capture(sess, cache, static)
     else:
-        g = gout = static = None
+        with torch.no_grad():
+            for _ in range(3):
+                sess.decode_step(static)
+        torch.cuda.synchronize()
+        g = gout = None
     sess.load_cache(cache)
     cur = first_token
     wall, gpu, gen = [], [], []
@@ -108,12 +111,12 @@ def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
             s_ev = torch.cuda.Event(enable_timing=True)
             e_ev = torch.cuda.Event(enable_timing=True)
             s_ev.record()
+            static.fill_(cur)
             if use_graph:
-                static.fill_(cur)
                 g.replay()
                 logits = gout
             else:
-                logits = sess.decode_step(torch.tensor([[cur]], dtype=torch.long, device=sess.device))
+                logits = sess.decode_step(static)
             nxt = logits.argmax(dim=-1)
             e_ev.record()
             torch.cuda.synchronize()
@@ -147,6 +150,20 @@ def run_arm(gpt, cache, arm, first_token, n_tokens, seed):
     del sess
     torch.cuda.empty_cache()
     return out
+
+
+def bootstrap_median_ci(vals, n_boot=10000, seed=20261205):
+    rng = random.Random(seed)
+    s = []
+    for _ in range(n_boot):
+        x = sorted(rng.choice(vals) for _ in vals)
+        s.append(x[len(x) // 2] if len(x) % 2 else 0.5 * (x[len(x) // 2 - 1] + x[len(x) // 2]))
+    s.sort()
+    x = sorted(vals)
+    med = x[len(x) // 2] if len(x) % 2 else 0.5 * (x[len(x) // 2 - 1] + x[len(x) // 2])
+    return {"median": med, "ci_lower": s[int(0.025 * n_boot)],
+            "ci_upper": s[int(0.975 * n_boot)], "n_bootstrap": n_boot,
+            "n_samples": len(vals)}
 
 
 def bootstrap_geo_ci(vals, n_boot=10000, seed=20261205):
@@ -204,9 +221,11 @@ def main() -> int:
         torch.cuda.empty_cache()
 
     agg = {}
+    med = {}
     for arm in ARMS:
         vals = [r["ratios"][arm] for r in results]
         agg[arm] = bootstrap_geo_ci(vals)
+        med[arm] = bootstrap_median_ci(vals)
     out = {
         "schema": "phase_iii_gdn340m_four_arm_v1",
         "metadata": {
@@ -215,16 +234,19 @@ def main() -> int:
             "seeds": args.seeds, "n_tokens": args.n_tokens,
             "protocol": "aligned 127 prefill + 128th prompt token first decode + 16 decode",
             "metric": "decode TPOT, prefill excluded; canonical prefill shared by all arms",
-            "warmup_steps_per_arm": 3,
+            "warmup_steps_per_arm": 6,
+            "static_input": True,
             "elapsed_s": time.time() - t0,
         },
         "results": results,
         "aggregate": {
             "decode_tpot_ratio_vs_baseline": agg,
+            "median_ratio_vs_baseline": med,
             "correctness_graph_vs_conv_all": all(
                 all(r["correctness_graph_vs_conv"].values()) for r in results),
             "n_seeds": len(results),
         },
+        "n_seeds_completed": len(results),
         "peak_memory_mib": torch.cuda.max_memory_allocated() // (1024 ** 2),
         "exit_code": 0,
     }

@@ -133,7 +133,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=Path, default=ROOT / "triadic-gdn-inference/checkpoints/gdn340m/model.safetensors")
     ap.add_argument("--device", default="cuda")
-    ap.add_argument("--seeds", type=int, nargs="+", default=list(range(20265902, 20265907)))
+    ap.add_argument("--seeds", type=int, nargs="+", default=list(range(20266302, 20266307)))
     ap.add_argument("--n-tokens", type=int, default=16)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
