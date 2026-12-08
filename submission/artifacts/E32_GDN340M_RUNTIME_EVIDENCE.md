@@ -104,4 +104,4 @@ Twelve superseded protocol/manifest files are listed separately in the manifest.
 - Do not compose 2.621× with E4 4.774× or Phase I 1.809×.
 - Paper claim requires five-role review, a new Phase III red-line amendment, and a separate paper integration.
 - Direction C / INT8 remains STOPPED.
-- Companion Kestrel WP7 evidence: `submission/artifacts/E34_KESTREL_RUNTIME_EVIDENCE.md` (five-role pending).
+- Companion Kestrel WP7 evidence: `submission/artifacts/E34_KESTREL_RUNTIME_EVIDENCE.md` (five-role SIGN (CA/EA/DA/RM/NP)).

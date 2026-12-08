@@ -1,7 +1,7 @@
 # E34 — Kestrel Full-Pipeline Runtime Evidence (Phase III WP7)
 
 **Date**: 2026-12-09  
-**Status**: WP5 gate candidate; five-role review pending; Kestrel WP6 pending.  
+**Status**: WP5 gate candidate; five-role SIGN (CA/EA/DA/RM/NP); Kestrel WP6 pending.  
 **Branch**: `phase-iii-wp6-wp7`  
 **Checkpoint**: `gdn340m_kestrel/model.safetensors`, SHA256 `9a4ef95877a3c2bfbc67e8deedb85cc8d519b4ac24d3f2d756afab6b28c65f52` (1,467,099,456 B)  
 **Config SHA256**: `69958e3836076866cff54eb6f3a953a1522fdafcfa126443dff34439fb3a37f9`  
