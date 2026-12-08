@@ -1,140 +1,154 @@
-﻿{
-    "schema":  "e30_run_manifest_v1",
-    "created_utc":  "2026-12-08T08:32:26.0011873Z",
-    "n_entries":  22,
-    "entries":  [
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_conv_20261208_152306.json",
-                        "sha256":  "eb766b11729e2d9e46b563b7c93441cc2f96f54b73c8e489466be38f87debd8c",
-                        "bytes":  1227,
-                        "status":  "current"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_20261208_152359.json",
-                        "sha256":  "da9b0f63bb3dfc9543d78dc48fc4a27681f3ebe64d337a6bac4c0680b6f56823",
-                        "bytes":  2564,
-                        "status":  "superseded_by_n6"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_n6_20261208_153252.json",
-                        "sha256":  "f06823f9c47d0e726cfe22a3343839c46b97c446b3d57a0a5fefc42b08c77bb3",
-                        "bytes":  7448,
-                        "status":  "current"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_20261208_153110.json",
-                        "sha256":  "756b6811a8372c5288c2a211f1cdf82b74995135930b33fd5740a54153442c36",
-                        "bytes":  2526,
-                        "status":  "superseded_by_n6"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_n6_20261208_153432.json",
-                        "sha256":  "a094e843f90738e499d02b50d3da5a6378cc3aba4d3fa38ea1c911161c564d05",
-                        "bytes":  7303,
-                        "status":  "current"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_20261208_152535.json",
-                        "sha256":  "8afa003c0299a64c7785e18d2159802b94ed5f0abece9ac92fc1f09ae4749013",
-                        "bytes":  1786,
-                        "status":  "superseded_by_v3"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152829.json",
-                        "sha256":  "06cc0b6a262ea7d7deaebd5b48639b5bcf9ecb2e344d3e100d46daf9f85fd9ad",
-                        "bytes":  398,
-                        "status":  "invalid"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152921.json",
-                        "sha256":  "24f60557c24cb2093f748e6d486ef242b24ded845d0d84556ca8bf577debd384",
-                        "bytes":  620,
-                        "status":  "invalid"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152953.json",
-                        "sha256":  "f8c332fbdaebe2e4eb47542722131befd15b9aed2cb43a94d730615f266b86d2",
-                        "bytes":  666,
-                        "status":  "exploratory_valid"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_model_20261208_152734.json",
-                        "sha256":  "a6af3eb98da3a93d7eb819f7fefaf9b543384d5179ae5917fa52afee6d16dd8f",
-                        "bytes":  677,
-                        "status":  "timing_valid_nll_invalid"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll64_20261208_153031.json",
-                        "sha256":  "f895a03200c1b41399943d736b87da583f764417658fd327299b869c46ce8e98",
-                        "bytes":  672,
-                        "status":  "invalid_off_by_one"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v2_20261208_160217.json",
-                        "sha256":  "a589558bfbb28b15cc54699ecde3d3395b085745eaf2b362659f7ae6e28f1b1a",
-                        "bytes":  1790,
-                        "status":  "superseded_by_v3"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v2_20261208_160009.json",
-                        "sha256":  "bcef72a8369b92f600b3c6f094107d2591c77ca40eaa2903728f065fab44aa8c",
-                        "bytes":  598,
-                        "status":  "superseded_or_invalid"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/manifests/e30_provenance.json",
-                        "sha256":  "437718cc5b87de945dc2ccd18a6f16fee6fcd8a37fd1d8790de9243787a7ae17",
-                        "bytes":  1746,
-                        "status":  "current"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",
-                        "sha256":  "a50ab93a40620999bd6d5467e0c86279a53e39303c8b8d51f7e97e192a01e6bc",
-                        "bytes":  5135,
-                        "status":  "superseded_by_v4"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v3_20261208_161451.json",
-                        "sha256":  "8c577c86e251a66ecf24ff58fe3078e4b507c1934aaffd472ee7b9a338deffdc",
-                        "bytes":  28732,
-                        "status":  "superseded_by_v4"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_20261208_161655.json",
-                        "sha256":  "411628a83fabf83a9dee90552c7ab695bc72094db524dd84075e779b9fb65c22",
-                        "bytes":  1944,
-                        "status":  "superseded_by_v2"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/scripts/analyze_cross_model_session.py",
-                        "sha256":  "c6e4c609da84503e7a5bac920d8f4e526ac9057117abe01c0e62831a4e02bc99",
-                        "bytes":  1356,
-                        "status":  "current"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v4_20261208_162904.json",
-                        "sha256":  "458e211de57be14c0d2a406477bcac456ca84069a0e1d99da0e20bfe790b20d2",
-                        "bytes":  5123,
-                        "status":  "current"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v4_20261208_162910.json",
-                        "sha256":  "195f67bedb29e85a24be663fddff3ad1c35efa0aabab7799bfd01e7748ff4cb7",
-                        "bytes":  28732,
-                        "status":  "current"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_v2_20261208_163140.json",
-                        "sha256":  "dc914a7aab9957dd9e7fa7c0a4753f9827e68128c9d6824eb7d88b2b11b0639e",
-                        "bytes":  969,
-                        "status":  "current"
-                    },
-                    {
-                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_regression_headdim_20261208_152002.json",
-                        "sha256":  "3739ee13809bf8187a909814f912ac0f72be9d28bf53510e14d823f5c5a89ddd",
-                        "bytes":  8068,
-                        "status":  "exploratory_control_n1_not_cited"
-                    }
-                ],
-    "refreshed_utc":  "2026-12-08T09:09:32.046474Z"
+{
+  "schema": "e30_run_manifest_v1",
+  "created_utc": "2026-12-08T08:32:26.0011873Z",
+  "n_entries": 24,
+  "entries": [
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_conv_20261208_152306.json",
+      "sha256": "eb766b11729e2d9e46b563b7c93441cc2f96f54b73c8e489466be38f87debd8c",
+      "bytes": 1227,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_20261208_152359.json",
+      "sha256": "da9b0f63bb3dfc9543d78dc48fc4a27681f3ebe64d337a6bac4c0680b6f56823",
+      "bytes": 2564,
+      "status": "superseded_by_n6"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_n6_20261208_153252.json",
+      "sha256": "f06823f9c47d0e726cfe22a3343839c46b97c446b3d57a0a5fefc42b08c77bb3",
+      "bytes": 7448,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_20261208_153110.json",
+      "sha256": "756b6811a8372c5288c2a211f1cdf82b74995135930b33fd5740a54153442c36",
+      "bytes": 2526,
+      "status": "superseded_by_n6"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_n6_20261208_153432.json",
+      "sha256": "a094e843f90738e499d02b50d3da5a6378cc3aba4d3fa38ea1c911161c564d05",
+      "bytes": 7303,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_20261208_152535.json",
+      "sha256": "8afa003c0299a64c7785e18d2159802b94ed5f0abece9ac92fc1f09ae4749013",
+      "bytes": 1786,
+      "status": "superseded_by_v3"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152829.json",
+      "sha256": "06cc0b6a262ea7d7deaebd5b48639b5bcf9ecb2e344d3e100d46daf9f85fd9ad",
+      "bytes": 398,
+      "status": "invalid"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152921.json",
+      "sha256": "24f60557c24cb2093f748e6d486ef242b24ded845d0d84556ca8bf577debd384",
+      "bytes": 620,
+      "status": "invalid"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152953.json",
+      "sha256": "f8c332fbdaebe2e4eb47542722131befd15b9aed2cb43a94d730615f266b86d2",
+      "bytes": 666,
+      "status": "exploratory_valid"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_model_20261208_152734.json",
+      "sha256": "a6af3eb98da3a93d7eb819f7fefaf9b543384d5179ae5917fa52afee6d16dd8f",
+      "bytes": 677,
+      "status": "timing_valid_nll_invalid"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll64_20261208_153031.json",
+      "sha256": "f895a03200c1b41399943d736b87da583f764417658fd327299b869c46ce8e98",
+      "bytes": 672,
+      "status": "invalid_off_by_one"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v2_20261208_160217.json",
+      "sha256": "a589558bfbb28b15cc54699ecde3d3395b085745eaf2b362659f7ae6e28f1b1a",
+      "bytes": 1790,
+      "status": "superseded_by_v3"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v2_20261208_160009.json",
+      "sha256": "bcef72a8369b92f600b3c6f094107d2591c77ca40eaa2903728f065fab44aa8c",
+      "bytes": 598,
+      "status": "superseded_or_invalid"
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/e30_provenance.json",
+      "sha256": "437718cc5b87de945dc2ccd18a6f16fee6fcd8a37fd1d8790de9243787a7ae17",
+      "bytes": 1746,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",
+      "sha256": "a50ab93a40620999bd6d5467e0c86279a53e39303c8b8d51f7e97e192a01e6bc",
+      "bytes": 5135,
+      "status": "superseded_by_v4"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v3_20261208_161451.json",
+      "sha256": "8c577c86e251a66ecf24ff58fe3078e4b507c1934aaffd472ee7b9a338deffdc",
+      "bytes": 28732,
+      "status": "superseded_by_v4"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_20261208_161655.json",
+      "sha256": "411628a83fabf83a9dee90552c7ab695bc72094db524dd84075e779b9fb65c22",
+      "bytes": 1944,
+      "status": "superseded_by_v2"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/analyze_cross_model_session.py",
+      "sha256": "c6e4c609da84503e7a5bac920d8f4e526ac9057117abe01c0e62831a4e02bc99",
+      "bytes": 1356,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v4_20261208_162904.json",
+      "sha256": "458e211de57be14c0d2a406477bcac456ca84069a0e1d99da0e20bfe790b20d2",
+      "bytes": 5123,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v4_20261208_162910.json",
+      "sha256": "195f67bedb29e85a24be663fddff3ad1c35efa0aabab7799bfd01e7748ff4cb7",
+      "bytes": 28732,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_v2_20261208_163140.json",
+      "sha256": "dc914a7aab9957dd9e7fa7c0a4753f9827e68128c9d6824eb7d88b2b11b0639e",
+      "bytes": 969,
+      "status": "superseded_by_v3"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_regression_headdim_20261208_152002.json",
+      "sha256": "3739ee13809bf8187a909814f912ac0f72be9d28bf53510e14d823f5c5a89ddd",
+      "bytes": 8068,
+      "status": "exploratory_control_n1_not_cited"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_v3_20261208_212057.json",
+      "sha256": "a48ad5714e1f0f7ba95d00bb8c724b22f02a13770b4e991a805688a9ca08d728",
+      "bytes": 2694,
+      "status": "current",
+      "kind": "analysis"
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/e30_artifact_status_20261208.json",
+      "sha256": "98d4152fccf906895a7d0b80abed60c6cba7704a456702f29b526dc81e8e1390",
+      "bytes": 14207,
+      "status": "current",
+      "kind": "annotation_sidecar"
+    }
+  ],
+  "refreshed_utc": "2026-12-08T13:22:58.887558+00:00"
 }

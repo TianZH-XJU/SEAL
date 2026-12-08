@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import random
 from pathlib import Path
 
@@ -117,7 +116,11 @@ def main():
         "mean_delta_nats": mean_delta,
         "delta_ci95": list(ci),
         "quality_margin_nats": 0.05,
+        "nll_margin_pass": bool(mean_delta <= 0.05 and ci[1] < 0.05),
         "quality_pass": bool(mean_delta <= 0.05 and ci[1] < 0.05),
+        "quality_pass_meaning": "NLL margin only; the Direction C logit-drift guardrail still applies",
+        "direction_c_stop": bool(drift > 1e-3),
+        "exit_code": 0,
         "first_call_logit_rel_l2": drift,
         "tokenizer_path": str(tok_path), "tokenizer_sha256": tok_sha,
         "text_source": "wikitext2/test-00000-of-00001.parquet (first contiguous chunk)",

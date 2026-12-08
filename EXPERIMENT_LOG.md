@@ -495,15 +495,15 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 
 **Cross-model**:
 - Fused short-conv kernel exact at C=3136/D=128 (3.13x) and at synthetic width probes C=3072/D=256 (2.91x) and C=6144/D=512 (2.91x); no checkpoint is instantiated. The 1.3B conv width is C=3072, not 6144.
-- Adapter session fused-vs-two_pass (n=6 paired, 12 tokens): GDN-340M 1.079x [1.028, 1.130]; Kestrel 1.039x [0.990, 1.077] (not significant); 1/6 regressions each. The percentile CI is anti-conservative at n=6 (340M t-CI lower 1.006, borderline; E30 1.2).
+- Adapter session fused-vs-two_pass (n=6 paired, 12 tokens, no warmup, fixed two_pass->fused->reference order): GDN-340M 1.079x [1.028, 1.130]; Kestrel 1.039x [0.990, 1.077] (not significant); 1/6 regressions each. The percentile CI is anti-conservative at n=6 (340M t-CI lower 1.006, borderline; two-checkpoint Bonferroni p~0.076; E30 1.2).
 - Graph capture on the adapter path was NOT implemented: the immediate error is an unpinned CPU-to-CUDA token tensor (fixable with a static buffer); state rebinding would additionally need an arena port. Do not call it infeasible.
 
 **Direction C (INT8 weight-only)**
-- Kernel microbench (E4 shapes, 3 reps, model block_n=16): lm_head 1.75x [1.71,1.88] is the only stable sizable gain; gate_up 1.17x, down 1.22x, qkv 0.93x, o_proj 0.80x, gate 0.75x (other shapes unstable across runs). Output rel-L2 0.8-0.9%; top-1 preserved.
-- Corrected quality check (1024 tokens, E4 Llama-2 tokenizer SHA 8eea70c4..., correct alignment, per-token deltas): BF16 NLL 7.3375 vs INT8 7.3382; delta +0.00068 nats, paired CI [-0.00293, +0.00420]; quality margin PASS.
-- First-call logit drift 0.00556 > 1e-3 -> **STOP CONDITION TRIGGERED**; Direction C aborted as a pre-registered honest negative.
-- Exploratory timing: eager 0.98x (timing_valid_nll_invalid model artifact; launch-bound); the 0.91x from the invalid 64-token NLL run is not cited; graph replay 6.343 -> 4.375 ms = 1.45x, but the drift gate still fails; only one of three graph JSONs is valid.
+- Kernel microbench (E4 shapes, 3 in-process reps, model block_n=16, 20 warmups + 100 event iters): lm_head 1.75x [1.71,1.88] is the largest gain and the only shape reproducing ~1.75x across v3/v4; gate_up 1.17x, down 1.22x, qkv 0.93x, o_proj 0.80x, gate 0.75x (other medians 0.745-1.216x, run range 0.667-1.615x; launch-floor-bound). Output rel-L2 0.8-0.9% on synthetic N(0,1) weights; real lm_head rel-L2 ~0.0119; top-1 preserved.
+- Corrected quality check (1024 tokens, E4 Llama-2 tokenizer SHA 8eea70c4..., correct alignment, per-token deltas): BF16 NLL 7.3375 vs INT8 7.3382; delta +0.00068 nats, paired CI [-0.00293, +0.00420]; NLL margin PASS (margin only; long-context test chunk, not comparable to the 10.786 validation/32-token floor number).
+- First-call logit drift 0.00556 > 1e-3 (lm_head-only prefill lower bound; full-model T=1 0.005714 independently fails) -> **STOP CONDITION TRIGGERED**; Direction C aborted as a pre-registered honest negative.
+- Exploratory timing: eager 0.98x (timing_valid_nll_invalid model artifact; one run; launch-bound; 0.91x from the invalid 64-token NLL run is not used); graph replay 6.343 -> 4.375 ms = 1.45x on a uniform-random, constant-token prompt (6th executed repeat), but the drift gate still fails; only one of three graph JSONs is valid.
 
-**Artifacts**: `results/phase_ii/p4_fused_conv/p4_cross_model_conv_*.json`, `results/phase_ii/p6_cross_model/p6x_session_*.json`, `results/phase_ii/p7_int8/p7_int8_*.json`, `results/manifests/e30_run_manifest.json`.
+**Artifacts**: `results/phase_ii/p4_fused_conv/p4_cross_model_conv_*.json`, `results/phase_ii/p6_cross_model/p6x_session_*.json` + `p6x_paired_analysis_v3_*.json`, `results/phase_ii/p7_int8/p7_int8_*.json`, `results/manifests/e30_run_manifest.json`, `e30_provenance.json`, `e30_artifact_status_20261208.json`.
 
 **Claim boundary**: operator-level conv and GEMV results are permitted with disclosures; no model-level INT8 speedup, no quality-preserving claim, no cross-model graph claim. The 1.45x graph timing is exploratory and does not overturn the stop condition.

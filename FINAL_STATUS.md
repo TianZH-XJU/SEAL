@@ -56,16 +56,15 @@ Historical E27 v1/v2 reports remain untouched.
 
 ---
 
-## Remaining to close
-- [ ] P6 five-role sign-off (CA/EA/DA/RM red-line/NP) on the frozen authorization + adjudication
-- [x] §5 seed-range erratum: applied and documented in authorization §9 with SHA sidecar (freeze statement and v4 use 20263702-51)
-- [ ] Paper: activate the P6 claim only after sign-off; add P6 section and re-scope `main.tex:197`
-- [ ] Final PDF compile + page count + SHA256
-- [ ] Commit + push E28/P6 (v4 artifact + manifest currently untracked)
-
+## Closure checklist (all closed)
+- [x] P6 five-role sign-off (CA/EA/DA/RM red-line/NP) on the frozen authorization + adjudication (`PHASE_II_P6_AUTHORIZATION.md:102-110`)
+- [x] ��5 seed-range erratum: applied and documented in authorization ��9 with SHA sidecar (freeze statement and v4 use 20263702-51)
+- [x] Paper: P6 claim activated as `SYSTEM_GATE_SUPPORTED`; T9 section added; claim boundary re-scoped (`main.tex:186`)
+- [x] Final PDF compile + page count + SHA256 (6 pages, 156,842 B, `A8B7160B...`)
+- [x] Commit + push E28/P6/E30 (artifacts, manifests, audits all tracked)
 
 ## E30 / Direction C (exploratory; five-role SIGN: CA/EA/DA/RM/NP)
 
-- Cross-model (all width probes synthetic, no checkpoint instantiated): fused conv kernel exact 2.91x at C=3072 and C=6144; adapter session (FP32/stepwise, 12 tokens, n=6, preliminary) fused 1.079x [1.028,1.130] (340M; percentile CI, t-CI lower 1.006, borderline) and 1.039x [0.990,1.077] (Kestrel); graph capture not implemented on the adapter path (unpinned token tensor; state rebind needs arena port).
-- INT8 weight-only GEMV: stable gain only on lm_head 1.75x [1.71,1.88]; other shapes median 0.75-1.22x (observed run range 0.67-1.62); corrected NLL delta +0.00068 [-0.00293,+0.00420] over 1024 tokens (quality margin PASS); first-call logit drift 0.00556 > 1e-3 -> Direction C STOPPED per PHASE_II_PLAN:76; graph+INT8 1.45x is exploratory only.
-- Evidence: submission/artifacts/E30_DIRECTION_C_EVIDENCE.md; artifacts in results/phase_ii/{p4_fused_conv,p6_cross_model,p7_int8}; manifest e30_run_manifest.json.
+- Cross-model (all width probes synthetic, no checkpoint instantiated): fused conv kernel exact 2.91x at C=3072 and C=6144; adapter session (FP32/stepwise, 12 tokens, n=6, no warmup, fixed order, preliminary) fused 1.079x [1.028,1.130] (340M; percentile CI, t-CI lower 1.006, borderline; Bonferroni x2 p~0.076) and 1.039x [0.990,1.077] (Kestrel); graph capture not implemented on the adapter path (unpinned token tensor; state rebind needs arena port).
+- INT8 weight-only GEMV: lm_head 1.75x [1.71,1.88] is the only shape reproducing ~1.75x across v3/v4; other medians 0.745-1.216x (run range 0.667-1.615; launch-floor-bound; synthetic weights, real lm_head rel-L2 ~0.0119); corrected NLL delta +0.00068 [-0.00293,+0.00420] over 1024 tokens (NLL margin PASS only; long-context test chunk, not comparable to 10.786 validation floor); first-call drift 0.00556 (lm_head-only lower bound; full-model T=1 0.005714) > 1e-3 -> Direction C STOPPED per PHASE_II_PLAN:76; graph+INT8 1.45x is exploratory only (uniform-random, constant-token, 6th repeat).
+- Evidence: submission/artifacts/E30_DIRECTION_C_EVIDENCE.md; artifacts in results/phase_ii/{p4_fused_conv,p6_cross_model,p7_int8}; manifests e30_run_manifest.json + e30_provenance.json + e30_artifact_status_20261208.json.

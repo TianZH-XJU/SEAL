@@ -2,6 +2,11 @@
 
 Shapes from the E4 decode step (batch=1): lm_head 32000x1024, MLP gate_up
 5632x1024, MLP down 1024x2816, qkv 3136x1024, o_proj 1024x1024, gate 168x1024.
+
+Timing: 20 warmups + 100 event-timed iterations per repetition, 3 in-process
+repetitions, median of each repetition. The comparison is call-level and
+includes launch; small shapes are launch-floor-bound. Weights are synthetic
+N(0,1); real-checkpoint lm_head rel-L2 is higher (~0.0119 vs ~0.0081).
 """
 from __future__ import annotations
 
@@ -42,6 +47,9 @@ def bench(fn, warmup=20, iters=100):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=__import__("pathlib").Path, required=True)
+    ap.add_argument("--warmup", type=int, default=20)
+    ap.add_argument("--iters", type=int, default=100)
+    ap.add_argument("--reps", type=int, default=3)
     args = ap.parse_args()
     if args.out.exists():
         raise SystemExit(f"refusing to overwrite {args.out}")
@@ -50,7 +58,20 @@ def main():
               ("mlp_down", 1024, 2816), ("qkv", 3136, 1024),
               ("o_proj", 1024, 1024), ("gate_below_threshold", 168, 1024)]
     torch.manual_seed(20261208)
-    res = {"schema": "p7_int8_gemv_v4", "cases": []}
+    import hashlib
+    import time
+    kernel_path = ROOT / "triadic-gdn-inference" / "src" / "kernels" / "int8_gemv.py"
+    res = {
+        "schema": "p7_int8_gemv_v5",
+        "run_id": time.strftime("%Y%m%d_%H%M%S"),
+        "dtype": "torch.bfloat16",
+        "block_n": 16, "block_k": 256,
+        "warmup": args.warmup, "iters": args.iters, "reps": args.reps,
+        "weight_distribution": "synthetic N(0,1); real-checkpoint lm_head rel-L2 is higher",
+        "timing_note": "call-level CUDA-event median; includes launch; small shapes are launch-floor-bound",
+        "kernel_sha256": hashlib.sha256(kernel_path.read_bytes()).hexdigest(),
+        "cases": [],
+    }
     for name, N, K in shapes:
         x = torch.randn(K, device="cuda", dtype=torch.bfloat16)
         w_bf16 = torch.randn(N, K, device="cuda", dtype=torch.bfloat16)
@@ -60,9 +81,9 @@ def main():
         out = int8_gemv(x, q, s, block_n=16, block_k=256)
         c = cmp(out, ref)
         reps = []
-        for _rep in range(3):
-            t_bf16 = bench(lambda: torch.nn.functional.linear(x.unsqueeze(0), w_bf16))
-            t_int8 = bench(lambda: int8_gemv(x, q, s, block_n=16, block_k=256))
+        for _rep in range(args.reps):
+            t_bf16 = bench(lambda: torch.nn.functional.linear(x.unsqueeze(0), w_bf16), warmup=args.warmup, iters=args.iters)
+            t_int8 = bench(lambda: int8_gemv(x, q, s, block_n=16, block_k=256), warmup=args.warmup, iters=args.iters)
             reps.append({"bf16_ms": t_bf16, "int8_ms": t_int8, "speedup": t_bf16 / t_int8 if t_int8 > 0 else 0.0})
         deq_err = cmp(w_deq, w_bf16)
         speeds = sorted(r["speedup"] for r in reps)
@@ -76,9 +97,15 @@ def main():
         print(f"[INT8] {name} {N}x{K}: rel_l2={c['rel_l2']:.4f} top1={case['top1_agree']} "
               f"x{case['speedup_median']:.2f} range=[{case['speedup_range'][0]:.2f},{case['speedup_range'][1]:.2f}]", flush=True)
     res["all_finite"] = all(c["out_rel_l2"] == c["out_rel_l2"] for c in res["cases"])
+    res["no_nan_outputs"] = res["all_finite"]
+    res["quality_ok"] = all(
+        c["top1_agree"] and c["out_rel_l2"] < 0.02 and c["out_rel_l2"] == c["out_rel_l2"]
+        for c in res["cases"]
+    )
+    res["exit_code"] = 0 if res["quality_ok"] else 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")
-    return 0
+    return res["exit_code"]
 
 
 if __name__ == "__main__":

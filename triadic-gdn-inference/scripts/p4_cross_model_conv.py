@@ -1,7 +1,9 @@
-"""Cross-model Direction-B checks: fused short-conv kernel at GDN-340M geometry.
+"""Cross-model Direction-B checks: fused short-conv kernel at three geometries.
 
-Tests the P4 fused conv kernel at the GDN-340M/Kestrel conv width (C=3072,
-CONV=4, all channels SiLU) and benchmarks it against the torch chain.
+All cases are synthetic random tensors (no checkpoint is instantiated):
+E4 width C=3136/D=128, GDN-340M/Kestrel width C=3072/D=256, and a wide probe
+C=6144/D=512. CONV=4, all channels SiLU; the comparison is against the
+script's own torch_chain reference, not an independent numerical oracle.
 """
 from __future__ import annotations
 
@@ -56,7 +58,13 @@ def main():
     if args.out.exists():
         raise SystemExit(f"refusing to overwrite {args.out}")
 
-    res = {"schema": "p4_cross_model_conv_v1", "cases": []}
+    import time
+    res = {"schema": "p4_cross_model_conv_v2",
+           "run_id": time.strftime("%Y%m%d_%H%M%S"),
+           "dtype": "torch.bfloat16",
+           "geometry_note": "all cases synthetic (no checkpoint); reference is the script's torch_chain",
+           "timing_note": "30 warmups + 100 event-timed iterations; upper median; one run per width; reference arm benched first",
+           "cases": []}
     torch.manual_seed(20261208)
     for spec in args.geometries.split(","):
         C, ACT, CONV, D = (int(x) for x in spec.split(":"))
@@ -77,9 +85,10 @@ def main():
         res["cases"].append(case)
         print(f"[X-CONV] C={C} D={D}: rel_l2={oc['rel_l2']:.2e} torch={t_t:.4f}ms fused={t_f:.4f}ms x{case['speedup']:.2f}", flush=True)
     res["all_pass"] = all(c["pass"] for c in res["cases"])
+    res["exit_code"] = 0 if res["all_pass"] else 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")
-    return 0 if res["all_pass"] else 1
+    return res["exit_code"]
 
 
 if __name__ == "__main__":

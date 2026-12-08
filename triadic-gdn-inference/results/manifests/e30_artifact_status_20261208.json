@@ -1,0 +1,315 @@
+{
+  "schema": "e30_artifact_status_v1",
+  "generated_utc": "2026-12-08T13:22:58.887558+00:00",
+  "purpose": "Self-describing status/validity for E30 artifacts without modifying frozen JSONs.",
+  "hash_policy": "sha256/bytes are the worktree bytes at generation (Windows CRLF); see e30_provenance hash_representation for Git blob hashes.",
+  "artifacts": [
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_conv_20261208_152306.json",
+      "sha256": "eb766b11729e2d9e46b563b7c93441cc2f96f54b73c8e489466be38f87debd8c",
+      "bytes": 1227,
+      "status": "current",
+      "run_id": "20261208_152306",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "geometry": "all synthetic; no checkpoint",
+      "dtype": "torch.bfloat16",
+      "timing_note": "30 warmups + 100 iters; upper median; one run per width",
+      "cited_for": [
+        "2.91x/3.13x kernel width probes"
+      ]
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_20261208_152359.json",
+      "sha256": "da9b0f63bb3dfc9543d78dc48fc4a27681f3ebe64d337a6bac4c0680b6f56823",
+      "bytes": 2564,
+      "status": "superseded_by_n6",
+      "run_id": "20261208_152359",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "superseded_note": "n=1 filename is actually 2 seeds x 8 tokens; superseded by the n=6 runs",
+      "cited_for": []
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_n6_20261208_153252.json",
+      "sha256": "f06823f9c47d0e726cfe22a3343839c46b97c446b3d57a0a5fefc42b08c77bb3",
+      "bytes": 7448,
+      "status": "current",
+      "run_id": "20261208_153252",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "warmup": 0,
+      "mode_order": [
+        "two_pass",
+        "fused",
+        "reference"
+      ],
+      "n_tokens": 12,
+      "prefill_impl_recorded": false,
+      "kernel_dtype": "adapter casts q/k/v to bf16 at the boundary; FP32 model",
+      "raw_field_note": "median_ms_geomean_proxy is the upper median; speedup_fused_over_two_pass is unpaired and not cited",
+      "cited_for": [
+        "paired session ratio (via v3 analysis)"
+      ]
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_20261208_153110.json",
+      "sha256": "756b6811a8372c5288c2a211f1cdf82b74995135930b33fd5740a54153442c36",
+      "bytes": 2526,
+      "status": "superseded_by_n6",
+      "run_id": "20261208_153110",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "superseded_note": "n=1 filename is actually 2 seeds x 8 tokens; superseded by the n=6 runs",
+      "cited_for": []
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_n6_20261208_153432.json",
+      "sha256": "a094e843f90738e499d02b50d3da5a6378cc3aba4d3fa38ea1c911161c564d05",
+      "bytes": 7303,
+      "status": "current",
+      "run_id": "20261208_153432",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "warmup": 0,
+      "mode_order": [
+        "two_pass",
+        "fused",
+        "reference"
+      ],
+      "n_tokens": 12,
+      "prefill_impl_recorded": false,
+      "kernel_dtype": "adapter casts q/k/v to bf16 at the boundary; FP32 model",
+      "raw_field_note": "median_ms_geomean_proxy is the upper median; speedup_fused_over_two_pass is unpaired and not cited",
+      "cited_for": [
+        "paired session ratio (via v3 analysis)"
+      ]
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_20261208_152535.json",
+      "sha256": "8afa003c0299a64c7785e18d2159802b94ed5f0abece9ac92fc1f09ae4749013",
+      "bytes": 1786,
+      "status": "superseded_by_v3",
+      "run_id": "20261208_152535",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152829.json",
+      "sha256": "06cc0b6a262ea7d7deaebd5b48639b5bcf9ecb2e344d3e100d46daf9f85fd9ad",
+      "bytes": 398,
+      "status": "invalid",
+      "run_id": "20261208_152829",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "valid": false,
+      "n_state_steps": 6,
+      "prompt_kind": "uniform-random 128 token ids",
+      "comparison": "sixth executed repeat (5 warmups + 1 replay); constant final token",
+      "claim_scope": "within-graph BF16->INT8 only",
+      "invalid_reason": "zero logits or missing norm/SHA fields; written with exit 0",
+      "cited_for": []
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152921.json",
+      "sha256": "24f60557c24cb2093f748e6d486ef242b24ded845d0d84556ca8bf577debd384",
+      "bytes": 620,
+      "status": "invalid",
+      "run_id": "20261208_152921",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "valid": false,
+      "n_state_steps": 6,
+      "prompt_kind": "uniform-random 128 token ids",
+      "comparison": "sixth executed repeat (5 warmups + 1 replay); constant final token",
+      "claim_scope": "within-graph BF16->INT8 only",
+      "invalid_reason": "zero logits or missing norm/SHA fields; written with exit 0",
+      "cited_for": []
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_graph_20261208_152953.json",
+      "sha256": "f8c332fbdaebe2e4eb47542722131befd15b9aed2cb43a94d730615f266b86d2",
+      "bytes": 666,
+      "status": "exploratory_valid",
+      "run_id": "20261208_152953",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "valid": true,
+      "n_state_steps": 6,
+      "prompt_kind": "uniform-random 128 token ids",
+      "comparison": "sixth executed repeat (5 warmups + 1 replay); constant final token",
+      "claim_scope": "within-graph BF16->INT8 only"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_model_20261208_152734.json",
+      "sha256": "a6af3eb98da3a93d7eb819f7fefaf9b543384d5179ae5917fa52afee6d16dd8f",
+      "bytes": 677,
+      "status": "timing_valid_nll_invalid",
+      "run_id": "20261208_152734",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "nll_valid": false,
+      "nll_invalid_reason": "duplicate re-fed prompt token; one-step target shift; GDN-340M tokenizer used for E4",
+      "n_eval": 16,
+      "timed_steps": 17,
+      "timing_valid": true,
+      "logits_valid": true,
+      "cited_for": [
+        "eager timing 0.98x",
+        "first-step logits 0.005714"
+      ],
+      "not_cited_for": [
+        "NLL delta"
+      ]
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll64_20261208_153031.json",
+      "sha256": "f895a03200c1b41399943d736b87da583f764417658fd327299b869c46ce8e98",
+      "bytes": 672,
+      "status": "invalid_off_by_one",
+      "run_id": "20261208_153031",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "nll_valid": false,
+      "nll_invalid_reason": "off-by-one target alignment; duplicate prompt token; wrong tokenizer",
+      "n_eval": 64,
+      "timed_steps": 65,
+      "timing_valid": false,
+      "logits_valid": false,
+      "cited_for": [],
+      "not_cited_for": [
+        "NLL delta",
+        "eager timing 0.91x"
+      ]
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v2_20261208_160217.json",
+      "sha256": "a589558bfbb28b15cc54699ecde3d3395b085745eaf2b362659f7ae6e28f1b1a",
+      "bytes": 1790,
+      "status": "superseded_by_v3",
+      "run_id": "20261208_160217",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v2_20261208_160009.json",
+      "sha256": "bcef72a8369b92f600b3c6f094107d2591c77ca40eaa2903728f065fab44aa8c",
+      "bytes": 598,
+      "status": "superseded_or_invalid",
+      "run_id": "20261208_160009",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/e30_provenance.json",
+      "sha256": "437718cc5b87de945dc2ccd18a6f16fee6fcd8a37fd1d8790de9243787a7ae17",
+      "bytes": 1746,
+      "status": "current",
+      "run_id": null,
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v3_20261208_161430.json",
+      "sha256": "a50ab93a40620999bd6d5467e0c86279a53e39303c8b8d51f7e97e192a01e6bc",
+      "bytes": 5135,
+      "status": "superseded_by_v4",
+      "run_id": "20261208_161430",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v3_20261208_161451.json",
+      "sha256": "8c577c86e251a66ecf24ff58fe3078e4b507c1934aaffd472ee7b9a338deffdc",
+      "bytes": 28732,
+      "status": "superseded_by_v4",
+      "run_id": "20261208_161451",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_20261208_161655.json",
+      "sha256": "411628a83fabf83a9dee90552c7ab695bc72094db524dd84075e779b9fb65c22",
+      "bytes": 1944,
+      "status": "superseded_by_v2",
+      "run_id": "20261208_161655",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_gemv_v4_20261208_162904.json",
+      "sha256": "458e211de57be14c0d2a406477bcac456ca84069a0e1d99da0e20bfe790b20d2",
+      "bytes": 5123,
+      "status": "current",
+      "run_id": "20261208_162904",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "quality_ok": true,
+      "timing_note": "3 in-process reps; each median of 20 warmups + 100 event-timed iters; call-level includes launch",
+      "weight_distribution": "synthetic N(0,1); real lm_head rel-L2 ~0.0119 vs ~0.0081 synthetic",
+      "cited_for": [
+        "GEMV medians/ranges"
+      ]
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p7_int8/p7_int8_nll_v4_20261208_162910.json",
+      "sha256": "195f67bedb29e85a24be663fddff3ad1c35efa0aabab7799bfd01e7748ff4cb7",
+      "bytes": 28732,
+      "status": "current",
+      "run_id": "20261208_162910",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "nll_valid": true,
+      "tokens_scored": 1024,
+      "nll_margin_pass": true,
+      "direction_c_stop": true,
+      "logit_drift_gate_1e-3": false,
+      "cited_for": [
+        "NLL supporting evidence",
+        "drift STOP"
+      ]
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_v2_20261208_163140.json",
+      "sha256": "dc914a7aab9957dd9e7fa7c0a4753f9827e68128c9d6824eb7d88b2b11b0639e",
+      "bytes": 969,
+      "status": "superseded_by_v3",
+      "run_id": "20261208_163140",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "superseded_by": "p6x_paired_analysis_v3_*",
+      "cited_for": []
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_regression_headdim_20261208_152002.json",
+      "sha256": "3739ee13809bf8187a909814f912ac0f72be9d28bf53510e14d823f5c5a89ddd",
+      "bytes": 8068,
+      "status": "exploratory_control_n1_not_cited",
+      "run_id": "20261208_152002",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "n": 1,
+      "cited_for": [],
+      "not_cited_for": [
+        "gate_supported",
+        "state_chain"
+      ],
+      "note": "uncited n=1/4-token control; gate booleans degenerate"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_paired_analysis_v3_20261208_212057.json",
+      "sha256": "a48ad5714e1f0f7ba95d00bb8c724b22f02a13770b4e991a805688a9ca08d728",
+      "bytes": 2694,
+      "status": "current",
+      "run_id": "20261208_212057",
+      "exit_code": 0,
+      "exit_code_note": "historical run wrapper returned 0; validity is recorded by status above, not by exit status",
+      "ci_method": "paired percentile bootstrap + t-CI",
+      "n_boot": 10000,
+      "bootstrap_seed": 20261208,
+      "cited_for": [
+        "340M/Kestrel paired geomean and CIs"
+      ]
+    }
+  ]
+}

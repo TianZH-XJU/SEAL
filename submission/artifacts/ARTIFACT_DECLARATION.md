@@ -68,7 +68,7 @@ All results are stored in `triadic-gdn-inference/results/end_to_end/`:
 | `phase_ii/p6_end_to_end/p6_full_v4_20261208_081043.json` | P6 v4 confirmatory | 4.8377x [4.6468, 5.0241] decode TPOT; SYSTEM_GATE_SUPPORTED; 50/50 correctness |
 | `submission/artifacts/E29_P6_END_TO_END.md` | E29 P6 evidence | Claim boundary + five-role sign-off record |
 | `submission/artifacts/E30_DIRECTION_C_EVIDENCE.md` | E30 exploratory | Cross-model operator/session; INT8 Direction C STOPPED; no paper claim |
-| `results/manifests/e30_run_manifest.json` | E30 provenance | 22/22 hashes with status flags; `e30_provenance.json` v5 |
+| `results/manifests/e30_run_manifest.json` | E30 provenance | 24 entries with status flags; `e30_provenance.json` v5 + `e30_artifact_status_20261208.json` annotation sidecar |
 
 **Phase II boundary**: the Phase I operator path remains `GATE_12X_NOT_SUPPORTED`; the P6 runtime claim is `SYSTEM_GATE_SUPPORTED` only for E4/RTX 3050 Ti/batch=1/16-token decode, and is never composed with the 1.809x operator or E7 1.026-1.033x. E30 is exploratory and not in the paper.
 
@@ -80,10 +80,10 @@ All results are stored in `triadic-gdn-inference/results/end_to_end/`:
 {
   "platform": "win32",
   "python": "3.12.16",
-  "pytorch": "2.x",
+  "pytorch": "2.14.1+cu130",
   "cuda": "12.x",
   "gpu": "NVIDIA RTX 3050 Ti (4GB, SM86)",
-  "triton": "2.x (TRITON_DEFAULT_FP_FUSION=0)",
+  "triton": "3.9.0 (TRITON_DEFAULT_FP_FUSION=0)",
   "transformers": "4.47.1",
   "safetensors": "0.4.x"
 }
@@ -214,3 +214,19 @@ un_id JSON field was updated. E13 run_ids remain unmodified.
 - **Code**: MIT License (see LICENSE file)
 - **Model weights**: Research-use only; checkpoints are subject to their original licenses (Apache-2.0 for linear-moe-hub, research-use for irodkin/Kestrel)
 - **Data**: WikiText2 (MIT License), LAMBADA (CC BY 4.0)
+
+### Step 8: E30 cross-model / Direction C (exploratory)
+
+```powershell
+$env:TRITON_DEFAULT_FP_FUSION='0'
+# synthetic width probes (no checkpoint)
+python triadic-gdn-inference/scripts/p4_cross_model_conv.py --out results/phase_ii/p4_fused_conv/p4_cross_model_conv_<run>.json
+# adapter session (12 tokens, n=6; FP32/stepwise)
+python triadic-gdn-inference/scripts/p6_cross_session.py --model-dir triadic-gdn-inference/checkpoints/gdn340m --seeds 1 2 3 4 5 6 --n-tokens 12 --out results/phase_ii/p6_cross_model/p6x_session_gdn340m_n6_<run>.json
+python triadic-gdn-inference/scripts/analyze_cross_model_session.py --out results/phase_ii/p6_cross_model/p6x_paired_analysis_v3_<run>.json
+# INT8 GEMV / NLL (Direction C; stopped at the logit-drift gate)
+python triadic-gdn-inference/scripts/p7_int8_gemv.py --out results/phase_ii/p7_int8/p7_int8_gemv_v5_<run>.json
+python triadic-gdn-inference/scripts/p7_int8_nll.py --prompt-len 128 --target-len 1024 --out results/phase_ii/p7_int8/p7_int8_nll_v5_<run>.json
+```
+
+E30 is exploratory and is not a paper claim. Direction C is stopped at `PHASE_II_PLAN.md:76`; do not compose the exploratory 1.45x graph timing with P6's 4.838x.

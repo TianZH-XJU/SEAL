@@ -1,0 +1,94 @@
+{
+  "schema": "p6x_paired_analysis_v3",
+  "generated_utc": "2026-12-08T13:20:59.229761+00:00",
+  "ci_method": "paired percentile bootstrap over per-seed log ratios; t-interval on the same logs",
+  "bootstrap_seed": 20261208,
+  "n_boot": 10000,
+  "t_ci_df5": 2.570581835636314,
+  "raw_field_notes": {
+    "median_ms_geomean_proxy": "upper median (n=6 index 3; per-seed n=12 index 6); not the paired statistic",
+    "speedup_fused_over_two_pass (raw JSON)": "unpaired ratio of the two upper medians; not cited"
+  },
+  "inputs": [
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_gdn340m_n6_20261208_153252.json",
+      "sha256": "f06823f9c47d0e726cfe22a3343839c46b97c446b3d57a0a5fefc42b08c77bb3",
+      "bytes": 7448
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p6_cross_model/p6x_session_kestrel_n6_20261208_153432.json",
+      "sha256": "a094e843f90738e499d02b50d3da5a6378cc3aba4d3fa38ea1c911161c564d05",
+      "bytes": 7303
+    }
+  ],
+  "results": [
+    {
+      "file": "p6x_session_gdn340m_n6_20261208_153252.json",
+      "n": 6,
+      "seeds": [
+        20264002,
+        20264003,
+        20264004,
+        20264005,
+        20264006,
+        20264007
+      ],
+      "n_tokens": 12,
+      "paired_geomean": 1.0794696018225247,
+      "ci95": [
+        1.0275686604487342,
+        1.1299248739452117
+      ],
+      "t_ci95_df5": [
+        1.0062702766873042,
+        1.1579936804801199
+      ],
+      "geomean_ms_two_pass": 30.100466025273363,
+      "geomean_ms_fused": 27.884496214115885,
+      "per_seed_ratios": [
+        1.0055274059148636,
+        1.1100396381924067,
+        0.9854808751053813,
+        1.0923738732072634,
+        1.1268583933727447,
+        1.168533733053368
+      ],
+      "n_regress": 1,
+      "n_improve": 5
+    },
+    {
+      "file": "p6x_session_kestrel_n6_20261208_153432.json",
+      "n": 6,
+      "seeds": [
+        20264002,
+        20264003,
+        20264004,
+        20264005,
+        20264006,
+        20264007
+      ],
+      "n_tokens": 12,
+      "paired_geomean": 1.038549303301564,
+      "ci95": [
+        0.9899679141108435,
+        1.0771133532026573
+      ],
+      "t_ci95_df5": [
+        0.9775951276174486,
+        1.1033040416402673
+      ],
+      "geomean_ms_two_pass": 28.221562438307764,
+      "geomean_ms_fused": 27.174022791783695,
+      "per_seed_ratios": [
+        1.0717831698627136,
+        1.1056160443089404,
+        0.9337941795558014,
+        1.0582501154392892,
+        1.0317603010165992,
+        1.0385637172890432
+      ],
+      "n_regress": 1,
+      "n_improve": 5
+    }
+  ]
+}

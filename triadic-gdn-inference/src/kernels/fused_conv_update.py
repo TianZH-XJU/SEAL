@@ -80,8 +80,19 @@ def fused_conv_update(
     Returns:
         out: [B, C] convolution output
     """
+    if proj.dim() != 2 or conv_hist.dim() != 3 or weight.dim() != 2:
+        raise ValueError(
+            f"expected proj [B,C], conv_hist [B,CONV-1,C], weight [C,CONV]; "
+            f"got {tuple(proj.shape)}, {tuple(conv_hist.shape)}, {tuple(weight.shape)}"
+        )
     B, C = proj.shape
     CONV = weight.shape[1]
+    if weight.shape[0] != C:
+        raise ValueError(f"weight has {weight.shape[0]} rows, expected C={C}")
+    if tuple(conv_hist.shape) != (B, CONV - 1, C):
+        raise ValueError(
+            f"conv_hist shape {tuple(conv_hist.shape)} != {(B, CONV - 1, C)}"
+        )
     if conv_hist.dtype != proj.dtype or weight.dtype != proj.dtype:
         raise TypeError(
             f"fused_conv_update requires matching dtypes: proj={proj.dtype}, "

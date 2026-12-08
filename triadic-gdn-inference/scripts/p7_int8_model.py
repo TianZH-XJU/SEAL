@@ -3,7 +3,7 @@
 Wraps selected nn.Linear layers (N*K >= threshold) with an INT8 GEMV path used
 only for T==1 decode; prefill/T>1 falls back to BF16. Compares decode latency,
 first-step logits/top-1, greedy token agreement, and a teacher-forced decode NLL
-on a real WikiText-2 chunk (tokenized with the GDN-340M tokenizer).
+on a real WikiText-2 chunk (tokenized with the E4 model's Llama-2 tokenizer).
 """
 from __future__ import annotations
 
@@ -145,43 +145,41 @@ def unpatch(gpt, op, of):
     gpt.forward = of
 
 
-def run_arm(gpt, prompt_ids, decode_ids, device, timed_iters=50):
+def run_arm(gpt, prompt_ids, decode_ids, device):
+    """Prefill scores decode_ids[0]; then feed decode_ids[i], score decode_ids[i+1]."""
     set_mode("fused")
     set_fused_conv(True)
     reset_states()
     with torch.no_grad():
-        gpt(prompt_ids)
+        out_pre = gpt(prompt_ids)
+    logits0 = out_pre[0].float()
+    first_logits = logits0.detach().clone()
+    nlls = [float(torch.nn.functional.cross_entropy(
+        logits0.reshape(1, -1), torch.tensor([decode_ids[0]], device=device)))]
     op, of = patch(gpt, 1)
     try:
-        idx = prompt_ids[:, -1:].clone()
         walls, gpus = [], []
-        first_logits = None
-        nll = 0.0
-        n_eval = 0
-        for i, tok in enumerate(decode_ids):
+        for i in range(len(decode_ids) - 1):
+            idx = torch.tensor([[int(decode_ids[i])]], device=device, dtype=torch.long)
             t0 = time.perf_counter()
-            s = torch.cuda.Event(enable_timing=True); e = torch.cuda.Event(enable_timing=True)
-            s.record()
+            s_ev = torch.cuda.Event(enable_timing=True); e_ev = torch.cuda.Event(enable_timing=True)
+            s_ev.record()
             with torch.no_grad():
                 out = gpt(idx)
             logits = out[0].float()
-            e.record()
+            e_ev.record()
             torch.cuda.synchronize()
             t1 = time.perf_counter()
-            if i == 0:
-                first_logits = logits.detach().clone()
-            # teacher-forced CE for the *next* token
-            if i + 1 < len(decode_ids):
-                nll += float(torch.nn.functional.cross_entropy(logits.reshape(1, -1), torch.tensor([decode_ids[i + 1]], device=logits.device)))
-                n_eval += 1
+            nlls.append(float(torch.nn.functional.cross_entropy(
+                logits.reshape(1, -1), torch.tensor([decode_ids[i + 1]], device=device))))
             walls.append((t1 - t0) * 1000.0)
-            gpus.append(s.elapsed_time(e))
-            idx = torch.tensor([[int(tok)]], device=idx.device, dtype=torch.long)
+            gpus.append(s_ev.elapsed_time(e_ev))
         walls.sort(); gpus.sort()
     finally:
         unpatch(gpt, op, of)
     return {"wall_med": walls[len(walls) // 2], "gpu_med": gpus[len(gpus) // 2],
-            "first_logits": first_logits, "nll": nll / max(n_eval, 1)}
+            "first_logits": first_logits, "nll": sum(nlls) / len(nlls),
+            "n_eval": len(nlls), "timed_steps": len(walls)}
 
 
 def main():
@@ -195,19 +193,23 @@ def main():
     if args.out.exists():
         raise SystemExit(f"refusing to overwrite {args.out}")
 
-    # real text tokens from WikiText-2 via the GDN-340M tokenizer
+    # real text tokens from WikiText-2 via the E4 model's Llama-2 tokenizer
+    import hashlib
     from tokenizers import Tokenizer
-    tok_path = ROOT / "triadic-gdn-inference" / "checkpoints" / "gdn340m" / "tokenizer.json"
+    tok_path = ROOT / "triadic-gdn-inference" / "checkpoints" / "tokenizer" / "tokenizer.json"
+    tok_sha = hashlib.sha256(tok_path.read_bytes()).hexdigest()
     ids = None
+    nll_valid = False
     if tok_path.exists():
         try:
             import pandas as pd
             df = pd.read_parquet(ROOT / "triadic-gdn-inference" / "data" / "wikitext2" / "test-00000-of-00001.parquet")
-            text = "\n\n".join(df["text"].tolist())[:20000]
+            text = "\n\n".join(df["text"].tolist())[:60000]
             tok = Tokenizer.from_file(str(tok_path))
             enc = tok.encode(text).ids
             if len(enc) >= args.n_prompt + args.n_decode + 1:
                 ids = enc[: args.n_prompt + args.n_decode + 1]
+                nll_valid = True
         except Exception as exc:
             print("tokenizer/data fallback:", type(exc).__name__, exc)
     if ids is None:
@@ -229,23 +231,35 @@ def main():
     d = q["first_logits"] - bf["first_logits"]
     rel = torch.linalg.vector_norm(d).item() / torch.linalg.vector_norm(bf["first_logits"]).clamp_min(1e-12).item()
     top1 = bool(q["first_logits"].argmax() == bf["first_logits"].argmax())
+    run_id = time.strftime("%Y%m%d_%H%M%S")
     out = {
-        "schema": "p7_int8_model_v1",
+        "schema": "p7_int8_model_v2",
+        "run_id": run_id,
         "ckpt": str(args.ckpt), "device": args.device,
         "quantized_linears": n_quant,
         "prompt_tokens": args.n_prompt, "decode_tokens": args.n_decode,
+        "n_eval": bf["n_eval"], "timed_steps": bf["timed_steps"],
+        "nll_alignment": "prefill scores decode[0]; feed decode[i], score decode[i+1]",
+        "nll_valid": nll_valid,
+        "nll_invalid_reason": None if nll_valid else "tokenizer/data fallback",
+        "tokenizer_path": str(tok_path), "tokenizer_sha256": tok_sha,
+        "text_source": "wikitext2/test-00000-of-00001.parquet (first contiguous chunk)",
         "first_step_logits_rel_l2": rel, "first_step_top1_agree": top1,
         "bf16": {k: v for k, v in bf.items() if k != "first_logits"},
         "int8": {k: v for k, v in q.items() if k != "first_logits"},
         "speedup_wall": bf["wall_med"] / q["wall_med"] if q["wall_med"] > 0 else 0.0,
         "speedup_gpu": bf["gpu_med"] / q["gpu_med"] if q["gpu_med"] > 0 else 0.0,
+        "speedup_wall_unpaired": bf["wall_med"] / q["wall_med"] if q["wall_med"] > 0 else 0.0,
         "nll_delta": q["nll"] - bf["nll"],
+        "exit_code": 0,
     }
+    if not nll_valid:
+        out["exit_code"] = 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("quantized_linears", "first_step_logits_rel_l2", "first_step_top1_agree",
-                                          "speedup_wall", "speedup_gpu", "nll_delta")}, indent=2))
-    return 0
+                                          "speedup_wall", "speedup_gpu", "nll_delta", "nll_valid")}, indent=2))
+    return out["exit_code"]
 
 
 if __name__ == "__main__":

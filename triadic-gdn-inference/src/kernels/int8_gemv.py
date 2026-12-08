@@ -52,10 +52,20 @@ def quantize_int8_per_channel(w: torch.Tensor) -> tuple[torch.Tensor, torch.Tens
 def int8_gemv(x: torch.Tensor, w_int8: torch.Tensor, scale: torch.Tensor,
               block_n: int = 8, block_k: int = 256) -> torch.Tensor:
     """x: [K] or [1, K]; returns [N] or [1, N] matching x's leading shape."""
+    if x.dim() not in (1, 2) or (x.dim() == 2 and x.shape[0] != 1):
+        raise ValueError(f"int8_gemv expects [K] or [1,K], got {tuple(x.shape)}")
+    if w_int8.dim() != 2 or scale.dim() != 1:
+        raise ValueError("int8_gemv expects int8 weight [N,K] and scale [N]")
     squeeze = x.dim() == 1
     x2 = x.reshape(-1)
     K = x2.numel()
     N = w_int8.shape[0]
+    if w_int8.shape[1] != K or scale.numel() != N:
+        raise ValueError(
+            f"shape mismatch: x K={K}, w={tuple(w_int8.shape)}, scale={tuple(scale.shape)}"
+        )
+    if not x2.is_contiguous() or not w_int8.is_contiguous() or not scale.is_contiguous():
+        raise ValueError("int8_gemv requires contiguous x, w_int8, scale")
     out = torch.empty(N, device=x.device, dtype=x.dtype)
     grid = (triton.cdiv(N, block_n),)
     _int8_gemv_kernel[grid](

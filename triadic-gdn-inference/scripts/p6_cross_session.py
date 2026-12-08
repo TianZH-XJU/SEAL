@@ -1,7 +1,8 @@
 ﻿"""Cross-model session decode: two_pass vs fused on GDN-340M / Kestrel.
 
-Uses the adapter's GDN340MSession (D=256, E=1), measures 16-token greedy
-decode wall latency, and attempts CUDA Graph capture of one decode step.
+Uses the adapter's GDN340MSession (D=256, E=1), measures 12-token greedy
+decode wall latency (cited E30 runs; --n-tokens overrides), and attempts CUDA
+Graph capture of one decode step.
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ if str(MODELS) not in __import__("sys").path:
 from gdn340m_adapter import load_gdn340m, GDN340MSession  # noqa: E402
 
 
-def run_mode(gpt, model_dir, device, seeds, n_tokens, mode):
+def run_mode(gpt, model_dir, device, seeds, n_tokens, mode, warmup=0):
     vals = []
     tokens_match = 0
     per_seed = []
@@ -33,6 +34,8 @@ def run_mode(gpt, model_dir, device, seeds, n_tokens, mode):
         sess = GDN340MSession(gpt, device=device, decode_mode=mode)
         out = sess.prefill(input_ids)
         nxt = int(out["logits"][0, -1].argmax())
+        for _ in range(warmup):
+            nxt = int(sess.decode_one(nxt)["logits"][0, -1].argmax())
         gen = []
         walls = []
         for _ in range(n_tokens):
@@ -76,7 +79,9 @@ def main():
     ap.add_argument("--model-dir", type=Path, required=True)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--seeds", type=int, nargs="+", default=list(range(20264002, 20264012)))
-    ap.add_argument("--n-tokens", type=int, default=16)
+    ap.add_argument("--n-tokens", type=int, default=12)
+    ap.add_argument("--warmup", type=int, default=0)
+    ap.add_argument("--prefill-impl", default="stepwise")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     if args.out.exists():
@@ -85,23 +90,58 @@ def main():
     gpt, cfg = load_gdn340m(args.model_dir)
     gpt = gpt.to(args.device).eval()  # keep FP32: the adapter session expects FP32 activations
 
-    res = {"schema": "p6_cross_session_v1", "model_dir": str(args.model_dir),
-           "seeds": args.seeds, "n_tokens": args.n_tokens, "modes": {}}
-    for mode in ("two_pass", "fused", "reference"):
-        vals, per = run_mode(gpt, args.model_dir, args.device, args.seeds, args.n_tokens, mode)
+    import math
+    import subprocess
+    run_id = time.strftime("%Y%m%d_%H%M%S")
+    try:
+        git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    except Exception:
+        git_head = None
+    mode_order = ["two_pass", "fused", "reference"]
+    res = {
+        "schema": "p6_cross_session_v2",
+        "run_id": run_id,
+        "exit_code": 0,
+        "git_head": git_head,
+        "model_dir": str(args.model_dir),
+        "seeds": args.seeds,
+        "n_tokens": args.n_tokens,
+        "warmup": args.warmup,
+        "mode_order": mode_order,
+        "arm_order": mode_order,
+        "prefill_impl": args.prefill_impl,
+        "kernel_dtype": "adapter kernels cast q/k/v to bf16 at the boundary; model weights/activations FP32",
+        "measurement": "per-token wall clock (decode + argmax + token copy + sync); prefill excluded",
+        "modes": {},
+    }
+    for mode in mode_order:
+        vals, per = run_mode(gpt, args.model_dir, args.device, args.seeds, args.n_tokens, mode, args.warmup)
         vals_sorted = sorted(vals)
-        res["modes"][mode] = {"median_ms_geomean_proxy": vals_sorted[len(vals_sorted) // 2],
-                              "per_seed": per}
-        print(f"[X-SESS] mode={mode} median={vals_sorted[len(vals_sorted)//2]:.2f}ms", flush=True)
-    tp = res["modes"]["two_pass"]["median_ms_geomean_proxy"]
-    fu = res["modes"]["fused"]["median_ms_geomean_proxy"]
+        upper = vals_sorted[len(vals_sorted) // 2]
+        geo_ms = math.exp(sum(math.log(v["median_ms"]) for v in per) / len(per))
+        res["modes"][mode] = {
+            "median_ms_geomean_proxy": upper,
+            "median_ms_upper": upper,
+            "geomean_ms": geo_ms,
+            "per_seed": per,
+        }
+        print(f"[X-SESS] mode={mode} upper={upper:.2f}ms geomean={geo_ms:.2f}ms", flush=True)
+    tp = res["modes"]["two_pass"]["median_ms_upper"]
+    fu = res["modes"]["fused"]["median_ms_upper"]
     res["speedup_fused_over_two_pass"] = tp / fu if fu > 0 else 0.0
+    res["speedup_fused_over_two_pass_unpaired"] = res["speedup_fused_over_two_pass"]
+    res["paired_analysis_required"] = True
+    seq = {m: [v["generated"] for v in res["modes"][m]["per_seed"]] for m in mode_order}
+    res["tokens_match"] = bool(seq["two_pass"] == seq["fused"] == seq["reference"])
     res["graph_feasibility"] = graph_feasibility(gpt, args.device)
+    if not res["tokens_match"]:
+        res["exit_code"] = 1
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")
-    print(json.dumps({"fused_speedup": res["speedup_fused_over_two_pass"],
+    print(json.dumps({"fused_speedup_unpaired": res["speedup_fused_over_two_pass"],
+                      "tokens_match": res["tokens_match"],
                       "graph": res["graph_feasibility"]}, indent=2))
-    return 0
+    return res["exit_code"]
 
 
 if __name__ == "__main__":
