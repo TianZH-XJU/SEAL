@@ -2,7 +2,7 @@
 
 **Date**: 2026-12-08  
 **Commit**: HEAD `7a987bd82b8ac1b27d33a6b500f4e86ec9cda5d2`; run base `ee17855`; packaging build `367b601`  
-**Verdict**: **CONDITIONAL** — one packaging blocker remains; no numeric, correctness, gate, or scope blocker.
+**Verdict**: **PASS at HEAD `b257eff`** — H1 closed; this supersedes the `7a987bd` CONDITIONAL assessment below. No numeric, correctness, gate, or scope blocker.
 
 **One-line answer**: v4 is untouched, the protocol freeze hash and new seed/run IDs verify, and the v2 manifest/provenance plus pinned gate are structurally correct and verify 10/10 **on the current working tree**. But the v2 manifest pins CRLF working-tree hashes for three `.py` files while the committed blobs are LF (`.gitattributes:3`), so a fresh checkout cannot reproduce the script pins; the “reproducible packaging” claim is therefore false until the hash function normalizes newlines and the v2 files are regenerated.
 
@@ -63,6 +63,8 @@ Consequences:
 
 ## 4. Overall
 
-**CONDITIONAL (not PASS).** The P6 v5 result, gate, v4 immutability, protocol freeze, seed hygiene, E31 numbers, and documentation are all sound. The sole blocker is the v2 hash pinning defect in §2: the v2 package is reproducible only on a CRLF working tree, and the pinned gate generator/run scripts do not match their committed LF blobs. Closing H1 is a one-line builder fix plus regeneration; no GPU rerun is needed. Until then, do not describe `p6_v5_manifest_v2.json` / `p6_v5_provenance_v2.json` as byte-reproducible from a fresh checkout.
+**CONDITIONAL at `7a987bd`; PASS at `b257eff`.** The P6 v5 result, gate, v4 immutability, protocol freeze, seed hygiene, E31 numbers, and documentation are all sound. The sole blocker at `7a987bd` was the v2 hash pinning defect in §2; it is closed at `b257eff` (closure below). No GPU rerun was needed.
+
+**Closure (HEAD `b257eff`)**: H1 closed — `build_p6_v5_manifest_v2.py:23-31` hashes canonical LF-normalized text bytes and records `worktree_sha256`; all 10 `sha256` values match the `git show HEAD:<path>` blobs (builder and provenance included), so fresh-checkout pins reproduce. Final verdict: **PASS**. Non-blocking: the manifest `bytes` fields and `E31_P6_V5_ALIGNED.md:73-78` still show the worktree CRLF form (equal to `worktree_sha256`/worktree size), not the canonical `sha256`.
 
 *Read-only audit. This report is the only repository file written.*
