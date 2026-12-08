@@ -1,0 +1,49 @@
+{
+  "schema": "phase_iii_gdn340m_wp01_manifest_v1",
+  "created_utc": "2026-12-08T17:30:11.627938+00:00",
+  "n_entries": 6,
+  "entries": [
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_wp0_geometry_20261209_012936.json",
+      "sha256": "468e4ba9f4b959ff51af944a1accbc752d9b00c3d1c6b207d71f88311baed12d",
+      "bytes": 227732,
+      "status": "current",
+      "kind": "wp0_geometry"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_canonical_prefill_20261209_012830.json",
+      "sha256": "c6c0dccbdcd555a13ff714e4dfdd4a67d6610fd8f179bee16ad267a97a89b6a0",
+      "bytes": 51529,
+      "status": "current",
+      "kind": "wp1_canonical_prefill"
+    },
+    {
+      "path": "PHASE_III_GDN340M_PROTOCOL.md",
+      "sha256": "fc3fbc0226ca4cbe899bdf07c22990c7e52869fb3c3a708b514ca22843e2396d",
+      "bytes": 3384,
+      "status": "current",
+      "kind": "protocol"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_wp0_geometry.py",
+      "sha256": "beb16d3f8f50060ba0c48c61f310c9909e91ca32c0d5659ecb8578a8d143110d",
+      "bytes": 4010,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_canonical_prefill.py",
+      "sha256": "3db2601c8063eaeb5e51713b04765ba54df1bd477e780195e81244082305b014",
+      "bytes": 8695,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/phase_iii_gdn340m_wp01_provenance.json",
+      "sha256": "745fcd38a366cf2b74b5e9e18c7f7d3135c3c0c3e08e778ce3463628c64d23d8",
+      "bytes": 1562,
+      "status": "current",
+      "kind": "provenance"
+    }
+  ]
+}
