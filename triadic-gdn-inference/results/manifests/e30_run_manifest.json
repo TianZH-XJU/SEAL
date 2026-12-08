@@ -83,8 +83,8 @@
                     },
                     {
                         "path":  "triadic-gdn-inference/results/manifests/e30_provenance.json",
-                        "sha256":  "b118ae90f8437264fbb13d94b3edc64b84d9f3f91ac1d551c28ab8f1aae1b000",
-                        "bytes":  894,
+                        "sha256":  "4aa3b2f70548876f5e2f3bcbf24480a3e122021a79985dfc49b8a0d06ce36130",
+                        "bytes":  1015,
                         "status":  "current"
                     },
                     {
