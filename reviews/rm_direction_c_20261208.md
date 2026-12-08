@@ -61,23 +61,15 @@ This sign is for the **exploratory record only**. It does **not** authorize any 
 
 ## 4. Findings
 
-At the audit snapshot `a1ab07c`, the record had several low-severity summary gaps. The concurrent `1435f3d` DA-fix commit closed most of them; the open items are LOW-1, LOW-2, LOW-7, LOW-8, and the status note LOW-10. LOW-3/LOW-4/LOW-5/LOW-6/LOW-9 are recorded here as closed for audit continuity. All are LOW and non-blocking for the exploratory sign; none changes the stop verdict or the numeric evidence.
+At the audit snapshot `a1ab07c`, the record had several low-severity summary gaps. The subsequent `1435f3d` and `628264f` commits closed all of them except LOW-7; the other LOW items are recorded here as closed for audit continuity. All are LOW and non-blocking for the exploratory sign; none changes the stop verdict or the numeric evidence.
 
-### LOW-1 (open) - The 340M session result is borderline under the t-interval, but the summary lines still quote only the percentile interval
+### LOW-1 (closed at `628264f`) - 340M session t-CI/borderline caveat
 
-The regime caveat is now fixed: `E30:86` says "adapter session decode (FP32, stepwise prefill, 12 tokens/seed, n=6, preliminary)", and `FINAL_STATUS.md:69` says "adapter session (FP32/stepwise, 12 tokens, n=6, preliminary)". The remaining gap is the 340M t-interval. `E30:29` discloses it correctly: "At n=6 the percentile interval is anti-conservative: a t-interval ... gives 340M lower bound 1.0063 (minimum gain 0.6%, not 2.8%), so the 340M result is borderline; Kestrel remains non-significant under both intervals." But the permitted bullet at `E30:86`, `FINAL_STATUS.md:69`, and `EXPERIMENT_LOG.md:498` still quote only the percentile interval `[1.028,1.130]` / `[1.03,1.13]` without the t-CI lower bound or the word "borderline". The DA report raises the same point as MEDIUM-1 (`reviews/da_direction_c_20261208.md:230`).
+`E30:29` discloses the t-interval sensitivity: 340M lower bound 1.0063 (minimum gain 0.6%, not 2.8%), so the result is borderline; Kestrel is non-significant under both intervals. `E30:86` now adds "percentile CI; t-CI lower 1.006, borderline - see 1.2"; `FINAL_STATUS.md:69` adds "340M; percentile CI, t-CI lower 1.006, borderline"; and `EXPERIMENT_LOG.md:498` adds "340M t-CI lower 1.006, borderline". The summary lines no longer overstate the 340M minimum gain. No action.
 
-**Why it matters**: the percentile interval overstates the 340M minimum gain by ~4.4x (2.76% vs 0.63%). A reader of the summary line can call the 340M session result comfortably significant when it is borderline. The Kestrel result is non-significant under both intervals and is correctly labeled.
+### LOW-2 (closed at `628264f`) - Synthetic C=3072 label
 
-**Recommended edit**: add "340M t-CI lower 1.006, borderline" to `E30:86`, `FINAL_STATUS.md:69`, and `EXPERIMENT_LOG.md:498`; keep "preliminary".
-
-### LOW-2 (partially open) - `EXPERIMENT_LOG` still labels only C=6144 synthetic
-
-`E30:17` now says "synthetic GDN-340M/Kestrel width", and `FINAL_STATUS.md:69` says "all width probes synthetic, no checkpoint instantiated". `EXPERIMENT_LOG.md:497` still says "C=3072/D=256 (2.91x)" without "synthetic", and only the C=6144 clause says "synthetic". The artifact is a fixed-geometry probe (`p4_cross_model_conv.py:3,54`), and CA records "no checkpoint instantiated" (`reviews/ca_direction_c_20261208.md:395`).
-
-**Why it matters**: the log's C=3072 row can be read as a Kestrel checkpoint measurement; it is a synthetic width probe at the 340M/Kestrel conv width.
-
-**Recommended edit**: `EXPERIMENT_LOG.md:497` -> "synthetic width probes at C=3136/D=128 (3.13x), C=3072/D=256 (2.91x), and C=6144/D=512 (2.91x); no checkpoint instantiated."
+`E30:17` says "synthetic GDN-340M/Kestrel width"; `FINAL_STATUS.md:69` says "all width probes synthetic, no checkpoint instantiated"; and `EXPERIMENT_LOG.md:497` now says "synthetic width probes C=3072/D=256 ... C=6144/D=512; no checkpoint is instantiated." The 2.91x is consistently presented as an operator-level width probe, not a Kestrel checkpoint measurement. No action.
 
 ### LOW-3 (closed at `1435f3d`) - Graph scope in `FINAL_STATUS`
 
@@ -126,10 +118,8 @@ At `1435f3d`, the DA report is `CONDITIONAL (DA)` (`reviews/da_direction_c_20261
 **The positive cross-model results are not a new paper contribution.** They are operator-level (conv width probes, `E30:10-20`) and session-level (adapter FP32, n=6, `E30:22-29`). They do not appear in `submission/paper/main.tex`; the paper's only INT8 mentions are related-work citations (`main.tex:65`). The paper's abstract/intro/T9 do not cite E30. The E28 amendment (`PAPER_DRAFT.md:6`) permits only the P6 runtime system-gate claim and says "No other Phase II system-gate claims are permitted"; E30 makes none.
 
 **Residual drift vectors to watch**:
-1. The session 1.079x is the most quotable positive number; keep "adapter, FP32/stepwise prefill, 12 tokens/seed, n=6, preliminary" in the same sentence (LOW-1).
-2. The conv 2.91x is a synthetic width probe, not a Kestrel checkpoint measurement; label it as such (LOW-2).
-3. The 1.45x is a within-graph BF16 -> INT8 delta on the P6 runtime, not a multiplier on 4.84x; state the rationale (LOW-5).
-4. `FINAL_STATUS.md:69` should keep "on the adapter path" so "not implemented" is not read as "infeasible" or as a global graph negative (LOW-3).
+1. The cross-model numbers remain operator/session-level exploratory results; do not let them become a paper contribution (`E30:105`).
+2. The only open RM wording item is LOW-7: `E30:52` still says "v1-v3 block_n=8 or single-run numbers are superseded", while v3 was block_n=16/3-rep. It is a non-numeric provenance description and does not affect the sign.
 
 None of these is a current red-line violation. They are claim-boundary hygiene for an exploratory record.
 
@@ -153,6 +143,30 @@ The correct verdict becomes **WITHHOLD** if any of the following happens: an E30
 
 **SIGN (RM).** The E30 record correctly stops Direction C at the pre-registered logit-drift gate: `first_call_logit_rel_l2=0.005562` is 5.56x the 1e-3 threshold (`p7_int8_nll_v4...json:18,1051`; `PHASE_II_PLAN.md:76`), and the full-model first-step drift 0.005714 is an independent second failure (`p7_int8_model...json:8`). The NLL is disclosed as supporting evidence only (`+0.00068` nats, CI [-0.00293, +0.00420]; `E30:54-70`). The 1.45x graph+INT8 timing is explicitly exploratory and is not composed with P6's 4.84x (`E30:72-78,88,93`). The cross-model conv result is operator-level width probing, the session result is n=6 adapter/FP32 preliminary, and the graph negative is "not implemented", not "infeasible" (`E30:10-33`). The paper is unchanged and contains no E30 claim.
 
-The LOW-severity items in Section 4 are same-pass documentation/provenance edits: the session regime caveat in the permitted bullet/status line, the synthetic-probe label for the C=3072 row, the "on the adapter path" qualifier in `FINAL_STATUS`, the "Model-level timing" heading, the P6-runtime rationale for the 1.45x, the lone `~1.03x` Phase I reference, the v3 `block_n` characterization, the cross-model checkpoint SHAs, and the `quality_pass` wording. None changes the stop verdict or the numeric evidence.
+The open RM wording item is LOW-7 (the v3 `block_n` characterization); the session t-CI/borderline caveat, synthetic C=3072 label, graph scope, P6-runtime rationale, Phase I pairing, cross-model checkpoint SHAs, `quality_pass` wording, and five-role status line are now closed in the `628264f` tree. None changes the stop verdict or the numeric evidence.
 
 *RM sign-off: E30 / Direction C (SEAL) - SIGN (exploratory record only).*
+
+---
+
+## 8. Addendum (post-sign verification, `628264f`)
+
+**Manifest entry 22 acknowledged.** `p6_regression_headdim_20261208_152002.json` (`status: exploratory_control_n1_not_cited`) was added to `e30_run_manifest.json` after the RM SIGN as an uncited control. `e30_provenance.json` v5 `manifest_notes` (`:23`) records that it is not used in any E30 claim. I recomputed all 22 manifest SHA256 values at `628264f`: **22/22 match**.
+
+**Post-sign copyedits verified (no numeric changes).**
+
+- **Session regime + t-CI:** `E30:86` and `FINAL_STATUS.md:69` now carry adapter/FP32/stepwise/12-token/n=6/preliminary and the 340M t-CI lower 1.006/borderline caveat; `EXPERIMENT_LOG.md:498` also carries the t-CI caveat. PASS.
+- **C=3072 synthetic label:** `E30:17` says "synthetic GDN-340M/Kestrel width"; `FINAL_STATUS.md:69` says "all width probes synthetic, no checkpoint instantiated"; `EXPERIMENT_LOG.md:497` says "synthetic width probes C=3072/D=256 ... C=6144/D=512; no checkpoint is instantiated." PASS.
+- **"on the adapter path" in `FINAL_STATUS`:** `FINAL_STATUS.md:69` now says it. PASS.
+- **§2.4 heading:** `E30:72` now reads "Within-graph timing on the P6 runtime (exploratory only)". PASS.
+- **P6-runtime rationale:** `E30:88` now says "on the P6 runtime ... within-graph BF16->INT8 delta, not an end-to-end graph-vs-eager gain". PASS.
+- **Phase I pairing:** `E30:29` now pairs 1.032653x/1.026383x with the 1.809x operator number. PASS.
+- **v3 characterization:** **not found in the current tree.** `E30:52` still says "v1-v3 block_n=8 or single-run numbers are superseded", while v3 was block_n=16/3-rep (`reviews/ca_direction_c_20261208.md:440`). This is the one remaining LOW-7 wording item; it is non-numeric and does not affect the sign.
+- **Cross-model checkpoint SHAs:** `e30_provenance.json:19-22` records `gdn340m 57845cde...` and `gdn340m_kestrel 9a4ef958...`. All 7 script hashes in the same file match the current scripts. PASS.
+- **`quality_pass` wording:** `E30:62` now says `quality_pass=true` refers only to the NLL margin and the Direction C drift gate still fails. PASS.
+
+**RM SIGN remains valid at `628264f`.** The post-sign changes are documentation/provenance edits plus one uncited control entry; no E30 numeric result, stop verdict, or claim boundary changed. The red-line/topic-drift checks in Sections 1-3 still pass. Entry 22 is acknowledged as an uncited post-sign control and does not enter any E30 claim. The only open RM note is LOW-7 (v3 `block_n` wording), which is non-numeric and does not affect the sign.
+
+*RM sign-off remains: E30 / Direction C (SEAL) - SIGN (exploratory record only), valid at `628264f`.*
+
+**Closure (post-addendum, `4df796c`):** LOW-7 is fixed at `155ae6c` (`E30:52` now reads "v1/v2 (block_n=8, single-run) and v3 (block_n=16, 3 reps) are superseded by v4; only v4 is cited"); the synthetic D=256/C=6144 labels (`E30:85`, `EXPERIMENT_LOG.md:497`) and the provenance v5 cross-model checkpoint SHAs (`e30_provenance.json:19-21`) are verified; manifest 22/22 and all 7 script hashes match; no remaining RM notes; SIGN remains valid at `4df796c`.
