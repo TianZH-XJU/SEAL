@@ -1,4 +1,4 @@
-"""Direction C corrected quality check: teacher-forced decode NLL with the
+﻿"""Direction C corrected quality check: teacher-forced decode NLL with the
 E4 checkpoint's own tokenizer and correct target alignment.
 
 Protocol (pre-registered here before the run):
@@ -85,6 +85,10 @@ def main():
     if args.out.exists():
         raise SystemExit(f"refusing to overwrite {args.out}")
 
+    import hashlib
+    from tokenizers import Tokenizer
+    tok_path = ROOT / "triadic-gdn-inference" / "checkpoints" / "tokenizer" / "tokenizer.json"
+    tok_sha = hashlib.sha256(tok_path.read_bytes()).hexdigest()
     prompt, targets = load_tokens(args.prompt_len, args.target_len)
     bf_gpt, _, _ = p7.build(args.ckpt, args.device, quantize=False)
     bf_nll, bf_logits = run_arm(bf_gpt, prompt, targets, args.device)
@@ -115,6 +119,11 @@ def main():
         "quality_margin_nats": 0.05,
         "quality_pass": bool(mean_delta <= 0.05 and ci[1] < 0.05),
         "first_call_logit_rel_l2": drift,
+        "tokenizer_path": str(tok_path), "tokenizer_sha256": tok_sha,
+        "text_source": "wikitext2/test-00000-of-00001.parquet (first contiguous chunk)",
+        "bootstrap_seed": 20261208, "bootstrap_method": "percentile, 10k resamples over token deltas",
+        "margin_provenance": "prospectively specified in this script before the run (no separate dated freeze)",
+        "per_token_deltas": deltas,
         "logit_drift_gate_1e-3": bool(drift <= 1e-3),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

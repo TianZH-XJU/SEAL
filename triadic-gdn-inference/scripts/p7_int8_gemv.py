@@ -47,7 +47,8 @@ def main():
         raise SystemExit(f"refusing to overwrite {args.out}")
 
     shapes = [("lm_head", 32000, 1024), ("mlp_gate_up", 5632, 1024),
-              ("mlp_down", 1024, 2816), ("qkv", 3136, 1024), ("gate", 168, 1024)]
+              ("mlp_down", 1024, 2816), ("qkv", 3136, 1024),
+              ("o_proj", 1024, 1024), ("gate_below_threshold", 168, 1024)]
     torch.manual_seed(20261208)
     res = {"schema": "p7_int8_gemv_v1", "cases": []}
     for name, N, K in shapes:
@@ -56,20 +57,25 @@ def main():
         q, s = quantize_int8_per_channel(w_bf16)
         w_deq = (q.float() * s[:, None]).to(torch.bfloat16)
         ref = torch.nn.functional.linear(x.unsqueeze(0), w_bf16).squeeze(0)
-        out = int8_gemv(x, q, s)
+        out = int8_gemv(x, q, s, block_n=16, block_k=256)
         c = cmp(out, ref)
-        t_bf16 = bench(lambda: torch.nn.functional.linear(x.unsqueeze(0), w_bf16))
-        t_int8 = bench(lambda: int8_gemv(x, q, s))
+        reps = []
+        for _rep in range(3):
+            t_bf16 = bench(lambda: torch.nn.functional.linear(x.unsqueeze(0), w_bf16))
+            t_int8 = bench(lambda: int8_gemv(x, q, s, block_n=16, block_k=256))
+            reps.append({"bf16_ms": t_bf16, "int8_ms": t_int8, "speedup": t_bf16 / t_int8 if t_int8 > 0 else 0.0})
         deq_err = cmp(w_deq, w_bf16)
+        deq_err = cmp(w_deq, w_bf16)
+        speeds = sorted(r["speedup"] for r in reps)
         case = {"name": name, "N": N, "K": K,
                 "out_rel_l2": c["rel_l2"], "out_max_abs": c["max_abs"],
                 "top1_agree": bool(out.argmax() == ref.argmax()),
                 "weight_quant_rel_l2": deq_err["rel_l2"],
-                "bf16_ms": t_bf16, "int8_ms": t_int8,
-                "speedup": t_bf16 / t_int8 if t_int8 > 0 else 0.0}
+                "reps": reps, "speedup_median": speeds[1],
+                "speedup_range": [speeds[0], speeds[-1]]}
         res["cases"].append(case)
         print(f"[INT8] {name} {N}x{K}: rel_l2={c['rel_l2']:.4f} top1={case['top1_agree']} "
-              f"bf16={t_bf16:.4f}ms int8={t_int8:.4f}ms x{case['speedup']:.2f}", flush=True)
+              f"x{case['speedup_median']:.2f} range=[{case['speedup_range'][0]:.2f},{case['speedup_range'][1]:.2f}]", flush=True)
     res["all_finite"] = all(c["out_rel_l2"] == c["out_rel_l2"] for c in res["cases"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")

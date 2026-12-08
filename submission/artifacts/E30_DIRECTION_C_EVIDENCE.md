@@ -26,7 +26,7 @@ Note: the 1.3B checkpoint's q/k/v projections are each `[1024, 2048]` with `head
 | GDN-340M | 30.27 ms | 26.86 ms | **1.079x** | [1.028, 1.130] | 1/6 |
 | Kestrel | 28.17 ms | 26.81 ms | **1.039x** | [0.990, 1.077] | 1/6 |
 
-12 tokens/seed. Kestrel's CI includes 1.0 (not significant at n=6). Consistent with the E4 Phase I result (~1.03x from the recurrent kernel alone).
+12 tokens/seed. Kestrel's CI includes 1.0 (not significant at n=6). Paired analysis artifact: `results/phase_ii/p6_cross_model/p6x_paired_analysis_*.json` (script `analyze_cross_model_session.py`, bootstrap seed 20261208). Consistent with the E4 Phase I result (~1.03x from the recurrent kernel alone).
 
 ### 1.3 Graph capture on the adapter path: not implemented
 
@@ -36,29 +36,30 @@ The capture fails because the adapter builds the per-step token tensor with an u
 
 ## 2. Direction C: INT8 weight-only GEMV
 
-### 2.1 Kernel microbench (correct E4 shapes)
+### 2.1 Kernel microbench (E4 shapes, 3 repetitions, model block_n=16)
 
-Artifact: `results/phase_ii/p7_int8/p7_int8_gemv_v2_*.json`
+Artifact: `results/phase_ii/p7_int8/p7_int8_gemv_v3_*.json`
 
-| Layer | Shape | output rel-L2 | top-1 | BF16 ms | INT8 ms | speedup |
-|---|---|---|---|---|---|---|
-| lm_head | 32000x1024 | 0.0083 | agree | 0.3725 | 0.2284 | **1.63x** |
-| mlp_gate_up | 5632x1024 | 0.0083 | agree | 0.1106 | 0.0686 | **1.61x** |
-| mlp_down | 1024x2816 | 0.0091 | agree | 0.0563 | 0.0532 | **1.06x** |
-| qkv | 3136x1024 | 0.0082 | agree | 0.0573 | 0.0553 | **1.04x** |
-| gate | 168x1024 | 0.0083 | agree | 0.0863 | 0.0531 | **1.62x** |
+| Layer | Shape | output rel-L2 | top-1 | speedup median | range (3 runs) |
+|---|---|---|---|---|---|
+| lm_head | 32000x1024 | 0.0083 | agree | **1.73x** | [1.70, 1.82] |
+| mlp_gate_up | 5632x1024 | 0.0083 | agree | 0.90x | [0.89, 1.23] |
+| mlp_down | 1024x2816 | 0.0091 | agree | 1.04x | [1.02, 1.04] |
+| qkv | 3136x1024 | 0.0082 | agree | 1.02x | [0.70, 1.03] |
+| o_proj | 1024x1024 | 0.0084 | agree | 0.60x | [0.51, 0.75] |
+| gate (below model threshold) | 168x1024 | 0.0083 | agree | 0.67x | [0.61, 0.78] |
 
-Per-output-channel symmetric INT8; FP32 accumulation; on-the-fly dequant. Speedups are memory-bound-shape dependent (1.04-1.63x).
+Per-output-channel symmetric INT8; FP32 accumulation; on-the-fly dequant. **Only `lm_head` shows a stable, sizable speedup (1.7x); the other shapes are neutral-to-slower at the model's block size.** Earlier v1/v2 numbers (block_n=8) differed by up to 38% on the BF16 baseline, so they are not used.
 
 ### 2.2 Corrected quality check (1024 tokens, E4 tokenizer, correct alignment)
 
 Artifact: `results/phase_ii/p7_int8/p7_int8_nll_v2_*.json`
 
-- Tokenizer: `checkpoints/tokenizer` (the checkpoint's Llama-2 tokenizer, not the GDN-340M tokenizer).
+- Tokenizer: `checkpoints/tokenizer` (Llama-2), SHA256 `8eea70c4...`; artifact records path, SHA, text source, bootstrap seed 20261208 and method, and all 1024 per-token deltas.
 - Targets: prefill scores target[0]; then feed target[i] and score target[i+1]; **1024 tokens scored**.
 - BF16 mean NLL 7.3375; INT8 mean NLL 7.3382.
 - Mean delta **+0.00068 nats**, paired bootstrap 95% CI **[−0.00293, +0.00420]**.
-- Quality margin (+0.05 nats): **PASS**.
+- Quality margin (+0.05 nats; **prospectively specified in the script**, no separate dated freeze): **PASS**.
 - **First-call logit drift 0.00556 > 1e-3: FAIL.**
 
 ### 2.3 Pre-registered stop condition
@@ -71,7 +72,7 @@ The logit-drift gate fails (0.56% vs 0.1%). **Direction C is therefore STOPPED**
 
 - Eager INT8: 0.91-0.98x (launch-gap dominated; "neutral-to-slower").
 - Under CUDA Graph replay: 6.343 ms BF16 vs 4.375 ms INT8 = **1.45x**, top-1 agrees, logits rel-L2 5.9% after multi-step state.
-- The 1.45x is a within-graph timing observation; it does **not** overturn the stop condition and is not a model-level or quality-preserving claim.
+- The 1.45x is a within-graph timing observation; it does **not** overturn the stop condition and is not a model-level or quality-preserving claim. The valid run repeats the same final prompt token for five warmups and the capture, so its 5.9% drift is constant-token repeat drift, not an autoregressive decode.
 
 Only one of the three graph JSONs is valid (`_152953`); the other two are marked invalid (zero-logits or missing norm/SHA) and are not cited.
 

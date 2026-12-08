@@ -349,3 +349,77 @@ Manifest reconciliation: all 11 `e30_run_manifest.json` SHA256 values match the 
 The E4 D=128 behavior is preserved by the `_head_dim()` port by code inspection; the one-seed regression artifact is consistent but not a rigorous pre/post A/B, and its `gate_supported: true` is a degenerate n=1 bootstrap. No HIGH defect invalidates the 1.45x graph latency or the 2.91x exact conv kernel; the invalidations are confined to the NLL quality artifact, the GEMV shape table, and the (unreported) four-arm path.
 
 *End of report. No source or artifact was modified.*
+
+---
+
+# FINAL CA VERDICT — post-`c158feb` corrections
+
+**Date**: 2026-12-08 (after corrections, local UTC+8)
+**Commit**: `c158feb` (`E30 corrections: valid 1024-token NLL, Direction C STOPPED at logit-drift gate, correct E4 GEMV shapes, paired cross-model stats`)
+**Verdict**: **CONDITIONAL** — the **Direction C stop decision is accepted (PASS on governance)**; the corrected NLL v2, E4 GEMV shapes, cross-model paired numbers, and "not implemented" graph wording are accepted. No HIGH defect remains in the stop/governance claim or the corrected NLL; the GEMV **speedup range** is HIGH-risk because the uncommitted `block_n=16` v3 contradicts v2 (`o_proj` 0.60x, `gate_up` 0.90x vs v2 1.61x). The package still has disclosure/traceability conditions (§3); the v2/v3 reconciliation and paired-stat archive are the main follow-ups.
+
+## 1. Correction-by-correction
+
+| Prior finding | Status | Verification |
+|---|---|---|
+| **HIGH-1** `p6_cross_model.py` installs the bridge into the wrong author class | **RESOLVED** | File is absent from the tree and from `c158feb`. E30 §1.3 now says the full four-arm runtime was **not implemented**, not "D=128-only" or "infeasible"; the immediate capture error is the unpinned token H2D copy (`gdn340m_adapter.py:772`) plus state rebinding (`:693`). Correct down-scope. |
+| **HIGH-2** NLL off-by-one / duplicated prompt / wrong tokenizer | **RESOLVED** | `p7_int8_nll.py:57-62` scores `target[0]` from the prefill logits; `:65-71` feeds `target[i]` and scores `target[i+1]`; no duplicated token. `:37-47` uses `checkpoints/tokenizer` (LlamaTokenizer, 32k), not the GDN-340M tokenizer. 1024 tokens scored, paired per-token deltas + 10k bootstrap CI (`:95-103`). |
+| **HIGH-3** GEMV shapes not E4 | **RESOLVED for shapes; AT RISK for speedups** | `p7_int8_gemv.py:49-50` now uses `mlp_down 1024x2816` and `gate 168x1024`; v2 JSON matches. But the committed v2 still calls the default `block_n=8` (`:62`; `int8_gemv.py:53`), while `Int8Linear` uses `block_n=16` (`p7_int8_model.py:62`). A concurrent **uncommitted** v3 (`p7_int8_gemv_v3_20261208_161430.json`, script modified, `block_n=16`, 3 reps, `o_proj` added) gives `o_proj` 0.60x, `gate_up` 0.90x, `qkv` 1.02x, `down` 1.04x, lm_head 1.73x — contradicting the v2 `gate_up` 1.61x. The v2 1.04–1.63x range is not stable. |
+| Graph JSON invalidity | **PARTIAL** | E30 §2.4/line 76 says only `_152953` is valid and the other two are invalid/not cited. **But** `e30_run_manifest.json` still lists `_152829`, `_152921`, the old `p7_int8_nll64_*`, and v1 GEMV/model with no `status`/`superseded_by`; the JSON files themselves carry no invalid marker. The doc is clear; the manifest is ambiguous. |
+| Cross-model n=2 "1.033x/1.077x" ratio-of-medians | **RESOLVED numerically; PARTIAL traceability** | Doc now reports paired n=6 geomeans: 340M **1.079x [1.028,1.130]**, Kestrel **1.039x [0.990,1.077]**. I recomputed from the per-seed medians: 340M geomean 1.0795, 10k percentile bootstrap [1.0276,1.1299]; Kestrel 1.0385 [0.9900,1.0771]. Numbers match. But no script/JSON in `c158feb` computes the paired CI; `p6_cross_session.py:93-98` still computes a ratio of upper medians. |
+| Graph "infeasible" | **RESOLVED wording** | E30 §1.3: "not implemented"; unpinned token tensor is fixable; state rebinding needs an arena port. Correct. |
+| Direction C stop | **PASS** | `p7_int8_nll_v2...json`: `first_call_logit_rel_l2=0.0055623605`, `logit_drift_gate_1e-3=false`. `PHASE_II_PLAN.md:76` says abort on logit drift >1e-3; E30 §2.3, `EXPERIMENT_LOG.md` E30, and `FINAL_STATUS.md` all say STOPPED and forbid model/quality claims. |
+| E4 `_head_dim` regression | **UNCHANGED / residual** | `p6_regression_headdim_20261208_152002.json` is still 1 seed × 4 tokens, `git_head=88c1746` (pre-commit), `code_sha256` covers only `p6_end_to_end_system.py`, no `triadic_gdn_decode.py` hash, no same-seed pre/post A/B; `gate_supported: true` is the degenerate n=1 bootstrap. The port remains behavior-preserving for E4 by inspection (module `HEAD_DIM=128`), but the D=256 bridge path is now gone with `p6_cross_model.py`. |
+| INT8 API/tests | **UNCHANGED / residual** | `int8_gemv.py:52-58` still has no `K == w.shape[1]` check; `p7_int8_model.py:41-64` still has no `bias is None` guard and no buffers for `q`/`s`; no `tests/` coverage. Acceptable only because Direction C is stopped and the code is not a production path. |
+
+## 2. Verified corrected numbers
+
+**NLL v2** (`p7_int8_nll_v2_20261208_160009.json`)
+
+- `prompt_len=128`, `target_len=1024`, `tokens_scored=1024`; BF16 NLL 7.337486, INT8 7.338162; mean delta **+0.0006756 nats**, paired 95% CI **[−0.0029278, +0.0042025]**.
+- `quality_pass=true` against the pre-registered +0.05-nat margin (`p7_int8_nll.py:10,115-116`).
+- `first_call_logit_rel_l2=0.00556236`, `logit_drift_gate_1e-3=false`; the stop is binding.
+- The NLL alignment is correct. The first target's logits come from the prefill last position; the model body at T=128 uses BF16 fallback, while the `lm_head` sees a single token and is INT8 (`model.py:287`). The 0.005562 is therefore measured at the prefill last position with only the `lm_head` quantized (the T=128 body uses BF16 fallback); it is not the full-model first decode drift. The v1 model-level first decode drift was 0.005714/0.006531 (`p7_int8_model_20261208_152734.json`, `p7_int8_nll64_20261208_153031.json`); both exceed 1e-3, so the stop is robust. The doc should cite both to avoid implying 0.005562 is the full INT8 model's first decode.
+
+**GEMV v2** (`p7_int8_gemv_v2_20261208_160217.json`)
+
+- Shapes: `32000×1024`, `5632×1024`, `1024×2816`, `3136×1024`, `168×1024`; all rel-L2 0.00816–0.00913; all top-1 agree.
+- Speedups: lm_head 1.631x, gate_up 1.611x, down 1.058x, qkv 1.036x, gate 1.624x. The shapes are now E4-correct.
+- **Gate 1.62x is a baseline outlier, not a kernel win**: v2 BF16 0.086272 ms vs v1 0.031936 ms for the near-identical 160×1024 shape; INT8 is 0.05312 vs 0.050176 ms. The v1 gate was **0.64x**. A 5% shape change cannot explain a 2.7x slower BF16 baseline; the gate result should not be used as a robust speedup, and the doc's phrase "memory-bound-shape dependent (1.04–1.63x)" is inaccurate for a launch-bound 168-row GEMV.
+- **BF16 baseline variance is large** for the same shapes across v1/v2: qkv BF16 0.080896 → 0.057312 ms; gate_up 0.079872 → 0.110560 ms; INT8 times are stable. The v2 speedup range is therefore sensitive to the BF16 baseline, not only the kernel. The doc reports the numbers without this variance.
+- The model-relevant v2 speedups are lm_head/gate_up ~1.6x and down/qkv ~1.04–1.06x; the gate is below the 500k threshold and is not among the 97 quantized linears (`p7_int8_model.py:67-77`), so its 1.62x has no model-level meaning.
+- **Concurrent uncommitted v3 (important):** `p7_int8_gemv_v3_20261208_161430.json` (script modified in the working tree, not in `c158feb`, the manifest, or the provenance) uses `block_n=16`, adds `o_proj 1024×1024`, and repeats 3×. Median speedups: lm_head 1.73x, gate_up **0.90x** (range 0.89–1.23), down 1.04x, qkv **1.02x** (range 0.70–1.03), `o_proj` **0.60x** (0.51–0.75), gate_below_threshold 0.67x. This contradicts the v2 gate_up 1.61x/gate 1.62x and shows that the v2 1.04–1.63x range is not a stable operator characterization; `o_proj` (1024×1024, ≥500k, so quantized in the model) is slower in v3. Do not publish the v2 range as the E4 operator result until v2/v3 are reconciled and the chosen run is committed.
+
+**Conv geometry correction** (`E30...md:20`)
+
+- The corrected doc now labels the `C=6144/D=512` case as a **synthetic width probe**, not the 1.3B checkpoint. The 1.3B config is `hidden_size=2048`, `num_heads=4`, `head_dim=256` → q/k/v each 1024 rows, so the q/k/v width is `C=3072/D=256`. **But** the 1.3B config has `use_short_conv=false`, and the adapter supplies a T8 synthetic identity conv (`gdn1300m_adapter.py:17,216-218,320-325`); it has no trained short conv to fuse. The `C=3072` case is the real GDN-340M/Kestrel conv width; the 1.3B only shares the q/k/v width. E30 line 20 should add the `use_short_conv=false` caveat. The 2.91x exactness at C=3072 remains operator-level only (no checkpoint instantiated).
+
+**Cross-model paired** (from the n=6 artifacts)
+
+- 340M: per-seed ratios `1.0055, 1.1100, 0.9855, 1.0924, 1.1269, 1.1685`; geomean **1.0795**, bootstrap [1.0276, 1.1299]; one regression (0.9855). Doc [1.028,1.130] matches.
+- Kestrel: `1.0718, 1.1056, 0.9338, 1.0583, 1.0318, 1.0386`; geomean **1.0385**, bootstrap [0.9900, 1.0771]; one regression (0.9338). Doc [0.990,1.077] matches; CI includes 1.0, so "not significant" is correct.
+- The doc's `two_pass`/`fused` columns (30.27/26.86; 28.17/26.81) are median-of-medians; dividing them gives 1.127/1.051, not the paired geomean. Label the columns or add the paired ratio to avoid a reader recomputing a different speedup.
+
+**Stop** (`PHASE_II_PLAN.md:76`)
+
+- Exact text: "If quality cannot be maintained (NLL floor gate, logit drift >1e-3, or greedy mismatch), abort Direction C."
+- `logit_drift_gate_1e-3=false`; E30 §2.3/§3, `EXPERIMENT_LOG.md` E30, and `FINAL_STATUS.md` all say STOPPED and forbid model-level/quality-preserving claims. The NLL (+0.00068, CI including 0) is disclosed as supporting evidence only. This is the correct, conservative governance outcome.
+
+## 3. Residual conditions (do not require re-running the stop evidence)
+
+1. **`block_n`/v3**: the uncommitted v3 already uses `block_n=16` (matching `Int8Linear`) and adds `o_proj`, but it is not committed, manifested, or reflected in the doc/log. Commit it and update the table, or label v2 as the `block_n=8` characterization. The v3 medians (`o_proj` 0.60x, `gate_up` 0.90x, `qkv` 1.02x) mean the v2 "1.04–1.63x on E4 shapes" cannot stand as a general operator-level claim; narrow it to "lm_head/down are wins; qkv/gate_up/o_proj are neutral-to-slower in this run".
+2. **Paired-stat archive**: add a small `p7`/`p6` analysis artifact or script that records the six per-seed ratios, the geomean, the bootstrap method/seed, and the CI for both checkpoints. The doc's numbers are reproducible, but `p6_cross_session.py:93-98` still implements the old ratio-of-medians.
+3. **Invalid artifact status**: add `status: invalid/superseded` (or an explicit invalid list) for `p7_int8_graph_20261208_152829.json`, `_152921.json`, `p7_int8_nll64_20261208_153031.json`, and `p7_int8_gemv_20261208_152535.json` in `e30_run_manifest.json`; the doc marks them, the manifest does not.
+4. **Drift provenance**: in E30 §2.2, state that 0.005562 is the prefill-output drift with only the `lm_head` quantized and cite the v1 full-model first decode 0.0057/0.0065 as the second, independent failure. The stop conclusion is unaffected.
+5. **E4 regression**: add a hash of `triadic_gdn_decode.py` and, if the port is retained, a same-seed pre/post comparison; the current 1-seed/4-token artifact and `gate_supported` n=1 bootstrap are not sufficient for a code-change sign-off. The D=256 bridge path is now removed with `p6_cross_model.py`; record that the port has no D=256 validation.
+6. **Code hygiene**: if the INT8 kernel/wrapper remain in the tree, add the `K` equality assert, the `bias is None` guard, `q`/`s` buffers, and the `tests/test_int8_gemv.py` edge cases. If Direction C is archived, mark the code "stopped/not for production" so its latent OOB/bias issues are not reused.
+7. **Docstring/schema**: `p7_int8_gemv.py:3-4` still says `mlp_down 1024x5632` and `gate 160x1024`; the v2 JSON says `"schema": "p7_int8_gemv_v1"`. Correct both; they are low-risk but contradict the corrected shapes.
+8. **Tokenizer provenance**: record the tokenizer SHA in the NLL artifact/provenance. `checkpoints/tokenizer` is the plausible E4 Llama-2 tokenizer (32k, `LlamaTokenizer`), and the v2 result is a paired A/B on the same tokens, so the delta is robust; the absolute NLL depends on the tokenizer choice.
+
+## 4. Final statement
+
+**Direction C governance: PASS.** The pre-registered logit-drift stop condition at `PHASE_II_PLAN.md:76` is triggered, and the corrected evidence doc, experiment log, and status file all record the direction as STOPPED with model-level and quality-preserving claims forbidden. The corrected 1024-token NLL is a valid supporting measurement (+0.00068 nats, CI [−0.00293, +0.00420]) but does not override the drift gate. The corrected GEMV shapes and cross-model paired numbers are numerically correct, but the GEMV speedups are not stable across the committed v2 and the uncommitted `block_n=16` v3 (v3: `o_proj` 0.60x, `gate_up` 0.90x); the graph wording is correctly down-scoped to "not implemented".
+
+**Corrected E30 evidence package: CONDITIONAL.** The three original HIGH findings are resolved in form: the NLL alignment is correct, the GEMV shapes are E4-correct, and the broken `p6_cross_model.py` path is removed with an honest "not implemented" statement. The GEMV **speedup range** is now HIGH-risk because the uncommitted v3 `block_n=16` run contradicts v2 (`o_proj` 0.60x, `gate_up` 0.90x); the stop decision is unaffected. The remaining items are traceability/disclosure and the v2/v3 GEMV reconciliation (the v3 run exists but is uncommitted). Until §3.1–§3.3 are closed, a reader using only the manifest can still pick an invalid graph/NLL artifact, and the GEMV numbers are unstable across v2/v3 (v2 gate 1.62x is a baseline outlier; v3 `o_proj` 0.60x, `gate_up` 0.90x). With those disclosures, the package is acceptable as an exploratory, stopped-direction record and must not support any paper-level INT8 or cross-model graph claim.
+
+*Final CA verdict appended; no source or artifact was modified.*

@@ -499,8 +499,8 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 - Graph capture on the adapter path was NOT implemented: the immediate error is an unpinned CPU-to-CUDA token tensor (fixable with a static buffer); state rebinding would additionally need an arena port. Do not call it infeasible.
 
 **Direction C (INT8 weight-only)**
-- Kernel microbench (E4 shapes): lm_head 1.63x, mlp_gate_up 1.61x, gate 1.62x, mlp_down 1.06x, qkv 1.04x; output rel-L2 0.8-0.9%; top-1 preserved.
-- Corrected quality check (1024 tokens, E4 Llama-2 tokenizer, correct alignment): BF16 NLL 7.3375 vs INT8 7.3382; delta +0.00068 nats, paired CI [-0.00293, +0.00420]; quality margin PASS.
+- Kernel microbench (E4 shapes, 3 reps, model block_n=16): lm_head 1.73x [1.70,1.82] is the only stable sizable gain; gate_up 0.90x, down 1.04x, qkv 1.02x, o_proj 0.60x, gate 0.67x. Output rel-L2 0.8-0.9%; top-1 preserved.
+- Corrected quality check (1024 tokens, E4 Llama-2 tokenizer SHA 8eea70c4..., correct alignment, per-token deltas): BF16 NLL 7.3375 vs INT8 7.3382; delta +0.00068 nats, paired CI [-0.00293, +0.00420]; quality margin PASS.
 - First-call logit drift 0.00556 > 1e-3 -> **STOP CONDITION TRIGGERED**; Direction C aborted as a pre-registered honest negative.
 - Exploratory timing: eager 0.91-0.98x (launch-bound); graph replay 6.343 -> 4.375 ms = 1.45x, but the drift gate still fails; only one of three graph JSONs is valid.
 

@@ -400,4 +400,49 @@ All 11 E30 JSON SHA256 values match `e30_run_manifest.json` (verified with `enco
 
 ---
 
-*End of report. EA verdict: CONDITIONAL SIGN, subject to §5 conditions. No source, data, or other report was modified; only this file was written.*
+*End of original report (pre-correction snapshot, `f031504`).* 
+
+---
+
+## 6. FINAL EA VERDICT (post-`c158feb`, 2026-12-08)
+
+**FINAL EA VERDICT: CONDITIONAL PASS — EA SIGN for the corrected E30 exploratory record.**
+
+This section supersedes §0 for the post-`c158feb` state. Sections 0–5 remain the audit trail of the pre-correction package. I read the corrected evidence (`submission/artifacts/E30_DIRECTION_C_EVIDENCE.md`), the new artifacts (`p7_int8_nll_v2_20261208_160009.json`, `p7_int8_gemv_v2_20261208_160217.json`, `e30_provenance.json`), the new/updated scripts (`p7_int8_nll.py`, `p7_int8_gemv.py`), and the updated `FINAL_STATUS.md` / `EXPERIMENT_LOG.md`. No GPU run; no files modified except this append.
+
+### 6.1 What is now closed
+
+| Original finding | Correction | EA check |
+|---|---|---|
+| NLL invalid: wrong tokenizer, off-by-one, 63 vs 64 | `p7_int8_nll.py` uses `checkpoints/tokenizer` (E4 Llama-2), scores target[0] from prefill, feeds target[i] and scores target[i+1], 1024 targets, per-token deltas, 10k percentile bootstrap, +0.05-nat margin | **CLOSED (protocol).** Code path and artifact agree: 1024 scored, mean +0.0006756, CI [-0.0029278,+0.0042025], margin PASS, first-call drift 0.005562. The NLL is a valid paired check on one contiguous WikiText-2 chunk; it is supporting evidence, not a quality-preserving claim. |
+| Stop condition ignored | E30 §2.3, `FINAL_STATUS:70`, `EXPERIMENT_LOG:494-505` record Direction C STOPPED at the 1e-3 gate | **CLOSED.** First-call drift 0.00556 > 1e-3; the NLL margin PASS does not overturn; the stop is the binding verdict. |
+| Invalid graph runs cited | E30 §2.4 cites only `_152953`; `_152921` / `_152829` marked invalid in the doc and log | **CLOSED in the narrative.** The manifest still lists them without status flags (see §6.2). |
+| "Graph infeasible" over-diagnosis | E30 §1.3 says "not implemented"; unpinned token-tensor H2D copy; state rebind would need an arena | **CLOSED.** Matches `gdn340m_adapter.py:772` and the p7/E4 arena path. |
+| Conv 1.3B mislabel | E30 §1.1 and the log say 1.3B C=3072; C=6144 is synthetic | **CLOSED.** Checkpoint header confirms q/k/v `[1024,2048]`, `head_dim=256`. |
+| Cross-model unpaired | E30 §1.2 reports paired n=6 geomeans 1.079 [1.028,1.130], 1.039 [0.990,1.077]; Kestrel not significant; 1/6 regressions each | **CLOSED in the doc.** I reproduced both CIs with a 10,000-resample percentile bootstrap over the six per-seed ratios (seed 20261208). |
+| GEMV shapes wrong | v2 uses `mlp_down` 1024×2816 and `gate` 168×1024; the checkpoint header confirms both | **CLOSED for those two shapes.** The table is still not the model's full quantized set (see §6.2). |
+
+### 6.2 Remaining required disclosures
+
+These are non-blocking for the stop-condition verdict (which is correct and final) but blocking for any paper use.
+
+1. **GEMV table is incomplete.** The model quantizes 97 linears = 4 per layer (`qkv`, `o_proj`, `gate_up`, `down`) + `lm_head`; `o_proj` 1024×1024 is missing from the v2 table, while the 168×1024 `gate` (172,032 < 500k) is included but **not quantized in the model**. The table covers 5 of the model's 6 GEMV shape families. Add `o_proj` and label `gate` as microbench-only, or state the 5/6 coverage explicitly.
+2. **GEMV speedups are single-run and unstable.** The INT8 times are stable across v1/v2, but the BF16 cuBLAS baseline changed by −29% (qkv 0.0809→0.0573 ms) and +38% (gate_up 0.0799→0.1106 ms) for the **same shapes**, moving qkv from 1.46x to 1.04x and gate_up from 1.16x to 1.61x. The v2 1.04–1.63x is not a stable estimate. Repeat the process (≥3 runs, median/CI) or report the v1/v2 spread explicitly.
+3. **`block_n` mismatch.** `p7_int8_gemv.py:62` still calls `int8_gemv(x,q,s)` with default `block_n=8`; `p7_int8_model.py:62` uses `block_n=16`. The microbench does not benchmark the deployed configuration. Run `block_n=16` or report both.
+4. **NLL artifact is not self-describing.** The JSON has the mean, CI, margin, drift, and token count, but not the tokenizer path/hash, text source, bootstrap method/seed, or per-token deltas. E30 line 96 says "the corrected NLL artifact includes tokenizer choice... per-token-delta CI"; the artifact includes the CI summary, not the tokenizer choice or per-token deltas (the **script** does). Add `tokenizer_path`/`tokenizer_sha`, `text_source`, `bootstrap_seed`/`method`, and a per-token delta hash/array, or correct the sentence.
+5. **NLL CI is token-level on one chunk.** The 1024 tokens are one contiguous WikiText-2 segment; the bootstrap resamples tokens, not documents, so the effective n is smaller and the nominal CI is optimistic. State "token-level bootstrap on one contiguous chunk"; cluster by document or add a document-level check. The +0.05-nat margin PASS is robust in magnitude (mean +0.0007 vs +0.05), but the CI should not be read as a document-level 95% CI.
+6. **+0.05-nat margin provenance.** The script docstring says "pre-registered here before the run"; no independent dated/hashed protocol predates the run (the script and artifact were added together in `c158feb`). Label it "prospectively specified in the corrected NLL protocol" unless a dated freeze exists. The stop condition, not the margin, is the binding verdict.
+7. **Cross-model stats lack a committed analysis artifact.** The E30 doc's 1.079 [1.028,1.130] / 1.039 [0.990,1.077] are reproducible by a percentile bootstrap over the six per-seed ratios, but no script, seed, or JSON records the method. The raw `p6x_session_*.json` still carries `median_ms_geomean_proxy` (an upper median) and the old `speedup_fused_over_two_pass`; do not use those fields. Add a small `p6x_paired_stats.json` or a stats script; keep n=6 preliminary and Kestrel non-significant. The two_pass/fused columns in E30 §1.2 are upper medians, not means; label them or replace them with the paired per-seed table. Also disclose the session regime: FP32 weights and the stepwise FP32 prefill fallback (SMEM), fixed mode order, 12 tokens/seed.
+8. **Graph constant-token caveat.** The valid `_152953` run feeds the **same** final prompt token for five warmups and the capture. The 5.9% is a constant-token repeat drift, not an autoregressive decode. E30 §2.4 says "after multi-step state"; add "same token repeated" and keep the exploratory label.
+9. **Manifest status flags.** `e30_run_manifest.json` still includes `_152829` and `_152921` with no `status: invalid/superseded`; add status flags or exclude them. The doc/log marking is correct, but a reader can still cite the manifest entries.
+10. **Metadata remains partial.** `e30_provenance.json` now records git/ckpt/GPU/torch/triton/script hashes (verified), but the individual artifacts still lack `exit_code` and per-artifact run metadata. This is acceptable for an explicitly exploratory record; it is not acceptable for a paper table. The v2 GEMV artifact still declares `schema: p7_int8_gemv_v1`, and `p7_int8_gemv.py`'s docstring still lists the old 5632/160 shapes; update both to the corrected 2816/168 set.
+
+### 6.3 Exact permitted final claim (copy-ready)
+
+> "Direction C was stopped at its pre-registered logit-drift gate: the first-call logit rel-L2 is 0.00556 (>1e-3), even though the corrected 1024-token teacher-forced NLL delta is +0.00068 nats (token-level paired bootstrap 95% CI [−0.00293,+0.00420], inside the +0.05-nat supporting margin). The NLL is supporting evidence on one contiguous WikiText-2 chunk, not a quality-preserving claim. The INT8 GEMV operator microbench covers five E4 shapes at 1.04–1.63x (single-run; `o_proj` not included; the 168-wide gate is microbench-only); eager model-level is 0.91–0.98x; graph replay is 1.45x (three timing runs; one valid correctness run) but exploratory and not quality-preserving. Cross-model session decode (FP32, stepwise prefill, n=6, 12 tokens/seed) is 1.079x [1.028,1.130] (GDN-340M) and 1.039x [0.990,1.077] (Kestrel, not significant), preliminary; graph capture on the adapter path is not implemented. The conv kernel is exact at the tested widths; C=6144 is synthetic; the 1.3B conv width is C=3072."
+
+### 6.4 EA sign-off
+
+**CONDITIONAL PASS / EA SIGN.** The substantive Direction C findings are closed: the NLL is valid as a paired 1024-token check on one contiguous chunk, the stop condition is honored, the invalid graph runs are quarantined in the narrative, the conv label is corrected, and the cross-model paired statistics are reproducible. The remaining items are GEMV-table completeness/stability and artifact self-description; they do not change the stop-condition verdict but must be fixed before any paper use. The CA residual conditions 3 (`o_proj`/`block_n`), 4 (constant-token/replay control), 6 (kernel tests/exit codes), 7 (session regime disclosure), and 8 (metadata/status) remain for CA sign-off; this EA verdict does not substitute for them.
+
+*End of final EA verdict. No source, data, or other report was modified; only this append was made.*
