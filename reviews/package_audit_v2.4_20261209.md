@@ -47,7 +47,7 @@
 | Kestrel manifest v1 | 21/21 canonical hashes; 1 quarantine; 1 superseded | PASS |
 | Checkpoint SHA GDN-340M | `57845CDE...F65E41551` matches protocol/E32 | PASS |
 | Checkpoint SHA Kestrel | `9A4EF958...28C65F52` matches protocol/E34 | PASS |
-| E35 five-role signs | CA/EA/DA/RM/NP reports present | PASS |
+| E35 five-role signs | CA/EA/DA/RM/NP reports present; signs at `25a0752`/`65d5d64` (pre-v2.4 formatting) | PASS |
 | WP5 v6 / WP7 signs | all five reports present | PASS |
 | Supplementary protocol | `submission/supplementary/phase_iii_protocol.pdf` 2 pages | PASS |
 
@@ -69,7 +69,7 @@ submission/README.md
 
 - Placeholder URL removed; artifact availability statement is internal to the package.
 - `paper/main.tex` and `submission/paper/main.tex` are byte-identical.
-- Git tree clean at audit; tags `v2.0`, `v2.1`, `v2.2`, `v2.3` exist; v2.4 tag pending this audit.
+- Git tree clean at audit; tags `v2.0`, `v2.1`, `v2.2`, `v2.3` exist; v2.4 tag pending five-role package sign.
 
 ## 6. Remaining user-side actions (not repository defects)
 

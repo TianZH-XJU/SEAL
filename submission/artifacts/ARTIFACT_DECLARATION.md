@@ -1,7 +1,8 @@
 ﻿# Artifact Declaration — Submission Candidate
 
-**Version**: v1.9 (2026-12-08)  
-**Commit**: `ccbac4e`  
+**Version**: v2.4 (2026-12-09)  
+**Commit**: `9609af5`  
+**Package PDF**: 7 pages, 173,502 B, SHA256 `6BEB560D...`; supplementary 2 pages, 83,329 B, SHA256 `4CD90815...`  
 **License**: Research-use only; no redistribution of model weights  
 **Artifact availability**: artifact documentation is included in the submission package; no external URL is required for review.
 

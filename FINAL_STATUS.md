@@ -1,6 +1,6 @@
 ﻿# ACL Submission Package — Final Status Report
 
-> **Phase III branch update (2026-12-09)**: GDN-340M v6 real-checkpoint runtime is five-role SIGN at **2.621x decode TPOT [2.594, 2.650]** (median 2.605x), full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`; manifest v4 29/29 + 16 quarantine. **The paper draft now includes Phase III** (abstract, T9 transfer bullet, conclusion/limitations) under red-line amendment E35; E35 is five-role SIGN (CA/EA/DA/RM/NP); the Phase III claim is active. PDF: 7 pages, 173,502 B, SHA256 `6BEB560D...` (ACL 2027 review mode, line numbers, Limitations; supplementary 2 pages). GDN-340M WP6 v2 full matrix (L=128/512/1024, N=16/64/128) is complete (exploratory). Kestrel WP7 WP0–WP5 is a gate candidate at **2.782x [2.748, 2.817]** (median 2.745x), full-state 5/5, five-role SIGN (CA/EA/DA/RM/NP); Kestrel WP6 pending. See `E32_GDN340M_RUNTIME_EVIDENCE.md` and `E34_KESTREL_RUNTIME_EVIDENCE.md`.
+> **Phase III branch update (2026-12-09)**: GDN-340M v6 real-checkpoint runtime is five-role SIGN at **2.621x decode TPOT [2.594, 2.650]** (median 2.605x), full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`; manifest v4 29/29 + 16 quarantine. **The paper draft now includes Phase III** (abstract, T9 transfer bullet, conclusion/limitations) under red-line amendment E35; E35 is five-role SIGN (CA/EA/DA/RM/NP); the Phase III claim is active. PDF: 7 pages, 173,502 B, SHA256 `6BEB560D...` (ACL 2027 review mode, line numbers, Limitations; supplementary 2 pages, 83,329 B, SHA256 `4CD90815...`). GDN-340M WP6 v2 full matrix (L=128/512/1024, N=16/64/128) is complete (exploratory). Kestrel WP7 WP0–WP5 is a gate candidate at **2.782x [2.748, 2.817]** (median 2.745x), full-state 5/5, five-role SIGN (CA/EA/DA/RM/NP); Kestrel WP6 pending. See `E32_GDN340M_RUNTIME_EVIDENCE.md` and `E34_KESTREL_RUNTIME_EVIDENCE.md`.
 
 
 **Date**: 2026-12-08  
@@ -64,7 +64,8 @@ Historical E27 v1/v2 reports remain untouched.
 - [x] P6 five-role sign-off (CA/EA/DA/RM red-line/NP) on the frozen authorization + adjudication (`PHASE_II_P6_AUTHORIZATION.md:102-110`)
 - [x] §5 seed-range erratum: applied and documented in authorization §9 with SHA sidecar (freeze statement and v4 use 20263702-51)
 - [x] Paper: P6 claim activated as `SYSTEM_GATE_SUPPORTED`; T9 section added; claim boundary re-scoped (`main.tex:186`)
-- [x] Final PDF compile + page count + SHA256 (6 pages, 157,088 B, `14552EA4...`)
+- [x] v1.9 submitted PDF compile + page count + SHA256 (6 pages, 157,088 B, `14552EA4...`)
+- [x] v2.4 ACL-review PDF + supplementary (7 pages, 173,502 B, `6BEB560D...`; 2 pages, 83,329 B, `4CD90815...`)
 - [x] Commit + push E28/P6/E30 (artifacts, manifests, audits all tracked)
 
 ## E30 / Direction C (exploratory; five-role SIGN: CA/EA/DA/RM/NP)
