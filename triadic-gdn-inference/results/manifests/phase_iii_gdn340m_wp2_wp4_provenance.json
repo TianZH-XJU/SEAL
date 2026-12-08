@@ -1,0 +1,26 @@
+{
+  "schema": "phase_iii_gdn340m_wp2_wp4_provenance_v1",
+  "generated_utc": "2026-12-08T17:42:19.671674+00:00",
+  "git_head": "cc309e7ee54e0af5fb1f3080b64958b6ac8e7faa",
+  "ckpt": "triadic-gdn-inference/checkpoints/gdn340m/model.safetensors",
+  "ckpt_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_total_mib": 4095,
+  "torch": "2.14.1+cu130",
+  "triton": "3.9.0",
+  "scripts": {
+    "gdn340m_arena.py": "1a4e644a66193f1fbdb860421aadcc7d13aa1fdcdb0ed5a9fd5187ad1b3a565d",
+    "p8_gdn340m_arena_smoke.py": "e36c5005c67627c669f1f4c489538d834dc30da156616b6bf4ed3e7437b37790",
+    "p8_gdn340m_full_state.py": "8d8fd7c433f3cc2d7e9d6330fdc66388179921d6fa6089846def9d09ff8ee43a",
+    "p8_gdn340m_four_arm.py": "58838a90066a6e7f4cc924db4be6c5a696bbd09e3356b637f0c593eac8a90eb5"
+  },
+  "artifacts": {
+    "triadic-gdn-inference/results/phase_iii/gdn340m_arena_smoke_20261209_013617.json": "40369c4719e51203c923a2b7fb1750945d2f74beaf4b6ef71c7c9b3533722689",
+    "triadic-gdn-inference/results/phase_iii/gdn340m_full_state_20261209_013804.json": "fab65af64b165fdb152c77e03c05ba6fab0cd866f0a70305860e6bc056fbb05d",
+    "triadic-gdn-inference/results/phase_iii/gdn340m_pilot_10seed_20261209_014028.json": "2cd33e5621e8403d3714d3fc9ab442fa358263e3235706766b7728a350436516",
+    "triadic-gdn-inference/src/models/gdn340m_arena.py": "1a4e644a66193f1fbdb860421aadcc7d13aa1fdcdb0ed5a9fd5187ad1b3a565d",
+    "triadic-gdn-inference/scripts/p8_gdn340m_arena_smoke.py": "e36c5005c67627c669f1f4c489538d834dc30da156616b6bf4ed3e7437b37790",
+    "triadic-gdn-inference/scripts/p8_gdn340m_full_state.py": "8d8fd7c433f3cc2d7e9d6330fdc66388179921d6fa6089846def9d09ff8ee43a",
+    "triadic-gdn-inference/scripts/p8_gdn340m_four_arm.py": "58838a90066a6e7f4cc924db4be6c5a696bbd09e3356b637f0c593eac8a90eb5"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "phase_iii_gdn340m_wp2_smoke_v1",
+  "run_id": "20261209_013638",
+  "ckpt": "D:\\experiment-tzh\\triadic-gdn-inference\\checkpoints\\gdn340m\\model.safetensors",
+  "ckpt_sha256": "57845cdeb5f344785e170dc0aa41ce81f4e956113bb1ec048eac7c1f65e41551",
+  "prompt_len": 128,
+  "token": 906,
+  "canonical_state_sha256": "9e40d162920b38f15ff64c34ac67821998cc1818c3f515875d2ac493c49403ee",
+  "dict_eager": {
+    "logits_sha256": "a89147f0c779c7ba2d81b42760f9e298cf6564cded880ef62851164ecef74520",
+    "state_sha256": "e6dbb8916ca93971c5709b6dc873a0fa3eab37e78d0a6cf3a48e92062a4e18de"
+  },
+  "arena_eager": {
+    "logits_sha256": "a89147f0c779c7ba2d81b42760f9e298cf6564cded880ef62851164ecef74520",
+    "state_sha256": "e6dbb8916ca93971c5709b6dc873a0fa3eab37e78d0a6cf3a48e92062a4e18de",
+    "logits_cmp_vs_dict": {
+      "rel_l2": 0.0,
+      "max_abs": 0.0,
+      "sha_equal": true,
+      "top1_agree": true
+    },
+    "state_match_vs_dict": true
+  },
+  "graph": {
+    "capture_ok": true,
+    "error": null,
+    "logits_cmp": {
+      "rel_l2": 0.0,
+      "max_abs": 0.0,
+      "sha_equal": true,
+      "top1_agree": true
+    },
+    "state_match": true
+  },
+  "pointer_stable_before": true,
+  "pointer_stable_after": true,
+  "peak_memory_mib": 1681,
+  "elapsed_s": 18.487058877944946,
+  "pass": true,
+  "exit_code": 0
+}

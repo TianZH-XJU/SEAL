@@ -1,0 +1,63 @@
+{
+  "schema": "phase_iii_gdn340m_wp2_wp4_manifest_v1",
+  "created_utc": "2026-12-08T17:42:22.368439+00:00",
+  "n_entries": 8,
+  "entries": [
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_arena_smoke_20261209_013617.json",
+      "sha256": "40369c4719e51203c923a2b7fb1750945d2f74beaf4b6ef71c7c9b3533722689",
+      "bytes": 1359,
+      "status": "current",
+      "kind": "artifact"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_full_state_20261209_013804.json",
+      "sha256": "fab65af64b165fdb152c77e03c05ba6fab0cd866f0a70305860e6bc056fbb05d",
+      "bytes": 262342,
+      "status": "current",
+      "kind": "artifact"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/gdn340m_pilot_10seed_20261209_014028.json",
+      "sha256": "2cd33e5621e8403d3714d3fc9ab442fa358263e3235706766b7728a350436516",
+      "bytes": 130436,
+      "status": "current",
+      "kind": "artifact"
+    },
+    {
+      "path": "triadic-gdn-inference/src/models/gdn340m_arena.py",
+      "sha256": "1a4e644a66193f1fbdb860421aadcc7d13aa1fdcdb0ed5a9fd5187ad1b3a565d",
+      "bytes": 6485,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_arena_smoke.py",
+      "sha256": "e36c5005c67627c669f1f4c489538d834dc30da156616b6bf4ed3e7437b37790",
+      "bytes": 6559,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_full_state.py",
+      "sha256": "8d8fd7c433f3cc2d7e9d6330fdc66388179921d6fa6089846def9d09ff8ee43a",
+      "bytes": 9225,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_four_arm.py",
+      "sha256": "58838a90066a6e7f4cc924db4be6c5a696bbd09e3356b637f0c593eac8a90eb5",
+      "bytes": 8365,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/phase_iii_gdn340m_wp2_wp4_provenance.json",
+      "sha256": "4f34959e04f7a1d2a97614868151073a8cc1df9d6e65108ef357c10cda9d485a",
+      "bytes": 1889,
+      "status": "current",
+      "kind": "provenance"
+    }
+  ]
+}
