@@ -492,7 +492,7 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 ## E33 - Phase III GDN-340M Full-Pipeline Runtime (2026-12-09)
 
-**Status**: WP0-WP5 v6 gate candidate `SYSTEM_GATE_SUPPORTED`; five-role SIGN (CA/EA/DA/RM/NP); WP6 exploratory; v1-v5 artifacts quarantined. Branch `phase-iii-gdn340m`.
+**Status**: WP0-WP5 v6 gate candidate `SYSTEM_GATE_SUPPORTED`; five-role SIGN (CA/EA/DA/RM/NP); WP6 v2 exploratory complete; Kestrel WP7 WP0–WP5 gate candidate, five-role pending; v1-v5 artifacts quarantined.
 
 **Checkpoint**: GDN-340M `57845cde...e41551`, H=4/D=256/E=1/C=3072/24 layers/conv4, real checkpoint.
 
@@ -504,11 +504,11 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 **WP6 exploratory**: v2 full matrix L=128/512/1024 x N=16/64/128, 5 prompts/cell: tokens all match; decode ratio ~2.49-2.66; capture 19-23 ms; stepwise prefill 4.3/16.3/32.6 s dominates warm request (graph saves only 0.2-0.4 s at N=16). The 2.6x is decode-only; request-level gain needs long decode.
 
-**WP7 Kestrel**: checkpoint `9a4ef958...` (tied embeddings); WP0 434/434 + TIED_COPY; WP1 four-arm state SHA equal + oracle 6.26e-7; WP2/WP3 pass; WP5 50 seeds 20266402-51; graph **2.782x [2.748,2.817]**, median 2.745x [2.704,2.806]; fused_conv 1.127x; fused 1.059x; correctness 50/50; full-state 5/5; gate candidate `SYSTEM_GATE_SUPPORTED`; manifest v1 21 entries. Five-role review pending; no paper claim.
+**WP7 Kestrel**: checkpoint `9a4ef958...` (tied embeddings); WP0 434/434 + TIED_COPY; WP1 four-arm state SHA equal + oracle 6.26e-7; WP2/WP3 pass; WP5 50 seeds 20266402-51; graph **2.782x [2.748,2.817]**, median 2.745x [2.704,2.806]; fused_conv 1.127x; fused 1.059x; correctness 50/50; full-state 5/5; gate candidate `SYSTEM_GATE_SUPPORTED`; manifest v1 21 entries (1 quarantined, 1 superseded). Five-role review pending; no paper claim.
 
-**Artifacts**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; `results/manifests/phase_iii_gdn340m_manifest_v4.json` (29 entries, canonical LF; 16 quarantined, 12 superseded); `gdn340m_gate_v6_20261209_031444.json`; full-state v6; confirmatory v6; isolation/stress/amortization.
+**Artifacts**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; `submission/artifacts/E34_KESTREL_RUNTIME_EVIDENCE.md`; `results/manifests/phase_iii_gdn340m_manifest_v4.json` (29 entries; 16 quarantined, 12 superseded); `results/manifests/phase_iii_kestrel_manifest_v1.json` (21 entries; 1 quarantined, 1 superseded); `gdn340m_gate_v6_20261209_031444.json`; `kestrel_gate_20261209_035626.json`; full-state v6/WP5; confirmatory v6/Kestrel; isolation/stress/amortization.
 
-**Boundary**: GDN-340M only; no Kestrel/cross-model claim; no paper change; no composition with E4 4.774x or Phase I 1.809x. Next: WP6 full L=512/1024 matrix; Kestrel WP7 only after v6 five-role sign + a new Phase III red-line amendment. Direction C STOPPED.
+**Boundary**: Two same-family D=256 checkpoints (GDN-340M, Kestrel); no "all linear-attention models" claim; no paper change; no composition with E4 4.774x, GDN-340M 2.621x, or Phase I 1.809x. Next: Kestrel WP6 (L=128/512/1024) exploratory; Phase III red-line amendment + paper integration only after the Kestrel five-role review. Direction C STOPPED.
 
 ## E31 - P6 v5 Aligned Prompt + Full-State Correctness (2026-12-08)
 
