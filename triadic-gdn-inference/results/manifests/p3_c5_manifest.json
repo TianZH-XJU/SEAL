@@ -1,0 +1,25 @@
+{
+  "schema": "p3_c5_manifest_v1",
+  "created_utc": "2026-12-08T14:55:09.383046+00:00",
+  "n_entries": 3,
+  "entries": [
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p3_isolation/isolation_c5_20261208_225304_seed20264502.json",
+      "sha256": "7fdfff3c61bb952b826cd995f2d330133193fef48908b2e3551841e7a92de6ec",
+      "bytes": 3289,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p3_isolation/isolation_c5_20261208_225331_seed20264503.json",
+      "sha256": "70f47a2035e71f87f1e454c21568bd785d39b39465f9c15f0d2be91085205cbb",
+      "bytes": 3290,
+      "status": "current"
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_ii/p3_isolation/isolation_c5_20261208_225358_seed20264504.json",
+      "sha256": "be86c1e7da8c7549bf1b4b5c6ba7f9845862ce584e51af680f9d361777d63100",
+      "bytes": 3290,
+      "status": "current"
+    }
+  ]
+}

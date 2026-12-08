@@ -1,0 +1,14 @@
+{
+  "schema": "p3_c5_provenance_v1",
+  "seeds": [
+    20264502,
+    20264503,
+    20264504
+  ],
+  "script": "triadic-gdn-inference/scripts/p3_isolation_suite.py",
+  "script_sha256": "36d0faa1e360d6fab3e7ea44641a693e90b680be7f1f7fba75f6d1eefc40ff05",
+  "ckpt": "triadic-gdn-inference/checkpoints/original/model.safetensors",
+  "ckpt_sha256": "295ecd6605855b3bed9a6be6291064003b6a74bf97c8fca1b64bdc1cb9bdf9d5",
+  "git_head": "b3481801df9ce91ffcdbf65d2b13d9d23d868f8d",
+  "generated_utc": "2026-12-08T14:55:10.817968+00:00"
+}
