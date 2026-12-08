@@ -55,7 +55,7 @@
 
 ```
 submission/paper/main.pdf            173,524 B  SHA256 22ACA0E4...
-submission/paper/main.tex            23,074 B
+submission/paper/main.tex            23,100 B
 submission/paper/acl.bib              8,503 B
 submission/paper/acl.sty             11,615 B
 submission/supplementary/phase_iii_protocol.pdf  83,328 B  SHA256 1CF67CD6...

@@ -60,3 +60,19 @@ Reason: `5619e29` changes `submission/paper/main.tex` and `submission/supplement
 Optional LOW: `reviews/package_audit_v2.4_20261209.md:3` retains the original audit scope `bc81b96`; its §8 addendum records the final `5619e29` pin, so this is historical, not a current metadata contradiction.
 
 **Verdict: DOC FIX — no NP SIGN at `5619e29` until the two commit fields are updated.** Technical package, precision fixes, and PDF metadata otherwise PASS.
+
+---
+
+## 6. Re-pin at `0e45f58` — one remaining audit-record value (NP sign withheld)
+
+**Pin**: `0e45f58d289596a9d047e8cbf755b5720667a1a7` (HEAD). The §5 commit fixes are applied: `submission/README.md:4` and `submission/artifacts/ARTIFACT_DECLARATION.md:4` now say `Commit: 5619e29` (PDF build). The package audit’s full hashes now match the PDFs: `22ACA0E4519F01BB78246EECC1FF83C1EF81F1BBD30A1A3B4C626BD9FCA075D5` and `1CF67CD652E105136973A319828F8FF35D81A34E95FD8EF598444CC987BE5A78`.
+
+Re-verified at this pin: main PDF **7 pages / 173,524 B**; supplementary **2 pages / 83,328 B**; README/FINAL/TRACEABILITY/ARTIFACT_DECLARATION all cite those values; no `173,502`, `6BEB560D`, `83,329`, or `4CD90815` in current non-review text (`README.md:128` is the legitimate v2.2 history); no `v2.4` tag exists (latest `v2.3-phase3-final`); the Responsible NLP checklist draft is present (`submission/artifacts/RESPONSIBLE_NLP_CHECKLIST.md`, 4,870 B) and closes with the OpenReview-transfer action.
+
+**Remaining exact fix** — `reviews/package_audit_v2.4_20261209.md:58`:
+
+- Change `submission/paper/main.tex            23,074 B` to `submission/paper/main.tex            23,100 B` (only the size token changes).
+
+Reason: 23,074 B is the `9609af5` source size; the `5619e29` Limitations edit adds 26 bytes, and both `paper/main.tex` and `submission/paper/main.tex` now measure **23,100 B** (SHA256 `03F14110682F3E0F0BA8509601124D46C7C3C179F3B0CBC4A2A6515D5309784F`, byte-identical). CA `:64`, EA `:45`, and DA `:91` already cite 23,100 B; §5’s other inventory rows reproduce.
+
+**Verdict: NP sign withheld on this one doc-only value.** No PDF rebuild, no result/manifest/checkpoint change; CA/EA/DA/RM are signed at `5619e29`. After `23,074` -> `23,100`, NP can append **SIGN** at the doc-stable pin.

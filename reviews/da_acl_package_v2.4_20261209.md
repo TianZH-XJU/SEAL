@@ -94,3 +94,29 @@ Re-verified at this pin:
 - Phase III manifests still verify **29/29** and **21/21** at HEAD; checkpoint SHAs unchanged.
 
 **DA SIGN for the final package at `5619e29`.** The precision fixes introduce no numeric or statistical change; the §6 LOW notes remain non-blocking.
+
+---
+
+## 9. Independent re-derivation — DA final package sign (PDF build `5619e29`, HEAD `0e45f58`)
+
+**Pin**: content/PDF build `5619e29be33ff1bf6e580ba3662a870e75dd3908`; current HEAD `0e45f58d289596a9d047e8cbf755b5720667a1a7` (docs-only metadata sync). `git diff 5619e29..0e45f58` touches only `submission/README.md:4`, `submission/artifacts/ARTIFACT_DECLARATION.md:4`, `reviews/package_audit_v2.4_20261209.md`, and the five role reviews; the two PDFs, both `.tex` sources, and both manifests are byte-identical at the two pins (verified with `git show`). This section re-derives §8 from the raw per-seed rows and the per-length WP6 cells rather than restating aggregate fields.
+
+| Check | Independent recomputation | Paper | Result |
+|---|---|---|---|
+| P6-v5 geometric mean, 50 per-seed TPOT ratios | **4.774115039357119** | 4.774× geomean (`main.tex:185`); 4.77× (`:37`, `:221`) | PASS |
+| P6-v5 conventional median + seeded bootstrap | **4.834215434448113** [**4.678285697554899, 5.0371370271749925**], 10,000 resamples, `random.Random(20261205)`, order stats 250/9750 | 4.834× [4.678, 5.037] (`:185`) | PASS |
+| GDN-340M v6 geomean / median | **2.621092089657426** [2.593836780498980, 2.650437380571993] / **2.604731369769510** [2.564496492275113, 2.641127272463599] | 2.621 [2.594, 2.650]; 2.605 [2.564, 2.641] (`:186`) | PASS |
+| Kestrel geomean / median | **2.781563759265050** [2.748161434265401, 2.817290450139377] / **2.744659975890821** [2.703641439404279, 2.806247909495721] | 2.782 [2.748, 2.817]; 2.745 [2.704, 2.806] (`:186`) | PASS |
+| Gates / correctness | both `SYSTEM_GATE_SUPPORTED`; correctness, full-state, health true; 50/50 and 5/5 each | same (`:186`) | PASS |
+
+Evidence: raw rows `triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v5_20261208_224416.json` (`results[].baseline_two_pass.decode_wall_ms_per_token / graph_fused_conv.decode_wall_ms_per_token`) and `:17951` aggregate; `p6_gate_derivation_v5_20261208_224416.json`; `gdn340m_gate_v6_20261209_031444.json`; `kestrel_gate_20261209_035626.json`.
+
+**Supplement Table 3, all cells (not only L=128).** GDN decode 2.53–2.66 / 2.53–2.61 / 2.49–2.53; Kestrel 2.64–2.71 / 2.57–2.64 / 2.48–2.55; GDN prefill 4.27/16.33/32.63 s, capture 20.1/19.5/23.3 ms, break-even 1.31/1.23/1.52; Kestrel prefill 4.05/16.50/32.66 s, capture 23.8/20.6/23.5 ms, break-even 1.46/1.30/1.55. Source `gdn340m_amortization_v2_20261209_033520.json` and `kestrel_amortization_v2_20261209_043621.json` (`summary.L.by_n`, N=16/64/128). The v2.4 `2.49 -> 2.53` edit is correct: the old L=128 bound was below the true minimum (2.528097). Rows appear at `submission/supplementary/phase_iii_protocol.tex:73-75`.
+
+**Supplement artifact-index hashes** all match the files on disk: manifest v4 `213a75a4...6150`, Kestrel manifest `f8e84af0...ef71`, GDN confirmatory `c8456d75...9ee9`, GDN gate `59309afb...8a53`, Kestrel confirmatory `cec00080...8fa2`, Kestrel gate `c5690a5a...73f8`.
+
+**No pooled/composed number.** `main.tex:186` ("never pooled; no composition with E4 4.774× or Phase I 1.809×"), `:189` ("never composed"), and supplement `phase_iii_protocol.tex:115` state the boundary. Both extracted PDFs were searched for the arithmetic candidates (2.70 checkpoint mean; 7.29/12.51/13.28 products; 2.69/4.84/5.04 near-roundings): zero standalone hits. The `2.71`/`4.83` substrings that do occur are legitimate reported values (WP6 range `2.64-2.71`, median lower bound `2.704`, conventional median `4.834`), not pooled figures.
+
+**LOW (metadata) — CLOSED at `0e45f58`**: at `5619e29`, `submission/README.md:4` and `submission/artifacts/ARTIFACT_DECLARATION.md:4` still pinned `9609af5`, whose PDF blobs are `6BEB560D...`/173,502 B and `4CD90815...`/83,329 B, while both pages cited `22ACA0E4...`/`1CF67CD6...`. `0e45f58` repoints both to `5619e29` (PDF build), so the declared commit now matches the verified blobs. No numeric claim was affected.
+
+**PASS — DA SIGN for v2.4 (PDF build `5619e29`, final docs HEAD `0e45f58`).** Main PDF **7 pages, 173,524 B, SHA256 `22ACA0E4519F01BB78246EECC1FF83C1EF81F1BBD30A1A3B4C626BD9FCA075D5`** (`main.log:983`); supplementary **2 pages, 83,328 B, SHA256 `1CF67CD652E105136973A319828F8FF35D81A34E95FD8EF598444CC987BE5A78`** (`phase_iii_protocol.log:532`); P6 **4.774** geomean / conventional median **4.834 [4.678, 5.037]**; GDN **2.621 [2.594, 2.650]**; Kestrel **2.782 [2.748, 2.817]**; manifests **29/29** and **21/21**; no pooled or composed number.
