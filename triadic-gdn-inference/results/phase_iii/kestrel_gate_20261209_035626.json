@@ -1,0 +1,120 @@
+{
+  "schema": "phase_iii_gdn340m_gate_v6",
+  "protocol": {
+    "path": "PHASE_III_KESTREL_PROTOCOL.md",
+    "sha256": "42ceefc1a8da7748474fadcd02181aa2ee3107ccc7ec1e08475a3b9599d2e31c"
+  },
+  "confirmatory": {
+    "path": "triadic-gdn-inference\\results\\phase_iii\\kestrel_confirmatory_50seed_20261209_034848.json",
+    "sha256": "cec00080de90f1684db40bad3fc71734460e8096df9c89f2962fd64733ac8fa2",
+    "run_id": [
+      20266402,
+      20266403,
+      20266404,
+      20266405,
+      20266406,
+      20266407,
+      20266408,
+      20266409,
+      20266410,
+      20266411,
+      20266412,
+      20266413,
+      20266414,
+      20266415,
+      20266416,
+      20266417,
+      20266418,
+      20266419,
+      20266420,
+      20266421,
+      20266422,
+      20266423,
+      20266424,
+      20266425,
+      20266426,
+      20266427,
+      20266428,
+      20266429,
+      20266430,
+      20266431,
+      20266432,
+      20266433,
+      20266434,
+      20266435,
+      20266436,
+      20266437,
+      20266438,
+      20266439,
+      20266440,
+      20266441,
+      20266442,
+      20266443,
+      20266444,
+      20266445,
+      20266446,
+      20266447,
+      20266448,
+      20266449,
+      20266450,
+      20266451
+    ]
+  },
+  "full_state": {
+    "path": "triadic-gdn-inference\\results\\phase_iii\\kestrel_full_state_wp5_20261209_035538.json",
+    "sha256": "1bd93ff72535f2a1a737e2e312e037e9cccb7aa0441faa85858381be52026986",
+    "summary": {
+      "n_seeds": 5,
+      "n_pass": 5,
+      "all_pass": true,
+      "max_logits_rel_l2": 0.0,
+      "max_S_rel_l2": 0.0,
+      "max_C_rel_l2": 0.0
+    },
+    "seeds": [
+      20266502,
+      20266503,
+      20266504,
+      20266505,
+      20266506
+    ]
+  },
+  "primary_arm": "graph_fused_conv",
+  "baseline_arm": "baseline_two_pass",
+  "decode_tpot": {
+    "geometric_mean": 2.7815637592650497,
+    "ci_lower": 2.7481614342654006,
+    "ci_upper": 2.8172904501393767,
+    "n_bootstrap": 10000,
+    "n_samples": 50
+  },
+  "median_sensitivity": {
+    "median": 2.7446599758908206,
+    "ci_lower": 2.7036414394042794,
+    "ci_upper": 2.806247909495721,
+    "n_bootstrap": 10000,
+    "n_samples": 50
+  },
+  "correctness_gate": true,
+  "full_state_gate": true,
+  "health_gate": true,
+  "protocol_fields": {
+    "n_tokens": 16,
+    "warmup_steps_per_arm": 6,
+    "aligned": true,
+    "capture_steps": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "static_input": true,
+    "confirmatory_exit_code": 0,
+    "full_state_exit_code": 0,
+    "n_seeds": 50,
+    "ckpt_sha_match": true
+  },
+  "rule": "CI lower > 1.2 AND graph-vs-fused_conv correctness AND full-state 5/5 AND health/pointer/finite",
+  "verdict": "SYSTEM_GATE_SUPPORTED"
+}

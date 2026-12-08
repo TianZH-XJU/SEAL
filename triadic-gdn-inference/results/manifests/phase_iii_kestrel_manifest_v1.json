@@ -1,0 +1,201 @@
+{
+  "schema": "phase_iii_kestrel_manifest_v1",
+  "hash_mode": "text files decoded as UTF-8/UTF-16LE (BOM-aware), newlines normalized to LF, re-encoded UTF-8; binary raw; worktree_sha256 records raw bytes where different",
+  "created_utc": "2026-12-08T19:57:01.583323+00:00",
+  "n_entries": 21,
+  "entries": [
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_wp0_geometry_v2_20261209_034427.json",
+      "sha256": "4f67be0cb73fe39c996157cf9b058dca202065462fe880098a2248fa5bc556fe",
+      "bytes": 210778,
+      "status": "current",
+      "kind": "wp0_geometry",
+      "worktree_sha256": "7481055843babde0152994af415ec29ce636fe2670a12855f87f91d9bf0cf190",
+      "worktree_bytes": 218850
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_canonical_prefill_v2_20261209_034535.json",
+      "sha256": "23cbbc9a644a1cc3a1cc64a710ea650ce737ee0b63e15e7778109e85b7f19d70",
+      "bytes": 61630,
+      "status": "current",
+      "kind": "wp1_canonical_prefill",
+      "worktree_sha256": "375dce9e135f3d721a17c7052e30b5bb90eaf9416b585e5d2992f44043222cb5",
+      "worktree_bytes": 64135
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_oracle_parity_20261209_034455.json",
+      "sha256": "a4b79b38b09c0d95307b00d631ab2f9e2c149fb19166cc01e36714b1f0216937",
+      "bytes": 14739,
+      "status": "current",
+      "kind": "wp1_oracle_parity",
+      "worktree_sha256": "6f0a0669b384c0787989e95ffdbb850689a37c1198fa50ca4db6ce2b661fe89e",
+      "worktree_bytes": 15541
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_arena_smoke_20261209_034611.json",
+      "sha256": "ed0ea8336682cdf763614aa35ed482f57c33a932b8dba4cd2f740c08e68fcd19",
+      "bytes": 1309,
+      "status": "current",
+      "kind": "wp2_smoke",
+      "worktree_sha256": "a7164f3d988bfd49addb398eba593973a722c93fd27a7d3122c8afb09e6b8060",
+      "worktree_bytes": 1349
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_graph_stress_20261209_034611.json",
+      "sha256": "215298efb6095f4d051bdf08dffdb7d27b358dcb05d578169a3fa658e774175c",
+      "bytes": 4804,
+      "status": "current",
+      "kind": "wp3_stress",
+      "worktree_sha256": "fd5b1eb5d61c5de008e10c0998cfd81817d1a712145a429f993fd1c325cd535a",
+      "worktree_bytes": 5116
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_isolation_20261209_034611.json",
+      "sha256": "67ae2d9ee39760957661405ff29b81880c7891ebebf6dbc1247c5c992e7985f2",
+      "bytes": 9211,
+      "status": "current",
+      "kind": "wp3_isolation",
+      "worktree_sha256": "9c2f494847d74466ec23c7d56bc2c75919cb9ee87dbe8bb2c34a7fd22b36f68b",
+      "worktree_bytes": 9620
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_full_state_wp3_20261209_034726.json",
+      "sha256": "4275593c1129a138aae2f4b1d0f91b1fa59bd8fd911b1b9de09d3800643af604",
+      "bytes": 252609,
+      "status": "current",
+      "kind": "wp3_full_state",
+      "worktree_sha256": "72772d6c2339857ac1f6ce453e49ffd31c790dae868bf5012aed9fd427e1831a",
+      "worktree_bytes": 262210
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_confirmatory_50seed_20261209_034848.json",
+      "sha256": "bb5bd95caf7232bb0924bdf9300e213a43b67fe00512fd466c23018282e5a496",
+      "bytes": 642601,
+      "status": "current",
+      "kind": "wp5_confirmatory",
+      "worktree_sha256": "cec00080de90f1684db40bad3fc71734460e8096df9c89f2962fd64733ac8fa2",
+      "worktree_bytes": 660385
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_confirmatory_50seed_20261209_034848.log",
+      "sha256": "ccbe715cc2adbfbc7a0ca7c35c97bea4ad889d25909d39d387c8237b3d8865e2",
+      "bytes": 11231,
+      "status": "current",
+      "kind": "wp5_confirmatory_log",
+      "worktree_sha256": "973982dd3f0cef4dac10ab8cbb9336d65a5c15b41328721c5a9adfd70957431c",
+      "worktree_bytes": 22936
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_full_state_wp5_20261209_035538.json",
+      "sha256": "d08634e47a592204975ac2070835b3f3c94fd590045ecfb1761a6c3de3df307a",
+      "bytes": 252654,
+      "status": "current",
+      "kind": "wp5_full_state",
+      "worktree_sha256": "1bd93ff72535f2a1a737e2e312e037e9cccb7aa0441faa85858381be52026986",
+      "worktree_bytes": 262255
+    },
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_gate_20261209_035626.json",
+      "sha256": "7bcad7c06d95f1c88e5da9c864b8bbf79bb97c714680d2ee8575d18c38564571",
+      "bytes": 2682,
+      "status": "current",
+      "kind": "wp5_gate",
+      "worktree_sha256": "c5690a5ae45ee58ba73836d0862e8126bc4e04677f92603197707c78574b73f8",
+      "worktree_bytes": 2801
+    },
+    {
+      "path": "PHASE_III_KESTREL_PROTOCOL.md",
+      "sha256": "42ceefc1a8da7748474fadcd02181aa2ee3107ccc7ec1e08475a3b9599d2e31c",
+      "bytes": 3319,
+      "status": "current",
+      "kind": "protocol_wp7"
+    },
+    {
+      "path": "PHASE_III_KESTREL_PROTOCOL.md.sha256",
+      "sha256": "af524503499e0b05b3cc4835640058bce6c44e25d16d04b99dcab3ebb3c9bfbf",
+      "bytes": 955,
+      "status": "current",
+      "kind": "protocol_wp7_freeze",
+      "worktree_sha256": "be266d8959c4245c1a74a9ba4249889d647d0ef3d7df54adf137568b32051f1b",
+      "worktree_bytes": 956
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_kestrel_wp0_geometry.py",
+      "sha256": "69246445afb1c5035292320088bfca7609fdf329a4d2302f1601132d5195030b",
+      "bytes": 4753,
+      "status": "current",
+      "kind": "script",
+      "worktree_sha256": "7b5da27c914c9020d31a3e1159dfe521703bda0bfa27241b4c985f3badb36e2e",
+      "worktree_bytes": 4863
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_kestrel_canonical_prefill.py",
+      "sha256": "96c22f13b92b2f5cd8a3fa511eff7905b08e1baf2c61f8d8974f45c0ed6ed1f7",
+      "bytes": 9515,
+      "status": "current",
+      "kind": "script",
+      "worktree_sha256": "ebf95840c33370f06c8f741252072a0867f1672540d3ca11c71e76e0e8b767f1",
+      "worktree_bytes": 9751
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_four_arm.py",
+      "sha256": "262f6c5fe4f0c8da18b8c327705d7c47587288a261b67d0e6338a5f9d13860ee",
+      "bytes": 10261,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_full_state.py",
+      "sha256": "0df1b34917a47e9316a89ab821c67b3655e8998e3b590a1aa6cfff3f97eaad85",
+      "bytes": 8997,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_gate.py",
+      "sha256": "4a84ecf24830d739643bcdd2cc817e892278ab7084057e32bcc96e00f3755651",
+      "bytes": 5489,
+      "status": "current",
+      "kind": "script",
+      "worktree_sha256": "d465a80111e934dd3a94fd668f100250326c3cff7e791bdb8e57a6a8146606f2",
+      "worktree_bytes": 5492
+    },
+    {
+      "path": "triadic-gdn-inference/scripts/p8_gdn340m_amortization_v2.py",
+      "sha256": "0677253301188476507deba84d34e9d2c19438b0b0680076aab1330e90b57f76",
+      "bytes": 8380,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/src/models/gdn340m_arena.py",
+      "sha256": "fc488a96e9d45938795749846f9b4bb642cae45adde3489cf803a689752dbb1d",
+      "bytes": 6340,
+      "status": "current",
+      "kind": "script"
+    },
+    {
+      "path": "triadic-gdn-inference/results/manifests/phase_iii_kestrel_manifest_v1_provenance.json",
+      "sha256": "82b5999532ab64364b46c691392a6b61f3ee9c0ce8f7939afb104f0462874e52",
+      "bytes": 4635,
+      "status": "current",
+      "kind": "provenance",
+      "worktree_sha256": "1cde933680985f9fa51f1b4e51fe092dd802373e4b8a6e5e4c5fc171740d1eae",
+      "worktree_bytes": 4679
+    }
+  ],
+  "quarantine": [
+    {
+      "path": "triadic-gdn-inference/results/phase_iii/kestrel_wp0_geometry_20261209_034352.json",
+      "status": "quarantined",
+      "reason": "first WP0 run used the GDN untied pass condition; superseded by v2"
+    }
+  ],
+  "superseded": [
+    {
+      "path": "PHASE_III_KESTREL_PROTOCOL_DRAFT.md",
+      "status": "superseded",
+      "reason": "draft superseded by PHASE_III_KESTREL_PROTOCOL.md"
+    }
+  ]
+}
