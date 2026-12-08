@@ -114,6 +114,12 @@ Audit reports are stored in:
 
 ---
 
+## Phase III Branch (not in paper yet)
+
+Branch `phase-iii-gdn340m` ports the four-arm runtime to a real D=256 GDN-340M checkpoint. WP5 v6 quiet confirmatory: **2.621x decode TPOT [2.594, 2.650]**, median 2.605x [2.564, 2.641], 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`; five-role review in progress. Evidence: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; manifest `phase_iii_gdn340m_manifest_v4.json` (29 current, 16 quarantined, 12 superseded). No Phase III number appears in `main.tex`; Kestrel WP7 waits for the five-role sign and a red-line amendment.
+
+---
+
 ## Version History
 
 - **v1.9** (2026-12-08): P6-v5 protocol-corrected confirmatory (127-token prefill + 128th token first decode; 4.774x [4.603, 4.940], full-state 5/5, five-role SIGN); paper updated from v4 4.838x to v5 4.774x; PDF 6 pages, 157,088 B, SHA 14552EA4...

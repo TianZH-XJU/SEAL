@@ -4,7 +4,7 @@
 **Scope**: v6 protocol freeze, confirmatory/full-state/gate, manifest v4, E32/E33.
 **Read-only**: no source, artifact, manifest, or signed report modified; no GPU run; only this report written.
 
-**Verdict: SIGN (RM).** The v6 gate candidate at `6d40ee3` is pre-registered, frozen before the run, fail-closed, and red-line-clean in its stated scope. This signs the **candidate/measurement only**: CA/EA/DA/NP v6 reviews and a Phase III paper red-line amendment remain pending (E28 currently scopes the paper runtime gate to the E4 383M checkpoint).
+**Verdict: SIGN (RM).** The v6 gate candidate at `6d40ee3` is pre-registered, frozen before the run, fail-closed, and red-line-clean in its stated scope. This signs the **candidate/measurement only**: CA/EA/DA/NP v6 signatures are not in the committed record at this HEAD, and a Phase III paper red-line amendment remains pending (E28 currently scopes the paper runtime gate to the E4 383M checkpoint).
 
 ## Five Checks
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 1 | v6 frozen before run; script hashes match HEAD; no post-freeze edits | **PASS** | Sidecar `frozen_utc=2026-12-08T19:06:45.227Z` (=03:06:45 +08), commit `056b622` at 03:06:45; run id 03:06:55, JSON written 03:12:35 after 335.97 s (start ≈03:06:59). HEAD hashes: protocol `dc2d52ef…`, four_arm `74fb2181…`, full_state `4ca1d792…`, gate `00ded177…`, arena `1a4e644a…` — all match the sidecar. `git log` last touches these scripts at `056b622`; `git diff 056b622..HEAD` is empty for all three. |
 | 2 | Gate v6 is the frozen gate, not post-hoc; full-state count fail-closed; health true | **PASS** | Freeze diff adds `n_seeds==5 && n_pass==5` to the full-state gate and bumps schema to v6 **before** the run. `gdn340m_gate_v6_20261209_031444.json`: schema v6, `full_state.seeds=20266902–06`, summary 5/5, `health_gate=true`, protocol fields 16/6/static/aligned/1,2,4,8,16/50, `ckpt_sha_match=true`, verdict supported. Its confirmatory/full-state SHA fields match the raw files. |
-| 3 | v1–v5 quarantine; v5 contamination disclosed; v6 quiet run | **PASS** | Manifest v4: 29 current / **16 quarantined** / 12 superseded; quarantine includes v5 confirmatory (“v5 concurrent-load contamination”), v5 harness smoke, v4b gate, and v1–v4 artifacts; no v5 gate exists. v5 baseline outliers 52.4/55.0/75.1 ms vs 25–30 ms normal; v5 geo 2.873 [2.736, 3.052] vs v6 2.621 [2.594, 2.650]. Quiet-run evidence: all five role reports were last written by 03:03:33; v6 ran 03:06:55–03:12:35; only v6 outputs were written in that window; graph 9.89–9.97 ms and baseline 24.48–28.44 ms show no v5-style inflation. E32 was written at 03:16:08, after the run. |
+| 3 | v1–v5 quarantine; v5 contamination disclosed; v6 quiet run | **PASS** | Manifest v4: 29 current / **16 quarantined** / 12 superseded; quarantine includes v5 confirmatory (“v5 concurrent-load contamination”), v5 harness smoke, v4b gate, and v1–v4 artifacts; no v5 gate exists. v5 baseline outliers 52.4/55.0/75.1 ms vs 25–30 ms normal; v5 geo 2.873 [2.736, 3.052] vs v6 2.621 [2.594, 2.650]. Quiet-run evidence: the five v4/v5 role reports were last written by 03:03:33; v6 ran 03:06:55–03:12:35; only v6 outputs were written in that window; graph 9.89–9.97 ms and baseline 24.48–28.44 ms show no v5-style inflation. The committed E32 was written at 03:16:08, after the run. |
 | 4 | Scope and red lines | **PASS** | GDN-340M H=4/D=256/E=1/C=3072, 24 layers, conv4, batch=1; 16 decode tokens; **2.621x [2.594, 2.650]**, median 2.605x [2.564, 2.641]. No Kestrel/cross-model claim; no composition with E4 4.774x or Phase I 1.809x; `paper/main.tex`, `submission/paper/main.tex`, and `PAPER_DRAFT.md` unchanged since `ccbac4e`; Direction C STOPPED. |
 | 5 | E32/E33 label v6 as gate candidate, not a paper claim | **PASS** | E32 status: “WP5 v6 gate candidate; five-role review pending; v1–v5 quarantined”; E32 §8: “Paper claim requires five-role review and a separate paper integration.” E33 status: “v6 gate candidate `SYSTEM_GATE_SUPPORTED`; … five-role review in progress.” No paper text or paper number was changed. |
 
@@ -29,10 +29,12 @@
 - The gate artifact does not record its own script SHA; the sidecar and manifest v4 do (`00ded177…`). Add it at the next schema change.
 - `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md` is not indexed in `submission/README.md`, `ARTIFACT_DECLARATION.md`, or `TRACEABILITY_REPORT.md`; close before any paper/submission use.
 - E33 line 503 repeats `SYSTEM_GATE_SUPPORTED` without the word “candidate”; the status line 495 and E32 qualify it. Wording only.
-- `capture()` executes one extra decode inside the graph capture before timing (3 base + 3 capture warmups + the captured step); the state is reloaded before the timed loop. This is not counted in `warmup=6`; disclose if the fairness audit asks.
+- The gate reads the precomputed `correctness_gate`/`full_state` summary rather than recomputing per-seed; the raw artifacts were independently recomputed here, so this is a robustness note, not a data defect.
 - Quiet-run evidence is timestamp/timing-based; there is no separate GPU telemetry/monitor artifact.
 - `PHASE_III_KESTREL_PROTOCOL_DRAFT.md:24` still says the gate is “identical to GDN-340M v5”; the current gate is v6. The draft is unfrozen and unrun; update before any Kestrel freeze.
 
 ## Sign-Off
 
-**RM SIGN** for the v6 **gate candidate** at `6d40ee3`. No HIGH/MEDIUM red-line or pre-registration defect. This is not a paper authorization and not a five-role closure: CA/EA/DA/NP v6 signs are still required; any paper integration needs a Phase III red-line amendment because E28 names E4 383M; and the no-composition, no-Kestrel, and Direction-C-stopped boundaries remain in force.
+**RM SIGN** for the v6 **gate candidate** at `6d40ee3`. No HIGH/MEDIUM red-line or pre-registration defect. This is not a paper authorization and not a five-role closure: CA/EA/DA/NP v6 signs are still required; any paper integration needs a Phase III red-line amendment (red lines #1/#8 currently admit only the E28/E29 Phase II numbers, and E28 names E4 383M); and the no-composition, no-Kestrel, and Direction-C-stopped boundaries remain in force.
+
+*Worktree note: concurrent CA/DA/NP v6 reports and an E32 text edit appeared during/after this audit; this sign is pinned to committed HEAD `6d40ee3`, and those concurrent edits are outside this verdict.*
