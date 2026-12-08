@@ -496,7 +496,7 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 **Why v5**: P6 v4 prefilled 128 tokens then re-fed the 128th prompt token as the first decode input. v5 prefills 127 tokens, feeds the 128th prompt token as the first decode input, then runs 16 greedy decode steps.
 
-**Result (50 new seeds 20264302-20264351)**: graph_fused_conv vs baseline **4.774x decode TPOT [4.603, 4.940]**; fused_conv 1.101x [1.084, 1.118]; fused 1.041x [1.025, 1.056]; correctness 50/50 tokens/state/SHA. Cross-arm: graph vs fused_conv 4.336x [4.163, 4.501]; conv layer 1.058x [1.042, 1.075].
+**Result (50 new seeds 20264302-20264351)**: graph_fused_conv vs baseline **4.774x decode TPOT [4.603, 4.940]**; fused_conv 1.101x [1.084, 1.118]; fused 1.041x [1.025, 1.056]; correctness 50/50 tokens/state/SHA; baseline token agreement 49/50 exact (one seed 8/16, min 0.5), first-step top-1 50/50. Cross-arm: graph vs fused_conv 4.336x [4.163, 4.501]; conv layer 1.058x [1.042, 1.075]; total loop 3.824x [3.732, 3.917] descriptive.
 
 **Full-state (5 new seeds 20264402-06)**: steps 1/2/4/8/16, full-vocabulary logits and full 24-layer S/conv_hist; all SHA equal, rel-L2/max-abs 0.0.
 

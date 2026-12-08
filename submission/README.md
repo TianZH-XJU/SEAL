@@ -56,7 +56,7 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 2. **Background and Related Work** ??Efficiency Misnomer, plug-and-play methods, reproducibility
 3. **Protocol Overview** ??Four pre-registered gates (Operator, Stage, Model, System)
 4. **Experimental Setup** ??Hardware (RTX 3050 Ti), software stack, three of four checkpoints
-5. **Results** - Operator speedup (1.809x), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED for kernel-only), same-architecture-family case study (3 of 4 checkpoints, CROSS_MODEL_REPLICATED), CUDA Graph P3 (5.395x local), P4 conv fusion (2.93x kernel), P6-v4 runtime stack (4.838x decode TPOT, SYSTEM_GATE_SUPPORTED)
+5. **Results** - Operator speedup (1.809x), stage attribution (two-level bottleneck), paired statistics (GATE_12X_NOT_SUPPORTED for kernel-only), same-architecture-family case study (3 of 4 checkpoints, CROSS_MODEL_REPLICATED), CUDA Graph P3 (5.395x local), P4 conv fusion (2.93x kernel), P6-v5 runtime stack (4.774x decode TPOT, SYSTEM_GATE_SUPPORTED)
 6. **Discussion** ??What this does not show (same-architecture-family case study), measurement honesty, additional bottlenecks and future directions
 7. **Conclusion** ??Protocol as reusable method for linear-attention efficiency literature
 
@@ -73,7 +73,7 @@ Expected output: `main.pdf` with all sections, tables, and bibliography.
 | Same-architecture-family generalization ��3 of 4 | T7/T7b/T7c, D>1.5, top-2 kernel share >50% | main.tex ��Results |
 | Quality parity (E4) | T8 LAMBADA n=5153, fused vs ref QUALITY_PARITY_WITHIN_CI | main.tex ��Results |
 | CUDA Graph TPOT reduction | P3 n=50, 5.395x geo mean, CI [5.313, 5.482], local only | main.tex Results |
-| Plug-and-play / runtime | T9 P3 NO_EFFECT, P1 GUARDRAIL_FAIL, P2 CAPTURE_FEASIBLE, P3 TPOT_SPEEDUP_LOCAL_ONLY, P4 conv fusion, P6-v4 SYSTEM_GATE_SUPPORTED | main.tex Results |
+| Plug-and-play / runtime | T9 P3 NO_EFFECT, P1 GUARDRAIL_FAIL, P2 CAPTURE_FEASIBLE, P3 TPOT_SPEEDUP_LOCAL_ONLY, P4 conv fusion, P6-v5 SYSTEM_GATE_SUPPORTED | main.tex Results |
 | Same-architecture-family case study | Three of four GDN checkpoints, one GPU class | main.tex ��Discussion |
 
 ---
@@ -109,7 +109,7 @@ Audit reports are stored in:
 1. **Quality non-inferiority unproven**: Cross-mode quality comparison on E4 demonstrates statistical parity, but model sits at floor (LAMBADA 4.5% EM, RULER 0.0% EM); non-inferiority explicitly not claimed
 2. **Single GPU class**: All results on RTX 3050 Ti (4GB); generalization to other hardware unvalidated
 3. **Same-architecture family**: Three of four checkpoints, but all GatedDeltaNet/Triadic GDN; no cross-architecture validation
-4. **CUDA Graph**: P3 local 5.395x single-step; the P6-v4 runtime stack reaches 4.838x end-to-end decode TPOT [4.647, 5.024] and meets the pre-registered 1.2x gate (scoped to E4/RTX 3050 Ti/batch=1; five-role SIGN); P4 conv fusion is 1.07x
+4. **CUDA Graph**: P3 local 5.395x single-step; the P6-v5 runtime stack reaches 4.774x end-to-end decode TPOT [4.603, 4.940] and meets the pre-registered 1.2x gate (scoped to E4/RTX 3050 Ti/batch=1; five-role SIGN); P4 conv fusion is 1.07x
 5. **No kernel-only system speedup claim**: the Phase I fused-kernel path is 1.03x; the P6 graph-runtime stack is a separate Phase II result and is never composed with the 1.809x/1.03x Phase I numbers
 
 ---
