@@ -1,7 +1,7 @@
 ﻿# Traceability Report �?`submission/paper/main.tex` Numeric Claims
 
 **Baseline commit**: `2c1bf77`  
-**Current HEAD**: E35 Phase III + ACL 2027 review formatting (PDF 173,502 B, SHA256 `6BEB560D...`; supplementary 83,329 B, SHA256 `4CD90815...`)  
+**Current HEAD**: E35 Phase III + ACL 2027 review formatting (PDF 173,524 B, SHA256 `22ACA0E4...`; supplementary 83,328 B, SHA256 `1CF67CD6...`)  
 **Audit date**: 2026-12-09
 
 ---
@@ -94,7 +94,7 @@
 | P5 fused vs two_pass | 1.044x, CI [1.034, 1.055] | same - aggregate.fused_vs_two_pass | PASS |
 | P5 fused_conv vs two_pass | 1.115x, CI [1.104, 1.126] | same - aggregate.fused_conv_vs_two_pass | PASS |
 | P5 conv-fusion exactness | rel_l2 = 0, state 0 | same - aggregate.conv_fusion_exact_all / worst_conv_fusion_rel_l2 | PASS |
-| P6-v5 graph decode TPOT | 4.774x, CI [4.603, 4.940] | `triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v5_20261208_224416.json` + `p6_gate_derivation_v5_20261208_224416_pinned.json` | PASS |
+| P6-v5 graph decode TPOT | 4.774x geometric-mean, CI [4.603, 4.940]; conventional median 4.834x [4.678, 5.037] | `triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_full_v5_20261208_224416.json` + `p6_gate_derivation_v5_20261208_224416_pinned.json` | PASS |
 | P6-v5 gate verdict | SYSTEM_GATE_SUPPORTED (CI lower 4.603 > 1.2; graph==eager 50/50; full-state 5/5; five-role SIGN) | `p6_gate_derivation_v5_20261208_224416_pinned.json`; `PHASE_II_P6_V5_PROTOCOL.md` + `.sha256` | PASS |
 | P6-v5 correctness vs baseline | first-step top-1 50/50; 49/50 token-exact, one seed 8/16 (min 0.5), max first-step rel-L2 1.01e-2 | same v5 artifact; pinned gate `baseline_vs_fused_disclosure` | PASS |
 | P6-v5 full-state correctness | 5/5 seeds, steps 1/2/4/8/16, full logits/S/conv_hist rel-L2 0, SHA equal | `p6_full_state_v5_20261208_224939.json` | PASS |

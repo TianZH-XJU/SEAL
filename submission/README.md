@@ -4,7 +4,7 @@
 **Commit**: `9609af5` (pre-tag v2.4)  
 **Status**: E28/E29/P6-v5 complete; E30 exploratory closed after a five-agent group audit (all five remediation rechecks PASS). P3 idle rerun 5.395x CI [5.313, 5.482]. P4 conv 2.93x kernel. P5 v4/v5 1.114x/1.115x. P6-v5 aligned confirmatory (five-role SIGN): **4.774x [4.603, 4.940]**, full-state 5/5, `SYSTEM_GATE_SUPPORTED`; P6-v4 4.838x remains historical for its legacy protocol. E30: cross-model operator/session evidence; INT8 Direction C stopped at the pre-registered logit-drift gate; no paper claim. v1.9 submitted PDF: 6 pages, 157,088 B, SHA256 `14552EA4...`.
 
-**Phase III (E35, five-role SIGN)**: GDN-340M 2.621x [2.594, 2.650] and Kestrel 2.782x [2.748, 2.817] decode TPOT; PDF 7 pages, 173,502 B, SHA256 `6BEB560D...` (ACL 2027 review mode, line numbers, Limitations section; supplementary `phase_iii_protocol.pdf` 2 pages, 83,329 B, SHA256 `4CD90815...`).
+**Phase III (E35, five-role SIGN)**: GDN-340M 2.621x [2.594, 2.650] and Kestrel 2.782x [2.748, 2.817] decode TPOT; PDF 7 pages, 173,524 B, SHA256 `22ACA0E4...` (ACL 2027 review mode, line numbers, Limitations section; supplementary `phase_iii_protocol.pdf` 2 pages, 83,328 B, SHA256 `1CF67CD6...`).
 
 ---
 
@@ -118,13 +118,13 @@ Audit reports are stored in:
 
 ## Phase III (paper, E35 five-role SIGN)
 
-Branch `phase-iii-gdn340m` ports the four-arm runtime to a real D=256 GDN-340M checkpoint. WP5 v6 quiet confirmatory: **2.621x decode TPOT [2.594, 2.650]**, median 2.605x [2.564, 2.641], 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`; five-role SIGN (CA/EA/DA/RM/NP). Evidence: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; manifest `phase_iii_gdn340m_manifest_v4.json` (29 current, 16 quarantined, 12 superseded). Kestrel WP7: **2.782x [2.748, 2.817]**, 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`, five-role SIGN (CA/EA/DA/RM/NP); evidence `E34_KESTREL_RUNTIME_EVIDENCE.md`, manifest `phase_iii_kestrel_manifest_v1.json`. Phase III is now in the paper draft (abstract, T9 transfer bullet, conclusion/limitations) under red-line amendment E35; E35 is five-role SIGN (CA/EA/DA/RM/NP); the Phase III claim is active. PDF: 7 pages, 173,502 B, SHA256 `6BEB560D...`; supplementary 2 pages, 83,329 B, SHA256 `4CD90815...`.
+Branch `phase-iii-gdn340m` ports the four-arm runtime to a real D=256 GDN-340M checkpoint. WP5 v6 quiet confirmatory: **2.621x decode TPOT [2.594, 2.650]**, median 2.605x [2.564, 2.641], 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`; five-role SIGN (CA/EA/DA/RM/NP). Evidence: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; manifest `phase_iii_gdn340m_manifest_v4.json` (29 current, 16 quarantined, 12 superseded). Kestrel WP7: **2.782x [2.748, 2.817]**, 50/50 correctness, full-state 5/5, gate candidate `SYSTEM_GATE_SUPPORTED`, five-role SIGN (CA/EA/DA/RM/NP); evidence `E34_KESTREL_RUNTIME_EVIDENCE.md`, manifest `phase_iii_kestrel_manifest_v1.json`. Phase III is now in the paper draft (abstract, T9 transfer bullet, conclusion/limitations) under red-line amendment E35; E35 is five-role SIGN (CA/EA/DA/RM/NP); the Phase III claim is active. PDF: 7 pages, 173,524 B, SHA256 `22ACA0E4...`; supplementary 2 pages, 83,328 B, SHA256 `1CF67CD6...`.
 
 ---
 
 ## Version History
 
-- **v2.4** (2026-12-09): ACL 2027 submission formatting (review mode, line numbers, required Limitations section), E4 metric label corrected to geometric mean with conventional median 4.834x, supplementary Phase III protocol PDF; PDF 7 pages, 173,502 B, SHA256 6BEB560D...; supplementary 2 pages, 83,329 B, SHA256 4CD90815...
+- **v2.4** (2026-12-09): ACL 2027 submission formatting (review mode, line numbers, required Limitations section), E4 metric label corrected to geometric mean with conventional median 4.834x, supplementary Phase III protocol PDF; PDF 7 pages, 173,524 B, SHA256 22ACA0E4...; supplementary 2 pages, 83,328 B, SHA256 1CF67CD6...
 - **v2.2** (2026-12-09): Phase III E35 paper integration (GDN-340M 2.621x, Kestrel 2.782x, five-role SIGN); PDF 7 pages, 158,418 B, SHA256 BAA7712A...
 - **v1.9** (2026-12-08): P6-v5 protocol-corrected confirmatory (127-token prefill + 128th token first decode; 4.774x [4.603, 4.940], full-state 5/5, five-role SIGN); paper updated from v4 4.838x to v5 4.774x; PDF 6 pages, 157,088 B, SHA 14552EA4...
 - **v1.8** (2026-12-08): Five-agent group audit of E30 (cross-model conv/head_dim, session stats, INT8 GEMV, NLL/graph, process/provenance): no CRITICAL/HIGH; 7 MEDIUM fixes applied (per-instance head_dim, fail-closed analysis, metadata/t-CI, artifact status sidecar, provenance HEAD/hash representation, post-sign addenda, FINAL_STATUS checklist). E30 remains exploratory; Direction C STOPPED; no paper claim.

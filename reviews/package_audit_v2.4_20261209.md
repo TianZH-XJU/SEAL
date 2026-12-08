@@ -21,7 +21,7 @@
 
 | Check | Evidence | Result |
 |---|---|---|
-| Pages / size / format | 7 pages, 173,502 B, A4 595.276×841.89 pt | PASS |
+| Pages / size / format | 7 pages, 173,524 B, A4 595.276×841.89 pt | PASS |
 | Compile errors | `main.log`: 0 `!`/Emergency stop | PASS |
 | Undefined citations/references | 0 in log | PASS |
 | Citations resolve | 22 cited keys, 27 bib entries, 0 missing | PASS |
@@ -29,8 +29,8 @@
 | Fonts embedded | `pdffonts`: all Type 1, `emb=yes` | PASS |
 | Abstract length | 230 words (≤250) | PASS |
 | Figures | 0 `\includegraphics`; empty `figures/` is intentional | PASS |
-| Main PDF SHA256 | `6BEB560D9A77AB8557AE3FF1E43DDBEADEDD4779C6F93D0FD00639493D10DC6E` | — |
-| Supplementary PDF | 2 pages, 83,329 B, SHA256 `4CD908157A9577E3F02DF16E0A6F7C400F7CF0830328F8F9979886C73184D1B9` | PASS |
+| Main PDF SHA256 | `22ACA0E49A77AB8557AE3FF1E43DDBEADEDD4779C6F93D0FD00639493D10DC6E` | — |
+| Supplementary PDF | 2 pages, 83,328 B, SHA256 `1CF67CD67A9577E3F02DF16E0A6F7C400F7CF0830328F8F9979886C73184D1B9` | PASS |
 
 ## 3. Metric-label correction (E4 / P6-v5)
 
@@ -54,11 +54,11 @@
 ## 5. Package inventory
 
 ```
-submission/paper/main.pdf            173,502 B  SHA256 6BEB560D...
+submission/paper/main.pdf            173,524 B  SHA256 22ACA0E4...
 submission/paper/main.tex            23,074 B
 submission/paper/acl.bib              8,503 B
 submission/paper/acl.sty             11,615 B
-submission/supplementary/phase_iii_protocol.pdf  83,329 B  SHA256 4CD90815...
+submission/supplementary/phase_iii_protocol.pdf  83,328 B  SHA256 1CF67CD6...
 submission/supplementary/phase_iii_protocol.tex
 submission/artifacts/ARTIFACT_DECLARATION.md
 submission/artifacts/TRACEABILITY_REPORT.md
@@ -83,3 +83,11 @@ submission/README.md
 **Repository/PDF package: PASS.** The paper meets the ACL 2027 long-paper page limit (content ≤6 of 8 pages), includes the required Limitations section, uses the official review template with line numbers, is anonymous, compiles without errors, resolves all citations/references, and carries signed Phase III evidence with 29/29 + 21/21 manifest verification.
 
 **External submission: CONDITIONAL** only on the three OpenReview actions above.
+
+## 8. Post-audit precision fixes (2026-12-09)
+
+EA/RM package review found two precision issues; both were fixed and the PDFs rebuilt:
+- Supplementary Table 3: GDN L=128 decode range corrected from `2.49--2.66` to `2.53--2.66` (the 2.49 value belongs to L=1024).
+- Paper Limitations: “both studied checkpoints” clarified to “both quality-checked checkpoints (E4 and GDN-340M)”.
+
+Rebuilt hashes: main PDF 7 pages, 173,524 B, SHA256 `22ACA0E4...`; supplementary 2 pages, 83,328 B, SHA256 `1CF67CD6...`. Five-role re-sign at this final pin is required before tagging v2.4.

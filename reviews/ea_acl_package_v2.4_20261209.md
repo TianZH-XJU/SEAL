@@ -1,0 +1,29 @@
+# EA Final Package Audit — v2.4 (HEAD `9609af5`, 2026-12-09)
+
+**Role**: EA (experiment auditor) · **Mode**: read-only; no GPU; only this report written.
+**Scope**: `submission/` at `9609af5` (package content `bc81b96`/`5ad4e9d`), `reviews/package_audit_v2.4_20261209.md`, E31/E32/E34/E35 artifacts, gates, manifests, and supplementary protocol. Post-audit `0cab427` fixes README/artifact-declaration metadata; the Table 3 blocker and PDF hashes are unchanged.
+
+**Verdict: BLOCKED — one exact supplement-only blocker.** The paper PDF and E35 claim pass; the supplementary Table 3 GDN-340M L=128 decode range is not reproducible.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | ACL 2027 long-paper rule | **PASS** — `pdfinfo`: 7 pages, A4; extracted p.6 has Limitations (l.16) before References (l.52); content ≤6 pages |
+| 2 | Every claim traces to signed evidence | **PASS** — P6-v5 `p6_full_v5_20261208_224416.json`: geomean **4.774115** [4.602606, 4.939554]; conventional median recomputed from the 50 per-seed ratios **4.834215** [4.678286, 5.037137]; GDN gate **2.621092** [2.593837, 2.650437]; Kestrel gate **2.781564** [2.748161, 2.817290]; P6 50/50 + 5/5; GDN/Kestrel gates 50/50 + 5/5 |
+| 3 | Boundaries | **PASS** — T9 `:186` “reported separately and never pooled; no composition with E4 4.774× or Phase I 1.809×”; two same-family D=256 checkpoints; WP6 prefill caveat at `:191` and Limitations; Kestrel tied embeddings at `:186`/`:112` |
+| 4 | Supplementary protocol numbers | **FAIL** — Tables 1–2 confirmatory values and artifact-index hashes match E32/E34/manifests (29/29, 21/21; 16/12, 1/1); Table 3 GDN L=128 range is wrong |
+| 5 | Review mode / anonymity / E35 | **PASS** — `\usepackage[review]{acl}`, visible line numbers, anonymous author, empty PDF metadata, no names/emails; E35 CA/EA/DA/RM sign at `25a0752`, NP at `65d5d64`, all **SIGN**; v2.4 delta is review mode + required Limitations + DA-noted geomean relabel, no claim change |
+
+## Exact blocker (supplement only)
+
+`submission/supplementary/phase_iii_protocol.tex:73` (PDF p.2, Table 3), GDN-340M L=128, prints **2.49–2.66**. Source `triadic-gdn-inference/results/phase_iii/gdn340m_amortization_v2_20261209_033520.json` `summary.128.by_n` ratio medians are **2.661198** (N=16), **2.654794** (N=64), **2.528097** (N=128) → **2.53–2.66**. The 2.49 is the L=1024 lower bound (2.491); per-prompt medians would instead give 2.49–2.73, so the printed pair is not a coherent range under either estimator. Table 3’s other GDN/Kestrel rows use the N-median method.
+
+**Fix**: change `2.49--2.66` to `2.53--2.66`, recompile `phase_iii_protocol.pdf`, and update the 83,329 B / `4CD90815...` references. No GPU rerun; no paper or E35 change.
+
+## Non-blocking notes (same pass)
+
+1. `submission/README.md:4-5` at `9609af5` pinned `ccbac4e` and the v1.9 “Final PDF 6 pages, 157,088 B, `14552EA4...`” above the v2.4 7-page metadata; `submission/artifacts/ARTIFACT_DECLARATION.md:4` also pinned `ccbac4e`. **Fixed at `0cab427`.**
+2. `submission/artifacts/TRACEABILITY_REPORT.md:97` lists only “4.774x” with no geomean/median label; add the 4.834 row.
+3. Limitations `:226` says “both studied checkpoints sit at the quality floor”; with four checkpoints and no Kestrel quality run, name “E4 and GDN-340M” if that is the intended pair.
+4. E35 signs pin `25a0752`/`65d5d64`, not `5ad4e9d`; the delta is presentational/corrective, but an administrative re-sign at the upload pin would close the process gap.
+
+**Sign-off**: No EA sign at `9609af5` until Table 3 is corrected and the supplement hash updated. All paper claims, E35 conditions (i)–(viii), and the 7-page ACL 2027 paper pass.
