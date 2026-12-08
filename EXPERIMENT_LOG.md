@@ -494,7 +494,7 @@ Artifact: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed202612
 **Status**: EXPLORATORY; five-role SIGN (CA/EA/DA/RM/NP); Direction C STOPPED at the pre-registered logit-drift gate (`PHASE_II_PLAN.md:76`).
 
 **Cross-model**:
-- Fused short-conv kernel exact at C=3136/D=128 (3.13x) and at synthetic width probes C=3072/D=256 (2.91x) and C=6144/D=512 (2.91x); no checkpoint is instantiated. The 1.3B conv width is C=3072, not 6144.
+- Fused short-conv kernel exact at three synthetic width probes (no checkpoint instantiated): C=3136/D=128 (3.13x), C=3072/D=256 (2.91x), C=6144/D=512 (2.91x). The 1.3B conv width is C=3072, not 6144.
 - Adapter session fused-vs-two_pass (n=6 paired, 12 tokens, no warmup, fixed two_pass->fused->reference order): GDN-340M 1.079x [1.028, 1.130]; Kestrel 1.039x [0.990, 1.077] (not significant); 1/6 regressions each. The percentile CI is anti-conservative at n=6 (340M t-CI lower 1.006, borderline; two-checkpoint Bonferroni p~0.076; E30 1.2).
 - Graph capture on the adapter path was NOT implemented: the immediate error is an unpinned CPU-to-CUDA token tensor (fixable with a static buffer); state rebinding would additionally need an arena port. Do not call it infeasible.
 

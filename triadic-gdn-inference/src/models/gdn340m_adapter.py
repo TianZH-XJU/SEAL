@@ -30,8 +30,9 @@ between conv_split_act.py:49 and FLA causal_conv1d/ops.py:108 per md B6, unit-te
 instead of the author's CUDA-only conv_split_act custom op (device_types="cuda").
 Bridge-glue only; no state/kernel math change. Required for CPU execution.
 DEVIATION: the G1 forward (prefill/decode/logits) lives in this adapter, not in
-src/models/triadic_gdn_decode.py, which is left untouched: that bridge hard-codes D=128
-in four places (T5: lines 85/94/109/131) and uses the E4 in-module sigmoid gate instead
+src/models/triadic_gdn_decode.py, which is left untouched: that bridge now derives D
+per layer from qkv_sizes[0] // n_head but remains E4-only (arena K/V and FLA prefill are
+not ported to D=256) and uses the E4 in-module sigmoid gate instead
 of the T3 full-rank g_proj/silu output gate. The CUDA path here mirrors the bridge's
 dtype discipline (bf16 cast of q/k/v at the kernel boundary, persistent fp32 state) and
 its fused/two_pass/reference decode dispatch; the CPU path uses FLA's official pure-torch
