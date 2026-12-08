@@ -72,14 +72,14 @@ For steps **1, 2, 4, 8, 16**, compared graph_fused_conv vs fused_conv_eager:
 
 | Artifact | SHA256 (prefix) | Bytes |
 |---|---|---|
-| `p6_full_v5_20261208_224416.json` | `01a0997287b03020...` | 671,142 |
-| `p6_full_state_v5_20261208_224939.json` | `451a4458cda18245...` | 259,616 |
-| `p6_gate_derivation_v5_20261208_224416_pinned.json` | `7035b74e2da33011...` | 2,331 |
+| `p6_full_v5_20261208_224416.json` | `6c20351a191f9fbc...` | 671,142 (worktree) |
+| `p6_full_state_v5_20261208_224939.json` | `8b2a660b87df6087...` | 259,616 (worktree) |
+| `p6_gate_derivation_v5_20261208_224416_pinned.json` | `e84f24f9f61dd65a...` | 2,331 (worktree) |
 | `PHASE_II_P6_V5_PROTOCOL.md` | `ecf6b2ad859ec1ca...` | 2,919 |
-| `p6_end_to_end_system.py` | `2367a06acd5ec849...` | 20,187 |
-| `p6_full_state_correctness.py` | `ba8c89f3901c94ef...` | 9,183 |
+| `p6_end_to_end_system.py` | `2dd7b8b41b84eeca...` | 20,187 (worktree) |
+| `p6_full_state_correctness.py` | `a17b8f5e3450f2b2...` | 9,183 (worktree) |
 
-Manifest: `results/manifests/p6_v5_manifest_v2.json` (10 entries, includes the pinned gate generator and protocol sidecar); provenance: `results/manifests/p6_v5_provenance_v2.json`. The v1 manifest/provenance are historical. Pinned v5 gate generator: `triadic-gdn-inference/scripts/p6_gate_derivation.py` with `--full-state`; the pinned reproduction is `p6_gate_derivation_v5_20261208_224416_pinned.json`. Checkpoint `295ecd66...`, GPU `RTX 3050 Ti`, torch `2.14.1+cu130`, triton `3.9.0`.
+The table hashes are canonical LF Git-blob hashes; bytes are worktree sizes (CRLF differs). Manifest: `results/manifests/p6_v5_manifest_v2.json` (10 entries, includes the pinned gate generator and protocol sidecar); provenance: `results/manifests/p6_v5_provenance_v2.json`. The v1 manifest/provenance are historical. Pinned v5 gate generator: `triadic-gdn-inference/scripts/p6_gate_derivation.py` with `--full-state`; the pinned reproduction is `p6_gate_derivation_v5_20261208_224416_pinned.json`. Checkpoint `295ecd66...`, GPU `RTX 3050 Ti`, torch `2.14.1+cu130`, triton `3.9.0`.
 
 ## 6. Boundary
 
