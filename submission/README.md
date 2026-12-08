@@ -2,7 +2,7 @@
 
 **Title**: Kernel Wins Do Not Equal Language-Model Wins: A Pre-Registered Attribution Study of Linear-Attention Decode  
 **Commit**: content freeze `ea51e00`; audit addenda in git log  
-**Status**: E28/E29/P6-v4 complete; E30 exploratory closed after a five-agent group audit (all five remediation rechecks PASS). P3 idle rerun 5.395x CI [5.313, 5.482]. P4 conv 2.93x kernel. P5 v4/v5 1.114x/1.115x. P6-v4 confirmatory: graph runtime 4.838x decode TPOT [4.647, 5.024], `SYSTEM_GATE_SUPPORTED`, correctness 50/50; authorization frozen 2026-12-08T00:10:33Z; five-role P6 SIGN. E30: cross-model operator/session evidence; INT8 Direction C stopped at the pre-registered logit-drift gate; no paper claim. Final PDF 6 pages, 156,842 B, SHA256 `A8B7160B...`.
+**Status**: E28/E29/P6-v4 complete; E30 exploratory closed after a five-agent group audit (all five remediation rechecks PASS). P3 idle rerun 5.395x CI [5.313, 5.482]. P4 conv 2.93x kernel. P5 v4/v5 1.114x/1.115x. P6-v4 legacy: 4.838x [4.647, 5.024]; **P6-v5 aligned confirmatory: 4.774x [4.603, 4.940]**, full-state 5/5, `SYSTEM_GATE_SUPPORTED`, audit pending; v4 untouched. E30: cross-model operator/session evidence; INT8 Direction C stopped at the pre-registered logit-drift gate; no paper claim. Final PDF 6 pages, 156,842 B, SHA256 `A8B7160B...`.
 
 ---
 
