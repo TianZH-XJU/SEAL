@@ -64,7 +64,7 @@ Historical E27 v1/v2 reports remain untouched.
 - [ ] Commit + push E28/P6 (v4 artifact + manifest currently untracked)
 
 
-## E30 / Direction C (exploratory)
+## E30 / Direction C (exploratory; CA/EA SIGN, DA/RM/NP pending)
 
 - Cross-model: fused conv kernel exact 2.91x at D=256 and at a synthetic C=6144 width; session fused 1.079x [1.028,1.130] (340M) and 1.039x [0.990,1.077] (Kestrel), n=6; graph capture not implemented (unpinned token tensor; state rebind needs arena port).
 - INT8 weight-only GEMV: stable gain only on lm_head 1.75x [1.71,1.88]; other shapes 0.75-1.22x (unstable); corrected NLL delta +0.00068 [-0.00293,+0.00420] over 1024 tokens (quality margin PASS); first-call logit drift 0.00556 > 1e-3 -> Direction C STOPPED per PHASE_II_PLAN:76; graph+INT8 1.45x is exploratory only.
