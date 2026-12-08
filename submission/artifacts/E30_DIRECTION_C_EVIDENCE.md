@@ -26,7 +26,7 @@ Note: the 1.3B checkpoint has `use_short_conv=false` and q/k/v projections `[102
 | GDN-340M | 30.27 ms | 26.86 ms | **1.079x** | [1.028, 1.130] | 1/6 |
 | Kestrel | 28.17 ms | 26.81 ms | **1.039x** | [0.990, 1.077] | 1/6 |
 
-12 tokens/seed. The table's per-mode ms are upper medians; the paired geomean/CI above is the percentile-bootstrap statistic. **At n=6 the percentile interval is anti-conservative**: a t-interval on the same six log ratios gives 340M lower bound 1.0063 (minimum gain 0.6%, not 2.8%), so the 340M result is borderline; Kestrel remains non-significant under both intervals. Kestrel's CI includes 1.0 (not significant at n=6). The adapter session runs FP32 with a stepwise prefill fallback at D=256; this is not the BF16 arena runtime. Paired analysis artifact: `results/phase_ii/p6_cross_model/p6x_paired_analysis_v2_*.json` (script `analyze_cross_model_session.py`, bootstrap seed 20261208). Consistent with the E4 Phase I model result (1.032653x/1.026383x, reported together with the 1.809x operator number; the recurrent kernel alone is ~1.03x).
+12 tokens/seed. The table's per-mode ms are upper medians; the paired geomean/CI above is the percentile-bootstrap statistic. **At n=6 the percentile interval is anti-conservative**: a t-interval on the same six log ratios gives 340M lower bound 1.0063 (minimum gain 0.6%, not 2.8%), so the 340M result is borderline; Kestrel remains non-significant under both intervals. The adapter session runs FP32 with a stepwise prefill fallback at D=256; this is not the BF16 arena runtime. Paired analysis artifact: `results/phase_ii/p6_cross_model/p6x_paired_analysis_v2_*.json` (script `analyze_cross_model_session.py`, bootstrap seed 20261208). Consistent with the E4 Phase I model result (1.032653x/1.026383x, reported together with the 1.809x operator number; the recurrent kernel alone is ~1.03x).
 
 ### 1.3 Graph capture on the adapter path: not implemented
 
@@ -49,7 +49,7 @@ Artifact: `results/phase_ii/p7_int8/p7_int8_gemv_v4_*.json`
 | o_proj | 1024x1024 | 0.0084 | agree | 0.80x | [0.67, 0.88] |
 | gate (below model threshold) | 168x1024 | 0.0083 | agree | 0.75x | [0.71, 0.76] |
 
-Per-output-channel symmetric INT8; FP32 accumulation; on-the-fly dequant. **lm_head is the largest and most run-stable gain (~1.75x).** gate_up/down were >1 in v4 (1.17x/1.22x) but 0.90x/1.04x in v3, so the non-lm_head results are run-sensitive; qkv/o_proj/gate are slower (0.75-0.93x). v1-v3 block_n=8 or single-run numbers are superseded.
+Per-output-channel symmetric INT8; FP32 accumulation; on-the-fly dequant. **lm_head is the largest and most run-stable gain (~1.75x).** gate_up/down were >1 in v4 (1.17x/1.22x) but 0.90x/1.04x in v3, so the non-lm_head results are run-sensitive; qkv/o_proj/gate are slower (0.75-0.93x). v1/v2 (block_n=8, single-run) and v3 (block_n=16, 3 reps) are superseded by v4; only v4 is cited.
 
 ### 2.2 Corrected quality check (1024 tokens, E4 tokenizer, correct alignment)
 
@@ -82,7 +82,7 @@ Only one of the three graph JSONs is valid (`_152953`); the other two are marked
 ## 3. Claim boundary
 
 Permitted:
-- "The fused short-conv kernel is exact and ~2.9x faster at D=256 (and at a synthetic C=6144 width)."
+- "The fused short-conv kernel is exact and ~2.9x faster at the synthetic D=256 and C=6144 width probes (no checkpoint instantiated)."
 - "On GDN-340M, fused-vs-two-pass adapter session decode (FP32, stepwise prefill, 12 tokens/seed, n=6, preliminary) is 1.08x [1.03, 1.13] (percentile CI; t-CI lower 1.006, borderline - see 1.2); Kestrel 1.04x [0.99, 1.08], not significant; graph capture on this adapter path was not implemented."
 - "INT8 weight-only GEMV is a stable 1.75x [1.71,1.88] on lm_head only; the other E4 shapes have median speedups of 0.75-1.22x (observed run range 0.67-1.62); the NLL delta is +0.0007 [-0.0029, +0.0042] nats over 1024 tokens; the first-call logit drift is 0.56%, which triggers the pre-registered stop condition, so Direction C is stopped."
 - "Under graph replay on the P6 runtime, INT8 is 1.45x faster on the captured step (a within-graph BF16->INT8 delta, not an end-to-end graph-vs-eager gain), but this is exploratory and not quality-preserving under the protocol."
