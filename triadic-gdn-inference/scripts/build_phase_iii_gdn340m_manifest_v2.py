@@ -40,6 +40,7 @@ def main() -> int:
         (RES / "gdn340m_full_state_v2_20261209_020847.json", "wp3_full_state"),
         (RES / "gdn340m_confirmatory_v2_50seed_20261209_020250.json", "wp5_confirmatory"),
         (RES / "gdn340m_gate_v2_20261209_020847.json", "wp5_gate"),
+        (RES / "gdn340m_amortization_20261209_021844.json", "wp6_amortization"),
         (ROOT / "PHASE_III_GDN340M_PROTOCOL.md", "protocol_wp01"),
         (ROOT / "PHASE_III_GDN340M_PROTOCOL.md.sha256", "protocol_wp01_freeze"),
         (ROOT / "PHASE_III_GDN340M_CONFIRMATORY_PROTOCOL_V2.md", "protocol_wp5_v2"),
