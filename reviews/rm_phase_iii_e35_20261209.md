@@ -48,3 +48,11 @@ If the abstract/conclusion are intended to carry the scope, add `batch=1` and `F
 **Fix:** replace the E35 parenthetical in both artifact declarations with “five-role review pending” (as in `submission/README.md`), and re-audit only after CA/EA/DA/RM/NP E35 signatures exist at a common pin. The scope/text is otherwise ready; no rerun or numeric change.
 
 **No RM sign at `4a7f699`.** The scope blocker is closed; the false E35 five-role-sign claim is the remaining red-line issue. Once corrected, RM can sign the paper text without a rerun.
+
+## Final Recheck at `25a0752` — E35 conditions PASS
+
+At `25a0752` the only paper delta from `4a7f699` is the Markdown bold fix (`**three**`→`\textbf{three}`, `**not**`→`\textbf{not}`) in T7c; the Phase III T9 bullet still states `batch=1, FP32 adapter contract` and the post-T9 paragraph still says “exploratory GDN-340M WP6 measurements show”. `paper/main.tex` and `submission/paper/main.tex` are byte-identical (`4ec78266…`, 22,146 B); the PDF is 7 pages, 158,418 B, SHA256 `baa7712a…` — matches the pin. `paper/ARTIFACT_DECLARATION.md:182` and `submission/artifacts/ARTIFACT_DECLARATION.md:221` now say “E35 (five-role review pending)”; `submission/README.md:119` and `FINAL_STATUS.md:3` carry the new PDF metadata and E35-pending status. The prior false E35 sign label is closed.
+
+E35 conditions (i)–(viii) PASS: separate frozen protocols/five-role results, separate/no-pooled reporting, 50/50 + full-state 5/5, full scope including batch=1/FP32, Kestrel tied/independent, two-checkpoint limit, no E4/Phase I composition, and the exploratory GDN-340M WP6 caveat. CA/EA/DA signed at `4a7f699`; the Markdown bold fix does not touch Phase III and requires no numeric re-audit. NP remains DOC FIX at the earlier pin, but its listed label/metadata fixes are applied at `25a0752`; E35 is still inert pending NP’s sign — a role-chain status, not a red-line defect.
+
+**RM SIGN** for the E35 paper integration at `25a0752`. No remaining red-line issue in the paper text or E35 status/metadata.

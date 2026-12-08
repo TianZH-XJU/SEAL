@@ -38,3 +38,21 @@
 **Non-blocking copyedit (unchanged):** `paper/main.tex:171` still contains literal Markdown bold (`**three**`, `**not**`), visible on PDF page 3. It affects presentation only, not any E35 condition or numeric claim; replace with `\textbf{three}` / `\textbf{not}` before camera-ready.
 
 **Sign-off:** CA signs the E35 paper integration at `4a7f699`. No rerun, GPU, or artifact change is required. E35 remains inert until the remaining E35 roles re-audit and sign.
+
+---
+
+## Final camera-ready re-audit at `25a0752` — **SIGN (CA)**
+
+**Pin**: `25a07520923aa75cbc125dbf380aef4396e15e42` (`main`); working tree clean at audit start. **Verdict: SIGN (CA) for the camera-ready E35 paper.** `git diff 4a7f699..25a0752` changes only the Markdown-bold fix in the two `main.tex` copies plus status/PDF metadata and review files; no result, gate, manifest, script, or numeric/evidence content changed.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Copies, abstract, sections | **PASS** — both `main.tex` are 22,146 B, SHA256 `4ec78266d37f50bd…` (byte-identical). Abstract remains **230** words (224 whitespace tokens; six `---` breaks). The previous Markdown bold is fixed to `\textbf{three}` / `\textbf{not}`; neither source nor PDF contains `**`. T9 `:187`, post-T9 `:192` (“exploratory GDN-340M WP6 measurements”), Discussion `:194`, limitations `:197`, Conclusion `:219` all present and compile cleanly. |
+| 2 | Numbers unchanged | **PASS** — GDN-340M `2.621092 [2.593837, 2.650437]`, median `2.604731 [2.564496, 2.641127]`; Kestrel `2.781564 [2.748161, 2.817290]`, median `2.744660 [2.703641, 2.806248]`; E4 `4.774115 [4.602606, 4.939554]`, decomposition `4.336/1.058/1.041`, total-loop `3.824`; `1.809`, `1.032653`, `1.026383` all unchanged. No new numeric or claim edits since `4a7f699`. |
+| 3 | E35 (i)–(viii) scope | **PASS** — T9 now states `batch=1, FP32 adapter contract` and all other scope fields; two same-family D=256 checkpoints, never pooled, no composition with E4 4.774 or Phase I 1.809; tied embeddings + independent checkpoint; 50/50 correctness; full-state 5/5 at 1/2/4/8/16; prefill caveat retained. |
+| 4 | E35 amendment / status | **PASS** — `PAPER_DRAFT.md:7` remains internally consistent and inert; red line #8 (`:9`) admits the E35 results. The false “E35 five-role SIGN” label in both artifact declarations is corrected to “five-role review pending”; E35 is not active. |
+| 5 | Final PDF / logs | **PASS** — `submission/paper/main.pdf` is **7 pages, 158,418 B**, SHA256 `baa7712afccef703d92cc2abc3204e49b0c01e03d13db003ea0d608001cd5c3d` (matches `BAA7712A…`); `main.log` says “Output written … (7 pages, 158418 bytes)” and contains no LaTeX errors. |
+
+**Non-blocking doc note:** `paper/ARTIFACT_DECLARATION.md:170` still has the old heading “Phase III Runtime Evidence (branch, not yet in paper)” while its body and the submission copy (`submission/artifacts/ARTIFACT_DECLARATION.md:212`) say “paper draft under E35”. Fix for working-copy parity; it does not affect the paper, PDF, or E35 conditions.
+
+**Sign-off:** CA signs the camera-ready E35 paper at `25a0752`. No rerun, GPU, or artifact change is required. E35 remains inert until EA/DA/RM/NP sign at this pin; the committed NP/RM E35 reports predate this pin and contain no final-pin sign, so this is the CA leg only.

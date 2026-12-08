@@ -43,3 +43,13 @@ Bootstrap reproduced with `random.Random(20261205)`, 10,000 percentile resamples
 ## Sign-off
 
 **DA SIGN** for E35 at `4a7f69978da6cd7998ee4d11905e46b46fe04092`. All Phase III numbers, gates, correctness counts, labels, scope fields, abstract length, and PDF metadata verify; GDN-340M and Kestrel remain separate and unpooled. This is the DA leg only: E35 activation still requires the CA/EA/RM/NP signs at this pin. Boundary: GDN-340M and Kestrel D=256, batch=1, 16-token greedy decode, aligned 127+1, FP32 adapter contract, RTX 3050 Ti 4GB, decode loop only; no composition with E4 4.774×, Phase I 1.809×, or E7 1.026–1.033×.
+
+## Camera-ready re-pin (25a0752)
+
+**Final camera-ready confirmation — DA SIGN at `25a07520923aa75cbc125dbf380aef4396e15e42`.**
+
+- Since `4a7f699`, the only `paper/main.tex` / `submission/paper/main.tex` text change is `**three**` / `**not**` → `\textbf{three}` / `\textbf{not}` at `:171`; no numeric, scope, or label text changed. The two sources remain byte-identical (canonical LF SHA `0dffc2f68524750ae6dc3fb0940d40a6c0667098916207672b856612becd811a`, 21,915 B).
+- Re-verified after the change: GDN-340M 2.621 [2.594, 2.650], median 2.605 [2.564, 2.641]; Kestrel 2.782 [2.748, 2.817], median 2.745 [2.704, 2.806]; E4 4.774 [4.603, 4.940]; 1.809; 1.032653 / 1.026383; 50/50 correctness and 5/5 full-state unchanged.
+- Abstract remains 230 words; T9 `:187` retains `batch=1, FP32 adapter contract`; post-T9 `:192` retains `exploratory GDN-340M WP6`; abstract/T9/conclusion remain geometric-mean and separate/unpooled.
+- Final PDF: **7 pages, 158,418 B**, SHA256 `baa7712afccef703d92cc2abc3204e49b0c01e03d13db003ea0d608001cd5c3d`; `submission/paper/main.log:971` confirms `(7 pages, 158418 bytes)`.
+- The three LOW notes above are unchanged and non-blocking; no E35 numeric, artifact, or PDF defect remains. **DA SIGN** for camera-ready E35 at `25a0752`.

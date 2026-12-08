@@ -1,7 +1,7 @@
 # Artifact Declaration — Submission Candidate
 
-**Version**: v1.2 (2026-12-02)  
-**Commit**: `66bbdb0`  
+**Version**: v1.9 + E35 draft (2026-12-09)  
+**Commit**: current main HEAD  
 **License**: Research-use only; no redistribution of model weights  
 **URL**: https://github.com/your-org/triadic-gdn-inference (anonymous URL for review)
 
@@ -167,7 +167,7 @@ Audit reports are stored in:
 ### E15 Run ID Collision Fix
 
 All 8 E15 result files had run_id values colliding with E13 canonical run IDs. Fixed by adding opt3_ prefix to all E15 run_id fields. E13 run_ids unchanged.
-## 7. Phase III Runtime Evidence (branch, not yet in paper)
+## 7. Phase III Runtime Evidence (paper draft under E35)
 
 Branch `phase-iii-gdn340m` ports the four-arm runtime to the real GDN-340M D=256 checkpoint.
 

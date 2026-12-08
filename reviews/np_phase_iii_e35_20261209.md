@@ -72,3 +72,15 @@ Apply 2.1–2.3 and §3, then recheck; no rerun or numeric/artifact change. §4 
 6. **P6 stale text remains.** `PAPER_DRAFT.md:5` (`P6 gate pending sign-off`) and `:115` (`pending five-role sign-off and not asserted in this draft`); apply §4 bullet 2.
 
 **Verdict: DOC FIX remains — no NP sign at `4a7f699`.** Fix 1–4 (and 5–6 for exact metadata/version consistency), then recheck. No rerun or numeric/artifact change.
+
+---
+
+## 7. Re-pin at `25a0752` — one remaining heading
+
+**Pin**: `25a0752`. PDF: **7 pages, 158,418 B, SHA256 `BAA7712AFCCEF703D92CC2ABC3204E49B0C01E03D13DB003EA0D608001CD5C3D`**; `paper/main.tex` and `submission/paper/main.tex` are identical. T9 still states `batch=1, FP32 adapter contract`; post-T9 says `exploratory GDN-340M WP6`; the paper change is a bold-formatting fix only. Kestrel WP7 five-role SIGN is recorded in E33/E32/E34, the status docs, and plan/plain-language; E35 parentheticals are pending; README/FINAL/TRACEABILITY carry 158,418 B/`BAA7712A...`; `PAPER_DRAFT.md:5/:115` now have P6-v5 SIGN and E35 pending; no results/manifest change.
+
+**Remaining exact fix (one line):** `paper/ARTIFACT_DECLARATION.md:170` still says `## 7. Phase III Runtime Evidence (branch, not yet in paper)`. Change to `## 7. Phase III Runtime Evidence (paper draft under E35)` to match its body (`:182`) and the submission copy (`submission/artifacts/ARTIFACT_DECLARATION.md:212`). This is the last stale “not in paper” contradiction.
+
+Optional same-pass (not blocking): `paper/ARTIFACT_DECLARATION.md:3` header is still `v1.2/66bbdb0`; label it `v1.9 + E35 draft` or align with the submission copy. The `v1.9` “Final PDF 6 pages/157,088 B/`14552EA4`” lines in `submission/README.md:5` and `FINAL_STATUS.md:8` are the submitted v1.9 metadata, distinct from the E35 draft; if the package PDF is now the E35 draft, label them `v1.9 submitted PDF` to avoid ambiguity.
+
+**Verdict: DOC FIX (one line).** After `paper/ARTIFACT_DECLARATION.md:170` is fixed, NP can sign at `25a0752`; no rerun or numeric/artifact change.
