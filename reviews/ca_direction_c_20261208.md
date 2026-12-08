@@ -415,11 +415,64 @@ The E4 D=128 behavior is preserved by the `_head_dim()` port by code inspection;
 6. **Code hygiene**: if the INT8 kernel/wrapper remain in the tree, add the `K` equality assert, the `bias is None` guard, `q`/`s` buffers, and the `tests/test_int8_gemv.py` edge cases. If Direction C is archived, mark the code "stopped/not for production" so its latent OOB/bias issues are not reused.
 7. **Docstring/schema**: `p7_int8_gemv.py:3-4` still says `mlp_down 1024x5632` and `gate 160x1024`; the v2 JSON says `"schema": "p7_int8_gemv_v1"`. Correct both; they are low-risk but contradict the corrected shapes.
 8. **Tokenizer provenance**: record the tokenizer SHA in the NLL artifact/provenance. `checkpoints/tokenizer` is the plausible E4 Llama-2 tokenizer (32k, `LlamaTokenizer`), and the v2 result is a paired A/B on the same tokens, so the delta is robust; the absolute NLL depends on the tokenizer choice.
+9. **Conv 1.3B caveat**: E30 line 20 should state that the 1.3B config has `use_short_conv=false` and the adapter uses the T8 synthetic identity conv (`gdn1300m_adapter.py:17,216-218,320-325`), so C=3072 is the GDN-340M/Kestrel conv width; the 1.3B shares only the q/k/v width, and C=6144 remains a synthetic probe. This is a documentation accuracy fix, not a new experiment.
 
 ## 4. Final statement
 
 **Direction C governance: PASS.** The pre-registered logit-drift stop condition at `PHASE_II_PLAN.md:76` is triggered, and the corrected evidence doc, experiment log, and status file all record the direction as STOPPED with model-level and quality-preserving claims forbidden. The corrected 1024-token NLL is a valid supporting measurement (+0.00068 nats, CI [−0.00293, +0.00420]) but does not override the drift gate. The corrected GEMV shapes and cross-model paired numbers are numerically correct, but the GEMV speedups are not stable across the committed v2 and the uncommitted `block_n=16` v3 (v3: `o_proj` 0.60x, `gate_up` 0.90x); the graph wording is correctly down-scoped to "not implemented".
 
 **Corrected E30 evidence package: CONDITIONAL.** The three original HIGH findings are resolved in form: the NLL alignment is correct, the GEMV shapes are E4-correct, and the broken `p6_cross_model.py` path is removed with an honest "not implemented" statement. The GEMV **speedup range** is now HIGH-risk because the uncommitted v3 `block_n=16` run contradicts v2 (`o_proj` 0.60x, `gate_up` 0.90x); the stop decision is unaffected. The remaining items are traceability/disclosure and the v2/v3 GEMV reconciliation (the v3 run exists but is uncommitted). Until §3.1–§3.3 are closed, a reader using only the manifest can still pick an invalid graph/NLL artifact, and the GEMV numbers are unstable across v2/v3 (v2 gate 1.62x is a baseline outlier; v3 `o_proj` 0.60x, `gate_up` 0.90x). With those disclosures, the package is acceptable as an exploratory, stopped-direction record and must not support any paper-level INT8 or cross-model graph claim.
+
+*Final CA verdict appended; no source or artifact was modified.*
+
+---
+
+# FINAL CA VERDICT — post-`64984a6` (v3)
+
+**Date**: 2026-12-08 (after the v3 corrections, local UTC+8)
+**Commit**: `64984a6` (`E30 v3: stable GEMV table (lm_head 1.73x only), self-describing NLL, paired cross-model artifact, graph caveat`)
+**Verdict**: **CONDITIONAL** — conditional CA sign. The v3 evidence is numerically sound, the Direction C stop is correctly recorded, and the previously open EA/CA evidence conditions (GEMV `block_n`/`o_proj`, NLL self-description, paired-stat artifact, graph caveat) are closed. Two **mandatory documentation corrections** and two traceability items remain before any paper use. No experimental re-run is required.
+
+## 1. What v3 closes
+
+| Prior condition | Status | Verification |
+|---|---|---|
+| GEMV `block_n=8` / missing `o_proj` | **CLOSED** | `p7_int8_gemv_v3_20261208_161430.json`: 3 reps, `block_n=16`, adds `o_proj 1024×1024`. Stable: lm_head **1.73x [1.70,1.82]**; gate_up 0.90x [0.89,1.23], down 1.04x [1.02,1.04], qkv 1.02x [0.70,1.03], `o_proj` 0.60x [0.51,0.75], gate 0.67x [0.61,0.78]. E30 §2.1 matches the artifact. |
+| NLL not self-describing | **CLOSED** | `p7_int8_nll_v3_20261208_161451.json`: 1024 per-token deltas (mean +0.0006756, CI [−0.0029278,+0.0042025]), tokenizer path + SHA256 `8eea70c4…`, text source, bootstrap seed 20261208/method, margin provenance. |
+| Cross-model paired stats not archived | **CLOSED** | `p6x_paired_analysis_20261208_161655.json` + `analyze_cross_model_session.py`: 340M 1.07947 [1.02757,1.12992]; Kestrel 1.03855 [0.98997,1.07711]; 1/6 regressions each. E30 §1.2 matches. |
+| Graph constant-token caveat | **CLOSED** | E30 §2.4: the valid `_152953` run repeats the same final prompt token for five warmups and the capture; 5.9% is constant-token repeat drift, not an autoregressive decode. 1.45x remains exploratory only. |
+| Direction C stop | **CLOSED** | `p7_int8_nll_v3` `first_call_logit_rel_l2=0.0055623605`, `logit_drift_gate_1e-3=false`; `PHASE_II_PLAN.md:76`; E30 §2.3, `EXPERIMENT_LOG` E30, `FINAL_STATUS` all say STOPPED and forbid model/quality claims. |
+| `p6_cross_model.py` / graph wording | **CLOSED** | File removed; E30 §1.3 says "not implemented", unpinned H2D at `gdn340m_adapter.py:772`, state rebind at `:693`. |
+| Manifest hashes | **CLOSED for integrity** | All 18 `e30_run_manifest.json` SHA256 values match the files (verified). |
+
+## 2. Mandatory corrections before any paper use
+
+1. **E30 §3 permitted GEMV claim is still the superseded v2 range (HIGH, claim boundary).** Line 86 still says: "INT8 weight-only GEMV is **1.04-1.63x faster** on the E4 GEMV shapes." This is exactly the `block_n=8` v2 range the correction says is no longer cited; it contradicts E30 §2.1 and the v3 artifact (only lm_head 1.73x; other shapes 0.60-1.04x). Replace it with the v3 wording, e.g. "INT8 weight-only GEMV is a stable 1.73x only on lm_head; the other E4 GEMV shapes are neutral-to-slower (0.60-1.04x)." Until this line is fixed, the document's own "Permitted" section authorizes a false claim; do not cite it.
+2. **E30 §2.2 cites the wrong NLL artifact (HIGH, traceability).** Line 56 says `p7_int8_nll_v2_*.json`, but the fields the doc describes — tokenizer path/SHA, text source, bootstrap seed/method, and all 1024 per-token deltas — exist only in `p7_int8_nll_v3_20261208_161451.json`; the v2 file is 598 bytes and has none of them. Change the citation to v3 (or add v3 and mark v2 superseded).
+3. **Manifest status flags (MEDIUM, EA condition 9).** `e30_run_manifest.json` still lists `p7_int8_graph_20261208_152829.json`, `_152921.json`, `p7_int8_nll64_20261208_153031.json`, and the v1/v2 GEMV/NLL/model artifacts with no `status: invalid/superseded`. E30 line 77 says only `_152953` is valid; the manifest does not. Add flags or an explicit invalid/superseded list.
+4. **1.3B conv caveat (MEDIUM, doc accuracy).** E30 line 20 says the 1.3B conv width is C=3072. The 1.3B config has `use_short_conv=false`, and the adapter supplies the T8 synthetic identity conv (`gdn1300m_adapter.py:17,216-218,320-325`); it has no trained short conv to fuse. C=3072 is the GDN-340M/Kestrel conv width; the 1.3B shares only the q/k/v width. Add the caveat so the 2.91x conv result is not attributed to a trained 1.3B conv.
+5. **EA sign-off refresh (MEDIUM, governance).** The EA final section in `reviews/ea_direction_c_20261208.md` is still the post-`c158feb`/v2 text (it lists `o_proj` missing and `block_n=8` as open). v3 closes those; the EA narrative should be refreshed to `64984a6` before the five-role chain is complete. A CA sign does not substitute for EA sign-off.
+
+## 3. Low-priority consistency fixes
+
+- `p7_int8_gemv.py:3-4` docstring still says `mlp_down 1024x5632` and `gate 160x1024`; the executed v3 shapes are 2816/168.
+- `p7_int8_gemv_v3...json` and `p7_int8_nll_v3...json` still declare `schema: p7_int8_gemv_v1` / `p7_int8_nll_v2`; update to v3.
+- E30 §4 line 98 says the artifacts have no ckpt SHA; `e30_provenance.json` now records ckpt/git/GPU/torch/triton/script hashes. The individual artifacts still lack `exit_code`; clarify.
+- `p7_int8_nll.py` docstring says "pre-registered here"; the artifact correctly says "prospectively specified ... no separate dated freeze". Align the wording.
+- `p7_int8_gemv.py` has a duplicated `deq_err = cmp(...)` line in the v3 diff; harmless, but clean it.
+
+## 4. Verified numbers (v3)
+
+- **GEMV v3**: 6 shapes, 3 reps, `block_n=16`; output rel-L2 0.0082–0.0091; top-1 all agree. lm_head 1.7312x [1.7018,1.8178]; gate_up 0.9017x [0.8901,1.2267]; down 1.0400x [1.0196,1.0400]; qkv 1.0185x [0.6962,1.0330]; `o_proj` 0.6034x [0.5125,0.7497]; gate (below threshold) 0.6735x [0.6111,0.7844]. Only lm_head is a stable sizable win.
+- **NLL v3**: prompt 128, target 1024, `tokens_scored=1024`; BF16 7.337486, INT8 7.338162; delta +0.0006756; percentile bootstrap 10k, seed 20261208, CI [−0.0029278,+0.0042025]; tokenizer SHA `8eea70c4…` matches `checkpoints/tokenizer/tokenizer.json`; first-call drift 0.005562; gate false.
+- **Paired cross-model**: 340M 1.07947 [1.02757,1.12992], 1/6 regressions; Kestrel 1.03855 [0.98997,1.07711], 1/6, CI includes 1.0 (not significant). n=6, 12 tokens/seed.
+- **Stop**: `PHASE_II_PLAN.md:76`; the 0.005562 drift is >1e-3; Direction C STOPPED; NLL is supporting only.
+- **Graph**: only `_152953` valid; 6.3427 ms BF16 vs 4.3745 ms INT8 = 1.45x; 5.9% constant-token repeat drift; exploratory, not quality-preserving.
+
+## 5. Final statement
+
+**CONDITIONAL (conditional CA sign).** The v3 evidence is internally consistent and closes the substantive CA/EA conditions: the GEMV table is now the correct model block size with `o_proj` included and shows the honest result (only lm_head 1.73x; other shapes 0.60–1.04x), the NLL artifact is self-describing with 1024 per-token deltas and tokenizer SHA, the paired cross-model analysis is committed, and the graph caveat is correct. The Direction C stop at the 1e-3 logit-drift gate is the binding verdict and is recorded correctly. The package must not be cited as a model-level or quality-preserving INT8 result, and it must not be composed with P6's 4.84x.
+
+The remaining blockers are documentary, not experimental: E30 §3 line 86 still authorizes the superseded 1.04–1.63x GEMV range, and E30 §2.2 still cites the v2 NLL artifact that lacks the fields the doc describes. Fix those two lines, add the manifest status flags and the 1.3B `use_short_conv=false` caveat, and refresh the EA final section to v3; then the package is a sound exploratory, stopped-direction record and the CA sign can be made unconditional. Until then: **CONDITIONAL**.
 
 *Final CA verdict appended; no source or artifact was modified.*

@@ -17,7 +17,7 @@ Artifact: `triadic-gdn-inference/results/phase_ii/p4_fused_conv/p4_cross_model_c
 | GDN-340M / Kestrel | 3072 | 256 | 0.0 | 0.1432 | 0.0492 | **2.91x** |
 | synthetic wide probe | 6144 | 512 | 0.0 | 0.1454 | 0.0500 | **2.91x** |
 
-Note: the 1.3B checkpoint's q/k/v projections are each `[1024, 2048]` with `head_dim=256`, so its conv width is **C=3072**, not 6144; the 6144 case is a synthetic width probe, not a checkpoint measurement.
+Note: the 1.3B checkpoint has `use_short_conv=false` and q/k/v projections `[1024, 2048]` with `head_dim=256`, so its qkv width is **C=3072**; the C=6144 case is a synthetic width probe, not a checkpoint measurement.
 
 ### 1.2 Session-level decode (adapter, D=256, E=1; n=6 paired)
 
@@ -53,7 +53,7 @@ Per-output-channel symmetric INT8; FP32 accumulation; on-the-fly dequant. **Only
 
 ### 2.2 Corrected quality check (1024 tokens, E4 tokenizer, correct alignment)
 
-Artifact: `results/phase_ii/p7_int8/p7_int8_nll_v2_*.json`
+Artifact: `results/phase_ii/p7_int8/p7_int8_nll_v3_*.json` (v2 is superseded; v3 carries the tokenizer SHA, per-token deltas, and bootstrap metadata)
 
 - Tokenizer: `checkpoints/tokenizer` (Llama-2), SHA256 `8eea70c4...`; artifact records path, SHA, text source, bootstrap seed 20261208 and method, and all 1024 per-token deltas.
 - Targets: prefill scores target[0]; then feed target[i] and score target[i+1]; **1024 tokens scored**.
@@ -83,7 +83,7 @@ Only one of the three graph JSONs is valid (`_152953`); the other two are marked
 Permitted:
 - "The fused short-conv kernel is exact and ~2.9x faster at D=256 (and at a synthetic C=6144 width)."
 - "On GDN-340M, fused-vs-two-pass session decode is 1.08x [1.03, 1.13], n=6; Kestrel 1.04x [0.99, 1.08], not significant; graph capture on this adapter path was not implemented."
-- "INT8 weight-only GEMV is 1.04-1.63x faster on the E4 GEMV shapes; the NLL delta is +0.0007 [-0.0029, +0.0042] nats over 1024 tokens; the first-call logit drift is 0.56%, which triggers the pre-registered stop condition, so Direction C is stopped."
+- "INT8 weight-only GEMV is a stable 1.73x [1.70,1.82] on lm_head only; the other E4 shapes are 0.60-1.04x; the NLL delta is +0.0007 [-0.0029, +0.0042] nats over 1024 tokens; the first-call logit drift is 0.56%, which triggers the pre-registered stop condition, so Direction C is stopped."
 - "Under graph replay INT8 is 1.45x faster on the captured step, but this is exploratory and not quality-preserving under the protocol."
 
 Forbidden:
