@@ -56,25 +56,27 @@
 
 ## D. CUDA Graph、runtime、mega-kernel 与 recurrent state lifecycle（10 篇，novelty 重点）
 
-45. **[Gho25]** Abhishek Ghosh et al. *PyGraph: Robust Compiler Support for CUDA Graphs in PyTorch*. 2025. DOI: https://doi.org/10.48550/arXiv.2503.19779. Graph capture 地址/参数约束直接相关。建议：Related Work。
-46. **[Ye25b]** Zihao Ye et al. *FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving*. 2025. DOI: https://doi.org/10.48550/arXiv.2501.01005. Graph-friendly attention workspace 与 inference engine。建议：Related Work。
-47. **[Zhe23d]** Bojian Zheng et al. *Grape: Practical and Efficient Graph-Based Executions for Dynamic Deep Neural Networks on GPUs*. MICRO, 2023. DOI: https://doi.org/10.1145/3613424.3614248. Dynamic GPU graph execution。建议：Related Work。
-48. **[Che25d]** Xin-Hao Cheng et al. *MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs*. OSDI, 2025. URL: https://arxiv.org/abs/2512.22219. Persistent task-graph/mega-kernel execution；检查最终 OSDI proceedings 版本。建议：Related Work / novelty scan。
-49. **[Nru25]** Aniruddha Nrusimha et al. *FlashFormer: Whole-Model Kernels for Efficient Low-Batch Inference*. 2025. DOI: https://doi.org/10.48550/arXiv.2505.22758. Low-batch whole-model kernel 对照。建议：Related Work。
-50. **[Don26b]** Wenxin Dong et al. *Ada-MK: Adaptive MegaKernel Optimization via Automated DAG-Based Search for LLM Inference*. 2026 preprint. DOI: https://doi.org/10.48550/arXiv.2605.11581. 新近 mega-kernel 工作；投稿前核验状态。建议：novelty scan。
-51. **[Su26d]** Liangkuan Su. *Execution-State Capsules: Graph-Bound Execution-State Checkpoint and Restore for Low-Latency, Small-Batch, On-Device Physical-AI Serving*. 2026 preprint. DOI: https://doi.org/10.48550/arXiv.2606.20537. **最接近的 stateful graph work 之一，必须全文审阅与正面比较。** 建议：Related Work / novelty gate。
-52. **[Che26af]** J. Chen. *Memory-Bound but Not Bandwidth-Limited: The Physical AI Inference Gap in Batch-1 LLM Decode*. 2026 preprint. DOI: https://doi.org/10.48550/arXiv.2605.30571. Batch-1 decode bottleneck 对硬件和模型结构敏感。建议：Related Work / claim boundary。
-53. **[Lin26d]** Jun-Qing Lin et al. *DeltaLog: Deferred Materialization of Recurrent States for Linear Attention Decoding*. 2026 preprint. DOI: https://doi.org/10.48550/arXiv.2608.15533. Recurrent state representation/materialization；必须比较。建议：Related Work / novelty scan。
-54. **[Lio26]** Ze-Wei Liou et al. *ReplaySSM: Cache SSM Inputs, Not State*. 2026 preprint. URL: https://arxiv.org/abs/2610.13778. State reuse/replay 新近路线，核验最新版本。建议：Related Work / novelty scan。
+44. **[Gho25]** Abhishek Ghosh et al. *PyGraph: Robust Compiler Support for CUDA Graphs in PyTorch*. 2025. DOI: https://doi.org/10.48550/arXiv.2503.19779. Graph capture 地址/参数约束直接相关。建议：Related Work。
+45. **[Ye25b]** Zihao Ye et al. *FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving*. 2025. DOI: https://doi.org/10.48550/arXiv.2501.01005. Graph-friendly attention workspace 与 inference engine。建议：Related Work。
+46. **[Zhe23d]** Bojian Zheng et al. *Grape: Practical and Efficient Graph-Based Executions for Dynamic Deep Neural Networks on GPUs*. MICRO, 2023. DOI: https://doi.org/10.1145/3613424.3614248. Dynamic GPU graph execution。建议：Related Work。
+47. **[Che25d]** Xin-Hao Cheng et al. *MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs*. OSDI, 2025. URL: https://arxiv.org/abs/2512.22219. Persistent task-graph/mega-kernel execution；检查最终 OSDI proceedings 版本。建议：Related Work / novelty scan。
+48. **[Nru25]** Aniruddha Nrusimha et al. *FlashFormer: Whole-Model Kernels for Efficient Low-Batch Inference*. 2025. DOI: https://doi.org/10.48550/arXiv.2505.22758. Low-batch whole-model kernel 对照。建议：Related Work。
+49. **[Don26b]** Wenxin Dong et al. *Ada-MK: Adaptive MegaKernel Optimization via Automated DAG-Based Search for LLM Inference*. 2026 preprint. DOI: https://doi.org/10.48550/arXiv.2605.11581. 新近 mega-kernel 工作；投稿前核验状态。建议：novelty scan。
+50. **[Su26d]** Liangkuan Su. *Execution-State Capsules: Graph-Bound Execution-State Checkpoint and Restore for Low-Latency, Small-Batch, On-Device Physical-AI Serving*. 2026 preprint. DOI: https://doi.org/10.48550/arXiv.2606.20537. **最接近的 stateful graph work 之一，必须全文审阅与正面比较。** 建议：Related Work / novelty gate。
+51. **[Che26af]** J. Chen. *Memory-Bound but Not Bandwidth-Limited: The Physical AI Inference Gap in Batch-1 LLM Decode*. 2026 preprint. DOI: https://doi.org/10.48550/arXiv.2605.30571. Batch-1 decode bottleneck 对硬件和模型结构敏感。建议：Related Work / claim boundary。
+52. **[Lin26d]** Jun-Qing Lin et al. *DeltaLog: Deferred Materialization of Recurrent States for Linear Attention Decoding*. 2026 preprint. DOI: https://doi.org/10.48550/arXiv.2608.15533. Recurrent state representation/materialization；必须比较。建议：Related Work / novelty scan。
+53. **[Lio26]** Ze-Wei Liou et al. *ReplaySSM: Cache SSM Inputs, Not State*. 2026 preprint. URL: https://arxiv.org/abs/2610.13778. State reuse/replay 新近路线，核验最新版本。建议：Related Work / novelty scan。
 
 ## E. 编译、内存算法、实验报告与可复现性（6 篇）
 
-55. **[Che18e]** Tianqi Chen et al. *TVM: An Automated End-to-End Optimizing Compiler for Deep Learning*. OSDI, 2018. URL: https://arxiv.org/abs/1802.04799. Compiler/runtime auto optimization 背景。建议：Related Work。
-56. **[Rab21]** Michael Rabe and Charles Staats. *Self-Attention Does Not Need O(n²) Memory*. 2021. URL: https://arxiv.org/abs/2112.05682. Attention memory algorithm；若涉及 IO/memory 分析再引用。
-57. **[Jia19b]** Zhihao Jia et al. *TASO: Optimizing Deep Learning Computation with Automatic Generation of Graph Substitutions*. SOSP, 2019. DOI: https://doi.org/10.1145/3341301.3359630. Graph-level optimization 与 equivalence。建议：Related Work。
-58. **[Ulm22]** Dennis Ulmer et al. *Experimental Standards for Deep Learning in Natural Language Processing Research*. Findings of EMNLP, 2022. DOI: https://doi.org/10.18653/v1/2022.findings-emnlp.196. 实验报告、统计与 NLP reproducibility。建议：Experiment。
-59. **[Dod19]** Jesse Dodge et al. *Show Your Work: Improved Reporting of Experimental Results*. EMNLP, 2019, pp. 2185–2194. DOI: https://doi.org/10.18653/v1/D19-1224. 透明报告和实验可核验性。建议：Experiment。
-60. **[Deh21]** Mostafa Dehghani et al. *The Efficiency Misnomer*. 2021. DOI: https://doi.org/10.48550/arXiv.2110.12894. 提醒不能混用 FLOPs、吞吐和实际 wall-clock efficiency。建议：Experiment / Analysis。
+54. **[Che18e]** Tianqi Chen et al. *TVM: An Automated End-to-End Optimizing Compiler for Deep Learning*. OSDI, 2018. URL: https://arxiv.org/abs/1802.04799. Compiler/runtime auto optimization 背景。建议：Related Work。
+55. **[Rab21]** Michael Rabe and Charles Staats. *Self-Attention Does Not Need O(n²) Memory*. 2021. URL: https://arxiv.org/abs/2112.05682. Attention memory algorithm；若涉及 IO/memory 分析再引用。
+56. **[Jia19b]** Zhihao Jia et al. *TASO: Optimizing Deep Learning Computation with Automatic Generation of Graph Substitutions*. SOSP, 2019. DOI: https://doi.org/10.1145/3341301.3359630. Graph-level optimization 与 equivalence。建议：Related Work。
+57. **[Ulm22]** Dennis Ulmer et al. *Experimental Standards for Deep Learning in Natural Language Processing Research*. Findings of EMNLP, 2022. DOI: https://doi.org/10.18653/v1/2022.findings-emnlp.196. 实验报告、统计与 NLP reproducibility。建议：Experiment。
+58. **[Dod19]** Jesse Dodge et al. *Show Your Work: Improved Reporting of Experimental Results*. EMNLP, 2019, pp. 2185–2194. DOI: https://doi.org/10.18653/v1/D19-1224. 透明报告和实验可核验性。建议：Experiment。
+59. **[Deh21]** Mostafa Dehghani et al. *The Efficiency Misnomer*. 2021. DOI: https://doi.org/10.48550/arXiv.2110.12894. 提醒不能混用 FLOPs、吞吐和实际 wall-clock efficiency。建议：Experiment / Analysis。
+
+60. **[Bid24]** Stella Biderman et al. *Lessons from the Trenches on Reproducible Evaluation of Language Models*. 2024. DOI: https://doi.org/10.48550/arXiv.2405.14782. LLM evaluation reproducibility。建议：Experiment。
 
 ## 使用建议
 
