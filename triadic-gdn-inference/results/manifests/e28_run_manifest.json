@@ -1,8 +1,8 @@
 ﻿{
     "schema":  "e28_run_manifest_v1",
-    "created_utc":  "2026-12-08T00:20:50.6068828Z",
+    "created_utc":  "2026-12-08T00:28:39.5975587Z",
     "previous_created_utc":  "2026-12-07T23:39:46.6343668Z",
-    "n_entries":  18,
+    "n_entries":  19,
     "p6_run_status":  {
                           "confirmatory":  "p6_full_v4_20261208_081043.json",
                           "exploratory":  [
@@ -11,9 +11,9 @@
                                               "p6_full_v3_20261208_075952.json"
                                           ],
                           "gate_derivation":  "p6_gate_derivation_v4b_20261208_082040.json",
-        "superseded_gate_derivations":  [
-            "p6_gate_derivation_v4_20261208_081552.json"
-        ]
+                          "superseded_gate_derivations":  [
+                                                              "p6_gate_derivation_v4_20261208_081552.json"
+                                                          ]
                       },
     "entries":  [
                     {
@@ -105,6 +105,11 @@
                         "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_gate_derivation_v4b_20261208_082040.json",
                         "sha256":  "1d6605d1f1602f7a1b2c10fcdbfa8a36b2e459b6c0e668ea184267ca57a2c4f1",
                         "bytes":  1819
+                    },
+                    {
+                        "path":  "triadic-gdn-inference/results/phase_ii/p6_end_to_end/p6_step0_logits_v1_20261208_082657.npz",
+                        "sha256":  "e23b2e8a06d310691e99828535b3597b12128d4178e9089d589df37b8c660e26",
+                        "bytes":  10975725
                     }
                 ]
 }

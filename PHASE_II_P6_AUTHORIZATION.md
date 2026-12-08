@@ -82,7 +82,7 @@ the graph contribution; `fused_eager` isolates the conv contribution.
 Raw per-step wall and GPU timings; per-step state digest chain; step-0 logit
 SHA256; checkpoint SHA256; GPU name; torch/triton versions; git HEAD; script
 SHA256; run_id; exit_code. Missing any component invalidates the run under
-`PHASE_II_PLAN.md:250` unless a written five-role waiver is filed. **Waiver request (2026-12-08)**: P6 files step-0 logit SHA256 and per-step state summary digests (norm/mean/max/min per layer) rather than full-vocab logits and full-tensor state hashes, because the 50-seed x 4-arm x 16-step full sidecar would add tens of GB; the 200-step finiteness check is covered by P3. The five roles are asked to sign this scope waiver explicitly.
+`PHASE_II_PLAN.md:250` unless a written five-role waiver is filed. **Sidecar status (2026-12-08, corrected math)**: step-0 full-vocabulary logits ARE supplied: `p6_step0_logits_v1_20261208_082657.npz` has shape (50, 4, 32000) FP32 (10.9 MB compressed), and its per-row SHA256 matches the v4 artifact's `first_logit_sha256` on 200/200 arm-seeds. All-16-step full logits would be ~410 MB (50 x 4 x 16 x 32000 x 4 B) and are not stored; per-step state is covered by the 17-entry summary digest chain. A 200-step full-vocab logit sidecar would be ~5.1 GB and is inapplicable to a 16-token test; the 200-step finiteness check is covered by P3. The five roles are asked to acknowledge this scope explicitly.
 
 
 ## 9. Post-freeze erratum
