@@ -49,7 +49,7 @@ Seeds `20266802–20266851`; aligned 127 prefill + 128th prompt token first deco
 | fused_conv_eager | 1.126× | [1.111, 1.141] |
 | **graph_fused_conv** | **2.621×** | **[2.594, 2.650]** |
 
-Median sensitivity (per-seed ratio median, 10k bootstrap): graph **2.605× [2.564, 2.641]**.
+Median sensitivity (per-seed ratio median, 10k bootstrap): graph **2.605× [2.564, 2.641]**. Per-seed TPOT is the upper median (9th of 16) of per-token wall times; the aggregate is a geometric mean of per-seed ratios.
 
 Cross-arm:
 
@@ -102,5 +102,5 @@ Twelve superseded protocol/manifest files are listed separately in the manifest.
 
 - This is GDN-340M only; no Kestrel, no cross-model generality, no cold-start, no long-sequence claim.
 - Do not compose 2.621× with E4 4.774× or Phase I 1.809×.
-- Paper claim requires five-role review and a separate paper integration.
+- Paper claim requires five-role review, a new Phase III red-line amendment, and a separate paper integration.
 - Direction C / INT8 remains STOPPED.

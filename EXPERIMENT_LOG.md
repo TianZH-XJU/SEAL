@@ -502,11 +502,11 @@ Artifacts: `results/phase_ii/p3_isolation/isolation_v2_20261208_053945_seed20261
 
 **WP5 v6**: 50 new seeds 20266802-51 (quiet run); graph **2.621x [2.594,2.650]**; median 2.605x [2.564,2.641]; fused_conv 1.126x [1.111,1.141]; fused 1.056x [1.042,1.071]; correctness 50/50; 6 warmups + static input for every arm; per-step finite/pointer checks; gate `SYSTEM_GATE_SUPPORTED` (CI lower 2.594 > 1.2 + full-state 5/5). v1-v5 artifacts quarantined.
 
-**WP6 exploratory**: capture 23.2 ms; prefill 11.2 s (stepwise); graph warm request N=16 11.36 s vs eager 11.80 s; breakeven 1.43 tokens.
+**WP6 exploratory**: capture 23.2 ms; prefill 11.2 s (stepwise); graph warm request N=16 11.36 s vs eager 11.80 s; breakeven 1.43 tokens. Single seed, L=128/N-grid only; full L=512/1024 matrix pending.
 
 **Artifacts**: `submission/artifacts/E32_GDN340M_RUNTIME_EVIDENCE.md`; `results/manifests/phase_iii_gdn340m_manifest_v4.json` (29 entries, canonical LF; 16 quarantined, 12 superseded); `gdn340m_gate_v6_20261209_031444.json`; full-state v6; confirmatory v6; isolation/stress/amortization.
 
-**Boundary**: GDN-340M only; no Kestrel/cross-model claim; no paper change; no composition with E4 4.774x or Phase I 1.809x. Direction C STOPPED.
+**Boundary**: GDN-340M only; no Kestrel/cross-model claim; no paper change; no composition with E4 4.774x or Phase I 1.809x. Next: WP6 full L=512/1024 matrix; Kestrel WP7 only after v6 five-role sign + a new Phase III red-line amendment. Direction C STOPPED.
 
 ## E31 - P6 v5 Aligned Prompt + Full-State Correctness (2026-12-08)
 

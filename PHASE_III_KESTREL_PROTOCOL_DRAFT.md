@@ -16,18 +16,20 @@
 
 ## WP5 confirmatory (Kestrel)
 
+No WP7 run or paper claim before the GDN-340M v6 five-role sign and a new Phase III red-line amendment.
+
 - Fresh seeds: **20266402–20266451** (50); full-state **20266502–20266506** (5).
 - Aligned 127 prefill + 128th prompt token first decode + 16 decode steps.
 - 6 pre-timed decode steps per arm; static token buffer for all arms; randomized arm order; canonical cache reload.
 - Per-step logits finite + per-step full state finite/pointer checks.
 
-## Gate (fail-closed, identical to GDN-340M v5)
+## Gate (fail-closed, identical to GDN-340M v6)
 
 `SYSTEM_GATE_SUPPORTED` requires ALL:
 
 1. graph vs baseline decode-TPOT CI lower > 1.2;
 2. graph vs fused_conv_eager tokens/state-chain/first-logit SHA 50/50;
-3. full-state 5/5 exact at steps 1/2/4/8/16, full logits + 24-layer S/conv_hist;
+3. full-state 5/5 exact (`n_seeds=5`, `n_pass=5`, `all_pass=true`) at steps 1/2/4/8/16, full logits + 24-layer S/conv_hist;
 4. health: all arms pointer-stable, logits finite, all-steps finite; pass and exit 0; no OOM;
 5. protocol fields: n_tokens=16, warmup=6, static_input=true, aligned, capture_steps=[1,2,4,8,16], n_seeds_completed=50, checkpoint SHA match.
 
@@ -45,4 +47,4 @@ Two same-family D=256 checkpoints only. No "all linear-attention models" claim. 
 - [ ] Kestrel WP1 oracle parity artifact hash pinned
 - [ ] Kestrel WP2/WP3 artifacts pinned
 - [ ] Kestrel protocol SHA256 sidecar committed
-- [ ] harness/gate script hashes recorded (identical to GDN v5 or explicitly versioned)
+- [ ] harness/gate script hashes recorded (identical to GDN v6 or explicitly versioned)
