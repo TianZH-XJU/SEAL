@@ -1,0 +1,158 @@
+<h1>StateArena：面向 Gated DeltaNet 解码的状态所有权运行时</h1>
+<div class="author">匿名投稿</div>
+<div class="meta">2026 年 12 月</div>
+
+<div class="abstract">
+<p><strong>摘要：</strong>Gated DeltaNet（GDN）的 batch=1 解码首先是一个状态问题：每生成一个词元，每一层都要更新形状固定、内容变化的递推状态 <em>S</em> 与短卷积历史 <em>C</em>。已有内核与服务系统分别优化算子与调度，却没有把状态的地址生命周期作为优化对象；在未改造的 eager 路径中，CUDA Graph 无法获得稳定地址。StateArena 先确定状态由谁持有：<em>S</em>/<em>C</em> 在会话构造时分配到每层固定地址缓冲，词元写入常驻缓冲，<em>S</em>/<em>C</em> 原位更新；这是图回放的前提。内核侧先融合递推（A1），再融合短卷积（A2）；执行侧才捕获并回放单步图（A3）。四臂分解显示：内核路径累计 1.06×/1.13×，图回放单独贡献 2.33×/2.47×，总加速比为 2.621×（GDN-340M）与 2.782×（Kestrel），均为相对 A0 的仅解码每输出词元延迟（TPOT）加速比（每个检查点 50 个配对种子）。图路径与融合卷积在每个检查点 50/50 个种子上一致，另 5 个种子的全状态检查 5/5 通过；两个同家族、各自固定的 D=256 检查点复现同一分解，但这些检查只建立运行时路径等价性，不构成质量结论。</p>
+</div>
+<div class="keywords"><strong>关键词：</strong>循环线性注意力；Gated DeltaNet；解码加速；CUDA Graph；状态所有权</div>
+
+<h2>1 引言</h2>
+
+<p>在 batch=1 自回归解码中，Gated DeltaNet 每生成一个词元都要更新每层的递推状态 <em>S</em> 与短卷积历史 <em>C</em>[[Vas17,Sun23,Gu23,Yan24b,Yan24e]]。<em>S</em>/<em>C</em> 不是只读的键值缓存，而是被逐词元改写的执行状态；一次解码因此是嵌入、投影、短卷积、门控与递推更新组成的长链。每步很小，却要在 24 层重复，主机端启动与状态绑定成为不可忽略的开销。本文问的不是哪个内核更快，而是如何让这条链成为可稳定执行的运行时对象。</p>
+
+<p>已有工作沿两条线推进：架构侧，RetNet、Mamba 与 DeltaNet 改变递推形式与更新式[[Sun23,Gu23,Yan24b,Yan24e]]；系统侧，FlashAttention、FlashRNN 等内核加快层内算子，Triton 提供实现手段[[Dao22,Dao23,Pop24,Til19]]，PagedAttention 与 FlashInfer 改进 KV 管理[[Kwo23,Ye25b]]。它们都没有把 <em>S</em>/<em>C</em> 的地址生命周期作为优化对象，却留下一个问题：状态逐词元改写时，运行时如何保持其地址与所有权？</p>
+
+<p>这个缺口在图回放面前变成硬约束：CUDA Graph 记录捕获时的设备指针，回放按指针读写，不重新解析 Python 对象。若未经改造的 eager 解码每步新建词元张量、把 <em>S</em>/<em>C</em> 指向新对象，图仍读写旧缓冲，后续 eager 读取新对象时就看到陈旧状态。只融合一个内核也不能解决：<em>S</em>/<em>C</em> 仍跨层读写，卷积历史仍在窗口平移。最接近的图绑定工作仍以快照/恢复与首个词元延迟为目标[[Su26d]]；PyGraph 与 FlashInfer 优化图覆盖率与调用规划[[Gho25,Ye25b]]。它们未回答稳态解码中 <em>S</em>/<em>C</em> 的每词元所有权代价。</p>
+
+<p>我们的观察是：词元之间变化的是状态的数值，不是形状或容量。状态所有权因此可定义为四个决策：在哪分配、活多久、谁写、何时绑定；这四个决策在解码过程中保持不变，图回放才合法。把 <em>S</em>/<em>C</em> 放进每层固定地址缓冲，把下一词元写进常驻缓冲，原位更新 <em>S</em>/<em>C</em>，解码步就成为地址稳定的执行图；这是图回放的前提。内核侧再融合递推与短卷积，执行侧才捕获并回放单步图；两者的增量由四臂实验分离。状态所有权是四臂的共同前提，不单独消融。</p>
+
+<p>四臂实验给出机制阶梯：A0 是 two-pass Triton 递推加 eager 执行，A1 只融合递推，A2 再加入融合短卷积，A3 在 A2 上只加入图回放。A1/A2 相对 A0 的累计加速比只有 1.06×/1.13×；A2→A3 的图回放单独给出 2.33×/2.47×，总加速比为 2.62× 与 2.78×（两个不同 D=256 检查点，各 50 个配对种子）。本文的贡献有三：把图安全解码表述为状态所有权问题；给出 StateArena 的固定地址运行时；用四臂分解把内核融合与图回放的增量分开。§2 说明已有工作为何没有解决这个问题。</p>
+
+<h2>2 相关工作</h2>
+
+<p>线性注意力与状态空间模型用固定大小的递推状态取代注意力图[[Sun23,Gu23,Sch21,Yan23b]]；DeltaNet、Gated DeltaNet 与 Kimi Linear 改写更新式[[Yan24b,Yan24e,Zha25f]]。它们规定 <em>S</em> 的更新规则，把分配、生命周期与绑定留给框架；<em>S</em> 每步整体改写，<em>C</em> 只做窗口平移。内核工作加快步内算子：FlashAttention、FlashDecoding++ 与 FlashRNN 降低访存与延迟，Triton 提供实现手段[[Dao22,Dao23,Sha24,Hon23,Pop24,Bec25,Til19]]，但融合只移动算术，不改变每步重新绑定 <em>S</em>/<em>C</em> 的所有权。第 5 节的 A1/A2 量化这条边界。</p>
+
+<p>服务系统优化请求调度、KV 与预填充/解码切分[[Kwo23,Yu22,Agr23,Zho24b,Pat23,Zhe23b]]；FlashInfer 预规划注意力调用[[Ye25b]]，PyGraph 提高图覆盖率[[Gho25]]，静态图系统做图级重写[[Che18e,Jia19b]]。它们的优化对象是请求、KV、注意力调用与静态数据流，而不是每词元原位改写的 <em>S</em>/<em>C</em>。</p>
+
+<p>最接近的三条线各自解决一部分：Execution-State Capsules 用连续静态缓冲与捕获的图计划绑定递推/卷积状态，其 KV-only 消融说明仅绑定 KV 不够，但目标是快照/恢复与首个词元延迟[[Su26d]]；MPK 面向多 GPU/SM 级任务图，Ada-MK 与 FlashFormer 面向 Transformer 解码的逐步启动[[Che25d,Don26b,Nru25]]；DeltaLog 与 ReplaySSM 改变状态的物化方式（基态加日志；缓存输入而非状态）[[Lin26d,Lio26]]。它们都没有把稳态解码的每词元绑定作为目标。本文不改表示、不做快照：同一稠密 <em>S</em>/<em>C</em> 原位写入并回放单步图，把内核融合与图回放的增量分开；不声称首次把递推状态放入 CUDA Graph。</p>
+
+<h2>3 方法</h2>
+
+<p>一个解码步接收一个词元 id，输出下一个词元的 logits。对第 <em>l</em> 层，模型维护递推状态 <em>S</em><sub><em>t</em></sub><sup>(<em>l</em>)</sup> ∈ ℝ<sup>1×H×E×D×D</sup> 与短卷积历史 <em>C</em><sub><em>t</em></sub><sup>(<em>l</em>)</sup> ∈ ℝ<sup>1×(W−1)×C<sub>ch</sub></sup>。本文检查点中 <em>H</em>=4、<em>E</em>=1、<em>D</em>=256、<em>C</em><sub>ch</sub>=3072、<em>W</em>=4，因此每层 <em>S</em> 为 1×4×1×256×256，<em>C</em> 为 1×3×3072。解码步依次完成词嵌入、QKV 投影、投影通道上的因果短卷积、查询与键的 L2 归一化、门控与 beta 计算、带衰减的 delta 更新与读出、输出门控与归一化，以及 MLP。我们沿用 Gated DeltaNet 与 Triadic 实现中的语义[[Yan24e,sieberling2026triadic]]。这里的关键是状态所有权：<em>S</em>/<em>C</em> 在哪分配、活多久、由谁写、何时绑定。词元之间只有数值变化，形状与容量不变，因此可以把分配从每步移到每会话。一个解码步可图化（graph-safe），需要同时满足：跨步存活张量（词元、<em>S</em>、<em>C</em>、logits）的地址在捕获与回放之间不变；捕获区内没有主机同步或新的状态分配；回放数值与 eager 路径一致。</p>
+
+<p>第一类失败模式是动态分配与重绑定。eager 解码可能创建新的状态张量或把 <em>S</em>/<em>C</em> 指向新对象，而图捕获的是设备指针，于是回放写旧缓冲，后续 eager 读新对象，就得到陈旧状态。StateArena 在会话构造时为 24 层各分配一对 <em>S</em>/<em>C</em> 缓冲，共 48 个独立的每层缓冲，而不是一块连续显存；<span class="small">LayerBuffer</span> 是 frozen dataclass，属性重绑会直接报错。运行时不提供逐写保护，而是在 <span class="small">load_cache</span> 后记录张量身份与 <span class="small">data_ptr</span> 快照，并在每个实验臂结束时校验一次；独立的 200 步压力测试在 1/2/8/32/200 步记录指针。生命周期是“分配 → 基准缓存初始化 → 6 步预热与 16 步计时（A3 另含一次捕获记录）→ 释放”，一个状态池对应一个会话/序列。A0 的 two-pass 递推分两遍处理 <em>S</em>；A1 融合为一遍。状态占用为 <em>S</em> 24 MiB 加 <em>C</em> 0.84 MiB，合计约 25 MiB，约占 1,658 MiB 峰值分配的 1.5%；峰值是 <span class="small">max_memory_allocated</span>，不含 reserved 与驱动开销。在单 token smoke 中，状态池 eager 与原始基于字典的 eager 实现的 logits SHA 完全一致；状态层面的精确性主张限定在 A2/A3 的 5/5 全状态检查，FLA 参考锚定基准预填充的语义。</p>
+
+<p>第二类失败模式是词元张量抖动与状态指向。四个实验臂都使用同一设计的 1×1 <span class="small">int64</span> 设备词元缓冲：每步用 <span class="small">fill_</span> 写入当前词元，不在图内新建张量。图内是模型计算，图外是 <span class="small">argmax</span>、<span class="small">.item()</span> 与下一词元回写；每词元仍有一次主机同步在计时区间内，<span class="small">.item()</span> 取值在计时结束之后。解码步内部，短卷积读取旧历史并把新历史写回同一缓冲，递推更新读取并写回同一 <em>S</em> 缓冲；图路径的输出 logits 写入固定张量，eager 路径仍由分配器逐步分配，因此地址契约只约束跨步存活的 <em>S</em>/<em>C</em> 与输入词元；融合递推内核对每个 <em>S</em> 元素一步只读一次、写一次，没有中间 <em>S</em> 物化。<span class="small">load_cache</span> 用 <span class="small">copy_</span> 把基准缓存的数值写入同一缓冲，而不是替换对象，因此地址不变、数值可重置。需要说明的是，捕获区内仍有临时分配（<span class="small">empty_like</span>、dtype cast、<span class="small">ones</span>），它们进入 CUDA Graph 私有池并在回放中复用；arena 约束的是跨步存活的 <em>S</em>/<em>C</em>，不是所有临时张量。</p>
+
+<p>第三类失败模式是卷积历史的窗口平移与多内核串联。参考路径每层每步约 6 次调度器调用（窗口拼接、逐元素乘、按通道求和、SiLU、切片写回、历史拷贝），并生成一个窗口临时张量；融合路径直接接收投影后的 QKV 向量与既有历史，在一个内核中产生卷积结果并原位更新历史。以 <em>C</em>=3072、<span class="small">BLOCK_C</span>=512 计，每层 6 个 program；历史按 k 从低到高移位，最后一行写入当前投影；SiLU 作用于全部 3<em>HD</em>=3072 个 QKV 通道；每个乘积先 round 到计算 dtype，再 FP32 累加。24 层合计每词元减少约 120 次调度器调用（实现计数，不是 profiler 测量）。A2 与 A3 使用融合路径，A0 与 A1 使用参考卷积，因此 A1→A2 同时去掉了多内核卷积和每步窗口临时分配；因此 A1→A2 只改变卷积路径。图 1 概括 A2 与 A3 的唯一差异。</p>
+
+<p>第四类失败模式是捕获污染。预热会改写 <em>S</em>/<em>C</em>；捕获只记录一次前向、不执行，但捕获前的预热已改变状态，因此捕获前后各重载一次基准缓存，计时起点才是基准状态。图只覆盖一个解码步：贪心采样需要主机端 <span class="small">argmax</span> 与词元回写，本文把采样留在图外。图内包含词嵌入、24 层注意力/MLP 与 lm_head，输入是 1×1 词元缓冲，输出是固定 logits 张量，捕获区内无主机同步。性质是捕获不执行、不改写 <em>S</em>/<em>C</em>，回放从基准状态开始；正确性检查见 §5。</p>
+
+<figure class="figure">
+<svg width="100%" viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" font-family="SimHei, Microsoft YaHei, sans-serif" font-size="13">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#222"/></marker></defs>
+  <text x="8" y="18" font-size="14" font-weight="bold">A2：固定地址 + 融合内核，eager 执行</text>
+  <rect x="8" y="30" width="104" height="40" rx="5" fill="#fff" stroke="#222"/><text x="60" y="55" text-anchor="middle">词元缓冲</text>
+  <rect x="134" y="30" width="160" height="40" rx="5" fill="#fff" stroke="#222"/><text x="214" y="47" text-anchor="middle">固定 S / C</text><text x="214" y="63" text-anchor="middle">+ 融合卷积</text>
+  <rect x="316" y="30" width="120" height="40" rx="5" fill="#fff" stroke="#222"/><text x="376" y="55" text-anchor="middle">24 层 GDN</text>
+  <rect x="458" y="30" width="86" height="40" rx="5" fill="#fff" stroke="#222"/><text x="501" y="55" text-anchor="middle">logits</text>
+  <line x1="112" y1="50" x2="132" y2="50" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="294" y1="50" x2="314" y2="50" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="436" y1="50" x2="456" y2="50" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="134" y="92" fill="#a33">每步仍有主机启动</text>
+  <text x="8" y="124" font-size="14" font-weight="bold">A3：同一运行时 + 图回放</text>
+  <rect x="8" y="136" width="104" height="40" rx="5" fill="#fff" stroke="#222"/><text x="60" y="153" text-anchor="middle">静态词元</text><text x="60" y="169" text-anchor="middle">缓冲</text>
+  <rect x="134" y="136" width="160" height="40" rx="5" fill="#fff" stroke="#222"/><text x="214" y="153" text-anchor="middle">同一固定 S/C</text><text x="214" y="169" text-anchor="middle">+ 融合卷积</text>
+  <rect x="316" y="136" width="120" height="40" rx="5" fill="#fff" stroke="#222"/><text x="376" y="153" text-anchor="middle">捕获的解码</text><text x="376" y="169" text-anchor="middle">图</text>
+  <rect x="458" y="136" width="86" height="40" rx="5" fill="#fff" stroke="#222"/><text x="501" y="153" text-anchor="middle">回放 /</text><text x="501" y="169" text-anchor="middle">logits</text>
+  <line x1="112" y1="156" x2="132" y2="156" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="294" y1="156" x2="314" y2="156" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="436" y1="156" x2="456" y2="156" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="134" y="198" fill="#225">地址不变，回放单步</text>
+</svg>
+<div class="figcap"><strong>图 1：</strong>A2 已经在固定地址状态池上运行，A3 只增加图捕获与回放。两者共享 <em>S</em>/<em>C</em> 地址、词元缓冲与融合卷积；A2→A3 因而隔离出图回放的纯净增量。捕获只记录一次解码步、不执行，图中省略捕获前后的基准缓存重载。</div>
+</figure>
+
+<h2>4 实验</h2>
+
+<p class="noindent"><span class="runin">模型与输入。</span>本文使用两个各自固定的 D=256 Gated DeltaNet 检查点（表 1）。GDN-340M 是基座检查点（名称沿用发布系列），24 层、<em>H</em>=4、<em>D</em>=256、<em>E</em>=1、<em>C</em>=3072、卷积宽度 4、词表 32k、非绑定嵌入；检查点 SHA256 为 <span class="small">57845cde…e41551</span>，配置 SHA 为 <span class="small">23021837…</span>，分词器 SHA 为 <span class="small">1d5b9634…</span>。Kestrel 是同一基座的微调检查点，绑定嵌入，配置/分词器 SHA 分别为 <span class="small">69958e38…</span> 与 <span class="small">a2699839…</span>；它的 lm_head 由 tied-copy 映射实例化，因此运行时占用与 GDN-340M 同量级。确认输入是每个种子从词表均匀采样的 128 个词元；解码控制流与词元内容无关，四个臂又共享同一序列，因此随机词元隔离的是运行时路径，而不是语言质量。种子范围为 GDN 20266802–20266851（全状态 20266902–20266906），Kestrel 20266402–20266451（全状态 20266502–20266506）。</p>
+
+<p class="noindent"><span class="runin">基线。</span>四个实验臂使用相同模型、相同基准预填充缓存、相同词元、相同精度、相同解码长度与相同预热安排；固定地址状态池、静态词元缓冲与原位更新是四臂的共同前提。A0 是 two-pass Triton 递推基线加 eager 执行：第一遍计算衰减状态与 key 的收缩，第二遍计算 query/输出并写回状态；短卷积走参考 <span class="small">torch.cat</span> 路径。“eager”指没有 CUDA Graph，而不是纯 PyTorch；A0–A2 的状态池仍固定，区别于引言中每步重绑的朴素路径。A1 将递推替换为融合内核，仍用参考卷积与 eager 执行；A2 在 A1 上加入融合短卷积；A3 在 A2 的同一内核与状态池上只加入图捕获/回放。A0 使用 <span class="small">block_v=8, num_warps=4</span>，A1–A3 使用 <span class="small">block_v=16, num_warps=8</span>，两者是各自稳定的 tile 配置；因此 A0→A1 同时改变状态读取次数与 tile 配置。A2→A3 是干净的图增量，因为递推与卷积内核完全相同。FLA 参考只作语义 oracle，不作速度基线；其 32 词元检查见 §5 正确性段。</p>
+
+<p class="noindent"><span class="runin">实现与协议。</span>全部测量在一张 NVIDIA RTX 3050 Ti Laptop GPU 上完成，显存 4GB，SM86；软件栈为 Python 3.12.16、PyTorch 2.14.1+cu130、CUDA 13.0、Triton 3.9.0、Windows 11 build 26100，FLA commit <span class="small">7e68f3d9…</span>，并统一设置 <span class="small">TRITON_DEFAULT_FP_FUSION=0</span>，避免 Triton 默认融合改变四臂比较。协议使用 127 个词元的基准预填充，将第 128 个提示词元作为首个解码输入，随后进行 16 个贪心解码步；最后一个生成词元不再回馈。每个实验臂 6 个计时前步骤（3 个基础 + 3 个捕获/eager 预热）；A3 的捕获只记录一次前向、不执行，捕获后重载基准缓存，不计入 6 个预热。计时区间内包含 <span class="small">fill_</span> 写词元、图外 <span class="small">argmax</span>、<span class="small">torch.cuda.synchronize()</span> 与下一词元回写；<span class="small">.item()</span> 取值在计时结束之后；不含预填充、模型加载、图捕获与图加载。图捕获成本约 20–25 ms，只在请求实验的冷启动行出现。</p>
+
+<p class="noindent"><span class="runin">统计与门槛。</span>每个检查点 50 个唯一种子、另 5 个全状态种子；实验臂顺序按种子随机化，计时循环前重载基准缓存。主统计量是逐种子解码 TPOT 的配对比值：每个种子与臂的 16 步实际耗时排序后取第 9 个值（上中位数）作为该种子的 TPOT；50 个配对比值取几何平均，并做 10,000 次配对 bootstrap 的 95% 置信区间。表中 ms/词元是 50 个种子级 TPOT 的中位数，因此列间相除不必等于配对比值几何平均。常规中位数敏感性是同一批 50 个逐种子比值的中位数，是聚合敏感性，不是另一个逐种子统计量。主门槛在测量前固定为 1.2×，它高于仅融合路径 A2 的置信上界（1.141/1.145），因此通过不能被内核融合单独解释；正确性、全状态与健康检查是独立条件。</p>
+
+<p class="noindent"><span class="runin">运行选择。</span>计时运行没有并发 GPU 任务或重 I/O；我们只报告预注册的确认运行，早期试运行因预填充对齐、实验臂顺序/门槛设置或并发负载问题被排除，详见随文清单。报告运行的图路径 TPOT 变异系数（CV）为 0.13–0.15%。实验报告遵循配对比较与可复现性实践[[Ulm22,Dod19,Deh21,Bid24]]。</p>
+
+<table class="keep">
+<caption><strong>表 1：</strong>检查点与运行时概况。两个模型均为 24 层，<em>H</em>=4，<em>D</em>=256，<em>E</em>=1，通道数 3072，卷积宽度 4，词表 32k。SHA 为前缀，完整 64 位见随文清单。</caption>
+<thead><tr><th>项目</th><th>GDN-340M</th><th>Kestrel</th></tr></thead>
+<tbody>
+<tr><td>角色</td><td>基座检查点</td><td>同一基座的微调检查点</td></tr>
+<tr><td>嵌入</td><td>非绑定</td><td>绑定（tied copy）</td></tr>
+<tr><td>检查点 SHA</td><td><span class="small">57845cde…e41551</span></td><td><span class="small">9a4ef958…65f52</span></td></tr>
+<tr><td>配置 / 分词器 SHA</td><td><span class="small">23021837… / 1d5b9634…</span></td><td><span class="small">69958e38… / a2699839…</span></td></tr>
+<tr><td>精度</td><td>S/C FP32；内核边界 BF16；logits FP32</td><td>同左</td></tr>
+<tr><td>确认 / 全状态种子</td><td>20266802–51 / 20266902–06</td><td>20266402–51 / 20266502–06</td></tr>
+<tr><td>状态池占用</td><td><em>S</em> 24 MiB + <em>C</em> 0.84 MiB</td><td>同左</td></tr>
+<tr><td>确认实验峰值</td><td>1,658 MiB</td><td>1,658 MiB</td></tr>
+</tbody>
+</table>
+
+<h2>5 结果与分析</h2>
+
+<p>StateArena 在两个检查点上都改善了每输出词元延迟（TPOT）。GDN-340M 相对 A0 达到 2.621× [2.594, 2.650]，Kestrel 达到 2.782× [2.748, 2.817]，每个检查点使用 50 个配对种子；两个置信下界都远离 1，排除了“收益只是噪声或单次波动”的解释。以绝对量表示，种子级中位 TPOT 在 GDN-340M 上从 25.92 ms/词元降至 9.93 ms/词元，在 Kestrel 上从 27.28 ms/词元降至 9.94 ms/词元；25.92/9.93=2.610、27.28/9.94=2.744 是中位数之比，正文的 2.621/2.782 是逐种子配对比值的几何平均，两者不必完全相等。常规中位数敏感性分别为 2.605× [2.564, 2.641] 与 2.745× [2.704, 2.806]。这些数字是仅解码的指标：不含预填充、模型加载、图捕获、分词与请求调度/批处理。这确立了收益的存在与量级；下一段检验收益来自内核算术，还是来自固定地址运行时上的图回放。</p>
+
+<p>收益的主要来源不是内核算术：A1/A2 相对 A0 的累计加速比只有 1.06–1.13×，而 A2→A3 的图回放单独给出 2.328× [2.306, 2.351] 与 2.468× [2.443, 2.495]。四个实验臂都运行在同一固定地址状态池上；A0–A2 均不使用图捕获，A0→A1→A2 逐步改变内核路径，A3 在 A2 的同一内核路径上只增加捕获与回放。两级比值相乘（按未舍入值）得到 2.621 与 2.782，分解闭合。若总加速比只是内核更快，A1/A2 应已接近最终值；事实是它们只到 1.13×。状态所有权是图回放的前提，但 A0 已使用同一状态池，因此本消融不单独估计其贡献。以逐种子比值中位数计的敏感性同向（2.605×/2.745×）。若 A1/A2 已接近总增益，或图路径与 A2 出现系统性数值分歧，这一归因才需要改写；两者都未出现。因此 2.62–2.78× 不能被解释为单个内核的算术改进。</p>
+
+<table class="keep">
+<caption><strong>表 2：</strong>各实验臂的解码 TPOT。除 A3 相对 A2 行外，加速比为相对 A0 的逐种子配对比值几何平均；A3/A2 行相对 A2。方括号为 95% bootstrap 置信区间；ms/词元 为 50 个种子级 TPOT 的中位数。</caption>
+<thead><tr><th rowspan="2">实验臂</th><th colspan="2">GDN-340M</th><th colspan="2">Kestrel</th></tr>
+<tr><th>ms/词元</th><th>加速比</th><th>ms/词元</th><th>加速比</th></tr></thead>
+<tbody>
+<tr><td>A0 两遍 eager</td><td>25.92</td><td>1.000</td><td>27.28</td><td>1.000</td></tr>
+<tr><td>A1 融合递推</td><td>24.53</td><td>1.056 [1.042, 1.071]</td><td>25.92</td><td>1.059 [1.046, 1.072]</td></tr>
+<tr><td>A2 A1 + 融合卷积</td><td>22.85</td><td>1.126 [1.111, 1.141]</td><td>24.32</td><td>1.127 [1.110, 1.145]</td></tr>
+<tr><td>A3 A2 + 图回放</td><td>9.93</td><td>2.621 [2.594, 2.650]</td><td>9.94</td><td>2.782 [2.748, 2.817]</td></tr>
+<tr><td>A3 相对 A2（图回放增量）</td><td>—</td><td>2.328 [2.306, 2.351]</td><td>—</td><td>2.468 [2.443, 2.495]</td></tr>
+</tbody>
+</table>
+
+<p>图路径不是数值捷径。两个检查点中，图路径与融合卷积路径在全部 50 个种子上一致；A0 在每个检查点各有 1/50 个种子与图路径出现词元分歧（GDN-340M：20266841；Kestrel：20266448），A1 仅在 Kestrel 的 20266448 上分歧（1/50），在 GDN-340M 上为 0/50。更细的检查显示，只有 A2/A3 在报告的检查上逐位一致；A0/A1 使用不同的归约顺序，因此每层 <em>S</em>/<em>C</em> 摘要几乎每个种子都不同；A0 的首个 logit 在 48/50（GDN）与 40/50（Kestrel）上不同，A1 为 13/50 与 14/50，但词元序列仍在 49–50/50 上一致。这来自不同归约顺序，是预期结果，也是本文把精确性主张限定在“图路径对 A2”的原因。5 个种子的全状态检查以 A2 为参照，比较步骤 1、2、4、8、16 的完整 logits、完整 <em>S</em> 与完整 <em>C</em>：24 层共 600 个 <em>S</em>、600 个 <em>C</em> 与 25 个 logits 比较全部 SHA 相等，最大 rel-L2=0.0。50 个种子的状态链是每层 8 个标量、按步合成的 17 个摘要，不是全张量比较。每个检查点 50 个种子 × 4 个实验臂 = 200 行原始记录，全部通过指针稳定性与有限性检查（表 3 汇总）；确认实验峰值为 1,658 MiB。FLA 参考锚定语义，图路径对 A2 锚定捕获/回放保真度；两者都不构成质量结论。</p>
+
+<table class="keep">
+<caption><strong>表 3：</strong>正确性与健康检查。图路径对 A2 为 50 个种子的词元、逐层状态摘要与首个 logit 检查；全状态为以 A2 为参照的独立五种子张量检查。200 行为 50 个种子 × 4 个实验臂。</caption>
+<thead><tr><th>检查项</th><th>GDN-340M</th><th>Kestrel</th></tr></thead>
+<tbody>
+<tr><td>图路径与 A2 一致</td><td>50/50</td><td>50/50</td></tr>
+<tr><td>基线 A0 词元分歧</td><td>1/50（种子 20266841）</td><td>1/50（种子 20266448）</td></tr>
+<tr><td>A1 词元分歧</td><td>0/50</td><td>1/50（种子 20266448）</td></tr>
+<tr><td>全状态（图路径对 A2）</td><td>5/5，rel-L2 0</td><td>5/5，rel-L2 0</td></tr>
+<tr><td>健康 / 指针行</td><td>200/200</td><td>200/200</td></tr>
+<tr><td>确认实验峰值</td><td>1,658 MiB</td><td>1,658 MiB</td></tr>
+</tbody>
+</table>
+
+<p>跨检查点看，这一分解并非单个权重的偶然：两个检查点（基座及其微调）给出同向分解，我们分开报告、不合并统计。它们有不同的检查点哈希、种子、初始状态哈希与嵌入配置；Kestrel 使用绑定嵌入与 lm_head 的 tied-copy 映射。两权重共享家族与架构，因此这是权重级复现，不是架构级泛化，也不能作为跨架构通用性或特定质量水平的证据。</p>
+
+<p>以上是仅解码的稳态 TPOT；把解码放回完整请求后，增益被预填充稀释：完整请求只获得 1.007–1.386×。请求实验使用一份英文项目草稿（SHA256 <span class="small">dcc3acac…</span>），按分词器截断到 128/512/1024 个词元；它是便利样本，不是基准数据集。这一探索性观察把预填充标为下一个待优化项，而非本文结论。请求实验比较 A2 与 A3：两侧共享分词器与预填充，只有解码路径不同，因此请求比值测的是图回放的请求级增量，不是 A0→A3 的完整加速。暖请求总时间 = 分词 + 预填充 + 解码；不含分词器加载、模型加载、图捕获与首次设备传输。表 4 的每个单元是一次测量；L 为提示长度，N 为生成词元数。预填充是正确性优先的逐步 FP32 参考路径：L=128 约 4.2–4.3 s，L=512 约 16.9–17.3 s，L=1024 约 33.9–34.1 s；16 个生成词元只节省 0.25–0.30 s；N=16 时预填充占请求总时间约 91–99%，N=128 时降至 55–91%。加回首次设备传输与上下文初始化（<span class="small">tensor_ms</span>，约 0.6–1.3 s）后，最大请求比值从 1.386× 降到 1.349×，最低仍为 1.007×；图冷启动（含模型加载与图捕获）比值为 1.006–1.198×。两个检查点的描述性趋势相同（n=1/cell，无置信区间），但 1.007× 在单次测量下无法与 1.0 区分，因此本文不把请求结果当作显著的系统级收益。这里的预填充是 SM86 共享内存限制下的正确性优先回退实现，不是优化过的预填充；若换成分块预填充，请求图景可能改变。若目标是请求级收益，预填充应是下一项优化，而非继续优化解码图。</p>
+
+<table class="keep">
+<caption><strong>表 4：</strong>探索性真实文档（项目草稿）请求加速比（每个单元一次测量，无提示级置信区间；同一文本来源；探索性案例，不构成论文主张）。斜线前后为报告值 / 加回首次设备传输与上下文初始化后的值；加回公式为 (eager_request+tensor)/(graph_request+tensor)。请求总时间不含分词器加载、模型加载、图捕获与首次设备传输。</caption>
+<thead><tr><th rowspan="2">L</th><th colspan="2">GDN-340M</th><th colspan="2">Kestrel</th></tr>
+<tr><th>N=16</th><th>N=128</th><th>N=16</th><th>N=128</th></tr></thead>
+<tbody>
+<tr><td>128</td><td>1.059 / 1.052</td><td>1.386 / 1.349</td><td>1.058 / 1.045</td><td>1.377 / 1.307</td></tr>
+<tr><td>512</td><td>1.017 / 1.017</td><td>1.119 / 1.115</td><td>1.015 / 1.014</td><td>1.112 / 1.109</td></tr>
+<tr><td>1024</td><td>1.007 / 1.007</td><td>1.056 / 1.055</td><td>1.008 / 1.008</td><td>1.059 / 1.058</td></tr>
+</tbody>
+</table>
+
+<h2>6 结论</h2>
+
+<p>本文从一个具体问题出发：为什么 CUDA Graph 不能直接用于 batch=1 Gated DeltaNet 解码？答案不是图捕获本身有缺陷，而是状态所有权：在未改造的 eager 路径中，<em>S</em>/<em>C</em> 与词元张量按步创建或重绑，捕获记录的是过期地址，回放因而无法与当前绑定对齐。StateArena 把分配、可写性与生命周期从每步改为每会话：24 层各有一对固定地址的 <em>S</em>/<em>C</em> 缓冲，词元写入常驻缓冲，<em>S</em>/<em>C</em> 原位更新；捕获前后每层 <em>S</em>/<em>C</em> 的 <span class="small">data_ptr</span> 保持不变，词元输入与 logits 输出由固定缓冲承载，图回放才成为合法执行方式。四臂机制阶梯给出分解：A0→A1、A0→A2 的累计加速比为 1.06×/1.13×；在 A2 的同一固定地址运行时上只加入图回放，单独贡献 2.328× 与 2.468×；两级比值相乘得到 2.621× [2.594, 2.650] 与 2.782× [2.748, 2.817]。图路径与 A2 在 50 个种子的词元、逐层状态摘要与首个 logit 上一致，另 5 个种子的全状态检查 5/5 通过；两个不同 D=256 检查点（Kestrel 为同一基座的微调）复现同一分解。状态所有权是图回放的前提，但 A0 已使用同一状态池，因此本文不单独估计其贡献。结果限于 batch=1、16 个解码词元的贪心解码、两个同家族检查点、单张 4GB GPU 与 127 个词元的基准预填充。本文不主张质量非劣性。运行时、协议与产物随文提供。</p>
+
+<h2>7 局限性</h2>
+
+<p><span class="runin">速度范围。</span>该运行时加速的是逐词元解码，不加速预填充。基准逐步 FP32 预填充在 N=16 时仍占请求延迟的 91–99%，尤其在长提示、短生成的场景中；因此解码加速比不是端到端请求吞吐或服务吞吐的增益，探索性请求实验的 1.007–1.386× 也显示了这一稀释。</p>
+
+<p><span class="runin">证据范围。</span>确认实验只覆盖两个同家族 D=256 检查点、一张 RTX 3050 Ti Laptop GPU、batch=1、16 个解码词元、127 个词元的基准预填充，以及指定的精度（表 1）与实现；两个权重是同一基座与它的微调，不能作为架构级泛化证据。A0→A1 同时改变两遍递推与 tile 配置（<span class="small">block_v</span>/<span class="small">num_warps</span>），因此 1.06× 不是纯内核融合的效应；5 个全状态种子只检查步骤 1/2/4/8/16，不是所有解码步。探索性请求实验只使用一个英文 Markdown 来源，每侧 2 次预热，表 4 每个单元一次测量，没有提示级置信区间，且请求总时间不含分词器加载、模型加载、图捕获与首次设备传输；它是案例研究，不是生产流量基准。</p>
+
+<p><span class="runin">正确性边界。</span>本文也未报告朴素图捕获的失败对照，或基于字典的状态与固定地址状态池的计时对照；“不能直接使用”与状态所有权的作用分别来自捕获约束分析和地址契约，而非两组对照数字。50 个种子的置信区间只覆盖随机词元输入分布内的方差，不代表自然语言总体；更长解码的仅解码 TPOT 未测，图捕获（约 20–25 ms）也未计入解码 TPOT。精确性检查针对图路径与融合卷积路径以及有限的全状态种子，并未建立与基座模型质量水平之间的广泛非劣性；FLA 参考只锚定短样本语义。</p>
+
+<h2>参考文献</h2>
+<ol class="refs">
+<!--REFERENCES-->
+</ol>

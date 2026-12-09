@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>StateArena：面向 Gated DeltaNet 解码的状态所有权运行时</title>
+<style>
+  @page { size: A4; margin: 19mm 18mm 18mm 18mm; }
+  html { -webkit-print-color-adjust: exact; }
+  body { font-family: "Times New Roman", "SimSun", "Songti SC", serif; font-size: 10.8pt; line-height: 1.68; color: #111; margin: 0; }
+  h1 { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 18pt; text-align: center; line-height: 1.35; margin: 0 0 3mm; font-weight: 700; }
+  .author { text-align: center; font-size: 11pt; margin: 0 0 1mm; }
+  .meta { text-align: center; font-size: 9.5pt; color: #555; margin-bottom: 5mm; }
+  .abstract { background: #f6f6f6; border-left: 3px solid #666; padding: 3.5mm 5mm; margin: 4mm 0 3mm; font-size: 9.8pt; line-height: 1.6; }
+  .abstract p { text-indent: 0; margin: 0; }
+  .keywords { font-size: 9.8pt; margin: 0 0 5mm; text-indent: 0; }
+  h2 { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 13pt; margin: 6mm 0 2.2mm; padding-bottom: 1mm; border-bottom: 0.6pt solid #aaa; page-break-after: avoid; }
+  h3 { font-family: "SimHei", "Microsoft YaHei", sans-serif; font-size: 11pt; margin: 4mm 0 1.5mm; page-break-after: avoid; }
+  p { text-align: justify; text-indent: 2em; margin: 0 0 2.2mm; }
+  p.noindent { text-indent: 0; }
+  .runin { font-weight: 700; }
+  .cite { font-size: 9.2pt; color: #222; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.1pt; margin: 1.5mm 0 4mm; page-break-inside: avoid; }
+  caption { caption-side: top; text-align: left; font-size: 9.3pt; margin: 0 0 1.2mm; }
+  th, td { border-top: 0.6pt solid #222; border-bottom: 0.6pt solid #222; padding: 1.2mm 1mm; text-align: center; vertical-align: middle; }
+  thead th { border-bottom: 0.8pt solid #222; }
+  .small { font-size: 8.8pt; }
+  .figure { text-align: center; margin: 2mm 0 1mm; page-break-inside: avoid; }
+  .figcap { font-size: 9.3pt; text-align: left; margin: 1mm 0 4mm; }
+  .refs { font-size: 8.8pt; line-height: 1.45; padding-left: 5mm; }
+  .refs li { margin-bottom: 1.1mm; text-align: justify; }
+  .note { font-size: 9.2pt; color: #333; }
+  .formula { text-align: center; text-indent: 0; margin: 2mm 0; }
+  .keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>StateArena：面向循环线性注意力解码的图安全运行时</h1>
+<div class="author">匿名投稿</div>
+<div class="meta">2026 年 12 月</div>
+
+<div class="abstract">
+<p><strong>摘要：</strong>循环线性注意力模型在自回归解码时，每个 token 都要更新各层递推状态与短卷积历史。CUDA Graph 回放能够消除重复启动开销，但要求输入、输出和状态地址保持稳定；eager 解码却会随着状态数值更新而重新绑定张量。本文提出 StateArena，一种图安全的解码运行时：将递推状态和短卷积历史放入固定地址状态池，使用常驻设备端 token 缓冲，原位更新状态与历史，并将短卷积链融合为单次更新；随后捕获单个解码步并回放。在两个独立固定的 D=256 Gated DeltaNet 检查点上，相对两遍 eager 基线，解码 TPOT 的几何平均加速分别为 2.621× [2.594, 2.650] 与 2.782× [2.748, 2.817]；每个检查点使用 50 个配对种子，Graph 与 fused-conv 路径在全部 50 个种子上一致，独立的五个种子全状态检查全部通过。本文区分解码 TPOT 与请求延迟，并报告一项探索性真实文本请求实验。</p>
+</div>
+<div class="keywords"><strong>关键词：</strong>循环线性注意力；解码加速；CUDA Graph；状态管理；运行时系统</div>
+
+<h2>1 引言</h2>
+
+<p>循环线性注意力语言模型用固定大小的状态替代随上下文增长的键值缓存，因此每生成一个 token，都要更新每一层的递推记忆，而不是读取不断变长的上下文。Transformer 变体、RetNet、Mamba、DeltaNet 与 Gated DeltaNet 都属于这一计算模式<span class="cite">[1,2,3,4,5]</span>。在 batch=1 的解码场景中，单个 token 的开销由一长串细粒度操作构成：词嵌入、QKV 投影、因果短卷积、门控与 beta 计算、递推状态更新、输出归一化与投影，以及 MLP。每一步操作本身都不昂贵，但整条链要在每一层、每一个 token 上重复，主机端必须反复启动。</p>
+
+<p>已有工作从两个方向降低这一开销。在模型层面，线性注意力、门控线性注意力、DeltaNet 与 Gated DeltaNet 改变了状态的计算方式与更新规则<span class="cite">[6,7,4,5,8]</span>。在系统层面，FlashAttention、FlashDecoding++、FlashRNN 与分块线性注意力内核优化了访存和内核形状<span class="cite">[9,10,11,12,13,14]</span>，Triton 为这类内核提供了实用的编译与自动调优基础<span class="cite">[15]</span>。LLM 服务系统则优化请求调度、KV 缓存管理、prefill 与 decode 的放置以及结构化生成<span class="cite">[16,17,18,19,20,21]</span>。这些工作让单个操作更快，或让请求调度更合理，但并不能自动解决多层递推解码器的状态生命周期问题，因而也不能直接把它捕获为一张固定的执行图。</p>
+
+<p>CUDA Graph 回放是自然的下一步：把解码步捕获一次，之后反复回放，不再重建启动序列。真正的障碍在状态生命周期。图回放要求输入、输出、递推状态和卷积历史的地址保持稳定；eager 解码却会在数值变化时创建新张量、重新绑定状态，朴素的捕获要么记录到过期地址，要么无法通过图捕获的合法性检查。仅融合一个内核也不能消除问题，因为状态仍然要在层与层之间、token 与 token 之间读写。PyGraph 讨论了 PyTorch 中 CUDA Graph 的合法性、动态参数与动态图处理<span class="cite">[22]</span>，Execution-State Capsules 研究了面向小批量服务的图绑定执行状态<span class="cite">[23]</span>；据我们所知，这些工作没有针对稠密 GDN 递推状态与短卷积历史的稳态解码路径，给出跨检查点的 TPOT 评测。</p>
+
+<p>我们的观察是结构性的：在 token 之间，递推状态与短卷积历史的形状和容量不变，变化的只是数值。于是可以把每一层的状态与历史放入固定地址状态池，把下一个 token 写入常驻设备缓冲区，原位更新状态与历史，融合短卷积链，并在短暂预热后捕获解码步。所有执行臂共享同一个规范 prefill 缓存；它只是公平的初始化控制，不是本文提出的 prefill 加速方法。图 1 对比了 eager 生命周期与状态池生命周期。</p>
+
+<p>我们在两个独立固定的 D=256 Gated DeltaNet 检查点上评测该运行时。GDN-340M 的解码 TPOT 相对两遍 eager 基线达到 2.621× [2.594, 2.650]，Kestrel 达到 2.782× [2.748, 2.817]，每个结果来自 50 个配对种子。Graph 路径与 fused-conv eager 路径在全部 50 个种子上通过一致性检查，独立的五个种子全状态检查在多个解码步上精确通过。本文的贡献有三点：面向递推解码的图安全状态运行时；将递推融合、短卷积融合与图回放分解开来的执行路径；以及带配对统计与全状态检查的双检查点严格评测。结果表明，在不改变递推规则的前提下，图回放可以成为循环解码的实用执行方式。</p>
+
+<h2>2 相关工作</h2>
+
+<p>循环序列模型与线性注意力用随序列读取而更新的状态替代二次注意力图。RetNet 与 Mamba 给出了循环与并行两种形式<span class="cite">[2,3]</span>，门控线性注意力引入数据相关的门控<span class="cite">[7]</span>，DeltaNet 与 Gated DeltaNet 使用 delta 规则更新<span class="cite">[4,5]</span>，Kimi Linear 则继续探索混合线性注意力设计<span class="cite">[8]</span>。本文不改变这些递推规则。我们把稠密递推状态与短卷积历史视为给定对象，研究如何在没有重复主机启动的情况下执行它们的逐 token 更新。</p>
+
+<p>GPU 内核工作主要优化层内操作。FlashAttention 及其后续工作降低访存并改进工作划分<span class="cite">[9,10,11]</span>，FlashDecoding++ 面向低延迟解码<span class="cite">[12]</span>，FlashRNN 与分块线性注意力内核面向循环与线性 RNN 执行<span class="cite">[14,13]</span>，Triton 让这类内核更易编写与自动调优<span class="cite">[15]</span>。这些内核与本文运行时互补：更快的递推内核减少图内的工作量，而本文去除的是图外的重复启动与重新绑定。</p>
+
+<p>LLM 服务系统优化的是另一层。Orca 引入迭代级调度<span class="cite">[17]</span>，PagedAttention 管理 KV 缓存<span class="cite">[16]</span>，SARATHI 与 Splitwise 分别研究分块 prefill 与阶段拆分<span class="cite">[18,20]</span>，DistServe 分离 prefill 与 decode<span class="cite">[19]</span>，SGLang 面向结构化生成<span class="cite">[21]</span>，FlashInfer 提供图友好的注意力工作区<span class="cite">[24]</span>。PyGraph 为 PyTorch 的 CUDA Graph 提供编译器支持<span class="cite">[22]</span>，TVM 与 TASO 优化计算图与算子<span class="cite">[25,26]</span>。这些系统说明图执行有价值，但它们的主要对象是请求调度、KV 缓存或注意力工作区，而不是多层递推状态与卷积历史的原位更新。</p>
+
+<p>与本文最接近的是图绑定状态与状态生命周期管理。Execution-State Capsules 研究面向低延迟小批量服务的图绑定执行状态检查点与恢复<span class="cite">[23]</span>；MPK 与 Ada-MK 构建持久化或自动优化的 mega-kernel<span class="cite">[27,28]</span>；FlashFormer 面向低批量推理的整模型内核<span class="cite">[29]</span>；DeltaLog 与 ReplaySSM 改变递推状态的物化时机或缓存对象<span class="cite">[30,31]</span>。本文的差异有三点可核验：保持稠密递推与短卷积原位更新语义不变；评测稳态 batch=1 解码 TPOT，而不是状态快照或恢复；在两个独立固定的 D=256 检查点上要求精确的解码正确性。我们不声称首次把递推状态放入 CUDA Graph。</p>
+
+<h2>3 方法</h2>
+
+<p>一个解码步接收一个 token id，输出下一个 token 的 logits。对第 <em>l</em> 层，模型维护递推状态 <em>S</em><sub><em>t</em></sub><sup>(<em>l</em>)</sup> ∈ ℝ<sup>1×H×E×D×D</sup> 与短卷积历史 <em>C</em><sub><em>t</em></sub><sup>(<em>l</em>)</sup> ∈ ℝ<sup>1×(W−1)×C</sup>。本文检查点中 <em>H</em>=4、<em>E</em>=1、<em>D</em>=256、<em>C</em>=3072、<em>W</em>=4，因此每层 <em>S</em> 为 1×4×1×256×256，<em>C</em> 为 1×3×3072。解码步依次完成词嵌入、QKV 投影、投影通道上的因果短卷积、查询与键的 L2 归一化、门控与 beta 计算、带衰减的 delta 更新与读出、输出门控与归一化，以及 MLP。我们沿用 Gated DeltaNet 与 Triadic 实现中的语义<span class="cite">[5,32]</span>。下文把递推更新与短卷积分别记为 <em>(o<sub>t</sub>,S<sub>t</sub>)</em>=Update(<em>S</em><sub><em>t</em>−1</sub>,<em>q<sub>t</sub></em>,<em>k<sub>t</sub></em>,<em>v<sub>t</sub></em>,<em>α<sub>t</sub></em>,<em>β<sub>t</sub></em>) 与 <em>C<sub>t</sub></em>=ShortConv(<em>qkv<sub>t</sub></em>,<em>C</em><sub><em>t</em>−1</sub>)，其中 Update 与 ShortConv 指代上述实现，而不是新的递推公式。</p>
+
+<p>第一个组件是固定地址状态池。24 层中的每一层在会话构造时一次性分配一个 <em>S</em> 缓冲和一个 <em>C</em> 缓冲；状态池记录每个缓冲的张量身份与 <span class="small">data_ptr</span>，指针稳定性检查确认解码过程中没有层重新分配或重新绑定这些缓冲。状态占用很小：24×4×256×256×4 字节约为 24 MiB，卷积历史合计不足 1 MiB。模型权重与激活仍是显存的主要部分；在 4GB 设备上观测到的峰值分配为 1,658 MiB。状态池保存的是数值，而不是新的状态表示，每个 token 仍然执行模型原本的更新。</p>
+
+<p>第二个组件是常驻输入与原位更新规则。一个形状为 1×1 的设备张量保存当前 token；每次回放前，主机只把 token 写入该缓冲，不分配新张量。解码步内部，短卷积读取旧历史并把新历史写回同一缓冲，递推更新读取并写回同一 <em>S</em> 缓冲，输出 logits 写入固定输出张量。由于图捕获的是这些地址，回放时每个 token 看到的是同一块内存。主机端的 argmax 与下一 token 写入发生在图外，因此图只包含模型计算，不包含采样循环。</p>
+
+<p>第三个组件是融合短卷积。参考路径先物化窗口，与卷积权重相乘，对 QKV 通道施加激活，再平移历史；融合路径直接接收投影后的 QKV 向量与既有历史，产生卷积结果并在一个内核中原位更新历史。它保留相同的因果窗口与状态依赖，不改变递推，也没有把整层合并成单个内核。A2 与 A3 使用该路径，A0 与 A1 使用参考卷积，因此消融能够分离它的贡献。</p>
+
+<p>第四个组件是捕获与回放。我们先运行三个预热解码步以填充内核与分配器状态，重新加载规范缓存，捕获一个解码步，再次加载缓存后开始计时。图只覆盖一个解码步；prefill 不被捕获，也不进入计时解码循环。规范 prefill 本身是所有执行臂共享的逐步 FP32 参考实现，它的作用是让各臂从同一初始状态出发，并避免把 prefill 性能引入比较。正确性契约以 fused-conv eager 路径为对照：在 50 个确认种子上比较生成 token、逐层状态与卷积摘要以及首 token logit 的 SHA；在额外五个种子上比较步骤 1、2、4、8、16 的完整 logits、完整 <em>S</em> 与完整卷积历史。每个执行臂行都检查指针稳定性、logits 有限性与所有步骤的有限性。</p>
+
+<div class="figure">
+<svg width="100%" viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" font-family="SimHei, Microsoft YaHei, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#222"/>
+    </marker>
+  </defs>
+  <text x="8" y="18" font-size="14" font-weight="bold">eager 解码</text>
+  <rect x="8" y="30" width="86" height="40" rx="5" fill="#fff" stroke="#222"/>
+  <text x="51" y="55" text-anchor="middle">token x_t</text>
+  <rect x="116" y="30" width="150" height="40" rx="5" fill="#fff" stroke="#222"/>
+  <text x="191" y="47" text-anchor="middle">新建 / 重绑</text>
+  <text x="191" y="63" text-anchor="middle">S、conv 张量</text>
+  <rect x="288" y="30" width="118" height="40" rx="5" fill="#fff" stroke="#222"/>
+  <text x="347" y="55" text-anchor="middle">24 层 GDN</text>
+  <rect x="428" y="30" width="86" height="40" rx="5" fill="#fff" stroke="#222"/>
+  <text x="471" y="55" text-anchor="middle">logits</text>
+  <line x1="94" y1="50" x2="114" y2="50" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="266" y1="50" x2="286" y2="50" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="406" y1="50" x2="426" y2="50" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="116" y="92" fill="#a33">每步地址与绑定变化</text>
+
+  <text x="8" y="124" font-size="14" font-weight="bold">StateArena</text>
+  <rect x="8" y="136" width="118" height="40" rx="5" fill="#fff" stroke="#222"/>
+  <text x="67" y="153" text-anchor="middle">静态 token</text>
+  <text x="67" y="169" text-anchor="middle">缓冲</text>
+  <rect x="148" y="136" width="138" height="40" rx="5" fill="#fff" stroke="#222"/>
+  <text x="217" y="153" text-anchor="middle">固定 S / conv</text>
+  <text x="217" y="169" text-anchor="middle">状态池</text>
+  <rect x="308" y="136" width="128" height="40" rx="5" fill="#fff" stroke="#222"/>
+  <text x="372" y="153" text-anchor="middle">捕获的解码</text>
+  <text x="372" y="169" text-anchor="middle">图</text>
+  <rect x="458" y="136" width="106" height="40" rx="5" fill="#fff" stroke="#222"/>
+  <text x="511" y="153" text-anchor="middle">回放 /</text>
+  <text x="511" y="169" text-anchor="middle">logits</text>
+  <line x1="126" y1="156" x2="146" y2="156" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="286" y1="156" x2="306" y2="156" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="436" y1="156" x2="456" y2="156" stroke="#222" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="148" y="198" fill="#225">每步地址保持不变</text>
+</svg>
+<div class="figcap"><strong>图 1：</strong>StateArena 将递推状态保持在固定地址并回放一个捕获的解码步。左侧 eager 路径每个 token 重新分配和绑定状态与卷积张量；右侧路径把 token 写入常驻缓冲，原位更新 S 与卷积历史，在不改变递推规则的前提下消除重复启动与绑定开销。</div>
+</div>
+
+<h2>4 实验</h2>
+
+<p class="noindent"><span class="runin">数据集。</span>本文使用同一 D=256 Gated DeltaNet 家族中的两个独立固定检查点。GDN-340M 具有 3.8068 亿参数、24 层、<em>H</em>=4、<em>D</em>=256、<em>E</em>=1、<em>C</em>=3072、卷积宽度 4、词表 32k，并使用非绑定嵌入；检查点 SHA256 为 <span class="small">57845cde...e41551</span>。Kestrel 具有相同几何结构、绑定嵌入，以及一个独立的微调检查点，SHA256 为 <span class="small">9a4ef958...65f52</span>。分词器 SHA256 与完整的检查点/配置记录见随文发布的清单。确认实验的输入是每个运行用固定种子从词表均匀采样的 128 个 token；它们是受控 token 序列，不是自然语言基准。第 5 节的探索性请求实验使用单一文档文本与各检查点的分词器，并明确标注这一性质。</p>
+
+<p class="noindent"><span class="runin">基线。</span>我们在相同模型、相同规范 prefill 缓存、相同提示 token、相同精度、相同解码长度与相同预热安排下比较四个执行臂。A0 是两遍递推参考路径，使用 eager Torch 执行；A1 将递推路径替换为融合递推内核，仍使用 eager 执行；A2 在 A1 基础上加入融合短卷积路径；A3 在 A2 基础上加入 CUDA Graph 捕获与回放。FLA 参考实现仅作为短样本语义 oracle<span class="cite">[33]</span>，不作为速度基线，因为它不提供相同的计时边界与执行路径。</p>
+
+<p class="noindent"><span class="runin">实验设计。</span>全部测量在一张 NVIDIA RTX 3050 Ti Laptop GPU 上完成，显存 4GB，SM86，软件栈为 PyTorch 2.14.1+cu130、Triton 3.9.0 与 Windows。协议使用 127 个 token 的规范 prefill，将第 128 个提示 token 作为首个解码输入，随后进行 16 个贪心解码步；最后一个生成 token 不再回馈。每个执行臂获得六个计时前步骤：三个基础预热，加上三个额外的捕获预热或 eager 预热。token 输入缓冲为静态，执行臂顺序按种子随机化，计时循环前重新加载规范缓存。每个检查点使用 50 个唯一种子，并另用五个种子做全状态检查。主统计量是逐种子解码 TPOT 的配对比值：对每个种子与执行臂，将 16 个步骤的墙钟时间排序后取第 9 个值（上中位数）作为该种子的 TPOT；50 个配对比值取几何平均，并做 10,000 次配对 bootstrap 的 95% 置信区间。我们同时报告逐种子比值常规中位数的敏感性结果。只有指针稳定、logits 有限、所有步骤有限且进程正常退出时，该执行臂行才记为健康。上述检查建立的是运行时路径等价性，不构成质量结论。主门槛在测量前固定：配对解码 TPOT 比值的 95% 置信区间下界必须超过 1.2×；正确性与全状态检查是独立条件。实验报告遵循配对比较与可复现性实践<span class="cite">[34,35,36,37]</span>。</p>
+
+<table class="keep">
+<caption><strong>表 1：</strong>检查点与运行时概况。两个模型均为 24 层，<em>H</em>=4，<em>D</em>=256，<em>E</em>=1，<em>C</em>=3072，卷积宽度 4。</caption>
+<thead><tr><th>项目</th><th>GDN-340M</th><th>Kestrel</th></tr></thead>
+<tbody>
+<tr><td>参数量</td><td>3.8068 亿</td><td>3.8068 亿</td></tr>
+<tr><td>嵌入</td><td>非绑定</td><td>绑定</td></tr>
+<tr><td>检查点 SHA</td><td><span class="small">57845cde</span></td><td><span class="small">9a4ef958</span></td></tr>
+<tr><td>峰值分配</td><td>1,658 MiB</td><td>1,658 MiB</td></tr>
+</tbody>
+</table>
+
+<h2>5 结果与分析</h2>
+
+<p>StateArena 在两个检查点上都改善了解码 TPOT。GDN-340M 相对 A0 达到 2.621× [2.594, 2.650]，Kestrel 达到 2.782× [2.748, 2.817]，每个检查点使用 50 个配对种子。以绝对量表示，种子级中位 TPOT 在 GDN-340M 上从 25.92 ms/token 降至 9.93 ms/token，在 Kestrel 上从 27.28 ms/token 降至 9.94 ms/token。常规中位数敏感性分别为 2.605× [2.564, 2.641] 与 2.745× [2.704, 2.806]。这些数字是仅解码的指标：不含 prefill、模型加载、图捕获与分词。</p>
+
+<p>四臂比较表明，总收益不能归因于单一的图效应。A1 融合递推 eager 路径相对 A0 达到 1.056× 与 1.059×；A2 加入融合短卷积后达到 1.126× 与 1.127×；A3 加入图回放后达到 2.621× 与 2.782×。相对 A2，图回放的独立增量为 2.328× [2.306, 2.351] 与 2.468× [2.443, 2.495]。因此，图回放占总收益的较大份额，但递推与短卷积路径在捕获之前已经贡献了可测的增益。表 2 给出分解结果，常规中位数敏感性见正文而非另设表格。</p>
+
+<table class="keep">
+<caption><strong>表 2：</strong>各执行臂的解码 TPOT。加速比为相对 A0 的逐种子配对比值几何平均；方括号为 95% bootstrap 置信区间。</caption>
+<thead><tr><th rowspan="2">执行臂</th><th colspan="2">GDN-340M</th><th colspan="2">Kestrel</th></tr>
+<tr><th>ms/token</th><th>加速比</th><th>ms/token</th><th>加速比</th></tr></thead>
+<tbody>
+<tr><td>A0 两遍 eager</td><td>25.92</td><td>1.000</td><td>27.28</td><td>1.000</td></tr>
+<tr><td>A1 融合递推</td><td>24.53</td><td>1.056 [1.042, 1.071]</td><td>25.92</td><td>1.059 [1.046, 1.072]</td></tr>
+<tr><td>A2 A1 + 融合卷积</td><td>22.85</td><td>1.126 [1.111, 1.141]</td><td>24.32</td><td>1.127 [1.110, 1.145]</td></tr>
+<tr><td>A3 A2 + 图回放</td><td>9.93</td><td>2.621 [2.594, 2.650]</td><td>9.94</td><td>2.782 [2.748, 2.817]</td></tr>
+<tr><td>A3 相对 A2</td><td>—</td><td>2.328 [2.306, 2.351]</td><td>—</td><td>2.468 [2.443, 2.495]</td></tr>
+</tbody>
+</table>
+
+<p>在指定检查上，图路径与 fused-conv eager 路径数值等价。两个检查点中，Graph 与 fused-conv 两个执行臂在生成 token、状态链摘要与首 token logit SHA 上在全部 50 个种子上一致。baseline 与 fused eager 路径各有 1/50 个种子与图路径出现 token 分歧：GDN-340M 为种子 20266841，Kestrel 为种子 20266448。因此，我们不把四个执行臂描述为逐位完全相同。五个种子全状态检查是另一项检验：它比较步骤 1、2、4、8、16 的完整 logits、完整 <em>S</em> 与完整卷积历史，五个种子全部通过，最大相对 L2 误差为 0.0。50 个种子的状态链是逐层摘要，不是全张量比较。每个检查点的 200 个执行臂行均通过指针稳定性与有限性检查，峰值分配为 1,658 MiB（表 3）。</p>
+
+<table class="keep">
+<caption><strong>表 3：</strong>正确性与健康检查。Graph-vs-A2 为 50 个种子的 token、状态摘要与首 logit 检查；全状态为独立的五个种子张量检查。</caption>
+<thead><tr><th>检查项</th><th>GDN-340M</th><th>Kestrel</th></tr></thead>
+<tbody>
+<tr><td>Graph 与 A2 一致</td><td>50/50</td><td>50/50</td></tr>
+<tr><td>基线分歧</td><td>1/50（种子 20266841）</td><td>1/50（种子 20266448）</td></tr>
+<tr><td>全状态步骤 1/2/4/8/16</td><td>5/5，rel-L2 0</td><td>5/5，rel-L2 0</td></tr>
+<tr><td>健康 / 指针行</td><td>200/200</td><td>200/200</td></tr>
+<tr><td>峰值分配</td><td>1,658 MiB</td><td>1,658 MiB</td></tr>
+</tbody>
+</table>
+
+<p>两个检查点是相互独立的证据，而不是一个合并样本。它们具有不同的检查点哈希、不同的种子、不同的初始状态哈希与不同的嵌入配置；Kestrel 使用绑定嵌入，需要复制映射。二者都超过 1.2× 门槛，但我们分开报告，不做平均。该结果限于单张消费级 GPU 上的两个同家族 D=256 检查点，不能作为跨架构通用性或特定质量水平的证据。</p>
+
+<p>探索性请求实验展示了单 token 解码收益如何传播到完整请求。我们使用单一真实文本来源、各检查点的分词器、128/512/1024 三种提示长度，以及 16/128 两种生成长度；每个单元只有一次测量，不是 50 个种子的样本。请求总时间包含分词、prefill 与解码，但不包含脚本单独记录的张量暂存项。在这一边界下，报告请求加速比范围为 1.007× 至 1.386×；把记录的张量暂存项加回后，最大值降至 1.349×，但所有比值仍大于 1.0。两个检查点的趋势一致：在 L=128、N=128 时请求增益约为 1.38×；在 L=1024、N=16 时约为 1.01×。原因可以直接从时间分解看出：规范 prefill 在 L=128 时约 4.2 s，在 L=512 时约 16.3 至 17.3 s，在 L=1024 时约 33.9 至 34.1 s，而 16 token 响应的解码节省只有不足一秒。解码增益是真实的，但在短生成请求中被 prefill 稀释。我们将其作为探索性案例报告，不声称该运行时已获得请求级加速。</p>
+
+<table class="keep">
+<caption><strong>表 4：</strong>探索性真实文本请求加速比（每个单元一次测量，无提示级置信区间）。斜线前后分别为报告值 / 加回记录的张量暂存项后的值。</caption>
+<thead><tr><th rowspan="2">L</th><th colspan="2">GDN-340M</th><th colspan="2">Kestrel</th></tr>
+<tr><th>N=16</th><th>N=128</th><th>N=16</th><th>N=128</th></tr></thead>
+<tbody>
+<tr><td>128</td><td>1.059 / 1.052</td><td>1.386 / 1.349</td><td>1.058 / 1.045</td><td>1.377 / 1.307</td></tr>
+<tr><td>512</td><td>1.017 / 1.017</td><td>1.119 / 1.115</td><td>1.015 / 1.014</td><td>1.112 / 1.109</td></tr>
+<tr><td>1024</td><td>1.007 / 1.007</td><td>1.056 / 1.055</td><td>1.008 / 1.008</td><td>1.059 / 1.058</td></tr>
+</tbody>
+</table>
+
+<h2>6 结论</h2>
+
+<p>本文提出 StateArena，一种面向 batch=1 循环线性注意力解码的图安全运行时。通过为每一层提供固定地址的递推状态与卷积历史，把下一个 token 写入常驻设备缓冲，原位更新状态，融合短卷积路径，并回放一个捕获的解码步，该运行时把状态中稳定的结构与变化的数值分离开来。在两个独立固定的 D=256 Gated DeltaNet 检查点上，相对两遍 eager 基线，解码 TPOT 的几何平均加速为 2.621× [2.594, 2.650] 与 2.782× [2.748, 2.817]；每个检查点使用 50 个配对种子，Graph 与 fused-conv 在全部 50 个种子上通过一致性检查，独立的五个种子全状态检查通过。该结果仅适用于解码阶段、两个检查点、指定 GPU 与给定协议。我们发布运行时、协议与产物以供复现。</p>
+
+<h2>7 局限性</h2>
+
+<p>该运行时加速的是逐 token 解码器，不加速 prefill。规范逐步 FP32 prefill 仍占请求延迟的相当一部分，尤其在长提示、短生成的场景中，因此解码加速比不是端到端请求吞吐或服务吞吐的增益。确认实验只覆盖两个同家族 D=256 检查点、一张 RTX 3050 Ti Laptop GPU、batch=1、16 个解码 token，以及指定的精度与实现。探索性请求实验只使用一个文本来源，每个单元一次测量，没有提示级置信区间，且请求总时间不含张量暂存与分词加载；它是案例研究，不是生产流量基准。精确性检查针对 Graph 与 fused-conv eager 路径以及有限的全状态种子，并未建立与原始模型之间的广泛质量非劣性。未来工作可以研究面向 SM86 的 D=256 分块或 tiled prefill、改进的状态初始化，以及覆盖多文本、多长度与多 GPU 的端到端评测。</p>
+
+<h2>参考文献</h2>
+<ol class="refs">
+<li>Vaswani, Ashish 等. Attention Is All You Need. Advances in Neural Information Processing Systems, 2017</li>
+<li>Sun, Yutao 等. Retentive Network: A Successor to Transformer for Large Language Models, 2023</li>
+<li>Gu, Albert, Dao, 等. Mamba: Linear-Time Sequence Modeling with Selective State Spaces, 2023</li>
+<li>Yang, Songlin 等. Parallelizing Linear Transformers with the Delta Rule over Sequence Length, 2024</li>
+<li>Yang, Songlin, Kautz, 等. Gated Delta Networks: Improving Mamba2 with Delta Rule, 2024</li>
+<li>Schlag, Imanol, Irie, 等. Linear Transformers Are Secretly Fast Weight Programmers. Proceedings of the 38th International Conference on Machine Learning, 2021</li>
+<li>Yang, Songlin 等. Gated Linear Attention Transformers with Hardware-Efficient Training, 2023</li>
+<li>Zhang, Yu 等. Kimi Linear: An Expressive, Efficient Attention Architecture, 2025</li>
+<li>Dao, Tri 等. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness, 2022</li>
+<li>Dao, Tri. FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning, 2023</li>
+<li>Shah, Jay 等. FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision, 2024</li>
+<li>Hong, Ke 等. FlashDecoding++: Faster Large Language Model Inference on GPUs, 2023</li>
+<li>Beck, Maximilian 等. Tiled Flash Linear Attention: More Efficient Linear RNN and xLSTM Kernels, 2025</li>
+<li>Pöppel, Korbinian, Beck, 等. FlashRNN: I/O-Aware Optimization of Traditional RNNs on Modern Hardware, 2024</li>
+<li>Tillet, Phil, Kung, 等. Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations. Proceedings of the 3rd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages, 2019</li>
+<li>Kwon, Woosuk 等. Efficient Memory Management for Large Language Model Serving with PagedAttention. Proceedings of the 29th Symposium on Operating Systems Principles, 2023</li>
+<li>Yu, Gyeong-In 等. Orca: A Distributed Serving System for Transformer-Based Generative Models. Proceedings of the 16th USENIX Symposium on Operating Systems Design and Implementation, 2022</li>
+<li>Agrawal, Amey 等. SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills, 2023</li>
+<li>Zhong, Yin-Min 等. DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized Large Language Model Serving, 2024</li>
+<li>Patel, Parth 等. Splitwise: Efficient Generative LLM Inference Using Phase Splitting. Proceedings of the 51st Annual International Symposium on Computer Architecture, 2024</li>
+<li>Zheng, Lianmin 等. SGLang: Efficient Execution of Structured Language Model Programs. Advances in Neural Information Processing Systems, 2024</li>
+<li>Ghosh, Abhishek 等. PyGraph: Robust Compiler Support for CUDA Graphs in PyTorch, 2025</li>
+<li>Su, Liangkuan. Execution-State Capsules: Graph-Bound Execution-State Checkpoint and Restore for Low-Latency, Small-Batch, On-Device Physical-AI Serving, 2026</li>
+<li>Ye, Zihao 等. FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving, 2025</li>
+<li>Chen, Tianqi 等. TVM: An Automated End-to-End Optimizing Compiler for Deep Learning. Proceedings of the 13th USENIX Symposium on Operating Systems Design and Implementation, 2018</li>
+<li>Jia, Zhihao 等. TASO: Optimizing Deep Learning Computation with Automatic Generation of Graph Substitutions. Proceedings of the 27th ACM Symposium on Operating Systems Principles, 2019</li>
+<li>Cheng, Xin-Hao 等. MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs, 2025</li>
+<li>Dong, Wenxin 等. Ada-MK: Adaptive MegaKernel Optimization via Automated DAG-Based Search for LLM Inference, 2026</li>
+<li>Nrusimha, Aniruddha 等. FlashFormer: Whole-Model Kernels for Efficient Low-Batch Inference, 2025</li>
+<li>Lin, Jun-Qing 等. DeltaLog: Deferred Materialization of Recurrent States for Linear Attention Decoding, 2026</li>
+<li>Liou, Ze-Wei 等. ReplaySSM: Cache SSM Inputs, Not State, 2026</li>
+<li>Sieberling, S. 等. Triadic Linear Attention: A High-Order Recurrent Architecture for Language Models. Manuscript / Preprint, 2026</li>
+<li>FLA Team. FlashLinearAttention (FLA): A Library for Fast Linear Attention. GitHub repository, 2025</li>
+<li>Ulmer, Dennis 等. Experimental Standards for Deep Learning in Natural Language Processing Research. Findings of the Association for Computational Linguistics: EMNLP 2022, 2022</li>
+<li>Dodge, Jesse 等. Show Your Work: Improved Reporting of Experimental Results. Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing, 2019</li>
+<li>Dehghani, Mostafa 等. The Efficiency Misnomer, 2021</li>
+<li>Biderman, Stella 等. Lessons from the Trenches on Reproducible Evaluation of Language Models, 2024</li>
+</ol>
+
+</body>
+</html>

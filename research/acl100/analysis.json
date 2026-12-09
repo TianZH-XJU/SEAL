@@ -1,0 +1,97 @@
+{
+  "n": 100,
+  "venues": {
+    "EACL 2024": 25,
+    "ACL 2025": 25,
+    "EMNLP 2025": 25,
+    "NAACL 2025": 25
+  },
+  "abs_avg": {
+    "n_sent": 7.06,
+    "n_words": 164.94,
+    "avg_sent": 25.818310966810966,
+    "we": 2.74,
+    "nums": 3.5,
+    "gap": 1.45,
+    "method": 0.93,
+    "result": 1.52,
+    "novel": 0.86
+  },
+  "abs_median": {
+    "n_sent": 7.0,
+    "n_words": 166.5,
+    "avg_sent": 23.154761904761905
+  },
+  "intro_avg": {
+    "n_sent": 29.25,
+    "n_words": 663.11,
+    "avg_sent": 23.03468108737081,
+    "gap": 3.47,
+    "method": 1.21,
+    "result": 3.17,
+    "we": 6.23,
+    "intro_chars": 4625.91
+  },
+  "top_orders": [
+    [
+      "setting > gap > method > setting > result",
+      6
+    ],
+    [
+      "setting > gap > method > setting > result > setting",
+      5
+    ],
+    [
+      "setting > method > setting",
+      4
+    ],
+    [
+      "gap > setting",
+      4
+    ],
+    [
+      "setting > gap > setting",
+      3
+    ],
+    [
+      "setting > gap > setting > result",
+      3
+    ],
+    [
+      "setting > method > result > setting",
+      3
+    ],
+    [
+      "setting > gap > method > setting",
+      3
+    ],
+    [
+      "setting > gap > setting > method > result > setting",
+      2
+    ],
+    [
+      "setting > gap > setting > gap > setting",
+      2
+    ],
+    [
+      "setting > gap > setting > method > setting > result > setting",
+      2
+    ],
+    [
+      "setting > result",
+      2
+    ]
+  ],
+  "section_presence": {
+    "introduction": 98,
+    "method": 91,
+    "experiment": 71,
+    "results": 69,
+    "analysis": 53,
+    "limitations": 32,
+    "approach": 85,
+    "conclusion": 10,
+    "related work": 62,
+    "ablation": 10
+  }
+}

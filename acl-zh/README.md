@@ -1,41 +1,49 @@
-# acl-zh：StateArena 中文版（审阅稿）
+# acl-zh — 中文 ACL 稿（StateArena）
 
-本目录是 `paper-new/main.tex` 的中文对应版本，按中文论文的常见表达重新组织，供作者审阅。英文稿与旧论文均未改动。
+本目录是 StateArena 论文的中文稿工作区，用于 ACL/EMNLP/NAACL/EACL 文风与故事线打磨。英文稿在 `paper-new/`，ACL 提交包在 `submission/`。
 
-## 文件
+## 当前版本
 
-| 文件 | 说明 |
-|---|---|
-| `paper-zh.html` | 中文稿源文件（可直接编辑） |
-| `paper-zh.pdf` | 审阅用 PDF，7 页，A4 |
-| `README.md` | 本说明 |
+- `paper-zh.html`：当前 v4 源文件（完整 HTML，含 4 张表、图 1、36 条参考文献）。
+- `paper-zh.pdf`：Chrome headless 从 `paper-zh.html` 生成的 A4 单栏 PDF（v4，8 页，SHA256 `B4EBDD5B0423D9BA936AF2C729B227210A91ACB6AE8E2F930C03FB277003A586`）。
+- `paper-zh-v1.html`：v1 备份（7 页，37 refs），保留用于对比。
+- `body-v4.html`：v4 正文片段（含 `[[cite-key]]` 占位符），由它生成 `paper-zh.html`。
+- `ref_map.json`：BibTeX key → v1 参考文献编号映射；v4 已按首次引用重新编号，不再直接使用旧编号。
 
-## 当前 PDF
+## 构建
 
-- 页数：7 页
-- 大小：554,249 B
-- SHA256：`E66542284F232D57D46157487205E9412D01CB0C37CC2DB96481B6BAB4686B6C`
-- 结构：摘要、关键词、1 引言、2 相关工作、3 方法、4 实验、5 结果与分析、6 结论、7 局限性、参考文献
-- 引用：37 条编号参考文献
-- 图 1：eager 状态生命周期与 StateArena 固定地址状态池的对照
-- 表 1–4：检查点、四臂解码 TPOT、正确性/健康、探索性真实文本请求
+```powershell
+# 1) 由 body-v4.html + v1 的 <head>/refs 生成 paper-zh.html
+python build_zh_v4.py
 
-## 与英文稿的对应关系
+# 2) Chrome headless 生成 PDF
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu `
+  --no-pdf-header-footer --print-to-pdf="paper-zh.pdf" `
+  "file:///D:/experiment-tzh/acl-zh/paper-zh.html"
+```
 
-- 数字与英文稿一致：GDN-340M 2.621× [2.594, 2.650]；Kestrel 2.782× [2.748, 2.817]；A1/A2/A3 分解；50/50；full-state 5/5；峰值 1,658 MiB。
-- E36 仍定位为 exploratory single-text request case study；报告值和加回 `tensor_ms` 的敏感性值均保留。
-- 不使用 E4 4.774× 或 Phase I 1.809×，不做组合。
-- Limitations 仅陈述局限，不加入新结果或新方法。
+本机 MiKTeX 的 ctex/xelatex/pdflatex CJK 字体检查会挂起，因此中文 PDF 走 HTML + Chrome；英文 ACL 稿仍用 `submission/paper/main.tex`。
 
-## 生成方式说明
+## 写作依据
 
-本机 MiKTeX 的 CJK 字库在 `xelatex`/`pdflatex` 下会卡在字体检查，未能稳定生成中文 LaTeX PDF。为保证可审阅，当前中文版采用 HTML 排版，并用 Chrome headless 打印为 PDF；`paper-zh.html` 是可编辑源文件。若需要中文 LaTeX 源（`ctexart`），可在可用的 TeX 环境或 Overleaf 中转换，正文内容与数字不用改。
+- `research/ACL_100_WRITING_STYLE.md`：ACL 2025 / EMNLP 2025 / NAACL 2025 / EACL 2024 共 100 篇长文的摘要、引言、各章文风与故事线统计。
+- `research/acl100/`：语料元数据、摘要+前 3 页文本、统计 JSON。PDF 与抽取文本仅用于内部文风分析，不随仓库分发。
+- `audit_*.md`：v2 章节审核；`audit_v4_*.md`：v4 章节复核（真实性、文风、故事线、上下文连贯性）；`audit_final_*.md`：v7 全文事实与文风终审。
 
-## 审阅重点
+## 故事线（v4）
 
-1. 中文叙述是否符合目标期刊/会议的表达习惯。
-2. 6 个主章节的顺序与无 subsection 结构是否合适。
-3. 图 1 与四张表的可读性、表注与正文解释。
-4. E36 的措辞是否足够克制：单文本、每单元一次测量、无提示级 CI、`tensor_ms` 边界。
-5. 是否需要把 `StateArena` 改成更正式的方法名，或调整标题。
-6. 参考文献格式是否要改成 GB/T 7714 或中文期刊的编号格式。
+1. **场景**：batch=1 Gated DeltaNet 解码是长链、有状态执行；S/C 每词元被改写。
+2. **已有工作只解决一半**：架构/内核/服务系统分别优化更新式、算子与调度，却默认状态可以每步重新分配。
+3. **失效机制**：CUDA Graph 记录捕获时指针；Python 重绑 S/C 后，图仍读写旧缓冲。
+4. **观察**：词元之间变化的是状态数值，不是形状/容量/所有权；据此定义状态所有权的四个决策。
+5. **机制**：固定地址每层缓冲、常驻词元缓冲、原位更新、融合短卷积、捕获/回放。
+6. **因果证据**：四臂共享同一固定地址运行时；A1/A2 只到 1.06×/1.13×，A2→A3 的图回放单独给出 2.328×/2.468×，总增益 2.621×/2.782×。
+7. **边界**：仅解码、两个同家族 D=256 检查点、单张 4GB GPU、16 词元；质量非劣性未证明；探索性请求实验指出预填充是下一个瓶颈。
+
+## 数字口径
+
+- 主结果：GDN-340M 2.621× [2.594, 2.650]，Kestrel 2.782× [2.748, 2.817]，各 50 个配对种子。
+- 四臂：A1 1.056/1.059，A2 1.126/1.127，A3/A2 2.328/2.468。
+- 正确性：图路径 vs A2 50/50；全状态 5/5（600 S、600 C、25 logits）；200/200 健康行；峰值 1,658 MiB。
+- 请求案例：1.007–1.386×；加回张量暂存后 1.007–1.349×；prefill 约 4.2/16.9–17.3/33.9–34.1 s。
+- 不把 E4 4.774×、Phase I 1.809× 与 D=256 结果组合；不声称 all-linear-attention、跨架构或质量无损。
