@@ -5,7 +5,7 @@
 ## 当前版本
 
 - `paper-zh.html`：当前 v4 源文件（完整 HTML，含 4 张表、图 1、36 条参考文献）。
-- `paper-zh.pdf`：Chrome headless 从 `paper-zh.html` 生成的 A4 单栏 PDF（v4，8 页，SHA256 `B4EBDD5B0423D9BA936AF2C729B227210A91ACB6AE8E2F930C03FB277003A586`）。
+- `paper-zh.pdf`：Chrome headless 从 `paper-zh.html` 生成的 A4 单栏 PDF（v4，8 页，SHA256 `5745099DA94D05F1BE56E9420A674BBAA00B4827D610F32961905889D805A200`）。
 - `paper-zh-v1.html`：v1 备份（7 页，37 refs），保留用于对比。
 - `body-v4.html`：v4 正文片段（含 `[[cite-key]]` 占位符），由它生成 `paper-zh.html`。
 - `ref_map.json`：BibTeX key → v1 参考文献编号映射；v4 已按首次引用重新编号，不再直接使用旧编号。
