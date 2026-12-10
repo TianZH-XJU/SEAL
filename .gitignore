@@ -85,3 +85,19 @@ submission/supplementary/*.log
 submission/supplementary/*.out
 submission/supplementary/c1.log
 submission/supplementary/c2.log
+
+# ACL 100-paper writing corpus: PDFs/extracted text/excerpts are for internal
+# style analysis only (not redistributed). Metadata/statistics are committed.
+research/acl100/pdfs/
+research/acl100/texts/
+research/acl100/corpus.json
+research/acl100/exemplars.txt
+research/acl100/efficiency_exemplars.txt
+research/acl100/fetch.log
+
+# PDF page thumbnails used for layout inspection
+acl-zh/v*-*.png
+
+# ACL-family exemplar PDFs/texts: internal style analysis only (not redistributed)
+research/exemplars/*.pdf
+research/exemplars/*.txt
