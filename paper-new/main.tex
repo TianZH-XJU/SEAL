@@ -11,8 +11,14 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{xcolor}
+\hypersetup{
+  pdftitle={StateArena: State Ownership for Graph-Replayable Recurrent Decoding},
+  pdfauthor={Anonymous},
+  pdfsubject={Preprint},
+  pdfkeywords={recurrent linear attention, Gated DeltaNet, CUDA Graph, decoding, state ownership}
+}
 
-\title{StateArena: Graph-Safe Runtime Co-Design for Recurrent Linear-Attention Decoding}
+\title{StateArena: State Ownership for Graph-Replayable Recurrent Decoding}
 \author{Anonymous ACL Submission}
 \date{}
 
@@ -20,115 +26,169 @@
 \maketitle
 
 \begin{abstract}
-Batch-1 autoregressive decoding of recurrent linear-attention models updates a per-layer recurrent state and a short-convolution history at every token. CUDA Graph replay can remove repeated launch overhead, but it requires stable input, output, and state addresses, while eager decode rebinds tensors as state values change. We present StateArena, a graph-safe decode runtime that separates the stable structure of recurrent state from its changing values. Each layer owns a fixed-address arena for the recurrent state and convolution history, a device token buffer is written in place, and the short-convolution path is fused into one update. A decode step is captured once and replayed for all tokens, with a shared canonical prefill initializing every arm. On two independently pinned Gated DeltaNet checkpoints, StateArena reaches geometric-mean decode TPOT speedups of 2.62$\times$ (GDN-340M) and 2.78$\times$ (Kestrel) over a two-pass eager baseline, with 50 paired seeds and exact graph-vs-fused-conv and full-state checks. We report decode TPOT separately from request latency and release the runtime, protocol, and artifacts.
+Batch-1 decoding of recurrent linear-attention models with short convolutions updates fixed-shape state $S$ and history $C$ every token, so each decoding step involves a long chain of small launches. Existing work attacks it with faster kernels or snapshot, KV-cache, and graph systems, but replay needs stable addresses, and unmodified eager decoding can rebind $S$, $C$, the token tensor, and logits every step. To our knowledge, none of these systems addresses the steady-state per-token lifetime of the recurrent state. We present StateArena, built on \emph{state ownership}: allocation, lifetime, writer, and binding. We first fuse the recurrent update and short convolution; fusion alone gives only 1.06--1.13$\times$, so the wall is not kernel arithmetic. We fix all four per session in StateArena: per-layer fixed-address buffers (allocation), a session-long pool (lifetime), in-place kernels (writer), and one capture (binding). On two same-family D=256 Gated DeltaNet checkpoints (50 paired seeds each), it achieves 2.621$\times$ and 2.782$\times$ speedups in decode time per output token (TPOT) over a two-pass eager baseline sharing the same state pool; graph replay on A2 contributes 2.328$\times$/2.468$\times$. Graph and A2 (fused-conv) agree on 50/50 seeds, and an independent 5/5 full-state check is exact. Results are decode-only; we make no quality claim.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:introduction}
 
-Recurrent linear-attention language models replace the growing key-value cache with a fixed-size state, so each generated token updates every layer's recurrent memory instead of reading a lengthening context. Transformer variants, RetNet, Mamba, DeltaNet, and Gated DeltaNet all expose this pattern \cite{Vas17,Sun23,Gu23,Yan24b,Yan24e}. At batch 1, the per-token cost is dominated by a long chain of small operations: token embedding, QKV projection, a causal short convolution, gate and beta computation, the recurrent state update, output normalization and projection, and the MLP. Each operation is cheap on its own, but the chain is repeated for every layer and every token, and the host must launch it again and again.
+In batch-1 decoding of a 24-layer Gated DeltaNet, every token updates a fixed-shape state $S$ and a short-convolution history $C$ in every layer, through 24 GDN blocks \cite{Vas17,Sun23,Gu23,Yan24b,Yan24e}. The GPU is underutilized at this batch size: the reference convolution alone makes about six dispatcher calls per layer, on the order of one hundred per token (an implementation count, not a profiler measurement). Latency is therefore exposed to launch and binding overhead, not only floating-point arithmetic. We ask how to turn this stateful chain into a stable execution object.
 
-Prior work has reduced this cost from two directions. On the architecture side, linear attention, gated linear attention, DeltaNet, and Gated DeltaNet change how the state is computed and updated \cite{Sch21,Yan23b,Yan24b,Yan24e,Zha25f}. On the systems side, FlashAttention, FlashDecoding++, FlashRNN, and tiled linear-attention kernels optimize memory traffic and kernel shape \cite{Dao22,Dao23,Sha24,Hon23,Bec25,Pop24}, while Triton provides a practical compiler for such kernels \cite{Til19}. LLM serving systems optimize request scheduling, KV-cache management, prefill and decode placement, and structured generation \cite{Kwo23,Yu22,Agr23,Zho24b,Pat23,Zhe23b}. These lines of work make each operation faster or schedule requests better, but they do not by themselves make a multi-layer recurrent decoder safe to capture and replay as one fixed execution graph.
+Two lines of work attack this cost. Kernel work shortens each step: FlashAttention, FlashDecoding++, and FlashRNN reduce memory traffic and specialize recurrent kernels \cite{Dao22,Dao23,Sha24,Hon23,Pop24,Bec25}. However, a faster kernel changes arithmetic and memory access inside a step, not who owns $S/C$ between steps. Graph and serving systems attack the other half: graph runtimes remove launch overhead \cite{Gho25}, PagedAttention and FlashInfer manage KV state \cite{Kwo23,Ye25b}, and static-graph compilers rewrite dataflow \cite{Che18e,Jia19b}. However, replay records device pointers, not Python objects, and serving systems optimize other objects. Both lines leave the lifetime of $S/C$ in steady-state decoding to the framework, which rewrites $S$ and shifts $C$ every token; snapshot/restore systems excepted \cite{Su26d}.
 
-CUDA Graph replay is the natural next step: capture the decode step once, then replay it without rebuilding the launch sequence. The obstacle is state lifetime. Graph replay requires stable addresses for inputs, outputs, recurrent state, and convolution history. Eager decode instead creates new tensors and rebinds state as values change, and a naive capture either records stale addresses or fails eligibility checks. Fusing one kernel does not remove this problem, because the state is still read and written across layer boundaries on every token. PyGraph addresses graph eligibility and dynamic parameters in PyTorch \cite{Gho25}, and Execution-State Capsules studies graph-bound execution state for small-batch serving \cite{Su26d}; neither targets the steady-state decode path of a dense GDN recurrent state with in-place convolution history and a cross-checkpoint TPOT evaluation.
+We began with the obvious experiment: fuse the recurrent update and the short convolution. On the GDN-340M and Kestrel D=256 checkpoints this reaches only 1.056$\times$/1.059$\times$ (A1; A0$\rightarrow$A1 also changes tiling) and 1.126$\times$/1.127$\times$ (A2). The plateau is the turn: it rules out the arithmetic we removed as the main explanation. Our hypothesis is that the remaining cost lies in the per-token lifecycle of the state. In an unmodified eager path, the token tensor and the $S/C$ bindings are recreated or re-pointed every step, so a captured graph would replay stale addresses; fusing a kernel does not change that.
 
-Our observation is structural: across tokens, the shape and capacity of the recurrent state do not change, only its values do. The same holds for the short-convolution history, which is a fixed-size window. We therefore place every layer's state and history in a fixed-address arena, write the next token into a persistent device buffer, update state and history in place, fuse the short-convolution chain, and capture the decode step after a short warmup. A shared canonical prefill initializes all arms from the same cache; it is an evaluation control, not a prefill optimization. Figure~\ref{fig:lifecycle} contrasts the eager lifetime with the arena lifetime.
+We therefore treat state ownership as the object to fix: where $S/C$ are allocated, how long they live, who writes them, and when they are bound. Only values change across tokens, not shape or capacity, so all four can be fixed for a session. We call the resulting runtime StateArena: each layer owns fixed-address buffers (allocation), the pool lives for the session (lifetime), the kernels write in place (writer), and the decode step is captured once (binding). Holding these fixed, we vary only kernels and replay: A0 two-pass eager, A1 fused recurrent, A2 fused convolution, and A3 graph replay (Figure~\ref{fig:ladder}).
 
-We evaluate this runtime on two independently pinned D=256 Gated DeltaNet checkpoints. GDN-340M reaches a geometric-mean decode TPOT speedup of 2.62$\times$ and Kestrel reaches 2.78$\times$, each over 50 paired seeds against a two-pass eager baseline. The graph path matches the fused-conv eager path on all 50 seeds, and an independent five-seed full-state check is exact across decode steps. Our contributions are: a graph-safe state runtime for recurrent decode, a component-decomposed execution path that separates recurrent fusion, short-convolution fusion, and graph replay, and a strict two-checkpoint decode evaluation with paired statistics and full-state checks. The result shows that graph replay can be made practical for recurrent decode without changing the recurrence.
+On two checkpoints and 50 paired seeds, A3 reaches 2.621$\times$ and 2.782$\times$ over A0, and the graph step alone (A3 over A2) contributes 2.328$\times$/2.468$\times$. Graph and A2 agree on 50/50 seeds, and a separate five-seed full-state check is exact. Our contributions are the state-ownership framing, the StateArena runtime, and the four-arm decomposition (Sections~\ref{sec:methods}, \ref{sec:experiment}, and~\ref{sec:results}). Section~\ref{sec:related} explains why prior work leaves this gap. Results are decode-only on two same-family checkpoints; we make no quality claim.
 
 \begin{figure*}[t]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  every node/.style={font=\small},
-  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.75cm, inner sep=3pt},
+  every node/.style={font=\scriptsize},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.72cm, inner sep=3pt},
   arr/.style={-Latex, thick}
 ]
-\begin{scope}[xshift=0cm]
-\node[box] (t1) {token $x_t$};
-\node[box, right=0.35cm of t1] (d1) {new $S$, conv\\tensors};
-\node[box, right=0.35cm of d1] (l1) {24 GDN\\layers};
-\node[box, right=0.35cm of l1] (o1) {logits};
-\draw[arr] (t1) -- (d1);
-\draw[arr] (d1) -- (l1);
-\draw[arr] (l1) -- (o1);
-\node[below=0.38cm of d1, text width=4.3cm, align=center, color=red!70!black] {addresses and bindings change every step};
-\end{scope}
-\begin{scope}[xshift=7.90cm]
-\node[box] (t2) {static token\\buffer};
-\node[box, right=0.35cm of t2] (d2) {fixed $S$/conv\\arena};
-\node[box, right=0.35cm of d2] (l2) {captured decode\\graph};
-\node[box, right=0.35cm of l2] (o2) {replay 16\\steps};
-\draw[arr] (t2) -- (d2);
-\draw[arr] (d2) -- (l2);
-\draw[arr] (l2) -- (o2);
-\node[below=0.38cm of d2, text width=4.3cm, align=center, color=blue!60!black] {same addresses every step};
-\end{scope}
-\end{tikzpicture}
-\caption{\small StateArena keeps recurrent state at fixed addresses and replays one captured decode step. Eager decode instead rebinds state and convolution tensors each token. The left path allocates and rebinds per token. The right path writes the token in place, updates S and the convolution history in place, and removes repeated launch and binding work without changing the recurrence.}
-\label{fig:lifecycle}
+\node[box] (a0) {A0: two-pass Triton\\+ eager (1.00$\times$)};
+\node[box, right=0.42cm of a0] (a1) {A1: fused recurrent\\1.056$\times$/1.059$\times$};
+\node[box, right=0.42cm of a1] (a2) {A2: + fused conv\\1.126$\times$/1.127$\times$};
+\node[box, right=0.42cm of a2, draw=red!60!black] (lim) {kernel-only plateau\\1.13$\times$ (CI upper 1.141/1.145$\times$)};
+\draw[arr] (a0) -- (a1);
+\draw[arr] (a1) -- (a2);
+\draw[arr] (a2) -- (lim);
+
+\node[box, below=0.85cm of a0] (b2) {A2: same fixed-address\\runtime};
+\node[box, right=0.42cm of b2] (b3) {A3: + graph replay\\2.328$\times$/2.468$\times$ over A2};
+\node[box, right=0.42cm of b3, draw=blue!60!black] (tot) {total over A0\\2.621$\times$/2.782$\times$};
+\draw[arr] (b2) -- (b3);
+\draw[arr] (b3) -- (tot);
+\draw[arr, dashed] (a2.south) -- (b2.north);
+\end{tikzpicture}}
+\caption{The mechanism ladder behind StateArena. Kernel fusion alone stays near 1.13$\times$. The large jump appears when graph replay is layered on the state-owned runtime: A2$\rightarrow$A3 contributes 2.328$\times$/2.468$\times$, for 2.621$\times$/2.782$\times$ over A0.}
+\label{fig:ladder}
 \end{figure*}
 
 \section{Related Work}
 \label{sec:related}
 
-Recurrent sequence models and linear attention replace the quadratic attention map with a state that is updated as the sequence is read. RetNet and Mamba expose recurrent and parallel forms \cite{Sun23,Gu23}, gated linear attention adds data-dependent gating \cite{Yan23b}, and DeltaNet and Gated DeltaNet use delta-rule updates \cite{Yan24b,Yan24e}. Kimi Linear continues this line with a hybrid linear-attention design \cite{Zha25f}. Our work does not change these recurrence rules. It takes the dense recurrent state and the short-convolution history as given and asks how to execute their per-token updates without repeated host launches.
+\textbf{Recurrent linear attention.} Recurrent linear attention replaces the growing attention map with a fixed-size state \cite{Sun23,Gu23,Sch21,Yan23b}, and DeltaNet, Gated DeltaNet, and Kimi Linear refine how that state is updated \cite{Yan24b,Yan24e,Zha25f}. This line gives $S$ a shape and an arithmetic contract, but not a runtime contract---where $S$ is allocated, how long it lives, who writes it, and when it is bound. The framework decides those, rewriting $S$ in full and shifting $C$ every token. What is missing is the per-token ownership decision for steady-state decoding: who owns $S/C$ and when the binding changes.
 
-GPU kernel work targets the operations inside a layer. FlashAttention and its successors reduce memory traffic and improve work partitioning \cite{Dao22,Dao23,Sha24}; FlashDecoding++ targets low-latency decoding \cite{Hon23}; FlashRNN and tiled linear-attention kernels target recurrent and linear-RNN execution \cite{Pop24,Bec25}. Triton makes such kernels practical to write and autotune \cite{Til19}. These kernels are complementary to our runtime: a faster recurrence kernel reduces the work inside a captured graph, while our contribution removes the repeated launch and rebinding cost around it.
+\textbf{Kernel efficiency.} Kernel work attacks the inside of a step: FlashAttention and FlashDecoding++ reduce memory traffic, FlashRNN specializes recurrent kernels \cite{Pop24}, and Triton supplies the implementation path \cite{Dao22,Dao23,Sha24,Hon23,Til19}. Each makes the arithmetic cheaper or the memory access better; none changes who owns $S/C$ between steps. Our A1/A2 arms probe this boundary. The per-token binding cost is what remains.
 
-LLM serving systems optimize a different layer of the stack. Orca introduces iteration-level scheduling \cite{Yu22}, PagedAttention manages KV-cache memory \cite{Kwo23}, SARATHI and Splitwise address chunked prefill and phase splitting \cite{Agr23,Pat23}, and DistServe separates prefill and decode \cite{Zho24b}. SGLang targets structured generation \cite{Zhe23b}, and FlashInfer provides a graph-friendly attention engine with fixed-capacity workspace \cite{Ye25b}. PyGraph adds compiler support for CUDA graphs in PyTorch, including dynamic shapes and parameters \cite{Gho25}. TVM and TASO optimize computation graphs and operators \cite{Che18e,Jia19b}. These systems motivate graph execution, but their primary objects are request scheduling, KV cache, or attention workspaces, not a multi-layer recurrent state and convolution history that mutate in place.
+\textbf{Serving and graph systems.} Serving systems optimize requests, KV caches, scheduling, and placement \cite{Kwo23,Yu22,Agr23,Zho24b,Pat23,Zhe23b}. Within that stack, FlashInfer plans attention calls \cite{Ye25b}, PyGraph extends graph coverage \cite{Gho25}, and TVM/TASO rewrite static dataflow \cite{Che18e,Jia19b}. Their objects are requests, KV pages, calls, and static graphs---not a dense state rewritten in place every token. No serving system we know of models the lifetime of $S/C$ as an ownership decision.
 
-The closest line to our work is graph-bound state and state-lifecycle management. Execution-State Capsules studies graph-bound execution-state checkpoint and restore for low-latency small-batch serving \cite{Su26d}. MPK and Ada-MK build persistent or automatically optimized mega-kernels \cite{Che25d,Don26b}, FlashFormer targets whole-model kernels for low-batch inference \cite{Nru25}, and DeltaLog and ReplaySSM change when recurrent state is materialized or which inputs are cached \cite{Lin26d,Lio26}. Our target differs in three checkable ways: we keep the dense recurrence and in-place convolution semantics unchanged, we evaluate steady-state batch-1 decode TPOT rather than state snapshot or restore, and we require exact cross-checkpoint decode correctness on two independently pinned D=256 checkpoints. We do not claim to be the first to place recurrent state in a CUDA Graph.
+\textbf{Stateful alternatives.} The closest systems solve parts of this problem while optimizing different objects: snapshots, materialized state, or launch overhead. Execution-State Capsules binds recurrent and convolution state into static buffers with captured plans, and its KV-only ablation shows that binding KV alone is insufficient; but it targets snapshot/restore and first-token latency \cite{Su26d}. DeltaLog and ReplaySSM change how state is materialized \cite{Lin26d,Lio26}, while MPK and Ada-MK compile or search whole-model megakernels and FlashFormer targets low-batch Transformer inference \cite{Che25d,Don26b,Nru25}. We therefore keep the dense representation, write it in place, and replay one captured step. To our knowledge, none of these systems measures graph replay against the kernel-fusion plateau; we do not claim to be the first to place recurrent state in a CUDA Graph. Section~\ref{sec:methods} turns this gap into a runtime design.
 
 \section{Methods}
 \label{sec:methods}
 
-A decode step takes one token id and produces logits for the next token. For each layer $\ell$, the model keeps a recurrent state $S^{(\ell)}_t \in \mathbb{R}^{1 \times H \times E \times D \times D}$ and a short-convolution history $C^{(\ell)}_t \in \mathbb{R}^{1 \times (W-1) \times C}$. In our checkpoints $H=4$, $E=1$, $D=256$, $C=3072$, and $W=4$, so $S$ is $1 \times 4 \times 1 \times 256 \times 256$ and $C$ is $1 \times 3 \times 3072$ per layer. The step computes the token embedding, a QKV projection, a causal short convolution over the projected channels, L2-normalized queries and keys, gate and beta values, a decayed delta update with readout, an output gate and normalization, and the MLP. We use the Gated DeltaNet and Triadic implementation semantics \cite{Yan24e,sieberling2026triadic}; when we write $(o_t,S_t)=\mathrm{Update}(S_{t-1},q_t,k_t,v_t,\alpha_t,\beta_t)$ and $C_t=\mathrm{ShortConv}(qkv_t,C_{t-1})$, $\mathrm{Update}$ and $\mathrm{ShortConv}$ refer to those implementations, not to a new recurrence.
+\subsection{A decode step and the address contract}
+A decode step takes one token id and produces logits for the next token. For layer $\ell$, the model keeps a recurrent state $S^{(\ell)}_t\in\mathbb{R}^{1\times H\times E\times D\times D}$ and a short-convolution history $C^{(\ell)}_t\in\mathbb{R}^{1\times(W-1)\times C_{\mathrm{ch}}}$. In our checkpoints $H=4$, $E=1$, $D=256$, $C_{\mathrm{ch}}=3072$, and $W=4$, so $S$ is $1\times4\times1\times256\times256$ and $C$ is $1\times3\times3072$ per layer. Writing $g_t$ for the per-head log decay, $\beta_t$ for the write strength, $k_{2,t},q_{2,t}$ for the second keys of the Triadic form, $q_t,k_t$ for the L2-normalized query and key ($q_t$ scaled by $D^{-1/2}$), and $v_t$ for the value, the recurrent part is
+\begin{equation}\label{eq:update}
+\begin{aligned}
+\bar S_t &= e^{g_t}\odot S_{t-1},\qquad
+\delta_t = \beta_t\,(v_t - \kappa_t^{\top}\bar S_t),\\
+S_t &= \bar S_t + \kappa_t\,\delta_t^{\top},\\
+o_t &= \rho_t^{\top}\bar S_t + (q_t^{\top}k_t)(q_{2,t}^{\top}k_{2,t})\,\delta_t,
+\end{aligned}
+\end{equation}
+with $\kappa_t = k_{2,t}\odot k_t$ and $\rho_t = q_{2,t}\odot q_t$. The two-pass baseline evaluates Eq.~\ref{eq:update} in two launches that each read $S$: pass one forms the decayed state and the key contraction and stores $\delta_t$ in global memory, and pass two reads $S$ again to form the query contraction and writes the update. The fused kernel assigns each program one (batch-head, $V$-block) pair on a grid of $(B\cdot H,\lceil V/\texttt{block\_v}\rceil)$, where $B=1$ is the batch, $V=D$ the value dimension, and \texttt{block\_v} the value tile (Section~\ref{sec:experiment}); the program loads its $S$ tile once, computes both contractions from that tile, writes the updated tile once, and stores the output. The step runs embedding, QKV projection, causal short convolution, L2-normalized queries and keys, gate and beta values, the decayed delta update and readout, output gate and normalization, and the MLP, using Gated DeltaNet and Triadic semantics \cite{Yan24e,sieberling2026triadic}. We say a decode step is graph-safe when three conditions hold: cross-step tensors (token, $S$, $C$, and the graph logits) keep their addresses across capture and replay; the capture region contains no host synchronization or new state allocation; and replay matches the eager path numerically. Throughout, the canonical cache is the cache produced by the shared 127-token prefill. The rest of this section derives the runtime from these conditions.
 
-The first component is a fixed-address state arena. Each of the 24 layers owns one $S$ buffer and one $C$ buffer, allocated once at session construction. The arena records the tensor identity and \texttt{data\_ptr} of every buffer, and a pointer-stability check verifies that no layer reallocates or rebinds them during decode. The state footprint is small: $24 \times 4 \times 256 \times 256 \times 4$ bytes is about 24 MiB for $S$, and the convolution histories add less than 1 MiB. The model weights and activations remain the dominant memory term; the measured peak allocation is 1,658 MiB on the 4GB device. The arena stores values, not a new state representation: every token still applies the model's original update.
+\subsection{Fixed-address state}
+Eager decode may create new state tensors or point $S/C$ at new objects, while a graph records device pointers; replay then writes the captured buffer while the next eager step reads a different object, producing stale state. StateArena removes the possibility of rebinding: each layer owns one $S$ buffer and one $C$ buffer for the session---two per layer, 48 in total, rather than one contiguous block, so each layer is validated and tracked independently---and \texttt{LayerBuffer} is a frozen dataclass, so attribute assignment fails immediately rather than silently changing an address. Values change in place, through \texttt{copy\_} from the canonical cache and through the in-place update kernels. The arena holds a dictionary of 24 frozen records; construction takes the model geometry, allocates $S$ and $C$ with \texttt{torch.zeros}, and immediately snapshots the identity and \texttt{data\_ptr} of all 48 tensors. The session's \texttt{load\_cache} validates every shape and copies values with \texttt{copy\_}, \texttt{reset} zeroes in place, and \texttt{record\_snapshot} refreshes the snapshot after a reload; no accessor rebinds a buffer for an existing layer. The property is address invariance: for every timed step, the identity and \texttt{data\_ptr} of each cross-step tensor equal the capture-time set. We check rather than assume it: after \texttt{load\_cache} the runtime snapshots both the Python object identity and the underlying \texttt{data\_ptr} of all 48 buffers, and re-verifies both at the end of every arm, and a 200-step stress test samples pointers at steps 1/2/8/32/200. One pool per session is allocated from the model geometry, initialized from the canonical cache, and released with the session; it costs 24 MiB for $S$ plus 0.84 MiB for $C$, about 1.5\% of the 1,658 MiB peak (\texttt{max\_memory\_allocated}, excluding reserved and driver memory).
 
-The second component is a persistent input and an in-place update discipline. A single device tensor of shape $1 \times 1$ holds the current token. Before each replay, the host writes the token into this buffer and does not allocate a new tensor. Inside the step, the convolution reads the previous history and writes the new history into the same buffer; the recurrent update reads and writes the same $S$ buffer; the output logits are written to a fixed output tensor. Because the graph captures these addresses, replay sees the same memory on every token. The host-side argmax and the next-token write happen outside the graph, so the graph contains the model computation and not the sampling loop.
+\subsection{In-place token and state updates}
+The token tensor is a second source of churn: if it is created per step, the graph captures an address that the next eager step does not use. All four arms therefore use a $1\times1$ \texttt{int64} device token buffer written by \texttt{fill\_} every step, so no token tensor is created inside the graph. Model computation is inside the graph; \texttt{argmax}, \texttt{.item()}, and the next-token write are outside. The graph itself contains no host synchronization; the timed region around it still includes one per token, and the \texttt{.item()} value is read after timing ends. Inside the step, the convolution reads the old history and writes the new history into the same buffer, the recurrent update reads and writes the same $S$ buffer, and the graph path writes logits to a fixed output tensor; eager arms still allocate logits per step, so the address contract covers cross-step $S/C$ and the input token, not every temporary. \texttt{load\_cache} copies canonical values into the same buffer with \texttt{copy\_} rather than replacing the object, so addresses stay fixed while values reset. The decode entry checks the token tensor's dtype and $1\times1$ shape at the boundary. Temporaries inside the capture region (\texttt{empty\_like}, dtype casts, \texttt{ones}) enter the CUDA Graph private pool and are reused on replay; the arena constrains cross-step state, not all scratch. The fused recurrent kernel reads each element of $S$ once and writes it once, so no intermediate $S$ is materialized. The property is that the address contract covers every tensor that survives a step---$S$, $C$, the input token, and the graph logits---while step-local scratch may be pooled.
 
-The third component is a fused short-convolution update. The reference path materializes a window, multiplies it by the convolution weights, applies the activation to the QKV channels, and then shifts the history. The fused path takes the projected QKV vector and the existing history, produces the convolved vector, and updates the history in place in one kernel. It preserves the same causal window and the same state dependency; it does not change the recurrence or merge the full layer into a single kernel. The A2 and A3 arms use this path, while A0 and A1 use the reference convolution, so the ablation isolates its contribution.
+\subsection{The fused short convolution}
+The reference convolution path makes about six dispatcher calls per layer per step: window concatenation, elementwise multiply, channel sum, SiLU, slice write-back, and history copy, and it materializes a window temporary. The fused path takes the projected QKV vector and the existing history, produces the convolution result, and updates the history in place in one kernel. The grid is $(B,\lceil C/\texttt{BLOCK\_C}\rceil)$, so with $C_{\mathrm{ch}}=3072$ and \texttt{BLOCK\_C}=512 each layer uses six programs and each program owns a 512-channel slice; history shifts from low to high $k$, the last row receives the current projection, SiLU applies to all $3HD=3072$ QKV channels, each product is rounded to the compute dtype, and accumulation is FP32. Across 24 layers this removes on the order of one hundred dispatcher calls per token (implementation count, not a profiler measurement). The property is that the convolution keeps the same causal window and in-place history while removing the window temporary and most of the launch chain. A2 and A3 use the fused path; A0 and A1 use the reference convolution, so A1$\rightarrow$A2 changes only the convolution path.
 
-The fourth component is capture and replay. We run three warmup decode steps to populate kernels and allocator state, reload the canonical cache, capture one decode step, and then reload the cache again before timing. The graph covers one decode step only. Prefill is not captured and is not part of the timed decode loop. The canonical prefill itself is a stepwise FP32 reference shared by all arms; it exists to give every arm the same initial state and to avoid making prefill performance part of the comparison. The correctness contract compares the graph arm with the fused-conv eager arm. On the 50 confirmatory seeds we compare generated tokens, a per-layer state and convolution digest, and the first-logit SHA. On five additional seeds we compare the full logits, the full $S$ tensor, and the full convolution history at steps 1, 2, 4, 8, and 16. Pointer stability, finite logits, and all-step finiteness are checked for every arm row.
+\subsection{Capture and replay}
+Capture is itself a source of pollution: the capture region can contain host-side work, allocations, or state writes that do not belong to the timed step. Where host-side operations cannot be captured, capture is bracketed by a capture-safe patch: pre-timed warmups bring the allocator and kernels to steady state, the capture records one decode step without executing it, and the patch is removed before timing. Warmup rewrites $S/C$, so the canonical cache is reloaded after warmup and again after capture (a conservative reset); timing then starts from the canonical state. Capture records one decode step but does not execute it or write $S/C$. The graph covers one decode step only: greedy sampling needs host-side \texttt{argmax} and token write-back, so sampling stays outside. The graph contains embedding, 24 attention/MLP blocks, and lm\_head; its input is the $1\times1$ token buffer and its output is a fixed logits tensor, with no host synchronization inside. The property is that capture neither executes nor mutates $S/C$, replay starts from the canonical state, and replay matches the same-kernel eager path (A2) numerically (Section~\ref{sec:results}).
 
-\section{Experiment}
-\label{sec:experiment}
-
-\textbf{Dataset.} We use two independently pinned checkpoints from the same D=256 Gated DeltaNet family. GDN-340M has 380.68M parameters, 24 layers, $H=4$, $D=256$, $E=1$, $C=3072$, convolution width 4, vocabulary 32k, and untied embeddings; its checkpoint SHA256 is \texttt{57845cde...e41551}. Kestrel has the same geometry, tied embeddings, and an independent fine-tuned checkpoint with SHA256 \texttt{9a4ef958...65f52}. The tokenizer SHA256 values and the full checkpoint/config records are in the released manifests. The confirmatory inputs are 128-token sequences sampled uniformly from the vocabulary with a fixed seed per run; they are controlled token sequences, not a natural-language benchmark. The exploratory request study in Section~\ref{sec:results} uses text from a single document and each checkpoint's tokenizer, and we label it as such.
-
-\textbf{Baseline.} We compare four execution arms on the same model, the same canonical prefill cache, the same prompt tokens, the same precision, the same decode length, and the same warmup schedule. A0 is the two-pass recurrent reference with eager Torch execution. A1 replaces the recurrent path with the fused recurrent kernel and keeps eager execution. A2 adds the fused short-convolution path and keeps eager execution. A3 adds CUDA Graph capture and replay to A2. The FLA reference \cite{fla2025} is used as a short-sample semantic oracle, not as a speed baseline, because it does not provide the same timing boundary and execution path.
-
-\textbf{Experiment Design.} All measurements run on one NVIDIA RTX 3050 Ti Laptop GPU with 4GB of memory (SM86), PyTorch 2.14.1+cu130, Triton 3.9.0, and Windows. The protocol uses a 127-token canonical prefill, the 128th prompt token as the first decode input, and 16 greedy decode steps; the final generated token is not fed back. Every arm receives six pre-timed steps: three base warmups plus three additional capture or eager warmups. The token input buffer is static, the arm order is randomized per seed, and the canonical cache is reloaded before the timed loop. We use 50 unique seeds per checkpoint and five additional full-state seeds per checkpoint. The primary statistic is the paired ratio of per-seed decode TPOT. For each seed and arm, the 16 step wall times are sorted and the ninth value (the upper median) is used as that seed's TPOT; the 50 paired ratios are combined with a geometric mean and a 10,000-resample paired bootstrap 95\% confidence interval. We also report the conventional median of the per-seed ratios as a sensitivity check. A row is healthy only if pointers are stable, logits are finite, all steps are finite, and the process exits cleanly. No quality claim is attached to these checks; they establish runtime-path equivalence. The primary gate is fixed before measurement: the 95\% CI lower bound of the paired decode-TPOT ratio must exceed 1.2$\times$, and correctness and full-state checks are separate conditions. The protocol follows paired-comparison reporting practices \cite{Ulm22,Dod19,Deh21,Bid24}.
-
-\begin{table}[t]
-\centering
-\small
-\caption{Checkpoint and runtime summary. Both models use 24 layers, $H=4$, $D=256$, $E=1$, $C=3072$, and convolution width 4.}
-\label{tab:models}
-\begin{tabular}{@{}lcc@{}}
-\toprule
- & GDN-340M & Kestrel \\
-\midrule
-Parameters & 380.68M & 380.68M \\
-Embeddings & untied & tied \\
-Checkpoint SHA & \texttt{57845cde} & \texttt{9a4ef958} \\
-Peak allocation & 1,658 MiB & 1,658 MiB \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Results and Analysis}
-\label{sec:results}
-
-StateArena improves decode TPOT on both checkpoints. GDN-340M reaches 2.621$\times$ [2.594, 2.650] and Kestrel reaches 2.782$\times$ [2.748, 2.817] over A0, with 50 paired seeds per checkpoint. In absolute terms, the seed-level median TPOT falls from 25.92 to 9.93 ms/token on GDN-340M and from 27.28 to 9.94 ms/token on Kestrel. The conventional median sensitivity is 2.605$\times$ [2.564, 2.641] and 2.745$\times$ [2.704, 2.806]. These are decode-only numbers: they exclude prefill, model loading, graph capture, and tokenization.
-
-The four-arm comparison shows that the total gain is not a single graph effect. A1, the fused recurrent eager path, reaches 1.056$\times$ and 1.059$\times$ over A0. A2, which adds the fused short-convolution, reaches 1.126$\times$ and 1.127$\times$. A3, which adds graph replay, reaches 2.621$\times$ and 2.782$\times$; relative to A2, the graph increment is 2.328$\times$ [2.306, 2.351] and 2.468$\times$ [2.443, 2.495]. The graph therefore accounts for a large share of the total, but the recurrent and convolution paths contribute measurable gains before capture. Table~\ref{tab:speed} reports the decomposition, and the median sensitivity rows are in the text rather than a second table.
+\subsection{The ownership contract}
+The failure modes map onto the four decisions: allocation and lifetime become the per-layer arena and its session, the writer becomes the in-place kernels, and binding happens once at capture. By construction, none of the four decisions is sufficient alone. A fixed arena without in-place writes still rebinds values; in-place writes without a fixed token buffer still allocate inside the step; a fused convolution without a stable history buffer still shifts addresses. The contract is therefore a conjunction, and the four-arm design holds it fixed across arms so that the measured differences come from kernels and from replay, not from ownership. This is also why we do not report an ownership ablation: A0 already uses the same pool, and a naive-capture arm would fail rather than run, so it would not yield a timing ratio. Table~\ref{tab:contract} summarizes the mapping from decision to evidence.
 
 \begin{table*}[t]
 \centering
 \small
-\caption{Decode TPOT by arm. Speedups are geometric means of paired per-seed ratios over A0; brackets are 95\% bootstrap CIs.}
+\caption{The ownership contract. Each ownership decision maps to a mechanism, a property, and a piece of evidence.}
+\label{tab:contract}
+\begin{tabular}{@{}p{0.14\linewidth}p{0.26\linewidth}p{0.26\linewidth}p{0.24\linewidth}@{}}
+\toprule
+Decision & Mechanism & Property & Evidence \\
+\midrule
+Allocation & per-layer arena, 48 independent buffers & every cross-step address is fixed & 200/200 arm rows \\
+Lifetime & one pool per session & buffers outlive capture and replay & A3 replays 16 steps \\
+Writer & in-place recurrent and convolution kernels & values change; addresses do not & 50/50 graph vs A2; 5/5 full state \\
+Binding & one capture of one decode step & replay cannot re-resolve Python objects & A3/A2 2.328$\times$/2.468$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Experiments}
+\label{sec:experiment}
+
+\subsection{Checkpoints and inputs}
+We use two D=256 Gated DeltaNet (GDN) checkpoints, GDN-340M and Kestrel (Table~\ref{tab:models}). GDN-340M is the base checkpoint (the name follows the released family): 24 layers, $H=4$, $D=256$, $E=1$, $C_{\mathrm{ch}}=3072$, convolution width 4, vocabulary 32k, and untied embeddings; its checkpoint SHA256 is \texttt{57845cde...e41551}, config SHA is \texttt{23021837...}, and tokenizer SHA is \texttt{1d5b9634...}. Kestrel is a fine-tune of the same base with tied embeddings; its config/tokenizer SHAs are \texttt{69958e38...} and \texttt{a2699839...}, and its lm\_head is materialized through a tied-copy mapping, so its runtime footprint is comparable. Confirmatory inputs are 128 tokens sampled uniformly from the vocabulary with a fixed seed per run; the number of decode steps is fixed, and all arms start from the same prompt sequence, so random tokens isolate the runtime path rather than language quality.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Checkpoint and runtime summary. Both models use 24 layers, $H=4$, $D=256$, $E=1$, $C_{\mathrm{ch}}=3072$, convolution width 4, and vocabulary 32k. SHA values are truncated to prefix\ldots suffix; full 64-digit values are in the artifact manifest.}
+\label{tab:models}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+ & GDN-340M & Kestrel \\
+\midrule
+Role & base checkpoint & fine-tune of the same base \\
+Embeddings & untied & tied (tied copy) \\
+Checkpoint SHA & \texttt{57845cde...e41551} & \texttt{9a4ef958...65f52} \\
+Config / tokenizer SHA & \texttt{23021837... / 1d5b9634...} & \texttt{69958e38... / a2699839...} \\
+Precision & $S/C$ FP32; kernel boundary BF16; logits FP32 & same \\
+Confirm / full-state seeds & 20266802--51 / 20266902--06 & 20266402--51 / 20266502--06 \\
+State pool & $S$ 24 MiB + $C$ 0.84 MiB & same \\
+Decode peak allocation & 1,658 MiB & 1,658 MiB \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Arms and baselines}
+All four arms use the same model, canonical prefill cache, tokens, precision, decode length, and warmup schedule. The fixed-address state pool, static token buffer, and in-place updates are common to all arms. A0 is the two-pass Triton recurrent baseline with eager launch: pass one computes the decayed state and key contraction, pass two computes query/output and writes state back; the short convolution uses the reference \texttt{torch.cat} path. ``Eager'' means no CUDA Graph, not pure PyTorch. A1 replaces the recurrent path with the fused kernel and keeps reference convolution and eager launch. A2 adds the fused short convolution to A1. A3 adds graph capture/replay to A2 on the same kernel and state pool. A0 uses \texttt{block\_v=8, num\_warps=4}; A1--A3 use \texttt{block\_v=16, num\_warps=8}. Each path uses a fixed tile configuration, so A0$\rightarrow$A1 changes both state reads and tile configuration. A2$\rightarrow$A3 is a clean graph increment because the recurrent and convolution kernels are identical. The FLA reference \cite{fla2025} is a semantic oracle, not a speed baseline.
+
+\subsection{Why these four arms}
+The ladder is built so that each rung rules out one explanation of the final number. A0 fixes the baseline: the two-pass Triton recurrence with eager launch and the reference convolution. A1 swaps in the fused recurrent kernel, so if the gain were recurrent arithmetic, A1 should capture most of it. A2 adds the fused convolution, so if the gain were the convolution launch chain, A2 should capture most of it. A3 changes no kernel and adds only capture/replay, so the remainder is attributed to the graph. The 1.2$\times$ gate sits above A2's upper confidence bound, so a pass cannot be explained by either kernel rung. A2$\rightarrow$A3 is the clean comparison.
+
+\subsection{Metrics}
+The primary metric is decode time per output token (TPOT). Speed is summarized by paired ratios. Fidelity is measured by token agreement, a per-layer state digest, the SHA of the first logits, and, for five seeds, full-tensor relative L2 of logits, $S$, and $C$ (reported in Section~\ref{sec:results}). Health is pointer stability and finiteness over all 200 arm rows per checkpoint (50 seeds $\times$ 4 arms), and memory is \texttt{max\_memory\_allocated}. These families separate speed, causality, and fidelity rather than folding them into one score; the statistics below define the estimators.
+
+\subsection{Implementation and protocol}
+All measurements run on one NVIDIA RTX 3050 Ti Laptop GPU with 4 GB of memory (SM86), Python 3.12.16, PyTorch 2.14.1+cu130, CUDA 13.0, Triton 3.9.0, and Windows 11 build 26100, with FLA commit \texttt{7e68f3d9...}. We set \texttt{TRITON\_DEFAULT\_FP\_FUSION=0} to avoid implicit fusion changing the comparison. The protocol uses a 127-token canonical prefill, the 128th prompt token as the first decode input, and 16 greedy decode steps; the final generated token is not fed back. The length is fixed across arms and seeds; sixteen steps give the upper median sixteen samples and contain the full-state checkpoints (1/2/4/8/16), and longer decodes are untested. Every arm receives six pre-timed steps: three base warmups plus three capture/eager warmups. A3's capture records one decode step without executing it, and the canonical cache is reloaded before and after capture; it is not counted in the six warmups. The timed region contains the \texttt{fill\_} token write, graph-external \texttt{argmax}, \texttt{torch.cuda.synchronize()}, and the next-token write; the \texttt{.item()} value is read after timing ends. It excludes prefill, model loading, graph capture, and graph load. Graph capture costs about 20--25 ms in the reported runs and appears only in the request and amortization cost rows, not in decode TPOT.
+
+\subsection{Statistics and gate}
+Each checkpoint uses 50 unique seeds plus five full-state seeds; arm order is randomized per seed, and the canonical cache is reloaded before the timed loop. Fifty is the pre-registered count; it yields CI half-widths of about 1\%. Each seed fixes the token sequence and the initial state and is run by every arm, so the per-seed ratio removes input variance; the upper median summarizes a seed without letting one slow step dominate. The primary statistic is the paired per-seed decode-TPOT ratio: for each seed and arm, the 16 step wall times are sorted and the ninth value (upper median) is that seed's TPOT; the 50 paired ratios are combined with a geometric mean and a 10,000-resample paired bootstrap 95\% confidence interval. The ms/token values in Table~\ref{tab:speed} are medians of the 50 seed-level TPOTs, so column ratios need not equal the paired geometric mean. The conventional median sensitivity is the median of the same 50 per-seed ratios. The primary gate is fixed before measurement: the 95\% confidence lower bound of the paired A3/A0 speedup must exceed 1.2$\times$. The threshold is above A2's upper bound (1.141/1.145), a consistency check rather than its derivation; a pass cannot be explained by kernel fusion alone. Correctness, full-state, and pointer-stability checks are separate conditions.
+
+\subsection{Run selection}
+Timing ran without concurrent GPU jobs or heavy I/O. We report the pre-registered confirmatory run. Earlier runs that failed the protocol were discarded before it (prefill misalignment; arm-order or gate bugs; concurrent GPU load from an unrelated audit), all logged in the artifact manifest. The reported across-seed coefficient of variation (CV) is 0.13--0.15\% for graph-path TPOT alone, not for the paired ratio, whose interval also includes the A0 arm. Reporting follows paired-comparison practice \cite{Ulm22,Dod19,Deh21,Bid24}. Section~\ref{sec:results} reports the resulting speedups, the decomposition, and the correctness checks.
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{Decode speedup}
+StateArena cuts decode TPOT by 2.6--2.8$\times$ on both checkpoints. GDN-340M reaches 2.621$\times$ [2.594, 2.650] and Kestrel 2.782$\times$ [2.748, 2.817] over A0, with 50 paired seeds per checkpoint. The seed-level median TPOT falls from 25.92 to 9.93 ms/token on GDN-340M and from 27.28 to 9.94 ms/token on Kestrel (Table~\ref{tab:speed}). The ratios of those medians differ slightly from the headline paired geometric means; a median-of-ratios sensitivity gives 2.605$\times$ [2.564, 2.641] and 2.745$\times$ [2.704, 2.806], so the conclusion does not depend on the estimator. These are decode-only numbers: they exclude prefill, model loading, graph capture, tokenization, and request scheduling. The next paragraph asks where it comes from.
+
+\subsection{The gain is not kernel arithmetic}
+Kernel fusion is not where the gain comes from. A1/A2 reach only 1.06--1.13$\times$ over A0, while A2$\rightarrow$A3 graph replay contributes 2.328$\times$ [2.306, 2.351] and 2.468$\times$ [2.443, 2.495]. All four arms run on the same fixed-address state pool; A0--A2 do not use graph capture, and A0$\rightarrow$A1$\rightarrow$A2 change the kernel path, so A3 adds capture/replay to A2's identical kernel path. The decomposition is exact by definition: (A3/A0)$=$ (A2/A0)$\times$(A3/A2), giving 2.621 and 2.782 from unrounded factors (at the displayed precision, 1.127$\times$2.468 rounds to 2.781). If the total were only ``faster kernels,'' A1/A2 should already approach the final value; they do not. Ownership is a precondition for replay legality, not an isolated additive factor. The conclusion would change if A1/A2 were close to the total gain or if graph and A2 diverged systematically; neither happens. Therefore 2.62--2.78$\times$ cannot be explained by a faster kernel alone.
+
+Each alternative we can control has a control: if the gain were kernel arithmetic, A1/A2 would approach the total; if it were noise, the paired intervals (lower bounds 2.594/2.748) would include 1; if replay skipped computation, graph and A2 would not agree on 50/50 or 5/5; if it were one weight, the second checkpoint would not reproduce; if it were tiling, A2$\rightarrow$A3 would not share kernels.
+
+Why is the graph increment bounded at 2.3--2.5$\times$, even though the convolution path already cuts dispatcher calls sixfold (144 to 24 per token)? The timed region still contains one host synchronization per token, and replay removes launch overhead but not the GPU work of 24 layers; the residual 9.93/9.94 ms/token is consistent with both.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Decode TPOT by arm. Except for the A3-vs-A2 row, speedups are geometric means of paired per-seed ratios over A0; the A3/A2 row is relative to A2. Brackets are 95\% bootstrap confidence intervals; ms/token is the median of 50 seed-level TPOTs.}
 \label{tab:speed}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -140,40 +200,67 @@ A0 two-pass eager & 25.92 & 1.000 & 27.28 & 1.000 \\
 A1 fused recurrent & 24.53 & 1.056 [1.042, 1.071] & 25.92 & 1.059 [1.046, 1.072] \\
 A2 A1 + fused conv & 22.85 & 1.126 [1.111, 1.141] & 24.32 & 1.127 [1.110, 1.145] \\
 A3 A2 + graph replay & 9.93 & 2.621 [2.594, 2.650] & 9.94 & 2.782 [2.748, 2.817] \\
-A3 vs A2 & -- & 2.328 [2.306, 2.351] & -- & 2.468 [2.443, 2.495] \\
+A3 vs A2 (graph increment) & -- & 2.328 [2.306, 2.351] & -- & 2.468 [2.443, 2.495] \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-The graph path is numerically equivalent to the fused-conv eager path on the specified checks. The graph and fused-conv arms agree on generated tokens, the state-chain digest, and the first-logit SHA on 50/50 seeds for both checkpoints. The baseline and fused eager paths each diverge from the graph path on one of the 50 seeds: seed 20266841 for GDN-340M and seed 20266448 for Kestrel. We therefore do not describe the four arms as bit-identical. The five-seed full-state check is separate: it compares full logits, full $S$, and full convolution history at steps 1, 2, 4, 8, and 16, and all five seeds pass with maximum relative L2 error 0.0. The 50-seed state chain is a per-layer summary digest, not a full-tensor comparison. All 200 arm rows per checkpoint are pointer-stable and finite, and the peak allocation is 1,658 MiB (Table~\ref{tab:correct}).
+\subsection{Correctness and health}
+On both checkpoints, the graph (A3) and A2 paths agree on generated tokens, the per-layer state digest, and the first-logit SHA on 50/50 seeds. A0's generated tokens diverge from the graph path on 1/50 seeds (GDN-340M: 20266841; Kestrel: 20266448); A1's diverge on 0/50 (GDN-340M) and 1/50 (Kestrel, seed 20266448). These token divergences are consistent with pre-graph reduction-order differences, not replay effects: A0/A1 use eager launch and different reduction orders, so their per-layer $S/C$ digests differ on all 50 seeds, and their first logits differ on 48/50 (GDN) and 40/50 (Kestrel) for A0, and 13/50 and 14/50 for A1, while token sequences still agree on 49--50/50 at the seed level. We therefore scope exactness to graph versus A2. The five-seed full-state check compares full logits, full $S$, and full $C$ at steps 1/2/4/8/16 against A2: 600 $S$, 600 $C$, and 25 logits comparisons are SHA-equal with maximum relative L2 error 0.0. (The 50-seed chain is 17 digests of eight per-layer scalars, a weaker check than this full-tensor one.) All 200 arm rows per checkpoint pass pointer-stability and finiteness checks (Table~\ref{tab:correct}); peak allocation is 1,658 MiB. Against the FLA oracle on the 32-token check, GDN logits/state/conv rel-L2 are 1.83e-6/9.46e-7/5.85e-7, Kestrel is 6.26e-7/8.11e-7/5.12e-7, top-1 agreement is 100\%, and tolerance is 1e-2. Graph replay thus preserves A2's computation; it does not establish output quality.
 
 \begin{table*}[t]
 \centering
 \small
-\caption{Correctness and health. Graph-vs-A2 is the 50-seed token, state-digest, and first-logit check; full-state is an independent five-seed tensor check.}
+\caption{Correctness and health. Graph-vs-A2 is the 50-seed token, state-digest, and first-logit check; full-state is an independent five-seed tensor check against A2. 200 rows per checkpoint are 50 seeds $\times$ 4 arms.}
 \label{tab:correct}
 \begin{tabular}{@{}lcc@{}}
 \toprule
  & GDN-340M & Kestrel \\
 \midrule
-Graph vs A2 correctness & 50/50 & 50/50 \\
-Baseline divergence & 1/50 (seed 20266841) & 1/50 (seed 20266448) \\
-Full-state steps 1/2/4/8/16 & 5/5, rel-L2 0 & 5/5, rel-L2 0 \\
-Health / pointer rows & 200/200 & 200/200 \\
-Peak allocation & 1,658 MiB & 1,658 MiB \\
+Graph vs A2 agreement & 50/50 & 50/50 \\
+A0 token divergence & 1/50 (seed 20266841) & 1/50 (seed 20266448) \\
+A1 token divergence & 0/50 & 1/50 (seed 20266448) \\
+Full state (graph vs A2) & 5/5, rel-L2 0 & 5/5, rel-L2 0 \\
+Health rows (pointer, finite) & 200/200 & 200/200 \\
+Decode peak allocation & 1,658 MiB & 1,658 MiB \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-The two checkpoints are independent evidence, not one pooled sample. They have different checkpoint hashes, different seeds, different initial-state hashes, and different embedding configurations; Kestrel uses tied embeddings and requires a tied-copy mapping. Both exceed the 1.2$\times$ gate, but we report them separately and do not average them. The result is limited to two same-family D=256 checkpoints on one consumer GPU. It is not evidence of cross-architecture generality or of a particular quality level.
+\subsection{Two checkpoints}
+The decomposition is not a single-weight accident: two checkpoints (a base and its fine-tune) give the same direction, reported separately and never pooled. They differ in checkpoint hashes, seeds, initial-state hashes, and embeddings; Kestrel uses tied embeddings and a tied-copy lm\_head. They share a family and architecture, so this is weight-level reproduction, not architecture-level generalization or evidence of a quality level.
 
-The exploratory request study shows how the decode gain propagates to a full request. We use one real text source, each checkpoint's tokenizer, prompt lengths 128, 512, and 1024, and generation lengths 16 and 128. Each cell is a single measurement, not a 50-seed sample, and the request total includes tokenizer, prefill, and decode but excludes a tensor-staging term that the script records separately. With that boundary, the reported request speedup ranges from 1.007$\times$ to 1.386$\times$; adding the recorded tensor-staging term lowers the largest value to 1.349$\times$ but leaves every ratio above 1.0. The pattern is consistent across both checkpoints: at L=128 and N=128, the request gain is about 1.38$\times$; at L=1024 and N=16, it is about 1.01$\times$. The reason is visible in the timing: the canonical prefill takes about 4.2 s at L=128, 16.3 to 17.3 s at L=512, and 33.9 to 34.1 s at L=1024, while the decode saving is only a fraction of a second for a 16-token response. The decode gain is real, but it is diluted by prefill in short-generation requests. We report this as an exploratory case study and do not claim a request-level speedup for the runtime.
+\subsection{Capture cost}
+Capture is not what limits the decode gain. It costs 20--25 ms in the reported decode runs (18--29 ms across amortization runs) and is excluded from TPOT. The graph increment is 12.92 ms/token on GDN-340M (22.85 to 9.93) and 14.38 ms/token on Kestrel (24.32 to 9.94), so capture is repaid within the first few decoded tokens, and a 16-token decode saves roughly 0.21--0.23 s gross, or 0.18--0.21 s net of capture, by decode-only arithmetic. Capture is thus repaid quickly; at request level, prefill dominates.
 
-\begin{table}[t]
-\centering
+\subsection{The request view}
+The dilution is large: the exploratory study uses one English project draft (SHA256 \texttt{dcc3acac...}), truncated to 128/512/1024 tokens; it is a convenience sample, not a benchmark. It compares A2 and A3, which share tokenizer and prefill, so the ratio measures the request-level graph increment, not the full A0$\rightarrow$A3 gain. Warm request time is tokenization + prefill + decode, excluding tokenizer loading, model loading, graph capture, and the first device transfer. With one measurement per cell, the ratio is 1.007--1.386$\times$ (Table 5, Appendix~\ref{app:request}), or 1.007--1.349$\times$ after adding the first host-to-device transfer and context initialization (\texttt{tensor\_ms}, 0.6--1.3 s). Prefill is a correctness-first stepwise FP32 reference: 4.2--4.3 s at L=128, 16.9--17.3 s at L=512, and 33.9--34.1 s at L=1024; 16 generated tokens save only 0.25--0.30 s at request level; this full-request measurement is not directly comparable to the decode-only arithmetic above. Prefill is 91--99\% of request time at N=16 and 55--91\% at N=128 for the eager request (76--96\% for the graph request at N=128). With n=1/cell and no confidence interval, 1.007$\times$ is not distinguishable from 1.0, so this is not a significant gain. The prefill is an unoptimized SM86 fallback; it points to prefill as the next target, not to a paper claim.
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked how to turn the stateful GDN decode chain into a stable execution object. The binding obstacle is state ownership: in an unmodified eager path, $S/C$ and the token tensor can be created or rebound every step, so capture records stale addresses and replay cannot follow the current binding. StateArena fixes the four decisions for the session---allocation in per-layer fixed-address buffers, lifetime for the session, the writer in the in-place kernels, and the binding in one capture---so the per-layer \texttt{data\_ptr} is unchanged across capture while the token input and logits output stay fixed. The ladder separates the effects: graph replay on A2 adds 2.328$\times$/2.468$\times$ over the kernel plateau (near 1.13$\times$), and the totals are 2.621$\times$ [2.594, 2.650] (GDN-340M) and 2.782$\times$ [2.748, 2.817] (Kestrel). Graph and A2 agree on 50/50 seeds, a separate 5/5 full-state check passes, and two D=256 checkpoints reproduce the decomposition. The scope is decode-only: batch-1, 16 greedy decode tokens, two same-family checkpoints, one 4 GB GPU, and a 127-token prefill; we make no quality claim.
+
+\section*{Limitations}
+
+\textbf{Speed scope.} The runtime accelerates token-by-token decoding, not prefill. The stepwise FP32 prefill still occupies 91--99\% of request latency at N=16 for the eager (A2) request, so the decode ratios are not end-to-end request or serving-throughput gains; the exploratory request study's 1.007--1.386$\times$ shows this dilution.
+
+\textbf{Evidence scope.} The confirmatory study covers two same-family D=256 checkpoints, one RTX 3050 Ti Laptop GPU, batch-1, 16 decode tokens, a 127-token canonical prefill, and the stated precision. Only GDN at D=256 is tested. A0$\rightarrow$A1 also changes the tile configuration (\texttt{block\_v}/\texttt{num\_warps}), so 1.06$\times$ is not a pure kernel-fusion effect; the five full-state seeds check only steps 1/2/4/8/16. The request study uses one English Markdown source, two warmups per side, one measurement per cell, and no prompt-level confidence interval; it excludes tokenizer loading, model loading, graph capture, and the first device transfer. It is a case study, not a production benchmark. We also do not compare against library graph-capture utilities such as \texttt{torch.compile} or \texttt{make\_graphed\_callables}; the graph increment is against eager launch on the same pool.
+
+\textbf{Correctness scope.} We do not report a failure control for naive capture, or a timing control between a dictionary state and the fixed-address pool; the claims about capture and ownership come from the capture constraints and the address contract, not from two controlled comparisons. The 50-seed confidence intervals cover variance within the random-token input distribution, not the natural-language population; longer decode TPOT is untested, and graph capture (about 20--25 ms) is not included in decode TPOT. Exactness is established for graph versus A2 and for the limited full-state seeds, not for broad quality non-inferiority against the base model; the FLA reference anchors short-sample semantics only. We did not evaluate generation quality.
+
+\bibliography{references}
+
+\appendix
+\section{Request-Study Details}
+\label{app:request}
+
+\begin{center}
 \scriptsize
-\caption{Exploratory real-text request speedup (one measurement per cell; no prompt-level CI). Values are reported speedup / speedup after adding the recorded tensor-staging term.}
-\label{tab:request}
+\parbox{\linewidth}{Table 5: Exploratory request speedup on one English project draft (one measurement per cell; no prompt-level CI; not a paper claim). Slash: reported / after adding first H2D and context initialization; formula $(eager\_request+tensor)/(graph\_request+tensor)$. Request time excludes tokenizer loading, model loading, graph capture, and first device transfer.}
+
+\vspace{2pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
  & \multicolumn{2}{c}{GDN-340M} & \multicolumn{2}{c}{Kestrel} \\
@@ -185,19 +272,6 @@ L & N=16 & N=128 & N=16 & N=128 \\
 1024 & 1.007 / 1.007 & 1.056 / 1.055 & 1.008 / 1.008 & 1.059 / 1.058 \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\section{Conclusion}
-\label{sec:conclusion}
-
-We presented StateArena, a graph-safe runtime for batch-1 recurrent linear-attention decoding. By giving every layer a fixed-address recurrent state and convolution history, writing the next token into a persistent device buffer, updating state in place, fusing the short-convolution path, and replaying one captured decode step, the runtime separates the stable structure of the state from its changing values. On two independently pinned D=256 Gated DeltaNet checkpoints, it reaches geometric-mean decode TPOT speedups of 2.621$\times$ [2.594, 2.650] and 2.782$\times$ [2.748, 2.817] over a two-pass eager baseline, with 50 paired seeds, graph-vs-fused-conv correctness on 50/50 seeds, and a separate five-seed full-state check. The result is decode-only and limited to the two checkpoints, the specified GPU, and the stated protocol. We release the runtime, protocols, and artifacts for reproduction.
-
-\section*{Limitations}
-
-The runtime accelerates the token-by-token decoder and does not accelerate prefill. The canonical stepwise FP32 prefill still takes a substantial fraction of request latency, especially for long prompts and short generations, so the decode ratios are not end-to-end request or serving throughput gains. The confirmatory evidence covers two same-family D=256 checkpoints, one RTX 3050 Ti Laptop GPU, batch=1, 16 decode tokens, and the stated precision and implementation. The exploratory request study uses one text source, one measurement per cell, no prompt-level confidence interval, and a request total that excludes tensor staging and tokenizer loading; it is a case study, not a production traffic benchmark. The exactness checks apply to the graph and fused-conv eager paths and to the limited full-state seeds; they do not establish broad quality non-inferiority against the original model. Future work could study D=256 chunkwise or tiled prefill on SM86, improved state initialization, and end-to-end evaluation over multiple texts, lengths, and GPUs.
-
-\bibliography{references}
+\end{center}
 
 \end{document}
-
-

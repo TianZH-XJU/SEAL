@@ -97,3 +97,7 @@ research/acl100/fetch.log
 
 # PDF page thumbnails used for layout inspection
 acl-zh/v*-*.png
+
+# ACL-family exemplar PDFs/texts: internal style analysis only (not redistributed)
+research/exemplars/*.pdf
+research/exemplars/*.txt

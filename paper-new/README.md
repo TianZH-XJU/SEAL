@@ -7,7 +7,7 @@ This folder contains a from-scratch rewrite of the Phase III runtime paper. It d
 | File | Purpose |
 |---|---|
 | `main.tex` | New ACL 2027 draft: six sections + Limitations + References |
-| `main.pdf` | Compiled review-mode PDF (7 pages; References start p.6) |
+| `main.pdf` | Compiled review-mode PDF (10 pages) |
 | `references.bib` | Merged bibliography: 60-paper ACL catalog + existing project bibliography (87 entries; 32 cited) |
 | `acl.sty`, `acl_natbib.bst` | Official ACL style files (local copy) |
 | `PLAN_PLAIN_LANGUAGE.md` | Plain-language version of the reorganization plan |
@@ -25,16 +25,16 @@ pdflatex -interaction=nonstopmode main.tex
 ```
 
 Final draft at time of writing:
-- 7 pages, A4
-- 254,191 bytes
-- SHA256 `44AAE130C271CEF900ADA1A4929251648A6D70FDD6BA860E24E3C32872FD95E6`
+- 10 pages, A4 (Conclusion ends p.8; References from p.9)
+- 326,779 bytes
+- SHA256 `6CB66C41ACA31BE966567829A3AB9707C5512D10E5285473165DD6500010372B`
 - 0 overfull boxes, 0 undefined citations/references
-- Abstract: 162 words
-- 32 cited keys
+- Abstract: about 200 words
+- All cited keys resolve in `references.bib`
 
 ## Scope
 
-- Two independently pinned D=256 Gated DeltaNet checkpoints: GDN-340M and Kestrel.
+- Two same-family D=256 Gated DeltaNet checkpoints: GDN-340M and Kestrel.
 - Decode TPOT: 2.621x [2.594, 2.650] and 2.782x [2.748, 2.817].
 - Four arms A0-A3; graph vs fused-conv 50/50; full-state 5/5.
 - E36 request study is exploratory (one text source, n=1/cell); it is not a system-level throughput claim.
