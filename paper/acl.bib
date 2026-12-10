@@ -35,14 +35,15 @@
   author    = {Sieberling, S. and others},
   booktitle = {Manuscript / Preprint},
   year      = {2026},
+  url       = {https://arxiv.org/abs/2609.36529},
   note      = {Triadic GDN architecture with third-order state}
 }
 
 @article{yang2025gated,
-  title   = {Gated DeltaNet: A Gated Linear Attention Architecture},
-  author  = {Yang, S. and others},
-  journal = {arXiv preprint arXiv:2501.XXXXX},
-  year    = {2025},
+  title   = {Gated Delta Networks: Improving Mamba2 with Delta Rule},
+  author  = {Yang, S. and Kautz, J. and Hatamizadeh, A.},
+  journal = {arXiv preprint arXiv:2412.06464},
+  year    = {2024},
   note    = {Gated linear attention with data-dependent gating}
 }
 
@@ -101,7 +102,7 @@
 
 @article{cudnn2026,
   title   = {cuDNN Linear Attention: Optimized Mamba-2, GDN, GDP, KDA, and GDN-2 Kernels for NVIDIA GPUs},
-  author  = {NVIDIA Corporation},
+  author  = {Joshua Park and Jingze Cui and Sherry Jiang and Mengyu Guo and Anerudhan Gopal and Vedaanta Agarwalla and Timmy Liu and Yu-Jung Chen and Yang Xu},
   journal = {arXiv preprint arXiv:2611.36424},
   year    = {2026},
   note    = {Up to 7.1x faster than Triton reference for GDN}
@@ -109,7 +110,7 @@
 
 @article{specla2026,
   title   = {SpecLA: Efficient Speculative Decoding for Linear-Attention Models},
-  author  = {Unknown},
+  author  = {Zhibin Wang and Xuying Han and Zhaohua Yang and Fuliang Liu and Xue Li and Rong Gu and Sheng Zhong and Chen Tian},
   journal = {arXiv preprint arXiv:2607.16673},
   year    = {2026},
   note    = {Up to 1.70x speedup on GDN-1.3B}
@@ -117,14 +118,14 @@
 
 @article{treewy2026,
   title   = {TreeWY: Removing the Memory Wall in Speculative Decoding for Gated DeltaNet Hybrids},
-  author  = {Ghantasala, Sneha Murthy},
+  author  = {Sneha Murthy Ghantasala},
   journal = {arXiv preprint arXiv:2608.20961},
   year    = {2026}
 }
 
 @article{twig2026,
   title   = {Twig: Parallel and Memory-Efficient Tree Speculative Decoding for Hybrid-Attention LLMs},
-  author  = {Unknown},
+  author  = {Li Wang and Yi Su and Xiabao Wu and Chiran You and Yongchao Liu and Zhan Qiu and Juelu Zhang and Jiajun Zheng and Fangxin Liu and Jie Zhang and Chen Tian and Chengying Huan},
   journal = {arXiv preprint arXiv:2608.01651},
   year    = {2026},
   note    = {Up to 4.72x offline decode throughput}
@@ -140,7 +141,7 @@
 
 @article{deltalog2026,
   title   = {DeltaLog: Deferred Materialization of Recurrent States for Linear Attention Decoding},
-  author  = {Unknown},
+  author  = {Junqing Lin and Jingwei Sun and Guangzhong Sun},
   journal = {arXiv preprint arXiv:2608.15533},
   year    = {2026},
   note    = {Up to 1.86x kernel speedup, 7.83x state write reduction}
@@ -148,7 +149,7 @@
 
 @article{minima2026,
   title   = {Why Gated DeltaNet Survives 4-Bit Quantization: NVFP4 W4A4 for the Recurrent Half of a Hybrid 27B LLM},
-  author  = {Unknown},
+  author  = {Sergii Kozyrev and Davyd Maiboroda},
   journal = {arXiv preprint arXiv:2609.04098},
   year    = {2026},
   note    = {GDN block at 4-bit, 2.9x smaller, perplexity within seed noise}
@@ -156,7 +157,7 @@
 
 @article{damp2026,
   title   = {DAMP: Decay-Aware Mixed-Precision Recurrent-State Quantization},
-  author  = {Unknown},
+  author  = {Tao Zhang and Jianchao Tan and Pingwei Sun and Yanqi Yu and Zunhai Su and Zixu Jiang and Yuchen Xie and Xunliang Cai and Ziqian Zeng},
   journal = {arXiv preprint arXiv:2608.27513},
   year    = {2026},
   note    = {Up to 2.59x kernel speedup for GDN/KDA state updates}
@@ -164,15 +165,15 @@
 
 @article{linquant2026,
   title   = {LinQuant: Functional Invariances for Low-Precision Linear Recurrences},
-  author  = {Unknown},
+  author  = {Neehal Tumma and Philipp Nazari and Rohan Cherukuri and Daniela Rus and T. Konstantin Rusch},
   journal = {arXiv preprint arXiv:2610.39418},
   year    = {2026},
   note    = {Up to 1.59x for Gated DeltaNet INT8 prefill}
 }
 
 @article{adamk2026,
-  title   = {Ada-MK: Adaptive MegaKernel Optimization via Automated DAG Search},
-  author  = {Unknown},
+  title   = {Ada-MK: Adaptive MegaKernel Optimization via Automated DAG-based Search for LLM Inference},
+  author  = {Wenxin Dong and Mingqing Hu and Guanghui Yu and Qiang Fu and Peng Xu and Hui Xu and Yue Xing and Xuewu Jiao and Shuanglong Li and Lin Liu},
   journal = {arXiv preprint arXiv:2605.11581},
   year    = {2026},
   note    = {Eliminates kernel launch overhead for LLM decode}
@@ -180,7 +181,7 @@
 
 @article{mpk2025,
   title   = {MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs},
-  author  = {Unknown},
+  author  = {Xinhao Cheng and Zhihao Zhang and Yu Zhou and Jianan Ji and Jinchen Jiang and Zepeng Zhao and Ziruo Xiao and Zihao Ye and Yingyi Huang and Ruihang Lai and Hongyi Jin and Bohan Hou and Mengdi Wu and Yixin Dong and Anthony Yip and Zihao Ye and Songting Wang and Wenqin Yang and Xupeng Miao and Tianqi Chen and Zhihao Jia},
   journal = {arXiv preprint arXiv:2512.22219},
   year    = {2025},
   note    = {1.0-1.7x faster than SGLang/vLLM}
@@ -188,7 +189,7 @@
 
 @article{qwen2025megakernel,
   title   = {Qwen3.5-0.8B Megakernel: Entire Decode in One Persistent Kernel},
-  author  = {Unknown},
+  author  = {Samuel Reeder},
   journal = {GitHub repository},
   year    = {2025},
   note    = {94\% of roofline bandwidth on RTX 5080}
@@ -196,16 +197,16 @@
 
 @article{orionsbelt2025,
   title   = {OrionsBelt: Gated DeltaNet Decode on Memory-Bandwidth-Limited Hardware},
-  author  = {Unknown},
+  author  = {Alex Casper},
   journal = {GitHub repository},
   year    = {2025},
   note    = {Explicitly does not claim large decode speedup; physics is against it}
 }
 
 @article{flashqla2026,
-  title   = {FlashQLA: Query-Linear Attention for High-Throughput LLM Inference},
-  author  = {Unknown},
-  journal = {arXiv preprint},
+  title   = {FlashQLA: Efficient Context Parallelism for Gated DeltaNet},
+  author  = {Xi Lin and Chengruidong Zhang and Huiqiang Jiang and Xiao Li and Zekun Wang and Junda Feng and Yunfei Mao and Siqi Zhang and Siyu Wang and Man Yuan and Rui Men and Bo Zheng and Junyang Lin and Dayiheng Liu and Jingren Zhou and Bohan Zhuang},
+  journal = {arXiv preprint arXiv:2611.32039},
   year    = {2026},
-  note    = {Optimized linear-attention kernels for decode}
+  note    = {1.7-3.1x forward speedup over FLA on single GPU}
 }
