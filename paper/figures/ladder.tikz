@@ -1,0 +1,18 @@
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=0.85cm, inner sep=4pt, line width=0.8pt},
+  arr/.style={->, thick, line width=1.0pt}
+]
+\node[box, fill=gray!10] (b0) {Standard Eager Baseline\\(1.000$\times$)};
+\node[box, right=0.6cm of b0, fill=blue!8] (b1) {+ Fused Recurrent Kernel\\(1.041$\times$--1.059$\times$)};
+\node[box, right=0.6cm of b1, fill=blue!15] (b2) {+ Fused Short-Conv\\(1.115$\times$--1.127$\times$)};
+\node[box, right=0.8cm of b2, fill=red!10, draw=red!70!black] (lim) {Kernel Fusion Plateau\\Ceiling at $\approx$1.13$\times$};
+\draw[arr] (b0) -- (b1);
+\draw[arr] (b1) -- (b2);
+\draw[arr] (b2) -- (lim);
+
+\node[box, below=1.1cm of b2, fill=green!15, draw=green!60!black] (b3) {SOAR (Ours)\\Static Graph Replay (2.62$\times$--4.77$\times$)};
+\node[box, right=0.8cm of b3, fill=green!25, draw=green!70!black] (tot) {End-to-End Speedup\\Over 2$\times$ to 4.77$\times$ Acceleration};
+\draw[arr, dashed, line width=1.1pt] (b2.south) -- node[left, font=\footnotesize] {State Ownership} (b3.north);
+\draw[arr] (b3) -- (tot);
+\end{tikzpicture}

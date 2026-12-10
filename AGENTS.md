@@ -10,7 +10,7 @@
 D:\experiment-tzh/
 ├── AGENTS.md                          ← this file (root index)
 ├── PAPER_DRAFT.md                     ← single source of truth for paper claims & red lines
-├── EXPERIMENT_LOG.md                  ← chronological experiment ledger (E0–E23, OPT-3/4)
+├── EXPERIMENT_LOG.md                  ← chronological experiment ledger (E0–E23, OPT-3/4, E28-E36)
 ├── RESEARCH_STATUS.md                 ← current state of all experiments and boundaries
 ├── FINAL_STATUS.md                    ← submission readiness checklist
 ├── PHASE_II_PLAN.md                   ← Phase II research plan (A/B/C directions)
@@ -18,32 +18,55 @@ D:\experiment-tzh/
 ├── ARTIFACT_PACKAGE.md                ← artifact packaging and reproducibility commands
 ├── ACL_SUBMISSION_PLAN.md             ← ACL submission workflow
 │
-├── triadic-gdn-inference/             ← **main code + experiments + results**
-│   ├── AGENTS.md                      ← code/experiment guide
-│   ├── checkpoints/                   ← model weights (see AGENTS.md for large-file policy)
-│   ├── data/                          ← generated/quality datasets (gitignored, regenerated)
-│   ├── results/                       ← all experiment outputs (JSON, logs, manifests)
-│   ├── scripts/                       ← runnable experiment scripts (entry points)
-│   ├── src/                           ← source code (adapters, kernels, reference)
-│   ├── tests/                         ← pytest suite
-│   └── third_party/                   ← vendored upstream (FLA, TriadicLinearAttention, cute-triadic-gdn)
-│
 ├── submission/                        ← **ACL submission package**
 │   ├── AGENTS.md                      ← submission guide
-│   ├── paper/                         ← compiled PDF + LaTeX source + bib
-│   └── artifacts/                     ← evidence docs, summaries, indexes for reviewers
+│   ├── paper/                         ← compiled PDF + LaTeX source + bib (has AGENTS.md)
+│   ├── artifacts/                     ← evidence docs, summaries, indexes for reviewers (has AGENTS.md)
+│   └── supplementary/                 ← supplementary protocols and PDFs (has AGENTS.md)
 │
-├── paper/                             ← **working copy of paper** (not submission-ready)
+├── paper/                             ← **working copy of paper** (has AGENTS.md)
 │   ├── main.tex                       ← working LaTeX source
 │   ├── acl.bib                        ← working bibliography
-│   ├── ADDITIONAL_RESEARCH_20261202.md← additional research notes
-│   └── ARTIFACT_DECLARATION.md        ← artifact mapping for reviewers
+│   ├── figures/                       ← working figures (has AGENTS.md)
+│   └── supplementary/                 ← working supplementary (has AGENTS.md)
 │
-├── reviews/                           ← **five-role audit reports**
+├── paper-new/                         ← **StateArena ACL 2027 draft rewrite** (has AGENTS.md)
+│   ├── main.tex                       ← 10-page StateArena ACL draft (clean pdflatex)
+│   ├── references.bib                 ← merged 87-entry bibliography
+│   └── audit_*.md                     ← 58-round English rewrite audit ledger
+│
+├── acl-zh/                            ← **Chinese translations and previews** (has AGENTS.md)
+│   ├── paper-zh.html / paper-zh.pdf   ← rendered Chinese full-paper artifacts
+│   └── audit_*.md                     ← 42-round Chinese rewrite audit ledger
+│
+├── research/                          ← **ACL empirical corpus & writing research** (has AGENTS.md)
+│   ├── ACL_100_WRITING_STYLE.md       ← 100 ACL papers analysis & 5-paragraph Intro model
+│   └── EXEMPLARS_ACL_FAMILY.md        ← award-winning rhythm and phrasing patterns
+│
+├── audit/                             ← **audit working files** (has AGENTS.md)
+│   └── *.md / *.json                  ← audit checklists, signed-off verdicts
+│
+├── reviews/                           ← **five-role audit reports** (has AGENTS.md)
 │   └── *.md                           ← code audit, experiment audit, data audit, etc.
 │
-└── audit/                             ← **audit working files** (if present)
-    └── *.md / *.json                  ← audit checklists, signed-off verdicts
+├── checkpoints/                       ← **model weights directory** (has AGENTS.md)
+├── logs/                              ← **execution and 48h sealed logs** (has AGENTS.md)
+│
+└── triadic-gdn-inference/             ← **main code + experiments + results** (has AGENTS.md)
+    ├── checkpoints/                   ← model weights (see AGENTS.md)
+    ├── data/                          ← generated/quality datasets (gitignored, has AGENTS.md)
+    ├── docs/                          ← architecture design specs (has AGENTS.md)
+    ├── results/                       ← all experiment outputs (JSON, logs, manifests, has AGENTS.md)
+    ├── scripts/                       ← runnable experiment scripts (entry points, has AGENTS.md)
+    ├── src/                           ← source code (has AGENTS.md)
+    │   ├── kernels/                   ← Triton fused & baseline kernels (has AGENTS.md)
+    │   ├── models/                    ← adapters, static state arena (has AGENTS.md)
+    │   └── reference/                 ← FLA verification oracle (has AGENTS.md)
+    ├── tests/                         ← pytest suite (has AGENTS.md)
+    └── third_party/                   ← vendored upstream (has AGENTS.md)
+        ├── flash-linear-attention/    ← FLA library (has AGENTS.md)
+        ├── cute-triadic-gdn/          ← CuTe/Triton training kernels (has AGENTS.md)
+        └── TriadicLinearAttention/    ← reference model implementation (has AGENTS.md)
 ```
 
 ---
@@ -88,11 +111,34 @@ D:\experiment-tzh/
 
 | Path | Focus |
 |------|-------|
-| `triadic-gdn-inference/AGENTS.md` | Code layout, adapters, kernels, scripts, results, tests, env |
-| `submission/AGENTS.md` | ACL package structure, compilation, artifact docs |
-| `paper/AGENTS.md` | Working paper copy vs submission copy |
-| `reviews/AGENTS.md` | Audit report conventions and signing |
-| `checkpoints/AGENTS.md` | Model weights, download, SHA256 verification |
+| `submission/AGENTS.md` | ACL submission package overview, compilation, artifact links |
+| `submission/paper/AGENTS.md` | Canonical ACL LaTeX source (`main.tex`), compilation flags |
+| `submission/artifacts/AGENTS.md` | Audit evidence files, traceability reports |
+| `submission/supplementary/AGENTS.md` | Protocol appendices and supplementary materials |
+| `paper/AGENTS.md` | Working paper copy vs submission copy, sync checklist |
+| `paper/figures/AGENTS.md` | TikZ sources, figures, and plots |
+| `paper/supplementary/AGENTS.md` | Working supplementary source |
+| `paper-new/AGENTS.md` | StateArena ACL 2027 draft, 10-page layout, audit ledger |
+| `acl-zh/AGENTS.md` | Chinese translation, HTML/PDF rendering, ref mapping |
+| `research/AGENTS.md` | ACL 100-paper corpus metrics, writing style templates |
+| `audit/AGENTS.md` | Audit working files, checklists, role scratchpads |
+| `reviews/AGENTS.md` | Signed-off five-role audit reports (immutable) |
+| `checkpoints/AGENTS.md` | Model weights, download procedures, SHA256 verification |
+| `logs/AGENTS.md` | Log files, 48h sealed ledgers |
+| `triadic-gdn-inference/AGENTS.md` | Main codebase overview, env setup, scripts, tests |
+| `triadic-gdn-inference/data/AGENTS.md` | Generated/downloaded datasets, regeneration commands |
+| `triadic-gdn-inference/docs/AGENTS.md` | Inference optimization and static state arena specs |
+| `triadic-gdn-inference/results/AGENTS.md` | Experiment JSON outputs, golden manifests, immutability |
+| `triadic-gdn-inference/scripts/AGENTS.md` | Runnable entrypoints, benchmark scripts, CLI flags |
+| `triadic-gdn-inference/src/AGENTS.md` | Model adapters, kernel wrappers, reference oracles |
+| `triadic-gdn-inference/src/kernels/AGENTS.md` | Custom Triton kernels (fused decode, two-pass, fused conv) |
+| `triadic-gdn-inference/src/models/AGENTS.md` | Architecture adapters, static state arena implementations |
+| `triadic-gdn-inference/src/reference/AGENTS.md` | FLA semantic correctness oracle |
+| `triadic-gdn-inference/tests/AGENTS.md` | Pytest test suite, smoke tests, CUDA requirements |
+| `triadic-gdn-inference/third_party/AGENTS.md` | Vendored repositories policy |
+| `triadic-gdn-inference/third_party/flash-linear-attention/AGENTS.md` | Flash-Linear-Attention library guidance |
+| `triadic-gdn-inference/third_party/cute-triadic-gdn/AGENTS.md` | CuTe training kernels notes |
+| `triadic-gdn-inference/third_party/TriadicLinearAttention/AGENTS.md` | Triadic architecture reference notes |
 
 ---
 
