@@ -1,4 +1,4 @@
-\begin{tikzpicture}[
+﻿\begin{tikzpicture}[
   font=\scriptsize,
   bar0/.style={fill=gray!30, draw=gray!70},
   bar1/.style={fill=blue!18, draw=blue!55!black},
@@ -10,10 +10,10 @@
 \def\ox{1.30}
 \def\sy{0.78}
 % y gridlines and tick labels (0 at baseline, labeled separately)
-\node[anchor=east, font=\scriptsize] at (\ox-0.07,0) {0};
-\foreach \y/\l in {1/1.0, 2/2.0, 3/3.0, 4/4.0, 5/5.0}{
+\node[anchor=east, font=\footnotesize] at (\ox-0.07,0) {0};
+\foreach \y/\l in {1/1, 2/2, 3/3, 4/4, 5/5}{
   \draw[ax, densely dotted] (\ox,\y*\sy) -- (\ox+6.35,\y*\sy);
-  \node[anchor=east, font=\scriptsize] at (\ox-0.07,\y*\sy) {\l$\times$};
+  \node[anchor=east, font=\footnotesize] at (\ox-0.07,\y*\sy) {\l$\times$};
 }
 % baseline
 \draw[ax] (\ox,0) -- (\ox+6.35,0);
@@ -28,7 +28,7 @@
 \node[font=\scriptsize, anchor=south] at (\ox+\gA+0.73,1.041*\sy+0.04) {1.04};
 \node[font=\scriptsize, anchor=south] at (\ox+\gA+1.23,1.101*\sy+0.04) {1.10};
 \node[font=\scriptsize, anchor=south] at (\ox+\gA+1.73,4.774*\sy+0.04) {4.77};
-\node[anchor=north, align=center, font=\scriptsize] at (\ox+\gA+0.98,-0.08) {383M Triadic\\GDN ($E{=}4$)};
+\node[anchor=north, align=center, font=\scriptsize] at (\ox+\gA+0.98,-0.08) {383M Triadic\\GDN (E=4)};
 
 % Group 2: GDN-340M (Base)
 \def\gB{2.15}

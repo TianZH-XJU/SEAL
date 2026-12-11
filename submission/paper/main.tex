@@ -42,7 +42,7 @@ We therefore introduce SOAR (State-Owned Autoregressive Runtime), an inference a
 
 Across three models and 50 paired seeds, SOAR eliminates the host-dispatch bottleneck in linear-attention decoding. On a 383M Triadic Gated DeltaNet model, SOAR achieves a 4.774$\times$ geometric-mean TPOT speedup (95\% bootstrap CI [4.603, 4.940]) over the eager baseline. On production D=256 checkpoints with distinct pretraining distributions and tied or untied embedding configurations, it delivers 2.621$\times$ [2.594, 2.650] on GDN-340M and 2.782$\times$ [2.748, 2.817] on Kestrel across fifty pre-registered paired seeds. SOAR reproduces the eager fused reference trajectory exactly on every seed and leaves all 1,225 audited tensor snapshots bit-identical, proving that runtime state ownership resolves the discrepancy between theoretical efficiency and realized autoregressive speed.
 
-\section{Related Works}
+\section{Related Work}
 \label{sec:related}
 
 Linear-attention architectures have emerged as compelling alternatives to standard Transformers by replacing quadratic softmax attention with linear recurrences \cite{hochreiter1997long,sun2023retnet,gu2023mamba}. Recent advances introduce data-dependent gating and error-driven update rules to narrow the expressivity gap with standard attention, exemplified by Gated DeltaNet \cite{yang2025gated}, Kimi Linear \cite{kimi2024linear}, and KLA \cite{kla2024}. Pushing state capacity further, Triadic Linear Attention \cite{sieberling2026triadic} binds each value vector to two independent keys through a third-order recurrent tensor ($d \times E \times d$). While these mathematical formulations permit highly efficient chunkwise-parallel training scans on server hardware, the single-token decode path on resource-constrained consumer GPUs has remained largely unaddressed, leaving the execution bottleneck our work investigates.
@@ -161,14 +161,14 @@ We evaluate models along a cumulative progression where each stage incorporates 
 
 All four stages pre-allocate an independent StaticStateArena before any timing begins, holding the fixed-address substrate of Figure~\ref{fig:ladder} constant across the progression. Pre-allocating the arena for every stage cleanly isolates the gains of kernel fusion and graph replay: the arena serves as the structural prerequisite that makes CUDA Graph replay sound and verifiable, and its runtime payoff is realized in the final stage, where the device-side kernels are identical to the third stage and the entire performance delta is attributable to eliminating host-side launch latency.
 
-\subsection{Experiments Design}
+\subsection{Experimental Design}
 \label{sec:design}
 
 Decode Time Per Output Token (TPOT) serves as the primary performance metric, timed over 16 greedy decoding steps following an aligned 127-token prompt prefill, with the 128th prompt token initializing the loop and prefill excluded from the metric. Each per-seed TPOT is the upper median (ninth of sixteen) of the per-token wall latencies; tables report the median across seeds. Desktop-class GPUs inject transient host jitter into short timing windows, so we evaluate 50 pre-registered, disjoint random seeds per model configuration and compute the paired geometric-mean TPOT speedup relative to the Two-Pass Eager baseline, with non-parametric 95\% bootstrap confidence intervals derived from 10,000 resamples.
 
 Correctness verification is anchored to an explicit reference arm. SOAR is compared against the Fused Recurrent + Fused Short-Conv eager configuration, which shares its device-side kernels bit for bit: across all fifty seeds per model, generated tokens, per-seed state-digest chains, and first-logit SHA-256 signatures agree exactly. Agreement against the Two-Pass Eager configuration is reported separately: 49 of 50 seeds match token-for-token per model. The single differing seed arises from standard BF16 floating-point reduction order in the fused kernel and occurs identically under eager execution, confirming zero runtime-induced divergence. Beyond token-level checks, an independent five-seed audit dumps full floating-point tensors for recurrent states $S^{(\ell)}$, convolution buffers $C^{(\ell)}$, and unnormalized logits at steps 1, 2, 4, 8, and 16 across all 24 layers (1,225 tensor comparisons per model), asserting a relative L2 error of exactly 0.0 with identical SHA-256 hashes and device pointer invariance. We further measure one-time graph capture overheads (typically 20\,ms to 25\,ms) and full-request latency across prompt and generation lengths (Appendix~\ref{app:request}).
 
-\section{Result and Analysis}
+\section{Results and Analysis}
 \label{sec:results}
 
 \begin{table*}[t]
@@ -219,10 +219,10 @@ Bypassing framework dispatch introduces zero numerical drift across long generat
 
 \begin{table}[t]
 \centering
-\small
-\caption{Correctness and runtime health across 50 paired seeds per model. Reference arm for agreement is Fused Recurrent + Fused Short-Conv eager unless stated otherwise; the full-state audit compares graph replay against the same arm over 5 seeds at steps 1/2/4/8/16.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Correctness and runtime health across 50 paired seeds per model. Reference arm for agreement is Fused Recurrent + Fused Short-Conv eager unless stated otherwise; the full-state audit compares graph replay against the same arm over 5 seeds at steps 1/2/4/8/16. Peak device memory includes the state arena (at most 48.42\,MiB).}
 \label{tab:correctness}
-\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
 {} \textbf{Check} & \textbf{383M} & \textbf{340M} & \textbf{Kestrel} \\
@@ -231,13 +231,13 @@ Tokens vs.\ fused eager & 50/50 & 50/50 & 50/50 \\
 First-logit SHA-256 & 50/50 & 50/50 & 50/50 \\
 State-digest chain & 50/50 & 50/50 & 50/50 \\
 Tokens vs.\ Two-Pass Eager & 49/50 & 49/50 & 49/50 \\
-Full-state audit (1,225 tensors) & \multicolumn{3}{c}{rel-L2 $= 0.0$, SHA equal} \\
-Pointer stability (200 arm rows) & 200/200 & 200/200 & 200/200 \\
+Full-state audit & \multicolumn{3}{c}{1,225 tensors: rel-L2 $= 0.0$} \\
+Pointer stability & 200/200 & 200/200 & 200/200 \\
 200-step graph stress & finite & finite & finite \\
-Graph capture (one-time) & \multicolumn{3}{c}{20--25\,ms} \\
-Peak device memory & \multicolumn{3}{c}{1,658--1,681\,MiB (arena $\leq$ 48.42\,MiB)} \\
+Graph capture & \multicolumn{3}{c}{20--25\,ms} \\
+Peak device memory & \multicolumn{3}{c}{1,658--1,681\,MiB} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \section{Discussion}
@@ -255,9 +255,6 @@ In this paper, we demonstrated that autoregressive decoding in linear-attention 
 \section*{Limitations}
 
 SOAR targets single-token autoregressive decoding, leaving compute-bound prompt prefill unaccelerated; consequently, end-to-end request speedups scale with generation length relative to prompt length (Appendix~\ref{app:request}). Our evaluation focuses on single-batch inference on a consumer GPU (RTX 3050 Ti) to reflect latency-critical edge deployment, where host dispatch overhead is most acute. Extending static state ownership to multi-tenant batched serving on high-bandwidth datacenter GPUs, as well as writing architecture-specific in-place kernels for Mamba-2 and RetNet, remains future work. Finally, integrating SOAR with parallel chunkwise prefill kernels will unify the prefill and decode memory pipelines.
-
-\section*{Acknowledgments}
-We thank the authors of FlashLinearAttention (FLA) and Triadic Linear Attention for providing open-source models and reference implementations.
 
 \bibliography{acl}
 
