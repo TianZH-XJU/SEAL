@@ -11,7 +11,8 @@
 \def\sy{0.95}
 % axes
 \draw[ax] (\ox,0) -- (\ox,5.35);
-\foreach \y/\l in {0/1.0, 1/2.0, 2/3.0, 3/4.0, 4/5.0}{
+\node[anchor=east] at (\ox-0.06,0) {0};
+\foreach \y/\l in {1/1.0, 2/2.0, 3/3.0, 4/4.0, 5/5.0}{
   \draw[ax, densely dotted] (\ox,\y*\sy) -- (\ox+8.6,\y*\sy);
   \node[anchor=east] at (\ox-0.06,\y*\sy) {\l$\times$};
 }

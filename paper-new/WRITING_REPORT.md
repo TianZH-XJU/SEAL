@@ -72,8 +72,10 @@ This report follows the `bestpaper-writing` workflow. It records the claim, the 
 
 - E4 row rebuilt from the single P6 v5 JSON (median TPOT 38.16/36.56/34.20/7.83 ms; 1.041/1.101/4.774x); removed the mixed E7-latency + P5-speedup row (old 158.7/153.7/142.3/33.2 ms and 1.115x are gone).
 - Figure ladder redesigned as two layers: Static State Arena spans all four stages (verified against `p6_end_to_end_system.py`, which allocates an independent arena per arm); state ownership is no longer drawn as an A2-to-SOAR step.
-- Added Table 1 (operator-to-model dilution), Table 4 (correctness/runtime health with explicit reference arm), Appendix Table 5 (E36 request matrix), Figure 1 (two-panel bottleneck attribution), Figure 3 (cumulative speedup bars).
+- Added Table 1 (operator-to-model dilution), Table 4 (correctness/runtime health with explicit reference arm), Appendix Table 5 (E36 warm/cold request matrix, both output lengths), Figure 1 (two-panel bottleneck attribution), Figure 3 (cumulative speedup bars with 0-anchored axis).
 - Amdahl back-solve (8.8%) and direct profiling share (4.0-4.3%) presented as separate measurement types.
-- Roofline narrative re-anchored to the paired protocol: 3.99 ms ideal streaming vs 38.16 ms eager wall vs 7.83 ms replayed step (~2x ideal).
+- Roofline narrative re-anchored to the paired protocol: nominal peak bandwidth 192 GB/s sets the 3.99 ms ideal-time lower bound; 38.16 ms eager wall vs 7.83 ms replayed step (~2x ideal).
 - Arena memory accounting corrected from code: D=256 geometry 24.42 MiB (BF16 conv history), E=4 geometry 48.42 MiB; both below 1.2% of 4GB.
+- Terminology fixes: 1,225 items named "audited tensor snapshots" (600 S + 600 C + 25 logits), never "state tensors"; 192 GB/s named peak bandwidth (ceiling), not floor; device-execution time replaces "device floor" phrasing.
+- Measurement disclosure: Table 1 caption states recurrent microbench (300 samples, 50 warmup; fused block_v=16/eight warps vs two-pass block_v=8/four warps, shipped configurations, not tile-matched) and short-conv microbench (200 iterations, 50 warmup, per `p4_fused_conv_experiment.py`); zero-spill restored scoped to the profiled 16/8 configuration (91 registers, 0 spills, 2048 B shared, `fused_bv16_w8_profile.json`), occupancy not claimed; Table 2 dagger removed (denominator explained in caption).
 - Bibliography note annotations removed from all entries (submission cleanliness).
