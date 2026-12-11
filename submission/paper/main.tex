@@ -292,7 +292,7 @@ Kestrel & 1024 & 34.12 & 24.5 & 34.57 $\rightarrow$ 34.30 & 37.54 $\rightarrow$ 
 \end{tabular}}
 \end{table*}
 
-\newpage\newpage
+\newpage
 
 An internal-consistency check closes the matrix: for every cell, the cold request equals the warm request plus the measured model load plus the capture time, to the millisecond. The GDN-340M $L{=}128$, $N{=}128$ cell, for instance, shows a cold-minus-warm delta of 5.582\,s, matching the measured 5.559\,s model load plus 23.4\,ms of capture, and the remaining eleven cells close identically. Warm and cold requests therefore differ exactly by startup cost, isolating the serving gain to the decode path.
 
