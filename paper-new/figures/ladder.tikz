@@ -1,23 +1,23 @@
 \begin{tikzpicture}[
   font=\small,
-  stage/.style={draw, rounded corners=3pt, align=center, minimum height=1.62cm, text width=2.55cm, inner sep=4pt, line width=0.8pt},
+  stage/.style={draw, rounded corners=3pt, align=center, minimum height=1.75cm, text width=2.75cm, inner sep=4pt, line width=0.8pt},
   arena/.style={draw=black!70, fill=orange!12, rounded corners=3pt, align=center, inner sep=5pt, line width=0.9pt},
   arr/.style={->, thick, line width=1.0pt}
 ]
 % Upper layer: shared runtime substrate spanning all four stages
-\node[arena, minimum width=13.05cm] (arena)
+\node[arena, minimum width=14.15cm] (arena)
   {\textbf{Static State Arena} \emph{(shared runtime substrate)}: fixed-address recurrent states
    $S^{(\ell)}$ and convolution histories $C^{(\ell)}$, allocated once per session for \emph{every} stage below};
 
 % Lower layer: the four-stage optimization ladder
-\node[stage, below=1.25cm of arena.south west, anchor=north west, fill=gray!10] (s0)
-  {\textbf{Two-Pass Eager}\\[1pt]\footnotesize two-pass recurrent\\ reference short-conv\\ eager dispatch\\[2pt] $1.000\times$};
-\node[stage, right=0.5cm of s0, fill=blue!8] (s1)
-  {\textbf{+ Fused Recurrent}\\[1pt]\footnotesize fused recurrent kernel\\ reference short-conv\\ eager dispatch\\[2pt] $1.041$--$1.059\times$};
-\node[stage, right=0.5cm of s1, fill=blue!15] (s2)
-  {\textbf{+ Fused Short-Conv}\\[1pt]\footnotesize fused recurrent kernel\\ fused short-conv\\ eager dispatch\\[2pt] $1.101$--$1.127\times$};
-\node[stage, right=0.5cm of s2, fill=green!14, draw=green!60!black] (s3)
-  {\textbf{SOAR (Ours)}\\[1pt]\footnotesize fused recurrent kernel\\ fused short-conv\\ static CUDA Graph\\[2pt] $2.621$--$4.774\times$};
+\node[stage, below=1.15cm of arena.south west, anchor=north west, fill=gray!10] (s0)
+  {\textbf{Two-Pass Eager}\\[1pt]\footnotesize two-pass recurrent\\ reference conv\\ eager dispatch\\[2pt] $1.000\times$};
+\node[stage, right=0.72cm of s0, fill=blue!8] (s1)
+  {\textbf{+ Fused Recurrent}\\[1pt]\footnotesize fused recurrent\\ reference conv\\ eager dispatch\\[2pt] $1.041$--$1.059\times$};
+\node[stage, right=0.72cm of s1, fill=blue!15] (s2)
+  {\textbf{+ Fused Short-Conv}\\[1pt]\footnotesize fused recurrent\\ fused conv\\ eager dispatch\\[2pt] $1.101$--$1.127\times$};
+\node[stage, right=0.72cm of s2, fill=green!14, draw=green!60!black] (s3)
+  {\textbf{SOAR (Ours)}\\[1pt]\footnotesize fused recurrent\\ fused conv\\ CUDA Graph replay\\[2pt] $2.621$--$4.774\times$};
 
 \draw[arr] (s0) -- node[above, font=\scriptsize] {kernel fusion} (s1);
 \draw[arr] (s1) -- node[above, font=\scriptsize] {kernel fusion} (s2);

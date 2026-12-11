@@ -26,8 +26,9 @@ pdflatex -interaction=nonstopmode main.tex
 ```
 
 Current draft at time of writing:
-- 11 pages, A4 (main content through Conclusion ends on p.8; Limitations + References p.9; Appendix A + Table 5 p.10-11)
-- 306,208 bytes
+Current draft at time of writing:
+- 10 pages, A4 (main content through Conclusion ends on p.8; Limitations closes p.8; Acknowledgments + References p.9; Appendix A with Table 5 on p.10)
+- 304,447 bytes
 - 0 overfull boxes, 0 undefined citations/references
 - `check_draft.py`: 0 errors
 - 4 main tables + 1 appendix table + 3 figures

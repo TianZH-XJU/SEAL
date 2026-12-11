@@ -6,59 +6,59 @@
   bar3/.style={fill=green!32, draw=green!60!black},
   ax/.style={black!60, line width=0.5pt}
 ]
-% scale: 1x = 0.95cm vertical; origin at (1.5,0)
-\def\ox{1.55}
-\def\sy{0.95}
-% axes
-\draw[ax] (\ox,0) -- (\ox,5.35);
-\node[anchor=east] at (\ox-0.06,0) {0};
+% geometry: origin \ox=1.30cm; y: 1x = 0.78cm; bar w 0.46, intra-gap 0.04, group stride 2.15
+\def\ox{1.30}
+\def\sy{0.78}
+% y gridlines and tick labels (0 at baseline, labeled separately)
+\node[anchor=east, font=\scriptsize] at (\ox-0.07,0) {0};
 \foreach \y/\l in {1/1.0, 2/2.0, 3/3.0, 4/4.0, 5/5.0}{
-  \draw[ax, densely dotted] (\ox,\y*\sy) -- (\ox+8.6,\y*\sy);
-  \node[anchor=east] at (\ox-0.06,\y*\sy) {\l$\times$};
+  \draw[ax, densely dotted] (\ox,\y*\sy) -- (\ox+6.35,\y*\sy);
+  \node[anchor=east, font=\scriptsize] at (\ox-0.07,\y*\sy) {\l$\times$};
 }
+% baseline
+\draw[ax] (\ox,0) -- (\ox+6.35,0);
+
 % Group 1: 383M Triadic GDN (E=4)
-\def\gA{0.0}
-\fill[bar0] (\ox+\gA+0.00,0) rectangle (\ox+\gA+0.42,1.000*\sy);
-\fill[bar1] (\ox+\gA+0.50,0) rectangle (\ox+\gA+0.92,1.041*\sy);
-\fill[bar2] (\ox+\gA+1.00,0) rectangle (\ox+\gA+1.42,1.101*\sy);
-\fill[bar3] (\ox+\gA+1.50,0) rectangle (\ox+\gA+1.92,4.774*\sy);
-\node[font=\tiny, anchor=south] at (\ox+\gA+0.21,1.000*\sy+0.03) {1.00};
-\node[font=\tiny, anchor=south] at (\ox+\gA+0.71,1.041*\sy+0.03) {1.04};
-\node[font=\tiny, anchor=south] at (\ox+\gA+1.21,1.101*\sy+0.03) {1.10};
-\node[font=\tiny, anchor=south] at (\ox+\gA+1.71,4.774*\sy+0.03) {4.77};
-\node[anchor=north, align=center, font=\scriptsize] at (\ox+\gA+0.96,-0.06) {383M Triadic\\GDN ($E{=}4$)};
+\def\gA{0.00}
+\fill[bar0] (\ox+\gA+0.00,0) rectangle (\ox+\gA+0.46,1.000*\sy);
+\fill[bar1] (\ox+\gA+0.50,0) rectangle (\ox+\gA+0.96,1.041*\sy);
+\fill[bar2] (\ox+\gA+1.00,0) rectangle (\ox+\gA+1.46,1.101*\sy);
+\fill[bar3] (\ox+\gA+1.50,0) rectangle (\ox+\gA+1.96,4.774*\sy);
+\node[font=\scriptsize, anchor=south] at (\ox+\gA+0.23,1.000*\sy+0.04) {1.00};
+\node[font=\scriptsize, anchor=south] at (\ox+\gA+0.73,1.041*\sy+0.04) {1.04};
+\node[font=\scriptsize, anchor=south] at (\ox+\gA+1.23,1.101*\sy+0.04) {1.10};
+\node[font=\scriptsize, anchor=south] at (\ox+\gA+1.73,4.774*\sy+0.04) {4.77};
+\node[anchor=north, align=center, font=\scriptsize] at (\ox+\gA+0.98,-0.08) {383M Triadic\\GDN ($E{=}4$)};
 
 % Group 2: GDN-340M (Base)
-\def\gB{3.35}
-\fill[bar0] (\ox+\gB+0.00,0) rectangle (\ox+\gB+0.42,1.000*\sy);
-\fill[bar1] (\ox+\gB+0.50,0) rectangle (\ox+\gB+0.92,1.056*\sy);
-\fill[bar2] (\ox+\gB+1.00,0) rectangle (\ox+\gB+1.42,1.126*\sy);
-\fill[bar3] (\ox+\gB+1.50,0) rectangle (\ox+\gB+1.92,2.621*\sy);
-\node[font=\tiny, anchor=south] at (\ox+\gB+0.21,1.000*\sy+0.03) {1.00};
-\node[font=\tiny, anchor=south] at (\ox+\gB+0.71,1.056*\sy+0.03) {1.06};
-\node[font=\tiny, anchor=south] at (\ox+\gB+1.21,1.126*\sy+0.03) {1.13};
-\node[font=\tiny, anchor=south] at (\ox+\gB+1.71,2.621*\sy+0.03) {2.62};
-\node[anchor=north, align=center, font=\scriptsize] at (\ox+\gB+0.96,-0.06) {GDN-340M\\(Base, untied)};
+\def\gB{2.15}
+\fill[bar0] (\ox+\gB+0.00,0) rectangle (\ox+\gB+0.46,1.000*\sy);
+\fill[bar1] (\ox+\gB+0.50,0) rectangle (\ox+\gB+0.96,1.056*\sy);
+\fill[bar2] (\ox+\gB+1.00,0) rectangle (\ox+\gB+1.46,1.126*\sy);
+\fill[bar3] (\ox+\gB+1.50,0) rectangle (\ox+\gB+1.96,2.621*\sy);
+\node[font=\scriptsize, anchor=south] at (\ox+\gB+0.23,1.000*\sy+0.04) {1.00};
+\node[font=\scriptsize, anchor=south] at (\ox+\gB+0.73,1.056*\sy+0.04) {1.06};
+\node[font=\scriptsize, anchor=south] at (\ox+\gB+1.23,1.126*\sy+0.04) {1.13};
+\node[font=\scriptsize, anchor=south] at (\ox+\gB+1.73,2.621*\sy+0.04) {2.62};
+\node[anchor=north, align=center, font=\scriptsize] at (\ox+\gB+0.98,-0.08) {GDN-340M\\(Base, untied)};
 
 % Group 3: GDN-340M-Kestrel
-\def\gC{6.70}
-\fill[bar0] (\ox+\gC+0.00,0) rectangle (\ox+\gC+0.42,1.000*\sy);
-\fill[bar1] (\ox+\gC+0.50,0) rectangle (\ox+\gC+0.92,1.059*\sy);
-\fill[bar2] (\ox+\gC+1.00,0) rectangle (\ox+\gC+1.42,1.127*\sy);
-\fill[bar3] (\ox+\gC+1.50,0) rectangle (\ox+\gC+1.92,2.782*\sy);
-\node[font=\tiny, anchor=south] at (\ox+\gC+0.21,1.000*\sy+0.03) {1.00};
-\node[font=\tiny, anchor=south] at (\ox+\gC+0.71,1.059*\sy+0.03) {1.06};
-\node[font=\tiny, anchor=south] at (\ox+\gC+1.21,1.127*\sy+0.03) {1.13};
-\node[font=\tiny, anchor=south] at (\ox+\gC+1.71,2.782*\sy+0.03) {2.78};
-\node[anchor=north, align=center, font=\scriptsize] at (\ox+\gC+0.96,-0.06) {GDN-340M\\Kestrel (tied)};
+\def\gC{4.30}
+\fill[bar0] (\ox+\gC+0.00,0) rectangle (\ox+\gC+0.46,1.000*\sy);
+\fill[bar1] (\ox+\gC+0.50,0) rectangle (\ox+\gC+0.96,1.059*\sy);
+\fill[bar2] (\ox+\gC+1.00,0) rectangle (\ox+\gC+1.46,1.127*\sy);
+\fill[bar3] (\ox+\gC+1.50,0) rectangle (\ox+\gC+1.96,2.782*\sy);
+\node[font=\scriptsize, anchor=south] at (\ox+\gC+0.23,1.000*\sy+0.04) {1.00};
+\node[font=\scriptsize, anchor=south] at (\ox+\gC+0.73,1.059*\sy+0.04) {1.06};
+\node[font=\scriptsize, anchor=south] at (\ox+\gC+1.23,1.127*\sy+0.04) {1.13};
+\node[font=\scriptsize, anchor=south] at (\ox+\gC+1.73,2.782*\sy+0.04) {2.78};
+\node[anchor=north, align=center, font=\scriptsize] at (\ox+\gC+0.98,-0.08) {GDN-340M\\Kestrel (tied)};
 
-% baseline reference line
-\draw[ax] (\ox,0) -- (\ox+8.6,0);
-
-% legend
-\node[anchor=north west, align=left, font=\scriptsize] at (\ox+0.1,5.30)
-  {\tikz{\fill[bar0] (0,0.05) rectangle (0.32,0.22);} Two-Pass Eager\quad
-   \tikz{\fill[bar1] (0,0.05) rectangle (0.32,0.22);} + Fused Recurrent\quad
-   \tikz{\fill[bar2] (0,0.05) rectangle (0.32,0.22);} + Fused Short-Conv\quad
-   \tikz{\fill[bar3] (0,0.05) rectangle (0.32,0.22);} SOAR (Ours)};
+% legend (single row, above plot)
+\node[anchor=south west, font=\scriptsize, inner sep=1pt] at (\ox,4.55)
+  {\tikz{\fill[bar0] (0,0.05) rectangle (0.30,0.23);} Two-Pass Eager\;
+   \tikz{\fill[bar1] (0,0.05) rectangle (0.30,0.23);} + Fused Recurrent\;
+   \tikz{\fill[bar2] (0,0.05) rectangle (0.30,0.23);} + Fused Short-Conv\;
+   \tikz{\fill[bar3] (0,0.05) rectangle (0.30,0.23);} SOAR (Ours)};
+% plot frame top reference (grid at 5x already drawn)
 \end{tikzpicture}
