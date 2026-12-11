@@ -54,11 +54,11 @@
 \node[font=\scriptsize, anchor=south] at (\ox+\gC+1.73,2.782*\sy+0.04) {2.78};
 \node[anchor=north, align=center, font=\scriptsize] at (\ox+\gC+0.98,-0.08) {GDN-340M\\Kestrel (tied)};
 
-% legend (single row, above plot)
-\node[anchor=south west, font=\scriptsize, inner sep=1pt] at (\ox,4.55)
-  {\tikz{\fill[bar0] (0,0.05) rectangle (0.30,0.23);} Two-Pass Eager\;
-   \tikz{\fill[bar1] (0,0.05) rectangle (0.30,0.23);} + Fused Recurrent\;
-   \tikz{\fill[bar2] (0,0.05) rectangle (0.30,0.23);} + Fused Short-Conv\;
+% legend (two rows, full stage names)
+\node[anchor=south west, font=\scriptsize, align=left, inner sep=1pt] at (\ox,4.42)
+  {\tikz{\fill[bar0] (0,0.05) rectangle (0.30,0.23);} Two-Pass Eager\quad
+   \tikz{\fill[bar1] (0,0.05) rectangle (0.30,0.23);} Fused Recurrent\\[2pt]
+   \tikz{\fill[bar2] (0,0.05) rectangle (0.30,0.23);} Fused Recurrent + Fused Short-Conv\quad
    \tikz{\fill[bar3] (0,0.05) rectangle (0.30,0.23);} SOAR (Ours)};
 % plot frame top reference (grid at 5x already drawn)
 \end{tikzpicture}
