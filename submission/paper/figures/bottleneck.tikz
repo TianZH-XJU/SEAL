@@ -1,0 +1,56 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  lab/.style={align=right, anchor=east},
+  band/.style={fill=blue!25, draw=blue!55!black, line width=0.4pt},
+  bandr/.style={fill=red!22, draw=red!55!black, line width=0.4pt},
+  bar/.style={fill=blue!20, draw=blue!45!black, line width=0.4pt},
+  ax/.style={black!60, line width=0.5pt}
+]
+\def\axpos{4.55} % x position (cm) of the 100% gridline origin: bars start at x=0.55cm? use shift
+
+%========================= Panel (a): per-step wall split =========================
+\begin{scope}[shift={(0.0,0.0)}]
+\node[anchor=west, font=\small\bfseries] at (0.0,1.28) {(a) Per decode step (wall time)};
+% scale: 1% = 0.058cm -> 100% = 5.8cm
+\node[lab] at (2.10,0.82) {Device execution};
+\fill[band] (2.20,0.68) rectangle (2.20+0.058*53.6,0.98);
+\fill[white] (2.20+0.058*47.4,0.68) rectangle (2.20+0.058*53.6,0.98);
+\draw[band] (2.20,0.68) rectangle (2.20+0.058*47.4,0.98);
+\node[anchor=west, font=\scriptsize] at (2.20+0.058*54.4,0.83) {$47.4$--$53.6\%$};
+\node[lab] at (2.10,0.18) {Host launch / dispatch};
+\fill[bandr] (2.20,0.04) rectangle (2.20+0.058*52.6,-0.26);
+\fill[white] (2.20+0.058*46.4,0.04) rectangle (2.20+0.058*52.6,-0.26);
+\draw[bandr] (2.20,0.04) rectangle (2.20+0.058*46.4,-0.26);
+\node[anchor=west, font=\scriptsize] at (2.20+0.058*53.4,-0.11) {$46.4$--$52.6\%$};
+% axis
+\draw[ax] (2.20,-0.34) -- (2.20+0.058*100,-0.34);
+\foreach \x in {0,25,50,75,100}{
+  \draw[ax] (2.20+0.058*\x,-0.34) -- (2.20+0.058*\x,-0.42);
+  \node[font=\scriptsize, anchor=north] at (2.20+0.058*\x,-0.46) {\x\%};
+}
+\end{scope}
+
+%================= Panel (b): device execution composition =======================
+\begin{scope}[shift={(0.0,-2.42)}]
+\node[anchor=west, font=\small\bfseries] at (0.0,1.36) {(b) Inside device execution (kernel families)};
+% scale: 1% = 0.058cm
+\foreach \y/\name/\lo/\hi in {
+  0/{MLP (feed-forward)}/42.5/45.2,
+  -0.62/{QKV projection}/14.7/15.9,
+  -1.24/{Output norm / gate}/12.9/13.5,
+  -1.86/{Recurrent attention}/9.9/11.5,
+  -2.48/{Short convolution}/4.8/5.9,
+  -3.10/{Gating projections}/3.6/4.3}{
+  \node[lab] at (2.10,\y+0.13) {\name};
+  \fill[bar] (2.20,\y) rectangle (2.20+0.058*\hi,\y+0.30);
+  \fill[white] (2.20+0.058*\lo,\y) rectangle (2.20+0.058*\hi,\y+0.30);
+  \draw[bar] (2.20,\y) rectangle (2.20+0.058*\lo,\y+0.30);
+  \node[anchor=west, font=\scriptsize] at (2.20+0.058*\hi+0.12,\y+0.15) {$\lo$--$\hi\%$};
+}
+\draw[ax] (2.20,-3.48) -- (2.20+0.058*50,-3.48);
+\foreach \x in {0,10,20,30,40,50}{
+  \draw[ax] (2.20+0.058*\x,-3.48) -- (2.20+0.058*\x,-3.56);
+  \node[font=\scriptsize, anchor=north] at (2.20+0.058*\x,-3.60) {\x\%};
+}
+\end{scope}
+\end{tikzpicture}
