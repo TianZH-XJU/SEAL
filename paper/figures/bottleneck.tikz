@@ -10,7 +10,7 @@
 %========================= Panel (a): per-step wall split =========================
 \begin{scope}[shift={(0.0,0.0)}]
 \node[anchor=west, font=\small\bfseries] at (0.0,1.05) {(a) Per decode step (wall time)};
-\node[lab] at (1.90,0.72) {Device execution};
+\node[lab] at (1.90,0.72) {Device exec.\ window};
 \fill[band] (2.00,0.58) rectangle (2.00+0.042*53.6,0.90);
 \fill[white] (2.00+0.042*47.4,0.58) rectangle (2.00+0.042*53.6,0.90);
 \draw[band] (2.00,0.58) rectangle (2.00+0.042*47.4,0.90);
