@@ -261,13 +261,6 @@ We thank the authors of FlashLinearAttention (FLA) and Triadic Linear Attention 
 
 \bibliography{acl}
 
-\appendix
-
-\section{Request-Level Evaluation}
-\label{app:request}
-
-Real-text request timings appear in Table~\ref{tab:request_matrix}. Each cell tokenizes real prompt text, runs the canonical stepwise FP32 prefill shared by both arms, and measures the full request (tokenizer, prefill, and decode) for the eager fused configuration and for SOAR; cold-start rows additionally include model loading and graph capture. Every cell is a single real-text measurement with greedy decoding, all generated sequences match between arms, and the contrast isolates SOAR against the eager fused configuration rather than the full four-stage progression. Two patterns emerge from the matrix. Output length dominates: moving from sixteen to 128 generated tokens raises the warm-request gain from 0.7--5.9\% to 5.6--38.6\% because each replayed step saves roughly 13 to 15\,ms against eager dispatch. Prompt length erodes it: stepwise prefill of 4.2 to 34.1\,seconds dwarfs the decode savings at long contexts, so request-level acceleration converges toward 1.0 as prefill grows, confirming that prefill optimization, not further decode work, is the binding constraint for whole-request speed.
-
 \begin{table*}[t]
 \centering
 \small
@@ -290,5 +283,16 @@ Kestrel & 1024 & 34.12 & 24.5 & 34.57 $\rightarrow$ 34.30 & 37.54 $\rightarrow$ 
 \bottomrule
 \end{tabular}}
 \end{table*}
+
+\appendix
+
+\section{Request-Level Evaluation}
+\label{app:request}
+
+Real-text request timings appear in Table~\ref{tab:request_matrix}. Each cell tokenizes real prompt text, runs the canonical stepwise FP32 prefill shared by both arms, and measures the full request (tokenizer, prefill, and decode) for the eager fused configuration and for SOAR; cold-start rows additionally include model loading and graph capture. Every cell is a single real-text measurement with greedy decoding, all generated sequences match between arms, and the contrast isolates SOAR against the eager fused configuration rather than the full four-stage progression.
+
+Two patterns emerge from the matrix. Output length dominates: moving from sixteen to 128 generated tokens raises the warm-request gain from 0.7--5.9\% to 5.6--38.6\% because each replayed step saves roughly 13 to 15\,ms against eager dispatch. Prompt length erodes it: stepwise prefill of 4.2 to 34.1\,seconds dwarfs the decode savings at long contexts, so request-level acceleration converges toward 1.0 as prefill grows, confirming that prefill optimization, not further decode work, is the binding constraint for whole-request speed.
+
+The warm and cold columns separate deployment regimes. Warm requests skip model loading entirely, so the 20.8 to 24.5\,ms graph capture is the only startup cost, repaid within two generated tokens at the per-step saving implied by the TPOT medians of Table~\ref{tab:main_results}. Cold requests add roughly 5.0\,s of model load, which compresses every ratio toward 1.0 and holds the $N{=}128$ cold gains to 1.049$\times$ to 1.198$\times$. Decomposing the warm $N{=}128$ cells with those same medians attributes about 1.7 to 1.8\,s of each request saving to replayed decode, with the remainder coming from identical prefill work on both arms. The matrix therefore gives practitioners a direct planning rule: a 128-token response to a prompt of up to 128 tokens gains 37.7\% to 38.6\% end to end, while long-prompt or short-output requests are prefill-bound and call for chunkwise prefill rather than further decode engineering.
 
 \end{document}
