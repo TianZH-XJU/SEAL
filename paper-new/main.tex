@@ -64,6 +64,8 @@ o_t &= S_t q_t, \label{eq:delta_readout}
 \end{align}
 where $\alpha_t$ denotes a data-dependent decay vector, $\beta_t$ represents an adaptive write gate, and $k_t, v_t, q_t$ represent key, value, and query projections respectively. In standard reference implementations, this formulation requires multiple disjoint passes over device memory: one pass to perform the gated decay and subtract the historical projection $S_{t-1} k_t$, followed by another pass to compute outer-product accumulation and query readout.
 
+This redundancy motivated a custom Triton kernel that fuses decay calculation, delta correction, outer-product accumulation, and query projection into a single unified GPU launch. Evaluated in isolation on an NVIDIA GeForce RTX 3050 Ti Laptop GPU (4GB VRAM, SM86 architecture), the fused operator reaches a median latency of 56.320\,$\mu$s across 300 samples, against 101.888\,$\mu$s for the two-pass Triton baseline. The gap amounts to an isolated 1.809$\times$ speedup (Table~\ref{tab:operator_model}), earned while halving per-layer launch count from two to one and cutting state traffic from 6\,MiB to 4\,MiB, because reads shrink from 4\,MiB to 2\,MiB while writes stay at 2\,MiB. The shipped fused configuration (block\_v$=16$, eight warps) profiles at 91 registers with zero register spills. An independent short-convolution fusion compresses the reference six-operation chain per layer from 0.141\,ms to 0.048\,ms, an isolated 2.93$\times$ speedup.
+
 \begin{table}[t]
 \centering
 \small
@@ -72,7 +74,7 @@ where $\alpha_t$ denotes a data-dependent decay vector, $\beta_t$ represents an 
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
-& \multicolumn{2}{c}{\textbf{Operator Level}} & \textbf{Model Level} \\
+{} & \multicolumn{2}{c}{\textbf{Operator Level}} & \textbf{Model Level} \\
 {} \textbf{Mechanism} & Latency & Speedup & Speedup (95\% CI) \\
 \midrule
 Two-pass recurrent & 101.888\,$\mu$s & 1.000$\times$ & \text{ref.} \\
@@ -84,9 +86,9 @@ CUDA Graph replay & n/a & n/a & 4.336$\times$ {\scriptsize[4.163, 4.501]} \\
 \end{tabular}}
 \end{table}
 
-This redundancy motivated a custom Triton kernel that fuses decay calculation, delta correction, outer-product accumulation, and query projection into a single unified GPU launch. Evaluated in isolation on an NVIDIA GeForce RTX 3050 Ti Laptop GPU (4GB VRAM, SM86 architecture), the fused operator reaches a median latency of 56.320\,$\mu$s across 300 samples, against 101.888\,$\mu$s for the two-pass Triton baseline. The gap amounts to an isolated 1.809$\times$ speedup (Table~\ref{tab:operator_model}), earned while halving per-layer launch count from two to one and cutting state traffic from 6\,MiB to 4\,MiB, because reads shrink from 4\,MiB to 2\,MiB while writes stay at 2\,MiB. The shipped fused configuration (block\_v$=16$, eight warps) profiles at 91 registers with zero register spills. An independent short-convolution fusion compresses the reference six-operation chain per layer from 0.141\,ms to 0.048\,ms, an isolated 2.93$\times$ speedup.
-
 When we integrated these optimized operators into the full 24-layer 383M Triadic Gated DeltaNet language model, the observed decode speedup collapsed. Across fifty paired seeds, the fused recurrent kernel yields a model-level geometric-mean speedup of only 1.041$\times$ (95\% CI [1.025, 1.056]), and adding the fused short convolution raises the cumulative gain to merely 1.101$\times$ (95\% CI [1.084, 1.118]). Back-solving Amdahl's law from the paired measurements assigns the fused recurrence a wall-clock share of 8.8\%, whereas direct kernel-level profiling attributes just 4.0\% to 4.3\% of decode wall time to the named recurrent kernels; the residual reflects the halved launch count, a dispatch benefit that the pure operator back-solve folds into the operator's share. Both measurements deliver the same verdict: the optimized operator occupies only a sliver of the decoding budget.
+
+Stage attribution across all 24 decoding layers, collected with PyTorch Profiler and uninstrumented hardware timers (Table~\ref{tab:stage_attribution}, Figure~\ref{fig:bottleneck}), traced the missing time to two structural bottlenecks that dominate the decoding loop:
 
 \begin{table}[t]
 \centering
@@ -109,8 +111,6 @@ QKV Projection & 2.0--2.4\% & 14.7--15.9\% \\
 \end{tabular}
 \end{table}
 
-Stage attribution across all 24 decoding layers, collected with PyTorch Profiler and uninstrumented hardware timers (Table~\ref{tab:stage_attribution}, Figure~\ref{fig:bottleneck}), traced the missing time to two structural bottlenecks that dominate the decoding loop:
-
 Inside the device execution window, linear projection layers (MLP, QKV projections, and output gating) consume more than 73\% of active device compute time. In batch-1 decoding these layers are strictly memory-bandwidth-bound, streaming roughly 766\,MB of model weights for every generated token. On a consumer GPU whose nominal peak bandwidth is 192\,GB/s, that weight traffic sets an ideal-time lower bound of roughly 3.99\,ms per step. In practice, small matrix-vector multiplications fail to saturate memory controllers: the two-pass eager step spends 38.16\,ms of wall time against a measured device-active time of roughly 7\,ms, an order-of-magnitude roofline gap in which launch gaps, not arithmetic, supply the dominant term.
 
 Host-side CPU orchestration imposes an even more severe tax beyond the GPU stream. Joint adjudication of uninstrumented wall time and device timestamps attributes 46.4\% to 52.6\% of each decoding step to host-side launch and dispatch; uninstrumented execution exhibits an even higher dispatch fraction. In eager PyTorch, generating a single token requires launching 1,300 to 1,450 tiny kernels sequentially from the Python driver thread. Among these launches, short-convolution window updates across 24 layers introduce 144 separate dispatcher calls per token (averaging six distinct operations per layer for slicing, shifting, concatenating, multiplying, summing, and applying non-linear activations). Each small launch incurs 5\,$\mu$s to 12\,$\mu$s of CPU driver overhead, causing the GPU execution stream to repeatedly drain and idle while waiting for subsequent instructions.
@@ -131,7 +131,7 @@ SOAR resolves the conflict between dynamic recurrent updates and static graph ex
 
 \begin{figure*}[t]
 \centering
-\resizebox{0.92\textwidth}{!}{\input{figures/ladder.tikz}}
+\resizebox{\textwidth}{!}{\input{figures/ladder.tikz}}
 \caption{Two-layer view of the SOAR progression. Upper layer: the Static State Arena, a fixed-address runtime substrate allocated for every stage rather than introduced at the final step. Lower layer: the four-stage ladder, where recurrent and short-convolution fusion each collapse to roughly 1.1$\times$ under eager dispatch while static CUDA Graph replay atop identical fused kernels delivers 2.621$\times$ to 4.774$\times$ decode acceleration.}
 \label{fig:ladder}
 \end{figure*}
@@ -141,6 +141,35 @@ Memory stability begins with the Static State Arena, which pre-allocates dedicat
 Once recurrent addresses are stabilized, dispatch pressure must be tackled where kernel invocations concentrate most heavily: the short-convolution layers. In standard implementations, the depthwise short convolution shifts a rolling buffer, appends the projected feature vector, performs elementwise multiplication with learnable weights, computes channel-wise reductions, and applies a SiLU activation across multiple disconnected PyTorch operations. Our custom Triton kernel fuses this sequence into a single launch per layer. Each kernel processes a 512-channel tile across the 3,072 expanded channels, loading history and incoming projections into registers, performing causal convolution and SiLU activation in on-chip SRAM, and updating the arena history buffer in place. This design reduces host-side dispatch calls from 144 to 24 per token, achieving the 2.93$\times$ isolated speedup of Table~\ref{tab:operator_model} while eliminating critical host dispatch latency.
 
 With address invariance established, SOAR captures the entire multi-layer decode step into a single static CUDA Graph. During a single warm-up capture pass, the runtime records the complete forward execution: embedding lookup, RMSNorm pre-normalization, projection layers, in-place fused short convolutions, fused recurrent updates, feed-forward projections, residual connections, and the language-modeling head. During generation, the host driver merely writes the newly sampled token ID into the pinned input buffer, triggers a single graph replay launch, and synchronizes the output logits for greedy argmax sampling. By replacing more than 1,300 individual CPU dispatches with a single device-side graph replay, SOAR entirely eliminates the launch-gap tax quantified in Section~\ref{sec:bottleneck}. Figure~\ref{fig:ladder} illustrates this two-layer structure: state ownership spans every experimental stage as the shared substrate that legitimizes graph replay, while the measured acceleration arrives through the replayed execution of otherwise identical kernels.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Data}
+\label{sec:data}
+
+Architectural generality and checkpoint provenance are assessed separately: the evaluation spans three language models across two distinct structural configurations.
+
+Checkpoint selection starts with the 383M Triadic Gated DeltaNet model ($E=4$, 24 layers, 8 attention heads, head dimension 128, hidden dimension 1024, intermediate dimension 2816), which exercises the high-order tensor recurrences where our initial fused operator was developed. To assess generalizability across standard second-order architectures, we evaluate the GDN-340M Base checkpoint (\path{m-a-p/340M-20B-}\allowbreak\path{GatedDeltaNet-pure-baseline}, $E=1$, 24 layers, 4 heads, head dimension 256, hidden dimension 1024), pre-trained on 20 billion tokens with untied embedding and output projection matrices. Finally, the GDN-340M-Kestrel checkpoint (\path{irodkin/GDN-340M-Kestrel}) shares this exact geometry while introducing tied word embeddings and an independent pre-training corpus, confirming whether acceleration remains invariant across distinct model provenance.
+
+All experiments are executed on an NVIDIA GeForce RTX 3050 Ti Laptop GPU equipped with 4GB VRAM, an SM86 architecture, and a vendor-specified peak memory bandwidth of 192\,GB/s. The software environment runs Windows 11 with PyTorch 2.14.1+cu130 and Triton 3.9.0, with floating-point reassociation strictly controlled via \texttt{TRITON\_DEFAULT\_FP\_FUSION=0} hard-asserted by every runner. This hardware setup deliberately reflects edge deployment, where limited memory capacity and host CPU bottlenecks are most pronounced.
+
+\subsection{Baselines}
+\label{sec:baselines}
+
+We evaluate models along a cumulative progression where each stage incorporates exactly one optimization mechanism over its predecessor. The starting configuration, Two-Pass Eager, reflects standard eager PyTorch execution employing a fair two-pass Triton recurrent kernel and the reference multi-op short convolution. Building directly on this foundation, Fused Recurrent substitutes the two-pass recurrence with our single-pass fused Triton kernel under eager dispatch, isolating the pure arithmetic gain. Advancing further, Fused Recurrent + Fused Short-Conv incorporates the in-place short-convolution kernel under eager execution, isolating the latency recovered by coalescing scattered host dispatches. At the pinnacle of the progression, SOAR integrates static CUDA Graph replay atop the identical fused kernels.
+
+All four stages pre-allocate an independent StaticStateArena before any timing begins, holding the fixed-address substrate of Figure~\ref{fig:ladder} constant across the progression. Pre-allocating the arena for every stage cleanly isolates the gains of kernel fusion and graph replay: the arena serves as the structural prerequisite that makes CUDA Graph replay sound and verifiable, and its runtime payoff is realized in the final stage, where the device-side kernels are identical to the third stage and the entire performance delta is attributable to eliminating host-side launch latency.
+
+\subsection{Experiments Design}
+\label{sec:design}
+
+Decode Time Per Output Token (TPOT) serves as the primary performance metric, timed over 16 greedy decoding steps following an aligned 127-token prompt prefill, with the 128th prompt token initializing the loop and prefill excluded from the metric. Each per-seed TPOT is the upper median (ninth of sixteen) of the per-token wall latencies; tables report the median across seeds. Desktop-class GPUs inject transient host jitter into short timing windows, so we evaluate 50 pre-registered, disjoint random seeds per model configuration and compute the paired geometric-mean TPOT speedup relative to the Two-Pass Eager baseline, with non-parametric 95\% bootstrap confidence intervals derived from 10,000 resamples.
+
+Correctness verification is anchored to an explicit reference arm. SOAR is compared against the Fused Recurrent + Fused Short-Conv eager configuration, which shares its device-side kernels bit for bit: across all fifty seeds per model, generated tokens, per-seed state-digest chains, and first-logit SHA-256 signatures agree exactly. Agreement against the Two-Pass Eager configuration is reported separately: 49 of 50 seeds match token-for-token per model. The single differing seed arises from standard BF16 floating-point reduction order in the fused kernel and occurs identically under eager execution, confirming zero runtime-induced divergence. Beyond token-level checks, an independent five-seed audit dumps full floating-point tensors for recurrent states $S^{(\ell)}$, convolution buffers $C^{(\ell)}$, and unnormalized logits at steps 1, 2, 4, 8, and 16 across all 24 layers (1,225 tensor comparisons per model), asserting a relative L2 error of exactly 0.0 with identical SHA-256 hashes and device pointer invariance. We further measure one-time graph capture overheads (typically 20\,ms to 25\,ms) and full-request latency across prompt and generation lengths (Appendix~\ref{app:request}).
+
+\section{Result and Analysis}
+\label{sec:results}
 
 \begin{table*}[t]
 \centering
@@ -172,35 +201,6 @@ With address invariance established, SOAR captures the entire multi-layer decode
 \bottomrule
 \end{tabular}}
 \end{table*}
-
-\section{Experiments}
-\label{sec:experiments}
-
-\subsection{Data}
-\label{sec:data}
-
-Architectural generality and checkpoint provenance are assessed separately: the evaluation spans three language models across two distinct structural configurations.
-
-Checkpoint selection starts with the 383M Triadic Gated DeltaNet model ($E=4$, 24 layers, 8 attention heads, head dimension 128, hidden dimension 1024, intermediate dimension 2816), which exercises the high-order tensor recurrences where our initial fused operator was developed. To assess generalizability across standard second-order architectures, we evaluate the GDN-340M Base checkpoint (\path{m-a-p/340M-20B-}\allowbreak\path{GatedDeltaNet-pure-baseline}, $E=1$, 24 layers, 4 heads, head dimension 256, hidden dimension 1024), pre-trained on 20 billion tokens with untied embedding and output projection matrices. Finally, the GDN-340M-Kestrel checkpoint (\path{irodkin/GDN-340M-Kestrel}) shares this exact geometry while introducing tied word embeddings and an independent pre-training corpus, confirming whether acceleration remains invariant across distinct model provenance.
-
-All experiments are executed on an NVIDIA GeForce RTX 3050 Ti Laptop GPU equipped with 4GB VRAM, an SM86 architecture, and a vendor-specified peak memory bandwidth of 192\,GB/s. The software environment runs Windows 11 with PyTorch 2.14.1+cu130 and Triton 3.9.0, with floating-point reassociation strictly controlled via \texttt{TRITON\_DEFAULT\_FP\_FUSION=0} hard-asserted by every runner. This hardware setup deliberately reflects edge deployment, where limited memory capacity and host CPU bottlenecks are most pronounced.
-
-\subsection{Baselines}
-\label{sec:baselines}
-
-We evaluate models along a cumulative progression where each stage incorporates exactly one optimization mechanism over its predecessor. The starting configuration, Two-Pass Eager, reflects standard eager PyTorch execution employing a fair two-pass Triton recurrent kernel and the reference multi-op short convolution. Building directly on this foundation, Fused Recurrent substitutes the two-pass recurrence with our single-pass fused Triton kernel under eager dispatch, isolating the pure arithmetic gain. Advancing further, Fused Recurrent + Fused Short-Conv incorporates the in-place short-convolution kernel under eager execution, isolating the latency recovered by coalescing scattered host dispatches. At the pinnacle of the progression, SOAR integrates static CUDA Graph replay atop the identical fused kernels.
-
-All four stages pre-allocate an independent StaticStateArena before any timing begins, holding the fixed-address substrate of Figure~\ref{fig:ladder} constant across the progression. Pre-allocating the arena for every stage cleanly isolates the gains of kernel fusion and graph replay: the arena serves as the structural prerequisite that makes CUDA Graph replay sound and verifiable, and its runtime payoff is realized in the final stage, where the device-side kernels are identical to the third stage and the entire performance delta is attributable to eliminating host-side launch latency.
-
-\subsection{Experiments Design}
-\label{sec:design}
-
-Decode Time Per Output Token (TPOT) serves as the primary performance metric, timed over 16 greedy decoding steps following an aligned 127-token prompt prefill, with the 128th prompt token initializing the loop and prefill excluded from the metric. Each per-seed TPOT is the upper median (ninth of sixteen) of the per-token wall latencies; tables report the median across seeds. Desktop-class GPUs inject transient host jitter into short timing windows, so we evaluate 50 pre-registered, disjoint random seeds per model configuration and compute the paired geometric-mean TPOT speedup relative to the Two-Pass Eager baseline, with non-parametric 95\% bootstrap confidence intervals derived from 10,000 resamples.
-
-Correctness verification is anchored to an explicit reference arm. SOAR is compared against the Fused Recurrent + Fused Short-Conv eager configuration, which shares its device-side kernels bit for bit: across all fifty seeds per model, generated tokens, per-seed state-digest chains, and first-logit SHA-256 signatures agree exactly. Agreement against the Two-Pass Eager configuration is reported separately: 49 of 50 seeds match token-for-token per model. The single differing seed arises from standard BF16 floating-point reduction order in the fused kernel and occurs identically under eager execution, confirming zero runtime-induced divergence. Beyond token-level checks, an independent five-seed audit dumps full floating-point tensors for recurrent states $S^{(\ell)}$, convolution buffers $C^{(\ell)}$, and unnormalized logits at steps 1, 2, 4, 8, and 16 across all 24 layers (1,225 tensor comparisons per model), asserting a relative L2 error of exactly 0.0 with identical SHA-256 hashes and device pointer invariance. We further measure one-time graph capture overheads (typically 20\,ms to 25\,ms) and full-request latency across prompt and generation lengths (Appendix~\ref{app:request}).
-
-\section{Result and Analysis}
-\label{sec:results}
 
 Cumulative four-stage results appear in Table~\ref{tab:main_results}, with Figure~\ref{fig:progression} visualizing the progression across all three models. Across every evaluated architecture and checkpoint, SOAR achieves multi-fold acceleration: median TPOT falls from 38.16\,ms to 7.83\,ms on the 383M Triadic GDN model (4.774$\times$, CI [4.603, 4.940]), from 25.92\,ms to 9.93\,ms on GDN-340M (2.621$\times$, CI [2.594, 2.650]), and from 27.28\,ms to 9.94\,ms on Kestrel (2.782$\times$, CI [2.748, 2.817]).
 
