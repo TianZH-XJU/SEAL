@@ -265,34 +265,43 @@ Real-text request timings appear in Table~\ref{tab:request_matrix}. Each cell to
 
 Two patterns emerge from the matrix. Output length dominates: moving from sixteen to 128 generated tokens raises the warm-request gain from 0.7--5.9\% to 5.6--38.6\% because each replayed step saves roughly 13 to 15\,ms against eager dispatch. Prompt length erodes it: stepwise prefill of 4.2 to 34.1\,seconds dwarfs the decode savings at long contexts, so request-level acceleration converges toward 1.0 as prefill grows, confirming that prefill optimization, not further decode work, is the binding constraint for whole-request speed.
 
-The warm and cold columns separate deployment regimes. Warm requests skip model loading entirely, so the 20.8 to 24.5\,ms graph capture is the only startup cost, repaid within two generated tokens at the per-step saving implied by the TPOT medians of Table~\ref{tab:main_results}. Cold requests add roughly 5.0\,s of model load, which compresses every ratio toward 1.0 and holds the $N{=}128$ cold gains to 1.049$\times$ to 1.198$\times$. Decomposing the warm $N{=}128$ cells with those same medians attributes about 1.7 to 1.8\,s of each request saving to replayed decode; the remainder reflects the eager arm's slightly slower decode cadence in the request setting relative to its 50-seed median. The matrix therefore gives practitioners a direct planning rule: a 128-token response to a prompt of up to 128 tokens gains 37.7\% to 38.6\% end to end, while long-prompt or short-output requests are prefill-bound and call for chunkwise prefill rather than further decode engineering.
+The warm and cold rows separate deployment regimes. Warm requests skip model loading entirely, so the 20.8 to 24.5\,ms graph capture is the only startup cost, repaid within two generated tokens at the per-step saving implied by the TPOT medians of Table~\ref{tab:main_results}. Cold requests add roughly 5.0\,s of model load, which compresses every ratio toward 1.0 and holds the $N{=}128$ cold gains to 1.049$\times$ to 1.198$\times$. Decomposing the warm $N{=}128$ cells with those same medians attributes about 1.7 to 1.8\,s of each request saving to replayed decode; the remainder reflects the eager arm's slightly slower decode cadence in the request setting relative to its 50-seed median. The matrix therefore gives practitioners a direct planning rule: a 128-token response to a prompt of up to 128 tokens gains 37.7\% to 38.6\% end to end, while long-prompt or short-output requests are prefill-bound and call for chunkwise prefill rather than further decode engineering.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Request-level matrix on real tokenized text (batch=1, RTX 3050 Ti, greedy). Warm: request = tokenizer + prefill + decode, SOAR vs.\ eager fused arm, given as eager $\rightarrow$ SOAR. Cold: additionally includes model load ($\approx$5.0\,s) and graph capture. Warm speedup is for $N{=}128$ requests; cold speedups cover both output lengths. Exploratory: one measurement per cell, no variance reported. Prefill is canonical stepwise FP32 and dominates long-prompt requests.}
+\label{tab:request_matrix}
+\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Prompt length} $L$} \\
+\cmidrule(lr){2-4}
+& 128 & 512 & 1024 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{GDN-340M}} \\
+Prefill (s) & 4.24 & 17.33 & 33.94 \\
+Capture (ms) & 23.4 & 21.1 & 24.2 \\
+Warm $N{=}16$ (s) & 4.68 $\rightarrow$ 4.42 & 17.81 $\rightarrow$ 17.51 & 34.36 $\rightarrow$ 34.11 \\
+Warm $N{=}128$ (s) & 7.71 $\rightarrow$ 5.56 & 20.88 $\rightarrow$ 18.65 & 37.24 $\rightarrow$ 35.25 \\
+Warm $\times$ & 1.386 & 1.119 & 1.056 \\
+Cold $\times$, $N{=}16$ & 1.024 & 1.013 & 1.006 \\
+Cold $\times$, $N{=}128$ & 1.191 & 1.092 & 1.049 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Kestrel}} \\
+Prefill (s) & 4.34 & 16.89 & 34.12 \\
+Capture (ms) & 21.2 & 20.8 & 24.5 \\
+Warm $N{=}16$ (s) & 4.78 $\rightarrow$ 4.52 & 17.33 $\rightarrow$ 17.07 & 34.57 $\rightarrow$ 34.30 \\
+Warm $N{=}128$ (s) & 7.79 $\rightarrow$ 5.65 & 20.25 $\rightarrow$ 18.21 & 37.54 $\rightarrow$ 35.44 \\
+Warm $\times$ & 1.377 & 1.112 & 1.059 \\
+Cold $\times$, $N{=}16$ & 1.025 & 1.011 & 1.006 \\
+Cold $\times$, $N{=}128$ & 1.198 & 1.087 & 1.051 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Three scope notes bound the interpretation of Table~\ref{tab:request_matrix}. The stepwise FP32 prefill is a correctness-first fallback: SM86 shared-memory capacity prevents staging the chunkwise attention working set on this GPU class, so a production deployment would pair SOAR with a chunked or tiled prefill kernel rather than inherit this cost. The decode-only contrast is corroborated by a five-prompt-per-cell amortization study with random tokens, which reported decode ratios of 2.48 to 2.71 across prompt lengths, consistent in magnitude with the paired-protocol medians of Table~\ref{tab:main_results}. All request cells are exploratory single measurements on one text source; they bound the current serving benefit and carry no confidence intervals.
-
-\begin{table*}[t]
-\centering
-\small
-\caption{Request-level matrix on real tokenized text (batch=1, RTX 3050 Ti, greedy). Warm: request = tokenizer + prefill + decode, SOAR vs.\ eager fused arm. Cold: additionally includes model load ($\approx$5.0\,s) and graph capture. Warm speedup is for $N{=}128$ requests; cold speedups cover both output lengths. Exploratory: one measurement per cell, no variance reported. Prefill is canonical stepwise FP32 and dominates long-prompt requests.}
-\label{tab:request_matrix}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llccccccc}
-\toprule
-{} \textbf{Model} & \textbf{Prompt $L$} & \textbf{Prefill (s)} & \textbf{Capture (ms)} & \multicolumn{2}{c}{\textbf{Warm request (s)}} & \textbf{Warm $\times$} & \multicolumn{2}{c}{\textbf{Cold $\times$}} \\
-\cmidrule(lr){5-6}\cmidrule(lr){8-9}
-& & & & $N{=}16$ & $N{=}128$ & $N{=}128$ & $N{=}16$ & $N{=}128$ \\
-\midrule
-GDN-340M & 128 & 4.24 & 23.4 & 4.68 $\rightarrow$ 4.42 & 7.71 $\rightarrow$ 5.56 & 1.386$\times$ & 1.024$\times$ & 1.191$\times$ \\
-GDN-340M & 512 & 17.33 & 21.1 & 17.81 $\rightarrow$ 17.51 & 20.88 $\rightarrow$ 18.65 & 1.119$\times$ & 1.013$\times$ & 1.092$\times$ \\
-GDN-340M & 1024 & 33.94 & 24.2 & 34.36 $\rightarrow$ 34.11 & 37.24 $\rightarrow$ 35.25 & 1.056$\times$ & 1.006$\times$ & 1.049$\times$ \\
-\addlinespace[3pt]
-Kestrel & 128 & 4.34 & 21.2 & 4.78 $\rightarrow$ 4.52 & 7.79 $\rightarrow$ 5.65 & 1.377$\times$ & 1.025$\times$ & 1.198$\times$ \\
-Kestrel & 512 & 16.89 & 20.8 & 17.33 $\rightarrow$ 17.07 & 20.25 $\rightarrow$ 18.21 & 1.112$\times$ & 1.011$\times$ & 1.087$\times$ \\
-Kestrel & 1024 & 34.12 & 24.5 & 34.57 $\rightarrow$ 34.30 & 37.54 $\rightarrow$ 35.44 & 1.059$\times$ & 1.006$\times$ & 1.051$\times$ \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-\newpage
 
 An internal-consistency check closes the matrix: for every cell, the cold request equals the warm request plus the measured model load plus the capture time, to the millisecond. The GDN-340M $L{=}128$, $N{=}128$ cell, for instance, shows a cold-minus-warm delta of 5.582\,s, matching the measured 5.559\,s model load plus 23.4\,ms of capture, and the remaining eleven cells close identically. Warm and cold requests therefore differ exactly by startup cost, isolating the serving gain to the decode path.
 
