@@ -20,7 +20,7 @@
 | `ref_map.json` | BibTeX key → v1 参考文献编号映射：v4 已按首次引用重新编号，不再直接使用旧编号 |
 
 历史版本（`paper-zh-v1.html`、`body-v2/v3.html`）与 v2–v7 的章节审核记录已归档到
-`../archive/paper-history/zh-rewrite-ledger/`。
+`../../paper-history/zh-rewrite-ledger/`。
 
 ## 构建
 
@@ -50,7 +50,7 @@ python build_zh_v4.py
 - 不得把 4.774×、2.621×、2.782×、1.809× 相互组合，也不得外推到 E4 / RTX 3050 Ti /
   batch=1 之外。
 
-核对依据：`../submission/artifacts/TRACEABILITY_REPORT.md`。
+核对依据：`../../../submission/artifacts/TRACEABILITY_REPORT.md`。
 
 ## 写作依据
 

@@ -34,15 +34,16 @@ track (8 pages of content). Read [`README.md`](README.md) for the project overvi
 │   └── third_party/           Vendored upstream — read-only
 │
 ├── protocols/                 Pre-registered protocols; **inputs** to the gate scripts
-├── research/                  Internal: 100-paper ACL writing-style analysis
-├── acl-zh/                    Internal: Chinese translation of the paper
-└── archive/                   Project history. Not part of the submission.
+└── archive/                   Everything historical or internal. Not part of the submission.
+    ├── internal/acl-zh/       Chinese translation of the paper
+    ├── internal/research/     Writing-style corpus and templates
+    └── planning/ status/ experiments/ audits/ 48h-window/ misc-scripts/ paper-history/
 ```
 
-There is exactly **one** copy of the paper in use: `submission/paper/`. The earlier `paper/`
-and `paper-new/` trees were **moved, not deleted** — they are preserved intact under
-`archive/paper-history/` for provenance. Do not edit them and do not recreate them at the
-root; edit `submission/paper/main.tex` in place.
+There is exactly **one** copy of the paper in use: `submission/paper/`. The earlier `paper/`,
+`paper-new/`, `acl-zh/`, and `research/` trees were **moved, not deleted** — they are
+preserved intact under `archive/`. Do not edit them and do not recreate them at the root;
+edit `submission/paper/main.tex` in place.
 
 ---
 
@@ -119,8 +120,8 @@ root; edit `submission/paper/main.tex` in place.
 | `triadic-gdn-inference/src/reference/AGENTS.md` | FLA semantic correctness oracle |
 | `triadic-gdn-inference/tests/AGENTS.md` | pytest suite, CUDA requirements, markers |
 | `triadic-gdn-inference/docs/AGENTS.md` | Inference optimization and arena specs |
-| `research/AGENTS.md` | Writing-style corpus and templates |
-| `acl-zh/AGENTS.md` | Chinese translation and HTML/PDF rendering |
+| `archive/internal/research/AGENTS.md` | Writing-style corpus and templates |
+| `archive/internal/acl-zh/AGENTS.md` | Chinese translation and HTML/PDF rendering |
 | `archive/audits/audit/AGENTS.md` | Five-role audit reports (historical) |
 | `archive/audits/reviews/AGENTS.md` | Signed review rounds (historical) |
 | `archive/48h-window/logs/AGENTS.md` | Sealed 48h-window logs (historical) |

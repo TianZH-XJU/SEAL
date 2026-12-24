@@ -17,9 +17,11 @@ If you are a reviewer, you can ignore this directory entirely. Start from
 
 The repository root had accumulated 61 loose Markdown files — phase plans, status snapshots,
 approval packets, protocol revisions, incident logs — alongside three near-identical copies
-of the paper. That made it hard to tell which files describe the current submission and
-which describe superseded drafts. Everything with no bearing on the current paper moved
-here, grouped by what it was for.
+of the paper and two internal research trees. That made it hard to tell which files describe
+the current submission and which describe superseded drafts. Everything with no bearing on
+the current paper moved here, grouped by what it was for. Only `submission/`,
+`triadic-gdn-inference/`, and `protocols/` stay at the top level alongside the three
+entry-point documents.
 
 ---
 
@@ -31,6 +33,7 @@ here, grouped by what it was for.
 | `status/` | 17 | Point-in-time status snapshots, final reports, research-status and decision records, literature notes |
 | `experiments/` | 7 | The chronological experiment ledger, the 48h-window ledger and phase report, incident logs, handoff notes |
 | `audits/` | 288 | Two multi-agent review archives: `audit/` (CA/EA/RM/DA/Plan review reports) and `reviews/` (signed review rounds, simulated ACL reviews, verdicts) |
+| `internal/` | 15 | `acl-zh/` — the Chinese translation of the paper (7 files); `research/` — the 100-paper ACL writing-style corpus and templates (8 files). Neither is submission material. |
 | `paper-history/` | 79 | Previous paper drafts and rewrite ledgers — see below |
 | `48h-window/` | 82 | Logs and checkpoint state from the sealed 48-hour experiment window (`logs/48h/`, `checkpoints/`) |
 | `misc-scripts/` | 3 | `e33_*.py` — belonging to an *unrelated* project (nano-vllm / Parcae weight-tying study); they reference `D:\ccar-lab\...` paths and do not run against this repository |

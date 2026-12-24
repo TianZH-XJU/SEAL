@@ -50,14 +50,16 @@ tensor snapshots bit-identical.
 │   ├── checkpoints/           model weights (gitignored; see the folder's AGENTS.md)
 │   └── third_party/           vendored upstream (read-only)
 ├── protocols/                 pre-registered protocols; inputs to the gate scripts
-├── research/                  internal: 100-paper ACL writing-style analysis
-├── acl-zh/                    internal: Chinese translation of the paper
-└── archive/                   project history, not part of the submission
+└── archive/                   everything historical or internal; not part of the submission
+    ├── internal/acl-zh/       Chinese translation of the paper
+    ├── internal/research/     100-paper ACL writing-style analysis
+    ├── paper-history/         earlier drafts, incl. the former paper/ and paper-new/ trees
+    ├── planning/ status/ experiments/ audits/ 48h-window/ misc-scripts/
 ```
 
-Nothing was deleted to produce this layout. The earlier top-level `paper/` and `paper-new/`
-trees were **moved** into `archive/paper-history/` and are preserved intact; `submission/` is
-the single canonical copy of the paper.
+Nothing was deleted to produce this layout. The earlier top-level `paper/`, `paper-new/`,
+`acl-zh/`, and `research/` trees were all **moved** into `archive/` and are preserved intact;
+`submission/` is the single canonical copy of the paper.
 
 **If you are reviewing**, you need only `submission/`. The paper is
 [`submission/paper/main.pdf`](submission/paper/main.pdf) and every numeric claim is mapped to
