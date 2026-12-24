@@ -1,4 +1,4 @@
-﻿# Artifact Declaration — Submission Candidate
+# Artifact Declaration — Submission Candidate
 
 **Version**: v2.4 (2026-12-09)  
 **Commit**: `5619e29` (PDF build)  
@@ -38,8 +38,8 @@
 | File | Purpose |
 |------|---------|
 | `G1B_COMMUNITY_PLAN.md` | G1B community checkpoint protocol (pre-registered thresholds, acceptance criteria) |
-| `reviews/ca_swap_probe_final_20261202.md` | CA diff review for swap-probe fix |
-| `reviews/topic_review_e22_e23_20261202.md` | Topic deviation audit for E22/E23 |
+| `archive/audits/reviews/ca_swap_probe_final_20261202.md` | CA diff review for swap-probe fix |
+| `archive/audits/reviews/topic_review_e22_e23_20261202.md` | Topic deviation audit for E22/E23 |
 
 ### Results Directory
 
@@ -171,9 +171,9 @@ All experiments are backed by a five-role audit chain:
 5. **Planning (Plan)**: Pre-registers thresholds, gates, and next steps
 
 Audit reports are stored in:
-- `audit/CA_g1b_adapter_v2_review.md`
-- `reviews/ca_swap_probe_final_20261202.md`
-- `reviews/topic_review_e22_e23_20261202.md`
+- `archive/audits/audit/CA_g1b_adapter_v2_review.md`
+- `archive/audits/reviews/ca_swap_probe_final_20261202.md`
+- `archive/audits/reviews/topic_review_e22_e23_20261202.md`
 
 ---
 

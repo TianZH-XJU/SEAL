@@ -1,109 +1,102 @@
 # AGENTS.md — Root Index
 
-**Purpose**: Master index for this repository. Each subdirectory has its own `AGENTS.md` with folder-specific guidance. This file explains the repo architecture and how the pieces relate.
+**Purpose**: Index for this repository. Explains what each top-level directory is for and
+which constraints an agent would otherwise get wrong. Each subdirectory has its own
+`AGENTS.md` with folder-specific guidance.
+
+Project: **SOAR**, an inference runtime for single-batch decoding in recurrent
+linear-attention models. Target venue: **NAACL 2027 Student Research Workshop**, long-paper
+track (8 pages of content). Read [`README.md`](README.md) for the project overview and
+[`REPRODUCE.md`](REPRODUCE.md) for the runnable steps.
 
 ---
 
 ## Repository Architecture
 
 ```
-D:\experiment-tzh/
-├── AGENTS.md                          ← this file (root index)
-├── PAPER_DRAFT.md                     ← single source of truth for paper claims & red lines
-├── EXPERIMENT_LOG.md                  ← chronological experiment ledger (E0–E23, OPT-3/4, E28-E36)
-├── RESEARCH_STATUS.md                 ← current state of all experiments and boundaries
-├── FINAL_STATUS.md                    ← submission readiness checklist
-├── PHASE_II_PLAN.md                   ← Phase II research plan (A/B/C directions)
-├── PHASE_II_EXECUTION_CONTINGENCY_PLAN.md ← Phase II failure playbook
-├── ARTIFACT_PACKAGE.md                ← artifact packaging and reproducibility commands
-├── ACL_SUBMISSION_PLAN.md             ← ACL submission workflow
+.
+├── README.md                  Project overview
+├── REPRODUCE.md               Step-by-step reproduction guide
+├── AGENTS.md                  This file
 │
-├── submission/                        ← **ACL submission package**
-│   ├── AGENTS.md                      ← submission guide
-│   ├── paper/                         ← compiled PDF + LaTeX source + bib (has AGENTS.md)
-│   ├── artifacts/                     ← evidence docs, summaries, indexes for reviewers (has AGENTS.md)
-│   └── supplementary/                 ← supplementary protocols and PDFs (has AGENTS.md)
+├── submission/                **The submission package. One paper, one place.**
+│   ├── paper/                 Canonical LaTeX source (main.tex) + compiled main.pdf
+│   ├── artifacts/             Claim-to-evidence documentation
+│   └── supplementary/         Cross-model confirmatory protocol
 │
-├── paper/                             ← **working copy of paper** (has AGENTS.md)
-│   ├── main.tex                       ← working LaTeX source
-│   ├── acl.bib                        ← working bibliography
-│   ├── figures/                       ← working figures (has AGENTS.md)
-│   └── supplementary/                 ← working supplementary (has AGENTS.md)
+├── triadic-gdn-inference/     **All code, experiments, and raw results**
+│   ├── scripts/               Runnable entry points (123 files)
+│   ├── src/                   Triton kernels, model adapters, static state arena
+│   ├── tests/                 pytest suite
+│   ├── results/               Experiment JSON, logs, manifests (immutable when hashed)
+│   ├── checkpoints/           Model weights (gitignored)
+│   ├── docs/                  Architecture design specs
+│   └── third_party/           Vendored upstream — read-only
 │
-├── paper-new/                         ← **StateArena ACL 2027 draft rewrite** (has AGENTS.md)
-│   ├── main.tex                       ← 10-page StateArena ACL draft (clean pdflatex)
-│   ├── references.bib                 ← merged 87-entry bibliography
-│   └── audit_*.md                     ← 58-round English rewrite audit ledger
-│
-├── acl-zh/                            ← **Chinese translations and previews** (has AGENTS.md)
-│   ├── paper-zh.html / paper-zh.pdf   ← rendered Chinese full-paper artifacts
-│   └── audit_*.md                     ← 42-round Chinese rewrite audit ledger
-│
-├── research/                          ← **ACL empirical corpus & writing research** (has AGENTS.md)
-│   ├── ACL_100_WRITING_STYLE.md       ← 100 ACL papers analysis & 5-paragraph Intro model
-│   └── EXEMPLARS_ACL_FAMILY.md        ← award-winning rhythm and phrasing patterns
-│
-├── audit/                             ← **audit working files** (has AGENTS.md)
-│   └── *.md / *.json                  ← audit checklists, signed-off verdicts
-│
-├── reviews/                           ← **five-role audit reports** (has AGENTS.md)
-│   └── *.md                           ← code audit, experiment audit, data audit, etc.
-│
-├── checkpoints/                       ← **model weights directory** (has AGENTS.md)
-├── logs/                              ← **execution and 48h sealed logs** (has AGENTS.md)
-│
-└── triadic-gdn-inference/             ← **main code + experiments + results** (has AGENTS.md)
-    ├── checkpoints/                   ← model weights (see AGENTS.md)
-    ├── data/                          ← generated/quality datasets (gitignored, has AGENTS.md)
-    ├── docs/                          ← architecture design specs (has AGENTS.md)
-    ├── results/                       ← all experiment outputs (JSON, logs, manifests, has AGENTS.md)
-    ├── scripts/                       ← runnable experiment scripts (entry points, has AGENTS.md)
-    ├── src/                           ← source code (has AGENTS.md)
-    │   ├── kernels/                   ← Triton fused & baseline kernels (has AGENTS.md)
-    │   ├── models/                    ← adapters, static state arena (has AGENTS.md)
-    │   └── reference/                 ← FLA verification oracle (has AGENTS.md)
-    ├── tests/                         ← pytest suite (has AGENTS.md)
-    └── third_party/                   ← vendored upstream (has AGENTS.md)
-        ├── flash-linear-attention/    ← FLA library (has AGENTS.md)
-        ├── cute-triadic-gdn/          ← CuTe/Triton training kernels (has AGENTS.md)
-        └── TriadicLinearAttention/    ← reference model implementation (has AGENTS.md)
+├── protocols/                 Pre-registered protocols; **inputs** to the gate scripts
+├── research/                  Internal: 100-paper ACL writing-style analysis
+├── acl-zh/                    Internal: Chinese translation of the paper
+└── archive/                   Project history. Not part of the submission.
 ```
 
----
-
-## Key Directory Relationships
-
-| Directory | What it contains | How it relates to others |
-|-----------|------------------|-------------------------|
-| `triadic-gdn-inference/` | All code, experiments, results | Source of truth for all numeric claims; feeds `submission/artifacts/` and `PAPER_DRAFT.md` |
-| `submission/` | ACL-ready package | Must be compilable as-is; `paper/` is working copy, not submission-ready |
-| `paper/` | Working LaTeX + notes | Syncs critical changes to `submission/paper/` before compilation |
-| `reviews/` | Audit reports | Each audit signs off on artifacts in `triadic-gdn-inference/results/` |
-| `checkpoints/` | Model weights | Large files gitignored; see `triadic-gdn-inference/AGENTS.md` for download/verify policy |
+There is exactly **one** copy of the paper in use: `submission/paper/`. The earlier `paper/`
+and `paper-new/` trees were **moved, not deleted** — they are preserved intact under
+`archive/paper-history/` for provenance. Do not edit them and do not recreate them at the
+root; edit `submission/paper/main.tex` in place.
 
 ---
 
-## Critical Constraints (Read These First)
+## Critical Constraints
 
-1. **Red lines are in `PAPER_DRAFT.md`** — the 8 mandatory red lines govern every claim in `submission/paper/main.tex`. Do not weaken them.
-2. **Frozen artifacts are immutable** — files under `triadic-gdn-inference/results/` with SHA256 in `golden_manifest.json` must not be overwritten. New results get new run IDs.
-3. **Large files (>100MB) are not in Git** — checkpoints and bundles are referenced by SHA256 + HuggingFace URL in `PHASE_II_ARTIFACT_INDEX.md`.
-4. **Five-role audit chain** — every experiment needs CA → EA → RM → DA → Plan sign-off. See `reviews/` for prior patterns.
-5. **Windows + conda `exp` environment** — GPU runs require `conda activate exp` with `torch 2.14.1+cu130`, `triton`, `TRITON_DEFAULT_FP_FUSION=0`.
-6. **Git history was rewritten** — HEAD is `c3357b5`; large files were purged in `8639bc0`. Do not re-add >100MB files.
+1. **The paper lives only in `submission/paper/`.** Compile there with
+   `pdflatex → bibtex → pdflatex → pdflatex`. `acl.sty` is vendored; do not download it.
+
+2. **Red lines were in the old draft.** The claim rules that governed the pre-SOAR paper are
+   now historical: `archive/paper-history/PAPER_DRAFT.md`. Current claim boundaries are the
+   paper's `\section*{Limitations}` plus
+   `submission/artifacts/TRACEABILITY_REPORT.md`.
+
+3. **Frozen artifacts are immutable.** Files under `triadic-gdn-inference/results/` whose
+   SHA256 appears in a manifest must not be overwritten. New results get new run IDs. Most
+   scripts refuse to overwrite `--out`; **`benchmark_operator.py` and
+   `prepare_datasets.py` do not** — always pass an explicit output path.
+
+4. **`TRITON_DEFAULT_FP_FUSION=0` is mandatory.** Triton 3.9 defaults FP fusion on. Most GPU
+   scripts `raise SystemExit` at import if the variable is unset. Set it before every run.
+
+5. **Hardware is constrained.** SM86 only (reference RTX 3050 Ti, 4 GiB); Python 3.12,
+   torch 2.14.1+cu130, triton 3.9.0; Windows 11. `pytest` asserts compute capability `(8, 6)`
+   and fails on A100/H100/RTX 40-series.
+
+6. **One GPU experiment at a time.** Concurrent load has already caused two quarantined runs
+   (first P3, and the v5 Phase III confirmatory). Quarantine lists live in
+   `triadic-gdn-inference/results/manifests/phase_iii_*_manifest_v*.json`.
+
+7. **Never edit `third_party/`.** FLA, TriadicLinearAttention, and cute-triadic-gdn are
+   vendored. Patch behaviour through the adapters in `src/models/`.
+
+8. **Do not compose headline numbers.** 4.774x, 2.621x, 2.782x, 1.809x and the operator-to-model
+   ratios come from different models and protocols.
+
+9. **Large files are not in Git.** Weights (`*.safetensors`), datasets (`data/`), and golden
+   tensors (`results/correctness/*.pt`) are gitignored and referenced by SHA256. See
+   `submission/artifacts/PHASE_II_ARTIFACT_INDEX.md`.
 
 ---
 
 ## Common Tasks
 
-| Task | Command / Location |
-|------|-------------------|
-| Run smoke tests | `conda activate exp && cd triadic-gdn-inference && pytest tests/ -m smoke` |
-| Run full test suite | `conda activate exp && cd triadic-gdn-inference && pytest tests/` |
-| Compile ACL paper | `cd submission/paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex` |
-| Create environment manifest | `conda activate exp && python triadic-gdn-inference/scripts/create_env_manifest.py` |
-| Download datasets | See `triadic-gdn-inference/scripts/download_*.py` and `prepare_datasets.py` |
-| Verify large file integrity | `sha256sum <file>` against values in `submission/artifacts/PHASE_II_ARTIFACT_INDEX.md` |
+| Task | Command |
+|------|---------|
+| Rebuild the paper | `cd submission/paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex` |
+| Check all citations resolve | see the snippet in [`submission/README.md`](submission/README.md) |
+| Run the test suite | `export TRITON_DEFAULT_FP_FUSION=0 && pytest triadic-gdn-inference/tests/ -v` |
+| Run only CPU-safe tests | `pytest triadic-gdn-inference/tests/ -v -k "not fused and not two_pass and not ablation_params and not minimal_triton"` |
+| Prepare data | `python triadic-gdn-inference/scripts/prepare_datasets.py --smoke` |
+| Verify data | `python triadic-gdn-inference/scripts/verify_datasets.py` |
+| Verify a checkpoint | `python triadic-gdn-inference/scripts/_g1b_verify_download.py` (run from repo root) |
+| Reproduce a headline number | [`REPRODUCE.md`](REPRODUCE.md) §6-§8 |
+| Check a paper claim | [`submission/artifacts/TRACEABILITY_REPORT.md`](submission/artifacts/TRACEABILITY_REPORT.md) |
 
 ---
 
@@ -111,34 +104,35 @@ D:\experiment-tzh/
 
 | Path | Focus |
 |------|-------|
-| `submission/AGENTS.md` | ACL submission package overview, compilation, artifact links |
-| `submission/paper/AGENTS.md` | Canonical ACL LaTeX source (`main.tex`), compilation flags |
-| `submission/artifacts/AGENTS.md` | Audit evidence files, traceability reports |
-| `submission/supplementary/AGENTS.md` | Protocol appendices and supplementary materials |
-| `paper/AGENTS.md` | Working paper copy vs submission copy, sync checklist |
-| `paper/figures/AGENTS.md` | TikZ sources, figures, and plots |
-| `paper/supplementary/AGENTS.md` | Working supplementary source |
-| `paper-new/AGENTS.md` | StateArena ACL 2027 draft, 10-page layout, audit ledger |
-| `acl-zh/AGENTS.md` | Chinese translation, HTML/PDF rendering, ref mapping |
-| `research/AGENTS.md` | ACL 100-paper corpus metrics, writing style templates |
-| `audit/AGENTS.md` | Audit working files, checklists, role scratchpads |
-| `reviews/AGENTS.md` | Signed-off five-role audit reports (immutable) |
-| `checkpoints/AGENTS.md` | Model weights, download procedures, SHA256 verification |
-| `logs/AGENTS.md` | Log files, 48h sealed ledgers |
-| `triadic-gdn-inference/AGENTS.md` | Main codebase overview, env setup, scripts, tests |
-| `triadic-gdn-inference/data/AGENTS.md` | Generated/downloaded datasets, regeneration commands |
-| `triadic-gdn-inference/docs/AGENTS.md` | Inference optimization and static state arena specs |
-| `triadic-gdn-inference/results/AGENTS.md` | Experiment JSON outputs, golden manifests, immutability |
-| `triadic-gdn-inference/scripts/AGENTS.md` | Runnable entrypoints, benchmark scripts, CLI flags |
-| `triadic-gdn-inference/src/AGENTS.md` | Model adapters, kernel wrappers, reference oracles |
-| `triadic-gdn-inference/src/kernels/AGENTS.md` | Custom Triton kernels (fused decode, two-pass, fused conv) |
-| `triadic-gdn-inference/src/models/AGENTS.md` | Architecture adapters, static state arena implementations |
+| `submission/AGENTS.md` | Submission package overview and compilation |
+| `submission/paper/AGENTS.md` | Canonical LaTeX source, compilation sequence |
+| `submission/paper/figures/AGENTS.md` | TikZ figure sources |
+| `submission/artifacts/AGENTS.md` | Evidence documents and traceability |
+| `submission/supplementary/AGENTS.md` | Supplementary protocol build |
+| `triadic-gdn-inference/AGENTS.md` | Codebase overview, env, scripts, tests |
+| `triadic-gdn-inference/checkpoints/AGENTS.md` | Weights, download, SHA256 verification |
+| `triadic-gdn-inference/results/AGENTS.md` | Experiment outputs, manifests, immutability |
+| `triadic-gdn-inference/scripts/AGENTS.md` | Entry points, CLI flags, conventions |
+| `triadic-gdn-inference/src/AGENTS.md` | Adapters, kernels, reference oracles |
+| `triadic-gdn-inference/src/kernels/AGENTS.md` | Triton kernels (fused decode, two-pass, fused conv) |
+| `triadic-gdn-inference/src/models/AGENTS.md` | Architecture adapters, static state arena |
 | `triadic-gdn-inference/src/reference/AGENTS.md` | FLA semantic correctness oracle |
-| `triadic-gdn-inference/tests/AGENTS.md` | Pytest test suite, smoke tests, CUDA requirements |
-| `triadic-gdn-inference/third_party/AGENTS.md` | Vendored repositories policy |
-| `triadic-gdn-inference/third_party/flash-linear-attention/AGENTS.md` | Flash-Linear-Attention library guidance |
-| `triadic-gdn-inference/third_party/cute-triadic-gdn/AGENTS.md` | CuTe training kernels notes |
-| `triadic-gdn-inference/third_party/TriadicLinearAttention/AGENTS.md` | Triadic architecture reference notes |
+| `triadic-gdn-inference/tests/AGENTS.md` | pytest suite, CUDA requirements, markers |
+| `triadic-gdn-inference/docs/AGENTS.md` | Inference optimization and arena specs |
+| `research/AGENTS.md` | Writing-style corpus and templates |
+| `acl-zh/AGENTS.md` | Chinese translation and HTML/PDF rendering |
+| `archive/audits/audit/AGENTS.md` | Five-role audit reports (historical) |
+| `archive/audits/reviews/AGENTS.md` | Signed review rounds (historical) |
+| `archive/48h-window/logs/AGENTS.md` | Sealed 48h-window logs (historical) |
+
+---
+
+## Working In The Archive
+
+`archive/` is history. Do not cite it as current evidence and do not "fix" its stale paths —
+its documents describe the layout as it existed when they were written. Four archived
+documents contain irreversibly damaged characters (U+FFFD); see
+[`archive/README.md`](archive/README.md).
 
 ---
 

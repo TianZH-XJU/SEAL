@@ -86,4 +86,4 @@ The table hashes are canonical LF Git-blob hashes; bytes are worktree sizes (CRL
 - v4 artifact is unchanged and still valid for its own protocol; v5 is a new aligned protocol.
 - v5 is still E4/3050 Ti/batch=1/16-token decode. It does not establish cross-model runtime, cold-start, or long-sequence behavior.
 - Phase I remains **1.809x** operator and **1.032653x/1.026383x** model (L128/L512), always reported together; the operator path remains `GATE_12X_NOT_SUPPORTED`. Do not compose v5 4.774x with Phase I or E7 1.026-1.033x.
-- Cross-model Graph+fused-conv runtime remains not implemented; see `reviews/P6_CROSS_MODEL_RUNTIME_BLOCKERS_20261208.md`.
+- Cross-model Graph+fused-conv runtime remains not implemented; see `archive/audits/reviews/P6_CROSS_MODEL_RUNTIME_BLOCKERS_20261208.md`.

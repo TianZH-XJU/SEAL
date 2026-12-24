@@ -32,8 +32,8 @@ pytest tests/test_fused.py -v
 # Single test
 pytest tests/test_fused.py::test_fused_decode -v
 
-# Skip CUDA tests (if no GPU)
-pytest tests/ -m "not cuda" -v
+# Deselect the GPU files (there is no "cuda" marker in this suite)
+pytest tests/ -v -k "not fused and not two_pass and not ablation_params and not minimal_triton"
 ```
 
 ---

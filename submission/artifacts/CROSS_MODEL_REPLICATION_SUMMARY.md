@@ -1,4 +1,4 @@
-# CROSS_MODEL_REPLICATION_SUMMARY ¡ª Three-of-Four Checkpoint Traceability
+# CROSS_MODEL_REPLICATION_SUMMARY â€” Three-of-Four Checkpoint Traceability
 
 **Baseline commit**: 2c1bf77  
 **Current HEAD**: a5a6502 (with restored artifacts from 6362fd6, 8e95c17)  
@@ -12,10 +12,10 @@
 
 | Checkpoint | D-ratio | Top-2 kernel share | Correctness / Acceptance | CROSS_MODEL_REPLICATED |
 |------------|---------|-------------------|--------------------------|------------------------|
-| E4 | 1.96 (fused L128) / 2.07 (two_pass L512) | N/A (baseline reference) | N/A (baseline) | ? REPLICATED ¡ª D>1.5 |
-| gdn340m | 2.75 (fused) / 2.93 (two_pass) / 7.89 (official) | 65.8% (fused) / 70.9% (two_pass) / 76.4% (official) | PASS | ? REPLICATED ¡ª D>1.5 and top-2>50% |
-| 1.3B | 1.051 (fused) / 1.039 (two_pass) / 0.997 (official) | 92.6% (fused) / 92.4% (two_pass) / 92.1% (official) | PASS | ? NOT_REPLICATED ¡ª D<1.5 on all sides |
-| Kestrel | 2.428 (fused) / 2.480 (two_pass) | 75.4% (fused) / 74.6% (two_pass) | PASS | ? REPLICATED ¡ª D>1.5 and top-2>50% |
+| E4 | 1.96 (fused L128) / 2.07 (two_pass L512) | N/A (baseline reference) | N/A (baseline) | ? REPLICATED â€” D>1.5 |
+| gdn340m | 2.75 (fused) / 2.93 (two_pass) / 7.89 (official) | 65.8% (fused) / 70.9% (two_pass) / 76.4% (official) | PASS | ? REPLICATED â€” D>1.5 and top-2>50% |
+| 1.3B | 1.051 (fused) / 1.039 (two_pass) / 0.997 (official) | 92.6% (fused) / 92.4% (two_pass) / 92.1% (official) | PASS | ? NOT_REPLICATED â€” D<1.5 on all sides |
+| Kestrel | 2.428 (fused) / 2.480 (two_pass) | 75.4% (fused) / 74.6% (two_pass) | PASS | ? REPLICATED â€” D>1.5 and top-2>50% |
 
 ---
 
@@ -24,16 +24,16 @@
 **Source artifact**: 	tttriadic-gdn-inference/results/end_to_end/e14_kernel_census.json
 
 **D-ratio**: Available from related on-disk OPT-3 artifacts:
-- 	tttriadic-gdn-inference/results/end_to_end/opt3_L128_fused_r2.json ¡ú d_ratio_k16 = 1.9619
-- 	tttriadic-gdn-inference/results/end_to_end/opt3_L512_two_pass_r2.json ¡ú d_ratio_k16 = 2.0705
+- 	tttriadic-gdn-inference/results/end_to_end/opt3_L128_fused_r2.json â†’ d_ratio_k16 = 1.9619
+- 	tttriadic-gdn-inference/results/end_to_end/opt3_L512_two_pass_r2.json â†’ d_ratio_k16 = 2.0705
 
 **Top-2 kernel share**: Not available as a single aggregated field in e14_kernel_census.json.
 
-**Verdict**: E4 is the reference checkpoint. Its own OPT-3 launch-gap measurements (D ¡Ö 1.96¨C2.07) satisfy the pre-registered D > 1.5 threshold.
+**Verdict**: E4 is the reference checkpoint. Its own OPT-3 launch-gap measurements (D â‰ˆ 1.96â€“2.07) satisfy the pre-registered D > 1.5 threshold.
 
 ---
 
-## 2. gdn340m (m-a-p/GatedDeltaNet-340M) ¡ª RESTORED
+## 2. gdn340m (m-a-p/GatedDeltaNet-340M) â€” RESTORED
 
 **Source artifacts** (restored from git history 6362fd6):
 - 	tttriadic-gdn-inference/results/end_to_end/opt_g1_replication_v2_fused.json
@@ -58,7 +58,7 @@ el_l2_max = 2.7594e-06, greedy_match = 1.0, state_verdict = PASS
 
 ---
 
-## 3. 1.3B (linear-moe-hub/Gated-Deltanet-1.3B) ¡ª MEASURED (2026-12-05)
+## 3. 1.3B (linear-moe-hub/Gated-Deltanet-1.3B) â€” MEASURED (2026-12-05)
 
 **Source artifacts** (restored from git history 8e95c17):
 - 	tttriadic-gdn-inference/results/end_to_end/g1b_accept_final_twopass_20261202T0521/acceptance_fused.json
@@ -73,9 +73,9 @@ el_l2_max = 0.0306, prefill_rel_l2_max = 6.9e-4, greedy_match = 1.0, state PASS
 - overall: PASS
 
 **NLL gate**: 
-ll_gate_g1b_official_cpu.json ¡ú NLL = 2.5226, threshold = 9.5, verdict = PASS
+ll_gate_g1b_official_cpu.json â†’ NLL = 2.5226, threshold = 9.5, verdict = PASS
 
-**Quality**: g1b_quality_eval_repro5.json ¡ú LAMBADA n=200 accuracy = 0.705, verdict = NON_FLOOR
+**Quality**: g1b_quality_eval_repro5.json â†’ LAMBADA n=200 accuracy = 0.705, verdict = NON_FLOOR
 
 **D-ratio** (measured 2026-12-05, exp env, RTX 3050 Ti Laptop):
 - fused (ours): **1.051** (D_A_over_Gub)
@@ -99,7 +99,7 @@ ll_gate_g1b_official_cpu.json ¡ú NLL = 2.5226, threshold = 9.5, verdict = PASS
 
 ---
 
-## 4. Kestrel (irodkin/GDN-340M-Kestrel) ¡ª MEASURED (2026-12-05)
+## 4. Kestrel (irodkin/GDN-340M-Kestrel) â€” MEASURED (2026-12-05)
 
 **Source artifact**: 	tttriadic-gdn-inference/results/end_to_end/g1b_cross_model_340m_kestrel_cpu.json
 
@@ -161,7 +161,7 @@ The strongest claim is: "The two-level bottleneck replicates across multiple che
 ## Recommendations
 
 1. **Update main.tex** to qualify the CROSS_MODEL_REPLICATED claim: E4 + gdn340m have full bottleneck replication evidence; 1.3B and Kestrel have correctness PASS but bottleneck census was not performed.
-2. **Do not perform OPT-3/E14 census for 1.3B and Kestrel** unless explicitly authorized as a new Phase II experiment ¡ª this would require a new five-role audit loop.
+2. **Do not perform OPT-3/E14 census for 1.3B and Kestrel** unless explicitly authorized as a new Phase II experiment â€” this would require a new five-role audit loop.
 3. **Restore artifacts from git history** when preparing the submission zip for ACL artifact evaluation.
 
 

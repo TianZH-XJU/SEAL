@@ -13,9 +13,8 @@ venv/
 *.bin
 *.pt
 
-# Generated datasets (regenerate via scripts/gen_smoke_data.py,
-# scripts/download_wikitext.py, scripts/download_longbench.py,
-# scripts/gen_ruler_style.py)
+# Generated datasets (regenerate via scripts/prepare_datasets.py and
+# scripts/download_quality_data.py). There is no LongBench dataset in this project.
 data/
 
 # Cloned upstream frameworks: store only our patches in patches/
