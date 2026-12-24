@@ -1,0 +1,338 @@
+% SOAR architecture figure — A/B-focused, illustration-led compact redesign.
+% Native TikZ vectors; optimized for a full-width ICML/ICLR two-column figure.
+\definecolor{soarBlue}{RGB}{0,114,178}
+\definecolor{soarOrange}{RGB}{213,94,0}
+\definecolor{soarGreen}{RGB}{0,158,115}
+\definecolor{soarGray}{RGB}{92,96,100}
+\definecolor{soarPaleBlue}{RGB}{239,247,252}
+\definecolor{soarPaleOrange}{RGB}{252,246,240}
+\definecolor{soarPaleGreen}{RGB}{241,249,246}
+\definecolor{soarRule}{RGB}{202,207,211}
+\definecolor{soarPaleGray}{RGB}{248,249,250}
+
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  font=\sffamily,
+  >={Stealth[length=1.65mm,width=1.25mm]},
+  line cap=round,line join=round,
+  panel/.style={draw=soarRule,fill=white,line width=.65pt,rounded corners=2.2pt},
+  arr/.style={->,draw=soarGray!88,line width=.78pt},
+  arrB/.style={->,draw=soarBlue,line width=.88pt},
+  arrO/.style={->,draw=soarOrange,line width=.82pt},
+  arrG/.style={->,draw=soarGreen,line width=.95pt},
+  hA/.style={font=\fontsize{9.2}{10.1}\selectfont\bfseries,text=black},
+  hB/.style={font=\fontsize{8.0}{8.8}\selectfont\bfseries,text=black},
+  body/.style={font=\fontsize{7.1}{7.8}\selectfont,text=black},
+  small/.style={font=\fontsize{7.4}{8.0}\selectfont,text=soarGray},
+  tiny/.style={font=\fontsize{6.0}{6.6}\selectfont,text=soarGray},
+  blue/.style={font=\fontsize{7.3}{8.0}\selectfont\bfseries,text=soarBlue},
+  orange/.style={font=\fontsize{7.1}{7.8}\selectfont\bfseries,text=soarOrange},
+  green/.style={font=\fontsize{7.1}{7.8}\selectfont\bfseries,text=soarGreen}
+]
+
+% CPU/GPU chip glyph.
+\newcommand{\chipicon}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[draw=#3,fill=white,line width=.85pt,rounded corners=1.1pt] (0,0) rectangle (.72,.58);
+    \foreach \x in {.12,.29,.46,.60}{\draw[draw=#3,line width=.55pt] (\x,-.075)--(\x,0);\draw[draw=#3,line width=.55pt] (\x,.58)--(\x,.655);}
+    \foreach \y in {.13,.29,.45}{\draw[draw=#3,line width=.55pt] (-.075,\y)--(0,\y);\draw[draw=#3,line width=.55pt] (.72,\y)--(.795,\y);}
+    \draw[draw=#3,line width=.6pt,rounded corners=.5pt] (.08,.11) rectangle (.64,.47);
+    \node[font=\fontsize{5.2}{5.8}\selectfont\bfseries,text=#3,inner sep=0pt] at (.36,.29) {#4};
+  \end{scope}%
+}
+
+% Tensor glyph: a visibly matrix-like persistent recurrent state.
+\newcommand{\tensoricon}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \r in {0,1,2}{\foreach \c in {0,1,2}{
+      \path[draw=soarBlue!85,fill=soarBlue!13,line width=.38pt]
+        ({.105*\c},{.105*\r}) rectangle ++(.085,.085);
+    }}
+  \end{scope}%
+}
+
+% Compact tensor glyph for the small recurrent-state input/output ports.
+% Total footprint is about 0.18 cm, so it remains fully inside the port boxes.
+\newcommand{\tensoriconSmall}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \r in {0,1,2}{\foreach \c in {0,1,2}{
+      \path[draw=soarBlue!85,fill=soarBlue!13,line width=.32pt]
+        ({.064*\c},{.064*\r}) rectangle ++(.052,.052);
+    }}
+  \end{scope}%
+}
+
+% A single compact layer-state row: recurrent matrix + rolling history strip.
+\newcommand{\staterow}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[draw=soarOrange,fill=soarPaleOrange,line width=.72pt,rounded corners=1.1pt] (0,0) rectangle (3.00,.67);
+    \node[font=\fontsize{7.0}{7.5}\selectfont\bfseries,text=soarOrange] at (.28,.335) {#3};
+    \tensoricon{.60}{.19}
+    \node[font=\fontsize{7.2}{7.8}\selectfont,text=black] at (1.18,.335) {$S^{(#3)}$};
+    \foreach \i in {0,1,2,3}{
+      \path[draw=soarOrange!85,fill=white,line width=.42pt,rounded corners=.35pt]
+        ({1.62+.16*\i},.22) rectangle ++(.125,.22);
+    }
+    \node[font=\fontsize{7.2}{7.8}\selectfont,text=black] at (2.62,.335) {$C^{(#3)}$};
+  \end{scope}%
+}
+
+% Fused-kernel glyph.
+\newcommand{\kernelicon}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[draw=#3,fill=white,line width=.85pt,rounded corners=1.2pt] (0,0) rectangle (.88,.55);
+    \foreach \yy in {.13,.27,.41}{\draw[draw=#3!80,line width=.55pt] (.11,\yy)--(.31,\yy);\draw[draw=#3!80,line width=.55pt] (.57,\yy)--(.77,\yy);}
+    \draw[draw=#3,line width=.7pt,rounded corners=.4pt] (.37,.10) rectangle (.52,.45);
+    \node[font=\fontsize{6.0}{6.3}\selectfont\bfseries,text=#3] at (.445,.275) {K};
+  \end{scope}%
+}
+
+% ----------------------------------------------------------------------------
+% Figure title
+% ----------------------------------------------------------------------------
+\node[font=\fontsize{11.2}{12.0}\selectfont\bfseries,anchor=west] at (.22,9.42)
+  {SOAR: state ownership enables fast autoregressive decoding};
+\node[font=\fontsize{6.8}{7.4}\selectfont,text=soarGray,anchor=east] at (17.55,9.43)
+  {fixed state addresses + static graph replay};
+
+% =============================================================================
+% (a) Persistent state ownership — enlarged and image-led
+% =============================================================================
+\draw[panel,fill=soarPaleOrange!24] (.15,3.38) rectangle (5.12,9.05);
+\node[hA,anchor=west] at (.42,8.69) {(a) Persistent state arena};
+\node[small,anchor=west] at (.43,8.39) {Fixed addresses throughout decode};
+
+% GPU memory owner / allocator glyph.
+\chipicon{.53}{6.75}{soarOrange}{GPU}
+\node[font=\fontsize{6.5}{7.0}\selectfont\bfseries,text=soarOrange,align=center] at (.89,6.37) {session\\init.};
+\draw[arrO] (1.38,7.02) -- (1.57,7.02);
+
+% Three representative layer-owned state pairs.
+\staterow{1.62}{7.46}{1}
+\staterow{1.62}{6.46}{2}
+\node[font=\fontsize{10.5}{10.5}\selectfont,text=soarOrange] at (3.00,6.22) {$\vdots$};
+\node[font=\fontsize{6.5}{7.0}\selectfont,text=soarOrange] at (3.00,5.94) {layer index $\ell$};
+\staterow{1.62}{5.12}{24}
+
+% Static token input buffer, shown separately from recurrent memory.
+\draw[draw=soarOrange,fill=white,line width=.75pt,rounded corners=1.1pt] (1.62,4.48) rectangle (4.62,4.98);
+\node[font=\fontsize{7.2}{7.8}\selectfont\bfseries,text=soarOrange,anchor=west] at (1.82,4.73) {Token buffer};
+\draw[draw=soarOrange,fill=soarPaleOrange,line width=.55pt,rounded corners=.5pt] (3.78,4.58) rectangle (4.42,4.88);
+\node[font=\fontsize{6.7}{7.1}\selectfont\bfseries,text=soarOrange] at (4.10,4.73) {ID $t$};
+
+% Three short guarantees; each has its own visual slot.
+\foreach \x/\lab in {.55/{Fixed addr.},2.02/{In-place},3.49/{No rebind}}{
+  \draw[draw=soarOrange!55,fill=white,line width=.5pt,rounded corners=.8pt]
+    (\x,3.94) rectangle ++(1.30,.27);
+  \node[font=\fontsize{6.2}{6.8}\selectfont\bfseries,text=soarOrange]
+    at (\x+.65,4.075) {\lab};
+}
+\node[font=\fontsize{5.7}{6.2}\selectfont,text=soarGray,align=center] at (2.63,3.56)
+  {$S^{(\ell)}$: recurrent state  \textbullet\  $C^{(\ell)}$: conv history};
+
+% =============================================================================
+% (b) Decode path — main visual, with graph boundary + layer mechanism sketches
+% =============================================================================
+\draw[panel] (5.28,3.38) rectangle (17.65,9.05);
+\node[hA,anchor=west] at (5.55,8.69) {(b) One-token decode execution};
+\node[small,anchor=west] at (5.56,8.39) {Captured once after prefill; replayed for every generated token};
+\node[orange,anchor=east] at (17.38,8.69) {Eager host dispatch: 46.4--52.6\% of wall time};
+
+% CPU host controller, outside graph.
+\chipicon{5.57}{7.08}{soarGray}{CPU}
+\node[font=\fontsize{7.2}{7.8}\selectfont\bfseries,text=soarGray,align=center] at (5.93,6.65) {CPU\\host};
+
+% CUDA Graph includes the full GPU forward/decode computation.
+\draw[draw=soarGreen,fill=soarPaleGreen!30,line width=1.05pt,rounded corners=2.8pt]
+  (6.48,4.25) rectangle (15.48,7.98);
+\node[font=\fontsize{7.3}{7.9}\selectfont\bfseries,text=soarGreen,fill=white,inner sep=1.5pt,anchor=west]
+  at (6.70,7.94) {STATIC CUDA GRAPH \textbullet\ one replay per token};
+
+% Main top-row forward path, all within the captured graph.
+\draw[draw=soarOrange,fill=white,line width=.75pt,rounded corners=1pt] (6.70,6.82) rectangle (7.30,7.47);
+\node[font=\fontsize{7.2}{7.7}\selectfont\bfseries,text=soarOrange] at (7.00,7.14) {ID};
+\draw[arrG] (7.35,7.14) -- (7.70,7.14);
+\node[font=\fontsize{7.4}{8.0}\selectfont,align=center] at (8.15,7.14) {token\\embed};
+\draw[arr] (8.55,7.14) -- (8.85,7.14);
+
+% 24-layer stack represented by layered sheets rather than a text card.
+\begin{scope}[shift={(9.00,6.85)}]
+  \foreach \k in {2,1,0}{
+    \draw[draw=soarBlue!90,fill=soarPaleBlue,line width=.7pt,rounded corners=1pt]
+      ({.10*\k},{.07*\k}) rectangle ++(1.12,.58);
+  }
+  \node[font=\fontsize{8.0}{8.5}\selectfont\bfseries,text=soarBlue] at (.56,.36) {$\times 24$};
+\end{scope}
+\node[font=\fontsize{6.9}{7.5}\selectfont,text=soarGray] at (9.66,6.67) {recurrent layers};
+\draw[arr] (10.38,7.14) -- (10.66,7.14);
+
+% Final normalization and vocabulary projection are separate, readable stages.
+% A wider node and an unbreakable RMSNorm label keep the text fully inside the frame.
+\draw[draw=soarGray!65,fill=white,line width=.7pt,rounded corners=1pt]
+  (10.70,6.82) rectangle (12.00,7.47);
+\node[font=\fontsize{6.1}{6.7}\selectfont\bfseries,align=center,inner sep=0pt]
+  at (11.35,7.145) {\shortstack{Final\\\mbox{RMSNorm}}};
+\draw[arr] (12.03,7.14) -- (12.16,7.14);
+\draw[draw=soarGray!65,fill=white,line width=.7pt,rounded corners=1pt]
+  (12.19,6.82) rectangle (13.11,7.47);
+\node[font=\fontsize{6.4}{6.9}\selectfont\bfseries,align=center,
+      text width=.80cm,inner sep=0pt] at (12.65,7.145) {LM\\Head};
+\draw[arr] (13.14,7.14) -- (13.28,7.14);
+
+% Logits visualization; the sampling box remains outside the captured graph.
+\draw[draw=soarGray!55,line width=.55pt] (13.33,6.87) -- (13.33,7.53);
+\foreach \x/\hh in {13.47/.22,13.66/.40,13.85/.31,14.04/.52,14.23/.27}{
+  \path[draw=soarBlue!85,fill=soarBlue!50,line width=.35pt] (\x,6.88) rectangle ++(.13,\hh);
+}
+\node[font=\fontsize{6.9}{7.5}\selectfont,text=soarGray] at (13.92,6.67) {logits};
+\draw[arr] (14.41,7.14) -- (15.65,7.14);
+\node[font=\fontsize{6.3}{6.8}\selectfont,text=soarGray,fill=white,inner sep=1pt] at (15.00,7.34) {logits to host};
+
+% Sampling remains outside the captured graph.
+\draw[draw=soarGray!75,fill=white,line width=.75pt,rounded corners=1.4pt] (15.72,6.58) rectangle (17.40,7.62);
+\node[font=\fontsize{7.0}{7.6}\selectfont\bfseries,text=soarGray] at (16.56,7.42) {SAMPLING};
+\foreach \x/\hh in {15.92/.18,16.10/.30,16.28/.22}{
+  \path[draw=soarGray!75,fill=soarGray!22,line width=.35pt] (\x,6.97) rectangle ++(.10,\hh);
+}
+\node[font=\fontsize{6.5}{7.0}\selectfont,text=soarGray] at (16.91,7.12) {argmax};
+\node[font=\fontsize{6.4}{7.0}\selectfont,text=soarGray] at (16.56,6.77) {D2H sync};
+
+% CPU launches the static graph; sampled token returns to the host input path.
+\draw[arrG] (6.43,7.30) -- (6.67,7.30);
+\draw[->,draw=soarGreen,line width=.85pt,rounded corners=2pt]
+  (16.56,6.58) -- (16.56,4.05) -- (5.94,4.05) -- (5.94,6.18);
+\node[font=\fontsize{6.5}{7.0}\selectfont\bfseries,text=soarGreen,fill=white,inner sep=1.2pt]
+  at (11.22,4.05) {next-token feedback};
+
+% Representative layer detail inside the graph.
+\draw[draw=soarRule,line width=.48pt] (6.68,6.20) -- (15.26,6.20);
+\node[font=\fontsize{7.2}{7.8}\selectfont\bfseries,text=soarGray,anchor=west] at (6.70,6.38)
+  {Two fused kernels in each recurrent layer ($\times 24$)};
+\draw[draw=soarRule,line width=.48pt] (10.98,4.55) -- (10.98,5.96);
+
+% --- Short convolution: two inputs -> fused kernel -> Q/K/V features + in-place history.
+\node[blue,anchor=west,font=\fontsize{6.8}{7.3}\selectfont\bfseries] at (6.72,5.88) {Fused short-conv};
+\node[font=\fontsize{6.1}{6.6}\selectfont\bfseries,text=soarOrange,anchor=west]
+  at (6.78,5.66) {$C^{(\ell)}$};
+\foreach \x/\lab in {7.62/{t-3},8.00/{t-2},8.38/{t-1}}{
+  \draw[draw=soarOrange!90,fill=soarPaleOrange,line width=.62pt,rounded corners=.6pt]
+    (\x,5.34) rectangle ++(.30,.30);
+  \node[font=\fontsize{5.6}{6.0}\selectfont,text=soarGray] at (\x+.15,5.49) {\lab};
+}
+
+% Current projection p_t is the second input.
+\draw[draw=soarBlue,fill=soarPaleBlue,line width=.65pt,rounded corners=.6pt]
+  (6.84,4.94) rectangle (7.48,5.24);
+\node[font=\fontsize{6.8}{7.3}\selectfont\bfseries,text=soarBlue] at (7.16,5.09) {$p_t$};
+
+% Distinct paths: history enters horizontally; p_t enters diagonally.
+\draw[arrO] (8.68,5.49) -- (8.94,5.49);
+\draw[arrB] (7.48,5.09) -- (8.18,5.16) -- (8.94,5.30);
+\kernelicon{8.94}{5.21}{soarBlue}
+
+% Q/K/V and second-order features are passed to the recurrent kernel.
+\draw[arrB] (9.82,5.485) -- (10.03,5.485);
+\draw[draw=soarBlue,fill=soarPaleBlue,line width=.65pt,rounded corners=.7pt]
+  (10.03,5.27) rectangle (10.82,5.70);
+\node[font=\fontsize{5.8}{6.2}\selectfont\bfseries,text=soarBlue,align=center] at (10.425,5.485)
+  {$q,k,v$\\$q_2,k_2$};
+
+% Rolling history is labeled directly; no free-floating write arrow is shown.
+% The in-place update semantics are stated in the figure caption.
+\node[font=\fontsize{6.7}{7.2}\selectfont\bfseries,text=soarBlue] at (8.78,4.48)
+  {144 calls $\rightarrow$ 24 launches/token};
+
+% --- Triadic recurrence: feature stream + state/gates -> one kernel -> two outputs.
+\node[blue,anchor=west,font=\fontsize{6.8}{7.3}\selectfont\bfseries] at (11.20,5.88) {Triadic recurrent update};
+
+% Q/K/V feature stream from the fused short-convolution output.
+\draw[arrB] (10.84,5.485) -- (12.70,5.485);
+
+% Persistent state and gates are a single, grouped parallel input.
+\draw[draw=soarOrange,fill=soarPaleOrange,line width=.65pt,rounded corners=.8pt]
+  (11.22,4.86) rectangle (12.36,5.30);
+\tensoriconSmall{11.32}{4.99}
+\node[font=\fontsize{5.9}{6.3}\selectfont\bfseries,text=soarOrange,anchor=west] at (11.60,5.19) {$S_{t-1}$};
+\node[font=\fontsize{5.9}{6.3}\selectfont\bfseries,text=soarOrange,anchor=west] at (11.60,4.97) {$\alpha,\beta$};
+\draw[arrO] (12.36,5.08) -- (12.53,5.08) -- (12.70,5.29);
+
+% One fused recurrent kernel jointly consumes both input groups.
+\kernelicon{12.70}{5.21}{soarBlue}
+
+% Branch to the two outputs: updated persistent state and attention output.
+\draw[draw=soarBlue,line width=.72pt] (13.58,5.485) -- (13.82,5.485);
+\draw[draw=soarOrange,line width=.72pt] (13.82,5.485) -- (13.82,5.66);
+\draw[arrO] (13.82,5.66) -- (14.08,5.66);
+\draw[draw=soarBlue,line width=.72pt] (13.82,5.485) -- (13.82,5.08);
+\draw[arrB] (13.82,5.08) -- (14.08,5.08);
+
+% Updated state S_t is written to the same persistent buffer.
+\draw[draw=soarOrange,fill=white,line width=.68pt,rounded corners=.7pt]
+  (14.08,5.48) rectangle (15.25,5.82);
+\tensoriconSmall{14.20}{5.56}
+\node[font=\fontsize{6.5}{6.9}\selectfont\bfseries,text=soarOrange,anchor=west] at (14.48,5.65) {$S_t$};
+
+% Attention output continues to the output-gating/projection path.
+\draw[draw=soarBlue,fill=soarPaleBlue,line width=.68pt,rounded corners=.7pt]
+  (14.08,4.91) rectangle (15.25,5.25);
+\node[font=\fontsize{6.8}{7.2}\selectfont\bfseries,text=soarBlue] at (14.66,5.08) {$o_t$};
+
+\node[font=\fontsize{6.7}{7.2}\selectfont\bfseries,text=soarBlue] at (13.00,4.48)
+  {1 launch/layer $\cdot$ in-place $S$ update};
+
+% =============================================================================
+% (c) Compressed experimental progression — supporting evidence, not the main story
+% =============================================================================
+\draw[panel,fill=soarPaleGray!45] (.15,.28) rectangle (17.65,3.16);
+\node[hB,anchor=west] at (.42,2.82) {(c) Optimization progression};
+\node[small,anchor=east] at (17.38,2.83) {speedup vs. Two-Pass Eager};
+
+% Four concise stages, separated by light rules.
+\foreach \x in {4.50,8.83,13.16}{\draw[draw=soarRule,line width=.55pt] (\x,.75) -- (\x,1.30);\draw[draw=soarRule,line width=.55pt] (\x,2.05) -- (\x,2.55);}
+
+\node[font=\fontsize{7.3}{7.8}\selectfont\bfseries,text=soarGray] at (2.34,2.38) {1  Two-Pass Eager};
+\node[font=\fontsize{7.3}{7.8}\selectfont\bfseries,text=soarBlue] at (6.66,2.38) {2  Fused Recurrent};
+\node[font=\fontsize{7.3}{7.8}\selectfont\bfseries,text=soarBlue] at (10.99,2.38) {3  + Fused Short-Conv};
+\node[font=\fontsize{7.3}{7.8}\selectfont\bfseries,text=soarGreen] at (15.40,2.38) {4  SOAR};
+
+% Stage 1: two sequential recurrent passes.
+\draw[draw=soarGray!75,fill=white,line width=.7pt,rounded corners=.8pt] (1.36,1.42) rectangle (2.19,1.91);
+\draw[draw=soarGray!75,fill=white,line width=.7pt,rounded corners=.8pt] (2.49,1.42) rectangle (3.32,1.91);
+\node[font=\fontsize{6.6}{7.0}\selectfont\bfseries,text=soarGray] at (1.775,1.665) {Pass 1};
+\node[font=\fontsize{6.6}{7.0}\selectfont\bfseries,text=soarGray] at (2.905,1.665) {Pass 2};
+\draw[arr] (2.22,1.665) -- (2.45,1.665);
+
+% Stage 2: one fused recurrent kernel.
+\tensoricon{5.40}{1.52}
+\draw[arrB] (5.82,1.67) -- (6.12,1.67);
+\kernelicon{6.20}{1.42}{soarBlue}
+\draw[arrB] (7.14,1.67) -- (7.42,1.67);
+\tensoricon{7.50}{1.52}
+
+% Stage 3: recurrent + short-convolution kernels.
+\kernelicon{9.35}{1.42}{soarBlue}
+\draw[draw=soarOrange,fill=white,line width=.65pt,rounded corners=.8pt] (10.55,1.40) rectangle (12.42,1.94);
+\foreach \x in {10.70,11.08,11.46,11.84}{\draw[draw=soarOrange!85,fill=soarPaleOrange,line width=.4pt] (\x,1.54) rectangle ++(.24,.26);}
+
+% Stage 4: same kernels enclosed by graph replay.
+\draw[draw=soarGreen,fill=soarPaleGreen,line width=.85pt,rounded corners=1.8pt] (13.55,1.30) rectangle (17.22,2.02);
+\kernelicon{13.82}{1.42}{soarBlue}
+\draw[draw=soarOrange,fill=white,line width=.62pt,rounded corners=.7pt] (15.03,1.40) rectangle (16.35,1.94);
+\foreach \x in {15.15,15.43,15.71,15.99}{\draw[draw=soarOrange!85,fill=soarPaleOrange,line width=.38pt] (\x,1.54) rectangle ++(.19,.26);}
+\begin{scope}[shift={(16.79,1.66)}]
+  \draw[-{Stealth[length=1.25mm,width=.95mm]},draw=soarGreen,line width=.75pt]
+    (230:.20) arc[start angle=230,end angle=-50,radius=.20];
+\end{scope}
+
+% Progression arrows and compact speedup values.
+\draw[arrB] (3.48,1.67) -- (5.10,1.67);
+\draw[arrB] (7.72,1.67) -- (9.15,1.67);
+\draw[arrG] (12.52,1.67) -- (13.43,1.67);
+\node[font=\fontsize{8.5}{9.1}\selectfont\bfseries,text=soarGray] at (2.34,.99) {$1.000\times$};
+\node[font=\fontsize{8.5}{9.1}\selectfont\bfseries,text=soarBlue] at (6.66,.99) {$1.041$--$1.059\times$};
+\node[font=\fontsize{8.5}{9.1}\selectfont\bfseries,text=soarBlue] at (10.99,.99) {$1.101$--$1.127\times$};
+\node[font=\fontsize{8.5}{9.1}\selectfont\bfseries,text=soarGreen] at (15.40,.99) {$2.621$--$4.774\times$};
+\node[font=\fontsize{6.4}{7.0}\selectfont,text=soarGray] at (8.90,.55)
+  {Same fixed-address arena per arm before timing \quad $\bullet$ \quad 50 paired seeds, batch 1};
+
+\end{tikzpicture}
