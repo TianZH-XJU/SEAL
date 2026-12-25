@@ -137,8 +137,6 @@ EOF
 
 ## Before uploading to OpenReview
 
-- [ ] `\author{Anonymous ACL Submission}` in `main.tex` still says *ACL, not NAACL 2027
-      SRW. Update the anonymous author block, or confirm the SRW template accepts it.
 - [ ] Confirm the venue's current page limit. SRW long papers are 8 pages of content,
       which this draft meets exactly; references and appendix are unlimited.
 - [ ] Recompile and confirm the body still ends on page 8.
