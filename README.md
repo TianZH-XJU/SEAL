@@ -86,10 +86,9 @@ export TRITON_DEFAULT_FP_FUSION=0     # mandatory; most GPU scripts exit without
 pytest triadic-gdn-inference/tests/ -v
 ```
 
-Reproduction needs an **SM86 GPU** (reference: RTX 3050 Ti, 4 GiB), **Python 3.12**,
-**torch 2.14.1+cu130**, and **triton 3.9.0** on Windows 11. `pytest` asserts SM86 and will
-fail on A100/H100/RTX 40-series. See [`REPRODUCE.md`](REPRODUCE.md) for weights, data, and
-the full experiment chain.
+Reproduction targets an **SM86 GPU** (reference: RTX 3050 Ti, 4 GiB), **Python 3.12**,
+**torch 2.14.1+cu130**, and **triton 3.9.0** on Windows 11. See
+[`REPRODUCE.md`](REPRODUCE.md) for weights, data, and the full experiment chain.
 
 ---
 

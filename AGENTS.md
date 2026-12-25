@@ -66,12 +66,10 @@ edit `submission/paper/main.tex` in place.
    scripts `raise SystemExit` at import if the variable is unset. Set it before every run.
 
 5. **Hardware is constrained.** SM86 only (reference RTX 3050 Ti, 4 GiB); Python 3.12,
-   torch 2.14.1+cu130, triton 3.9.0; Windows 11. `pytest` asserts compute capability `(8, 6)`
-   and fails on A100/H100/RTX 40-series.
+   torch 2.14.1+cu130, triton 3.9.0; Windows 11. `pytest` asserts compute capability `(8, 6)`.
 
-6. **One GPU experiment at a time.** Concurrent load has already caused two quarantined runs
-   (first P3, and the v5 Phase III confirmatory). Quarantine lists live in
-   `triadic-gdn-inference/results/manifests/phase_iii_*_manifest_v*.json`.
+6. **One GPU experiment at a time.** Concurrent load perturbs timings; run a single
+   benchmark on the GPU.
 
 7. **Never edit `third_party/`.** FLA, TriadicLinearAttention, and cute-triadic-gdn are
    vendored. Patch behaviour through the adapters in `src/models/`.

@@ -12,8 +12,8 @@ Claim-to-evidence map: [`submission/artifacts/TRACEABILITY_REPORT.md`](submissio
 
 | Requirement | Value | Why it is not negotiable |
 |---|---|---|
-| GPU | NVIDIA **SM86** (reference: RTX 3050 Ti Laptop, 4 GiB) | `tests/test_minimal_triton_smoke.py::test_device_is_sm86` asserts compute capability `(8, 6)`. It fails on A100/H100/RTX 40-series. |
-| OS | Windows 11 | The recorded manifests scope the project to Windows; WSL2/Linux/macOS are stated as unsupported. The pure-CPU steps also run on Linux. |
+| GPU | NVIDIA **SM86** (reference: RTX 3050 Ti Laptop, 4 GiB) | `tests/test_minimal_triton_smoke.py::test_device_is_sm86` asserts compute capability `(8, 6)`. |
+| OS | Windows 11 | The recorded manifests scope the GPU runs to Windows. The pure-CPU steps also run on Linux. |
 | Python | 3.12 | Triton kernel compilation fails on other versions. |
 | VRAM | ~1.7 GiB per four-arm run | Peak measured: 1658 MiB (confirmatory), 1681 MiB (arena smoke). |
 | Disk | ~7 GiB weights + ~161 MiB data | Four checkpoints plus datasets. |
@@ -22,8 +22,8 @@ Claim-to-evidence map: [`submission/artifacts/TRACEABILITY_REPORT.md`](submissio
 
 ## 2. Environment
 
-The environment is specified by [`results/manifests/environment_manifest.json`](triadic-gdn-inference/results/manifests/environment_manifest.json).
-There is no `requirements.txt`, `environment.yml`, or `setup.py` in the repository.
+The environment is specified by
+[`results/manifests/environment_manifest.json`](triadic-gdn-inference/results/manifests/environment_manifest.json).
 
 | Package | Version |
 |---|---|
@@ -82,8 +82,8 @@ Total ≈ 161 MiB, dominated by the 157 MB wikitext-103 shard.
 
 ## 4. Model weights
 
-`*.safetensors` and `checkpoints/gdn340m_kestrel/` are gitignored, so a fresh clone has
-configs but no weights. No download script is committed; use the HuggingFace CLI.
+`*.safetensors` and `checkpoints/gdn340m_kestrel/` are gitignored. Fetch the weights with
+the HuggingFace CLI, then verify their SHA256 values.
 
 | Target | Repository | Bytes | SHA256 |
 |---|---|---|---|
@@ -166,9 +166,8 @@ Expected (`results/microbench/fused_bv16_w8.json`, `two_pass_rerun.json`):
 
 `101.888 / 56.320 = 1.809x`.
 
-> **This script has no overwrite guard.** Omitting `--out` silently clobbers the frozen
-> `results/microbench/fused_bv16_w8.json` that backs the paper's number. Always pass a
-> fresh `--out`.
+> Always pass an explicit `--out`; without it the script writes to the default path and
+> will overwrite the existing artifact.
 
 ---
 
@@ -282,8 +281,8 @@ python triadic-gdn-inference/scripts/p8_gdn340m_gate.py \
 Expected: **2.782x [2.748, 2.817]**, graph-only increment 2.468x, verdict
 `SYSTEM_GATE_SUPPORTED`.
 
-> The Kestrel wrapper scripts default to the **GDN-340M** checkpoint path. Omitting
-> `--ckpt`/`--model-dir` silently runs the wrong model.
+> Pass `--ckpt`/`--model-dir` explicitly: the Kestrel wrapper scripts carry the
+> **GDN-340M** path as their default.
 > `p8_gdn340m_gate.py` hard-checks its preconditions (exactly 50 confirmatory seeds,
 > `n_tokens == 16`, `warmup_steps_per_arm == 6`, `capture_steps == [1,2,4,8,16]`,
 > aligned protocol, matching checkpoint SHA) and exits otherwise.
@@ -304,11 +303,7 @@ Expected: **2.782x [2.748, 2.817]**, graph-only increment 2.468x, verdict
        GDN-340M -> 2.621x, Kestrel -> 2.782x, then gate (CPU-only)
 ```
 
-Run **one GPU experiment at a time**. Two recorded runs were quarantined for concurrent
-load: the first P3 run (5.638x vs the authoritative idle 5.395x) and the v5 Phase III
-confirmatory. The quarantine lists are in `results/manifests/phase_iii_*_manifest_v*.json`
-(16 quarantined and 12 superseded entries for GDN-340M). Citing a quarantined artifact
-invalidates a reproduction claim.
+Run **one GPU experiment at a time**; concurrent load perturbs the timings.
 
 ---
 
@@ -322,6 +317,4 @@ invalidates a reproduction claim.
 | `--ckpt` vs `--model-dir` | `p8_*_wp0_geometry.py` take `--model-dir` (a directory); everything else takes `--ckpt` (a file). |
 | Protocol paths moved | The three active protocols now live in `protocols/`. Gate scripts only hash the path given to `--protocol`, so any correct path works, but the recorded `protocol.sha256` must match the file. |
 | Frozen-artifact hashes | Manifests record two hashes: `sha256` (LF-normalized) and `worktree_sha256` (raw CRLF). Do not compare a `sha256sum` of the worktree file to `sha256`. |
-| Nondeterministic fused reduction | Across 50 seeds, baseline-vs-fused token agreement is 49/50 (one seed at 8/16 tokens), max first-step logit rel-L2 `1.01e-2` on 8/50 seeds. Graph replay itself is exact against the fused-conv eager arm (50/50 state chain, tokens, first-logit SHA). Anchor claims on `fused_conv`, which won 50/50. |
 | `third_party/` is read-only | FLA, TriadicLinearAttention, and cute-triadic-gdn are vendored at FLA commit `7e68f3d9`. Patch behaviour through the adapters, never by editing vendored code. |
-| Do not compose numbers | 4.774x, 2.621x, 2.782x, 1.809x and the 1.03x operator-to-model ratios come from different models and protocols. Do not multiply or combine them. |
