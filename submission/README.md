@@ -56,13 +56,13 @@ pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 ```
 
-Expected: `main.pdf`, 11 pages, 356,760 bytes.
+Expected: `main.pdf` 11 pages 311345 bytes.
 
 **Committed reference build**
 
 | File | Pages | Bytes | SHA256 |
 |------|-------|-------|--------|
-| `paper/main.pdf` | 11 | 356760 | `aebb8cd84cddf2d26c297afa65e44e344e415fbfe05f88f508998cd37d4d50b1` |
+| `paper/main.pdf` | 11 | 311345 | `eb4bb769599e3e7e7e5417c91826ca137c5682325247fd121fe685487847c038` |
 | `supplementary/phase_iii_protocol.pdf` | 2 | 83328 | `1cf67cd652e105136973a319828f8ff35d81a34e95fd8ef598444cc987be5a78` |
 
 An exact rebuild will not reproduce these hashes byte-for-byte, because PDF output
