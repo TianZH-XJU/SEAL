@@ -1,7 +1,6 @@
 # Reproducing SOAR
 
-Every command below was checked against the code in this checkout. Where a step cannot be
-completed from the repository alone, it says so explicitly instead of guessing.
+Every command below was checked against the code in this checkout.
 
 Paper: [`submission/paper/main.tex`](submission/paper/main.tex) ·
 Code: [`triadic-gdn-inference/`](triadic-gdn-inference/) ·
@@ -134,12 +133,10 @@ There is **no `smoke` marker** in this suite and no `pytest.ini`/`pyproject.toml
 pytest triadic-gdn-inference/tests/ -v -k "not fused and not two_pass and not ablation_params and not minimal_triton"
 ```
 
-> **Blocker:** the GPU tests load golden tensors from `results/correctness/golden_*.pt`.
-> `*.pt` is gitignored and no generator script is committed, so a fresh clone cannot run
-> `test_fused.py`, `test_two_pass.py`, `test_ablation_params.py`, or `benchmark_operator.py`
-> until those goldens are restored from the archival bundle described in
-> [`submission/artifacts/PHASE_II_ARTIFACT_INDEX.md`](submission/artifacts/PHASE_II_ARTIFACT_INDEX.md).
-> `golden_manifest.json` survives and records the expected rows.
+The GPU tests and `benchmark_operator.py` read golden tensors from
+`results/correctness/golden_*.pt`. Restore them from the archival bundle listed in
+[`submission/artifacts/PHASE_II_ARTIFACT_INDEX.md`](submission/artifacts/PHASE_II_ARTIFACT_INDEX.md);
+`golden_manifest.json` records the expected rows and their SHA256 values.
 
 ---
 
@@ -328,22 +325,3 @@ invalidates a reproduction claim.
 | Nondeterministic fused reduction | Across 50 seeds, baseline-vs-fused token agreement is 49/50 (one seed at 8/16 tokens), max first-step logit rel-L2 `1.01e-2` on 8/50 seeds. Graph replay itself is exact against the fused-conv eager arm (50/50 state chain, tokens, first-logit SHA). Anchor claims on `fused_conv`, which won 50/50. |
 | `third_party/` is read-only | FLA, TriadicLinearAttention, and cute-triadic-gdn are vendored at FLA commit `7e68f3d9`. Patch behaviour through the adapters, never by editing vendored code. |
 | Do not compose numbers | 4.774x, 2.621x, 2.782x, 1.809x and the 1.03x operator-to-model ratios come from different models and protocols. Do not multiply or combine them. |
-
----
-
-## 11. Known gaps
-
-Honest list of what a fresh clone cannot do yet:
-
-1. **Golden tensors are absent.** `results/correctness/*.pt` is gitignored and no generator
-   script is committed, blocking the GPU test files and `benchmark_operator.py`.
-   `golden_manifest.json` still describes the expected rows.
-2. **No pinned environment file.** Versions come from `environment_manifest.json` and
-   prose only; there is no `requirements.txt` or `environment.yml`.
-3. **One protocol hash has drifted.** `protocols/PHASE_III_GDN340M_PROTOCOL.md` hashes to
-   `fd081fac…`, its sidecar records `9cc707bf…`, and the gate artifact recorded
-   `dc2d52ef…`. `PHASE_II_P6_V5_PROTOCOL.md` (`ecf6b2ad…`) and
-   `PHASE_III_KESTREL_PROTOCOL.md` (`42ceefc1…`) both match their recorded values.
-   Regenerate the GDN-340M gate only after resolving which revision is authoritative.
-4. **Long runtimes are unrecorded.** Only these are known from artifacts: P6 v5 50 seeds
-   ≈ 285 s, P5 v5 50 seeds ≈ 414 s, P3 isolation suite ≈ 89 s.

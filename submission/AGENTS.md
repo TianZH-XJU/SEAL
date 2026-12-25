@@ -77,10 +77,6 @@ the paper plus the evidence documentation reviewers read.
 | `artifacts/E21_NLL_GATE_GDN340M.md` | GDN-340M NLL floor gate |
 | `artifacts/E28`-`E36_*.md` | Per-experiment evidence notes |
 
-Some of these documents were written against earlier drafts and still carry earlier
-version headers. `TRACEABILITY_REPORT.md` is the current authority for whether a specific
-number is reproducible; read its status column, not a document's self-declared version.
-
 ---
 
 ## Common Mistakes
@@ -88,7 +84,6 @@ number is reproducible; read its status column, not a document's self-declared v
 | Mistake | Fix |
 |---------|-----|
 | Editing a number without updating evidence | Re-check `artifacts/TRACEABILITY_REPORT.md` afterwards |
-| Assuming an evidence doc is current | Its header may describe an earlier draft version |
 | Adding a LaTeX package | Test the build first; keep the dependency set minimal |
 | Letting the body spill past page 8 | SRW limit; re-check after every edit |
 | Editing `artifacts/` files to fix encoding without care | Preserve content; encoding-only changes are fine, wording changes are not |

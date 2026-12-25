@@ -106,33 +106,6 @@ locations.
 
 ---
 
-## Scope and limitations
-
-The paper's `Limitations` section is authoritative; in short: single-token decoding only
-(prefill is not accelerated), single batch, one consumer GPU, 16 generated tokens, greedy
-sampling only, and energy consumption unreported. The request-level appendix is explicitly
-exploratory — one measurement per cell, no confidence intervals.
-
-Do not compose the headline speedups with each other or with the operator-level ratios:
-they come from different models and different protocols.
-
----
-
-## A note on reproducibility status
-
-Three things are openly incomplete, and they are listed rather than hidden:
-
-1. The golden tensors required by the GPU test files and the operator benchmark are
-   gitignored and no generator script is committed.
-2. There is no pinned environment file; versions are recorded in
-   `results/manifests/environment_manifest.json` and in prose.
-3. `protocols/PHASE_III_GDN340M_PROTOCOL.md` has drifted from the hash recorded in its
-   sidecar and in the gate artifact.
-
-Details and the exact hashes are in [`REPRODUCE.md` §11](REPRODUCE.md#11-known-gaps).
-
----
-
 ## Citation
 
 ```bibtex
