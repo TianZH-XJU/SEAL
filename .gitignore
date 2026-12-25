@@ -100,3 +100,6 @@ acl-zh/v*-*.png
 # ACL-family exemplar PDFs/texts: internal style analysis only (not redistributed)
 research/exemplars/*.pdf
 research/exemplars/*.txt
+
+# Local-only submission form notes (never upload)
+openreview-form.md
